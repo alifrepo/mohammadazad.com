@@ -4,10 +4,9 @@
 ============================================================ */
 const COMPONENT_IMAGES = [
   // {src:'assets/img/portfolio/1.jpg', w:130, h:90,  hasModal: true,  id: 'fuiModal-1'},
-  {src:'assets/img/portfolio/1.jpg', w:130, h:90,  hasModal: false,  link: 'https://alfuix.com'},
-  {src:'assets/img/portfolio/2.jpg', w:96,  h:96,  hasModal: false, link: 'https://alfuix.com'}, 
-  {src:'assets/img/portfolio/3.jpg', w:150, h:80,  hasModal: false,  link: 'https://alfuix.com'},
-  {src:'assets/img/portfolio/4.jpg', w:110, h:110, hasModal: false,  link: 'https://alfuix.com'}
+  {src:'assets/img/products/aConic-admin-panel.png', w:250, h:130,  hasModal: false,  link: 'https://aconic.mohammadazad.com/'},
+  {src:'assets/img/products/travel-engine.png', w:250, h:130,  hasModal: false,  link: 'https://travel-engine.mohammadazad.com/'},
+  {src:'assets/img/products/iconic-portfolio-website.png', w:250, h:130, hasModal: false,  link: 'https://iconic.mohammadazad.com/'}
 ];
 
 function fuiGetTier(){
