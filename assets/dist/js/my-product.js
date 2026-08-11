@@ -4,11 +4,11 @@
 ============================================================ */
 const COMPONENT_IMAGES = [
   // {src:'assets/img/portfolio/1.jpg', w:130, h:90,  hasModal: true,  id: 'fuiModal-1'},
-  {src:'assets/img/products/aConic-admin-panel.png', w:250, h:130,  hasModal: false,  link: 'https://aconic.mohammadazad.com/'},
-  {src:'assets/img/products/travel-engine.png', w:250, h:130,  hasModal: false,  link: 'https://travel-engine.mohammadazad.com/'},
-  {src:'assets/img/products/iconic-portfolio-website.png', w:250, h:130, hasModal: false,  link: 'https://iconic.mohammadazad.com/'},
-  {src:'assets/img/products/offline-quran-app-cover.png', w:250, h:130, hasModal: false,  link: 'https://www.figma.com/community/file/1668188148872764247'},
-  {src:'assets/img/products/prayer-app-cover.png', w:250, h:130, hasModal: false,  link: 'https://www.figma.com/community/file/1665426926210143332'}
+  {src:'assets/img/products/aConic-admin-panel.png', w:300, h:150,  hasModal: false,  link: 'https://aconic.mohammadazad.com/'},
+  {src:'assets/img/products/travel-engine.png', w:170, h:100,  hasModal: false,  link: 'https://travel-engine.mohammadazad.com/'},
+  {src:'assets/img/products/iconic-portfolio-website.png', w:180, h:100, hasModal: false,  link: 'https://iconic.mohammadazad.com/'},
+  {src:'assets/img/products/offline-quran-app-cover.png', w:200, h:130, hasModal: false,  link: 'https://www.figma.com/community/file/1668188148872764247'},
+  {src:'assets/img/products/prayer-app-cover.png', w:200, h:130, hasModal: false,  link: 'https://www.figma.com/community/file/1665426926210143332'}
 ];
 
 function fuiGetTier(){
