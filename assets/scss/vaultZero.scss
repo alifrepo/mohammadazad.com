@@ -1,0 +1,1584 @@
+// ==========================================================================
+// Vault Zero - app showcase page (vaultZero.html)
+// Compiled to assets/dist/css/vaultZero.css
+// Motion is driven by assets/dist/js/vaultZero.js (GSAP + ScrollTrigger)
+// Custom classes use the ab- prefix; data-ab-* attributes are JS hooks only
+// ==========================================================================
+
+$ab-header-h: 85px; // header row: 50px button / 51.5px nav + py-3 + border
+$ab-header-h-sm: 73px; // below lg: 40px button + py-3 + border
+$ab-tabbar-h: 61px; // visible bar height (mobile only)
+$ab-tabbar-gap: 12px; // space under the bar
+$ab-tabbar-space: calc(#{$ab-tabbar-h} + #{$ab-tabbar-gap} + env(safe-area-inset-bottom));
+$ab-device-h: min(66vh, 600px); // sticky phone in the feature story
+$ab-story-gap: 2.5rem; // phone -> 01/06 counter
+$ab-story-meta-h: 1.125rem; // 01/06 counter line
+$ab-story-h: calc(#{$ab-device-h} + #{$ab-story-gap} + #{$ab-story-meta-h}); // whole sticky visual = one chapter
+$ab-phone-ratio: #{540} / #{1020}; // app screens: status bar kept, ad banner + system nav bar trimmed
+$ab-phone-ratio-tall: #{540} / #{1120}; // full-height screens (onboarding, sync guide, QR scanner) // real Android screenshots (status bar kept, system nav bar trimmed)
+$ab-problem: #ff6b81; // problem accents (coral red, readable on navy)
+
+// ==========================================================================
+// Palette: the green of the Vault Zero logo's background (gradient #00f0a0 -> #00d28d -> #00a873)
+// mapped onto Bootstrap's variables, so text-/bg-/al-*-primary classes and the page loader follow it
+// ==========================================================================
+:root {
+  --ab-brand: #00d28d;
+  --ab-brand-rgb: 0, 210, 141;
+  --ab-brand-light: #00f0a0;
+  --ab-brand-light-rgb: 0, 240, 160;
+  --bs-primary: var(--ab-brand);
+  --bs-primary-rgb: var(--ab-brand-rgb);
+  --bs-success: var(--ab-brand);
+  --bs-success-rgb: var(--ab-brand-rgb);
+  --bs-link-color: var(--ab-brand);
+  --bs-link-color-rgb: var(--ab-brand-rgb);
+  --bs-link-hover-color: var(--ab-brand-light);
+  --bs-link-hover-color-rgb: var(--ab-brand-light-rgb);
+}
+
+// hero stays hidden until GSAP has set its intro state (inline fallback removes the class after 3s)
+.ab-preload {
+  [data-ab-hero],
+  [data-ab-line],
+  [data-ab-stack],
+  [data-ab-chips] {
+    visibility: hidden;
+  }
+}
+
+.ab {
+  // ==========================================================================
+  // Layout & type
+  // ==========================================================================
+  &-section {
+    scroll-margin-top: $ab-header-h;
+
+    @media (max-width: 991.98px) {
+      scroll-margin-top: $ab-header-h-sm;
+    }
+
+    // every other section gets a faint primary wash so neighbours read as separate blocks
+    &-alt {
+      background-color: rgba(var(--bs-primary-rgb), 0.025);
+    }
+  }
+
+  &-py {
+    padding-block: clamp(5rem, 10vw, 9rem);
+  }
+
+  &-mt-xl {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  // breathing room between the larger blocks of a section
+  &-mt-2xl {
+    margin-top: clamp(4rem, 9vw, 8rem);
+  }
+
+  &-measure {
+    max-width: 34em;
+  }
+
+  &-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    &::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.6;
+    }
+  }
+
+  &-display {
+    font-size: clamp(2.75rem, min(6vw, 8.5svh), 5.25rem); // also capped by height so the hero fits one screen
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  // mask for line-by-line headline reveal
+  &-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  &-heading {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  &-manifesto {
+    max-width: 22em;
+    font-size: clamp(1.6rem, 3.6vw, 3rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  // ==========================================================================
+  // Header scroll progress
+  // ==========================================================================
+  &-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(var(--bs-primary-rgb), 0.4), var(--bs-primary));
+    box-shadow: 0 0 12px rgba(var(--bs-primary-rgb), 0.6);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  // Play button: 40px while the tab bar is showing, 50px beside the desktop nav
+  &-header-btn {
+    height: 2.5rem;
+
+    @media (min-width: 992px) {
+      height: 3.125rem;
+    }
+  }
+
+  // ==========================================================================
+  // Mobile tab bar (the header nav is hidden below lg)
+  // ==========================================================================
+  &-tabbar {
+    padding-bottom: calc(#{$ab-tabbar-gap} + env(safe-area-inset-bottom));
+
+    > .nav {
+      max-width: 30rem;
+      box-shadow: 0 -8px 32px rgba(var(--bs-black-rgb), 0.45);
+    }
+  }
+
+  // keep the footer and back-to-top clear of the fixed bar
+  &-has-tabbar {
+    @media (max-width: 991.98px) {
+      padding-bottom: $ab-tabbar-space;
+    }
+  }
+
+  &-to-top {
+    bottom: 1.5rem;
+
+    @media (max-width: 991.98px) {
+      bottom: calc(#{$ab-tabbar-space} + 1rem);
+    }
+  }
+
+  // ==========================================================================
+  // Hero
+  // ==========================================================================
+  // one screen tall: content row grows and centres, the facts/marquee band sits on the bottom edge
+  &-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - #{$ab-header-h});
+    padding-block: clamp(1.5rem, 4svh, 3.5rem) clamp(1rem, 3svh, 2rem);
+
+    // short laptop screens: tighter spacing around the copy (overrides the mb-3 / mt-5 utilities),
+    // and at the shortest heights drop the app-name row (the header already names the app) so it still fits
+    @media (min-width: 992px) and (max-height: 800px) {
+      .ab-hero-badge {
+        margin-bottom: 0 !important;
+      }
+
+      .ab-hero-cta {
+        margin-top: 1.5rem !important;
+      }
+    }
+
+    @media (min-width: 992px) and (max-height: 760px) {
+      .ab-hero-badge {
+        display: none !important;
+      }
+    }
+    // the glow bleeds past the right edge; clip it so phones don't zoom out to fit it
+    overflow-x: clip;
+
+    @media (max-width: 991.98px) {
+      min-height: calc(100svh - #{$ab-header-h-sm} - #{$ab-tabbar-space});
+    }
+
+    &-glow {
+      position: absolute;
+      top: -10%;
+      right: -10%;
+      z-index: -1;
+      width: min(80vw, 760px);
+      aspect-ratio: 1;
+      background: radial-gradient(circle, rgba(var(--bs-primary-rgb), 0.14) 0%, rgba(var(--bs-info-rgb), 0.05) 40%, transparent 68%);
+      filter: blur(20px);
+      pointer-events: none;
+    }
+  }
+
+  // floating promise cards beside the manifesto
+  &-promise {
+    box-shadow: 0 16px 40px rgba(var(--bs-black-rgb), 0.45);
+  }
+
+  // problem quote: a strike line draws through it as its solution arrives (JS scrubs --ab-strike);
+  // the background is sliced across wrapped lines, so it strikes line by line in reading order
+  &-strike {
+    --ab-strike: 0%;
+    background: linear-gradient(rgba($ab-problem, 0.55), rgba($ab-problem, 0.55)) no-repeat 0 58% / var(--ab-strike) 1.5px;
+  }
+
+  // problem accents (icons, column label): lighter than the theme's danger red, which is too dark on navy
+  &-text-problem {
+    color: $ab-problem;
+  }
+
+  &-app-icon {
+    box-shadow: 0 0 0 1px rgba(var(--bs-primary-rgb), 0.25), 0 8px 32px rgba(var(--bs-primary-rgb), 0.25);
+  }
+
+  &-fact {
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 1px solid rgba(var(--bs-primary-rgb), 0.3);
+
+    // no divider where a row starts: the box edge is already there (phones wrap 2 x 2)
+    &:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    @media (max-width: 575.98px) {
+      &:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
+      }
+    }
+  }
+
+  // key facts + highlights marquee in one strip; side by side (same height) from lg, stacked below
+  &-band {
+    margin-top: 3rem;
+
+    @media (min-width: 992px) {
+      display: flex;
+      align-items: stretch;
+      margin-top: clamp(1.5rem, 4svh, 3rem);
+    }
+
+    &-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+
+      @media (min-width: 576px) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      @media (min-width: 992px) {
+        flex: none;
+        grid-template-columns: repeat(4, auto);
+        column-gap: 1.75rem;
+        padding-right: 1.75rem;
+      }
+    }
+
+    &-marquee {
+      position: relative;
+      isolation: isolate;
+      border-top: 1px solid rgba(var(--bs-white-rgb), 0.1);
+
+      // mint glow behind the right end of the marquee, breathing slowly
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(55% 170% at 100% 50%, rgba(var(--bs-primary-rgb), 0.22), rgba(var(--bs-primary-rgb), 0.06) 45%, transparent 75%);
+        pointer-events: none;
+        animation: ab-breathe 4s ease-in-out infinite alternate;
+      }
+
+      @media (min-width: 992px) {
+        flex: 1 1 0;
+        min-width: 0;
+        border-top: 0;
+        border-left: 1px solid rgba(var(--bs-white-rgb), 0.1);
+      }
+    }
+  }
+
+  // own stacking context: the chips' z-index only lifts them above the screenshots,
+  // never above the sticky header when the hero scrolls under it
+  &-stage {
+    position: relative;
+    isolation: isolate;
+    padding: 1.5rem;
+  }
+
+  // fanned stack of three screenshots (GSAP takes over these poses when motion is allowed)
+  &-stack {
+    position: relative;
+    max-width: 560px;
+    aspect-ratio: 10 / 9;
+    margin-inline: auto;
+
+    // shrink with the screen height so the hero still fits on short laptops
+    @media (min-width: 992px) {
+      max-width: clamp(340px, calc((100svh - #{$ab-header-h} - 16rem) * 10 / 9), 560px);
+    }
+
+    &-shot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 46%;
+      aspect-ratio: $ab-phone-ratio;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(var(--bs-black-rgb), 0.55);
+      transform: translate(-50%, -50%);
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      &-center {
+        z-index: 2;
+        box-shadow: 0 24px 60px rgba(var(--bs-black-rgb), 0.55), 0 0 48px rgba(var(--bs-primary-rgb), 0.2);
+      }
+
+      &-left {
+        opacity: 0.6;
+        transform: translate(-112%, -46%) rotate(-8deg) scale(0.86);
+      }
+
+      &-right {
+        opacity: 0.6;
+        transform: translate(12%, -46%) rotate(8deg) scale(0.86);
+      }
+    }
+  }
+
+  // floating HUD chips around the stack
+  &-chips {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+
+    @media (max-width: 575.98px) {
+      display: none;
+    }
+  }
+
+  &-chip {
+    position: absolute;
+    white-space: nowrap;
+    box-shadow: 0 12px 32px rgba(var(--bs-black-rgb), 0.45);
+
+    &-1 { top: 14%; left: 0; }
+    &-2 { top: 6%; right: 4%; }
+    &-3 { bottom: 18%; left: 2%; }
+    &-4 { bottom: 8%; right: 0; }
+  }
+
+  // ==========================================================================
+  // Marquee (seamless loop: trailing gap matches the 24px track gap)
+  // ==========================================================================
+  &-marquee-track {
+    padding-inline-end: 24px;
+
+    .ab-gsap & {
+      animation: none;
+    }
+  }
+
+  // ==========================================================================
+  // Feature story
+  // ==========================================================================
+  // below lg: chapters simply stack. lg: each chapter is one story-visual tall with its text centred on the
+  // phone (the bottom padding covers the counter), so the active chapter always sits level with the sticky
+  // device, and the first/last line up exactly where the device sticks and unsticks
+  &-chapter {
+    padding-block: 3rem;
+
+    @media (max-width: 991.98px) {
+      &:first-child {
+        padding-top: 0;
+      }
+
+      &:last-child {
+        padding-bottom: 0;
+      }
+    }
+
+    @media (min-width: 992px) {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: $ab-story-h;
+      padding-block: 0 calc(#{$ab-story-gap} + #{$ab-story-meta-h});
+
+      .ab-gsap & {
+        opacity: 0.22;
+        transition: opacity 0.6s ease;
+
+        &.ab-active {
+          opacity: 1;
+        }
+      }
+    }
+
+    &-title {
+      font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    // full width on phones; capped on tablets, where a full-width screenshot would be ~1,300px tall
+    &-shot {
+      display: block;
+      width: 100%;
+      aspect-ratio: $ab-phone-ratio;
+      object-fit: cover;
+
+      @media (min-width: 576px) {
+        width: min(320px, 100%);
+      }
+    }
+  }
+
+  &-story {
+    // only as tall as device + gap + counter, and centred under the header while stuck
+    &-visual {
+      position: sticky;
+      top: calc((100vh + #{$ab-header-h} - #{$ab-story-h}) / 2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: $ab-story-gap;
+    }
+
+    &-track {
+      position: relative;
+      width: 140px;
+      height: 2px;
+      background: rgba(var(--bs-white-rgb), 0.1);
+    }
+
+    &-bar {
+      position: absolute;
+      inset: 0;
+      background: var(--bs-primary);
+      box-shadow: 0 0 10px rgba(var(--bs-primary-rgb), 0.6);
+      transform-origin: left center;
+    }
+  }
+
+  &-device {
+    position: relative;
+    height: $ab-device-h;
+    aspect-ratio: $ab-phone-ratio;
+
+    &-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 40px 100px rgba(var(--bs-black-rgb), 0.6), 0 0 80px rgba(var(--bs-primary-rgb), 0.15);
+
+      img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  // decorative rotating rings behind the device
+  &-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: 170%;
+    aspect-ratio: 1;
+    border: 1px dashed rgba(var(--bs-primary-rgb), 0.18);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: ab-orbit 80s linear infinite;
+
+    &-inner {
+      width: 128%;
+      border-style: dotted;
+      border-color: rgba(var(--bs-primary-rgb), 0.28);
+      animation-duration: 50s;
+      animation-direction: reverse;
+    }
+  }
+
+  // ==========================================================================
+  // Live demos
+  // ==========================================================================
+  &-gen {
+    &-output {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      letter-spacing: 0.04em;
+    }
+
+    &-meter {
+      height: 4px;
+      overflow: hidden;
+      border-radius: 4px;
+      background: rgba(var(--bs-white-rgb), 0.08);
+
+      span {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--bs-info), var(--bs-primary));
+        transform-origin: left center;
+      }
+    }
+  }
+
+  // cursor-following spotlight
+  &-spot {
+    isolation: isolate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(360px circle at var(--ab-x, 50%) var(--ab-y, 50%), rgba(var(--bs-primary-rgb), 0.12), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+
+  &-demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 176px;
+    padding: 1.25rem;
+    background: rgba(var(--bs-white-rgb), 0.03);
+  }
+
+  &-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    width: 100%;
+    max-width: 210px;
+    perspective: 400px;
+
+    > span {
+      height: 30px;
+    }
+  }
+
+  &-recovery {
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  &-p2p {
+    &-line {
+      position: relative;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, rgba(var(--bs-primary-rgb), 0.5) 0 6px, transparent 6px 12px);
+    }
+
+    &-packet {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bs-primary);
+      box-shadow: 0 0 14px var(--bs-primary);
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  // ==========================================================================
+  // Encryption pipeline
+  // ==========================================================================
+  // flow-root: stops the inner .row's negative margin collapsing through, which would
+  // change the pinned height once ScrollTrigger wraps it in a pin-spacer
+  &-pipeline {
+    display: flow-root;
+  }
+
+  &-steps {
+    position: relative;
+
+    &-line {
+      position: absolute;
+      top: 24px;
+      bottom: 24px;
+      left: 24px;
+      width: 1px;
+      background: rgba(var(--bs-white-rgb), 0.1);
+    }
+
+    &-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--bs-primary);
+      box-shadow: 0 0 10px rgba(var(--bs-primary-rgb), 0.6);
+      transform-origin: top center;
+    }
+  }
+
+  &-step {
+    &-node {
+      background-color: rgb(var(--bs-body-bg-rgb));
+    }
+
+    // lit state, faded in by the scrubbed timeline
+    &-on {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+      background: radial-gradient(circle, rgba(var(--bs-primary-rgb), 0.6), rgba(var(--bs-primary-rgb), 0.15) 75%);
+    }
+  }
+
+  &-console {
+    box-shadow: 0 30px 80px rgba(var(--bs-black-rgb), 0.5);
+  }
+
+  &-log {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+
+    &-key {
+      opacity: 0.6;
+    }
+  }
+
+  // ==========================================================================
+  // Languages
+  // ==========================================================================
+  &-rotator {
+    display: inline-grid;
+    overflow: hidden;
+    padding-block: 0.12em;
+    vertical-align: bottom;
+
+    > span {
+      grid-area: 1 / 1;
+      text-align: left;
+    }
+
+    > span:not(:first-child) {
+      visibility: hidden;
+    }
+  }
+
+  &-lang-chip {
+    transition: background-color 0.4s ease;
+
+    &.ab-active {
+      background-color: rgba(var(--bs-primary-rgb), 0.12);
+
+      strong {
+        color: var(--bs-primary);
+      }
+    }
+  }
+
+  // ==========================================================================
+  // What's new (timeline reuses the ab-steps line + hexagon nodes)
+  // ==========================================================================
+  &-sticky-head {
+    @media (min-width: 992px) {
+      position: sticky;
+      top: calc(#{$ab-header-h} + 3rem);
+    }
+  }
+
+  // ==========================================================================
+  // Download
+  // ==========================================================================
+  &-cta {
+    background-image: radial-gradient(60% 80% at 12% 35%, rgba(var(--bs-primary-rgb), 0.12), transparent 70%);
+  }
+
+  // ==========================================================================
+  // The maker
+  // ==========================================================================
+  // story tabs: dim until selected; the bar along the bottom fills while that chapter plays (JS)
+  &-tale {
+    &-tab {
+      opacity: 0.55;
+      transition: opacity 0.3s ease, background-color 0.3s ease;
+
+      &:hover,
+      &[aria-selected="true"] {
+        opacity: 1;
+      }
+
+      &[aria-selected="true"] {
+        background-color: rgba(var(--bs-primary-rgb), 0.08) !important;
+      }
+    }
+
+    &-progress {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--bs-primary);
+      box-shadow: 0 0 10px rgba(var(--bs-primary-rgb), 0.6);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+  }
+
+  // story card: the tab rail sits above the chapter on phones and beside it from lg, split by a thin divider
+  &-tale-rail {
+    border-bottom: 1px solid rgba(var(--bs-primary-rgb), 0.15);
+
+    @media (min-width: 992px) {
+      border-bottom: 0;
+      border-right: 1px solid rgba(var(--bs-primary-rgb), 0.15);
+    }
+  }
+
+  // chapter text sits in the vertical middle of the card
+  &-tale-stage {
+    align-items: center;
+  }
+
+  // story panels share one grid cell, so the box keeps the tallest panel's height
+  // and never jumps when they switch; aria-hidden panels are invisible (and out of the a11y tree)
+  &-tale-stage {
+    display: grid;
+
+    > [role="tabpanel"] {
+      grid-area: 1 / 1;
+    }
+
+    > [aria-hidden="true"] {
+      visibility: hidden;
+    }
+  }
+
+  // footer credit: names type in and out (JS). The hidden copies stack in the same grid cell and reserve
+  // the widest name, so the right-aligned line never jumps while a name grows or shrinks
+  &-typer {
+    display: inline-grid;
+    text-align: start;
+
+    > [aria-hidden] {
+      grid-area: 1 / 1;
+      white-space: nowrap;
+    }
+
+    &-size {
+      visibility: hidden;
+      padding-right: 3px; // room for the caret (1px + 2px gap)
+    }
+
+    // blinking caret
+    &-text::after {
+      content: "";
+      display: inline-block;
+      width: 1px;
+      height: 1em;
+      margin-left: 2px;
+      vertical-align: -0.12em;
+      background: var(--bs-primary);
+      animation: ab-caret 1s steps(1) infinite;
+    }
+  }
+
+  // ==========================================================================
+  // Desktop app (Windows): window tilts up into place on scroll, screens switch with the tabs
+  // ==========================================================================
+  &-desk {
+    &-stage {
+      position: relative;
+      isolation: isolate;
+      max-width: 1080px;
+      margin-inline: auto;
+    }
+
+    &-glow {
+      position: absolute;
+      inset: 8% 4% -12%;
+      z-index: -1;
+      background: radial-gradient(50% 50% at 50% 55%, rgba(var(--bs-primary-rgb), 0.24), rgba(var(--bs-info-rgb), 0.06) 55%, transparent 75%);
+      filter: blur(40px);
+      pointer-events: none;
+      animation: ab-breathe 5s ease-in-out infinite alternate;
+    }
+
+    &-window {
+      position: relative;
+      aspect-ratio: 1444 / 1018;
+      overflow: hidden;
+      background: #0f0f0f;
+      transform-origin: center top;
+      box-shadow: 0 50px 120px rgba(var(--bs-black-rgb), 0.6), 0 0 90px rgba(var(--bs-primary-rgb), 0.16);
+    }
+
+    &-shot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.7s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+      &.is-active {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    // light sweep across the glass when the screen changes (JS)
+    &-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 35%, rgba(var(--bs-white-rgb), 0.09) 50%, transparent 65%);
+      transform: translateX(-100%);
+      pointer-events: none;
+    }
+
+    &-chips {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    &-chip {
+      position: absolute;
+      white-space: nowrap;
+      box-shadow: 0 12px 32px rgba(var(--bs-black-rgb), 0.45);
+
+      &-1 { top: 12%; left: -3%; }
+      &-2 { top: 4%; right: -2%; }
+      &-3 { bottom: 16%; left: -4%; }
+      &-4 { bottom: 6%; right: -3%; }
+    }
+
+    &-tab {
+      background-color: rgba(var(--bs-white-rgb), 0.04);
+      opacity: 0.6;
+      transition: opacity 0.3s ease, background-color 0.3s ease;
+
+      &:hover,
+      &[aria-selected="true"] {
+        opacity: 1;
+      }
+
+      &[aria-selected="true"] {
+        background-color: rgba(var(--bs-primary-rgb), 0.14);
+      }
+
+      &-bar {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        background: var(--bs-primary);
+        box-shadow: 0 0 10px rgba(var(--bs-primary-rgb), 0.6);
+        transform: scaleX(0);
+        transform-origin: left center;
+      }
+    }
+  }
+
+  // ==========================================================================
+  // Phone <-> PC P2P sync scene
+  // --ab-sync-c is the live colour of the link: brand green on a trusted network, coral when blocked
+  // ==========================================================================
+  &-sync {
+    --ab-sync-c: var(--bs-primary-rgb);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(60% 70% at 50% 45%, rgba(var(--ab-sync-c), 0.1), transparent 70%),
+      rgba(var(--bs-black-rgb), 0.35);
+    box-shadow: 0 40px 100px rgba(var(--bs-black-rgb), 0.45);
+    transition: border-color 0.4s ease;
+
+    &[data-net="public"] {
+      --ab-sync-c: 255, 107, 129; // $ab-problem as rgb
+      border-color: rgba($ab-problem, 0.4) !important;
+    }
+
+    &-bar {
+      border-bottom: 1px solid rgba(var(--bs-white-rgb), 0.08);
+    }
+
+    &-dot {
+      width: 8px;
+      height: 8px;
+      flex: none;
+      border-radius: 50%;
+      background: rgb(var(--ab-sync-c));
+      box-shadow: 0 0 10px rgb(var(--ab-sync-c));
+      animation: ab-blink 1.4s ease-in-out infinite;
+    }
+
+    &-switch {
+      background: rgba(var(--bs-white-rgb), 0.06);
+
+      button {
+        color: rgba(var(--bs-white-rgb), 0.6);
+        background: transparent;
+        transition: color 0.3s ease, background-color 0.3s ease;
+
+        &:hover {
+          color: var(--bs-white);
+        }
+
+        &[aria-pressed="true"] {
+          color: var(--bs-white);
+          background: rgba(var(--ab-sync-c), 0.22);
+        }
+      }
+    }
+
+    // phone | link | pc on one line from md, stacked (link vertical) below
+    &-scene {
+      display: grid;
+      grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr) minmax(0, 1.5fr);
+      align-items: center;
+      gap: clamp(0.75rem, 2vw, 2rem);
+
+      @media (max-width: 767.98px) {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 0.5rem;
+      }
+    }
+
+    &-node {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    &-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      letter-spacing: 0.15em;
+      color: rgba(var(--bs-white-rgb), 0.6);
+    }
+
+    &-phone {
+      position: relative;
+      width: 100%;
+      max-width: 200px;
+      aspect-ratio: $ab-phone-ratio-tall;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 24px 60px rgba(var(--bs-black-rgb), 0.55), 0 0 40px rgba(var(--ab-sync-c), 0.15);
+
+      @media (max-width: 767.98px) {
+        max-width: 150px;
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &-pc {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1444 / 1018;
+      overflow: hidden;
+      background: #0f0f0f;
+      box-shadow: 0 30px 80px rgba(var(--bs-black-rgb), 0.55), 0 0 50px rgba(var(--ab-sync-c), 0.15);
+
+      &-shot {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+
+        &.is-active {
+          opacity: 1;
+        }
+      }
+    }
+
+    // scanner frame over the QR code in the P2P screenshot (QR sits at 42-64% x, 40-71% y)
+    &-qr {
+      $c: var(--bs-primary);
+      position: absolute;
+      top: 38.5%;
+      left: 41%;
+      width: 24.5%;
+      height: 34.5%;
+      opacity: 0;
+      background:
+        linear-gradient($c, $c) top left / 16% 2px no-repeat,
+        linear-gradient($c, $c) top left / 2px 16% no-repeat,
+        linear-gradient($c, $c) top right / 16% 2px no-repeat,
+        linear-gradient($c, $c) top right / 2px 16% no-repeat,
+        linear-gradient($c, $c) bottom left / 16% 2px no-repeat,
+        linear-gradient($c, $c) bottom left / 2px 16% no-repeat,
+        linear-gradient($c, $c) bottom right / 16% 2px no-repeat,
+        linear-gradient($c, $c) bottom right / 2px 16% no-repeat;
+
+      &-line {
+        position: absolute;
+        top: 0;
+        right: 6%;
+        left: 6%;
+        height: 2px;
+        background: var(--bs-primary);
+        box-shadow: 0 0 14px 2px rgba(var(--bs-primary-rgb), 0.8);
+      }
+    }
+
+    &-ok {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 1;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--bs-dark);
+      background: var(--bs-primary);
+      box-shadow: 0 0 18px rgba(var(--bs-primary-rgb), 0.6);
+      opacity: 0;
+    }
+
+    &-recv {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(var(--bs-primary-rgb), 0.35), transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    // link between the devices; packets ride along --p (0 -> 1) on whichever axis is in use
+    &-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 140px;
+
+      @media (max-width: 767.98px) {
+        height: 130px;
+      }
+    }
+
+    &-track {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      left: 0;
+      height: 2px;
+      margin-top: -1px;
+      background: repeating-linear-gradient(90deg, rgba(var(--ab-sync-c), 0.5) 0 6px, transparent 6px 12px);
+      background-size: 24px 2px;
+      animation: ab-dash 0.8s linear infinite;
+
+      @media (max-width: 767.98px) {
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        right: auto;
+        width: 2px;
+        height: auto;
+        margin: 0 0 0 -1px;
+        background: repeating-linear-gradient(180deg, rgba(var(--ab-sync-c), 0.5) 0 6px, transparent 6px 12px);
+        background-size: 2px 24px;
+        animation-name: ab-dash-y;
+      }
+    }
+
+    &-beam {
+      position: absolute;
+      inset: -1px 0;
+      background: linear-gradient(90deg, transparent, rgb(var(--ab-sync-c)) 20%, rgb(var(--ab-sync-c)) 80%, transparent);
+      box-shadow: 0 0 14px rgba(var(--ab-sync-c), 0.8);
+      opacity: 0;
+
+      @media (max-width: 767.98px) {
+        inset: 0 -1px;
+        background: linear-gradient(180deg, transparent, rgb(var(--ab-sync-c)) 20%, rgb(var(--ab-sync-c)) 80%, transparent);
+      }
+    }
+
+    &-hub {
+      position: relative;
+      z-index: 1;
+      width: 56px;
+      height: 56px;
+      border: 1px solid rgba(var(--ab-sync-c), 0.55);
+      border-radius: 50%;
+      font-size: 1.4rem;
+      color: rgb(var(--ab-sync-c));
+      background: rgb(var(--bs-body-bg-rgb));
+      box-shadow: 0 0 30px rgba(var(--ab-sync-c), 0.3);
+      transition: color 0.4s ease, border-color 0.4s ease;
+
+      i {
+        position: relative;
+      }
+    }
+
+    &-ring {
+      position: absolute;
+      inset: -1px;
+      border: 1px solid rgba(var(--ab-sync-c), 0.6);
+      border-radius: 50%;
+      animation: ab-ring 2.4s ease-out infinite;
+
+      &:nth-child(2) { animation-delay: 0.8s; }
+      &:nth-child(3) { animation-delay: 1.6s; }
+    }
+
+    &-cloud {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      white-space: nowrap;
+      color: rgba(var(--bs-white-rgb), 0.6);
+      background: rgba(var(--bs-white-rgb), 0.05);
+      transform: translateX(-50%);
+
+      @media (max-width: 767.98px) {
+        top: 50%;
+        right: calc(50% + 40px);
+        left: auto;
+        transform: translateY(-50%);
+      }
+    }
+
+    &-blocked {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      white-space: nowrap;
+      color: $ab-problem;
+      background: rgba($ab-problem, 0.12);
+      border: 1px solid rgba($ab-problem, 0.4);
+      opacity: 0;
+      transform: translate(-50%, 8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+
+      @media (max-width: 767.98px) {
+        top: 50%;
+        bottom: auto;
+        left: calc(50% + 40px);
+        transform: translate(8px, -50%);
+      }
+    }
+
+    &-packet {
+      --p: 0;
+      position: absolute;
+      top: 50%;
+      left: calc(var(--p) * 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin: -11px 0 0 -11px;
+      border-radius: 50%;
+      font-size: 0.6rem;
+      color: var(--bs-dark);
+      background: rgb(var(--ab-sync-c));
+      box-shadow: 0 0 16px rgb(var(--ab-sync-c));
+      opacity: 0;
+
+      @media (max-width: 767.98px) {
+        top: calc(var(--p) * 100%);
+        left: 50%;
+      }
+    }
+
+    // public network: link goes coral, traffic stops, firewall badge shows
+    &[data-net="public"] &-packet,
+    &[data-net="public"] &-beam,
+    &[data-net="public"] &-qr,
+    &[data-net="public"] &-ok {
+      visibility: hidden;
+    }
+
+    &[data-net="public"] &-track {
+      animation: none;
+    }
+
+    &[data-net="public"] &-ring {
+      animation-duration: 1.2s;
+    }
+
+    &[data-net="public"] &-blocked {
+      opacity: 1;
+      transform: translate(-50%, 0);
+
+      @media (max-width: 767.98px) {
+        transform: translate(0, -50%);
+      }
+    }
+
+    &-stats {
+      border-top: 1px solid rgba(var(--bs-white-rgb), 0.08);
+
+      > .col > div {
+        height: 100%;
+        border-left: 1px solid rgba(var(--bs-white-rgb), 0.08);
+      }
+
+      > .col:first-child > div {
+        border-left: 0;
+      }
+
+      @media (max-width: 767.98px) {
+        > .col:nth-child(3) > div {
+          border-left: 0;
+        }
+
+        > .col:nth-child(n + 3) > div {
+          border-top: 1px solid rgba(var(--bs-white-rgb), 0.08);
+        }
+      }
+    }
+
+    // stage cards: dim until their stage is playing (only when JS drives them)
+    &-step {
+      background-color: rgba(var(--bs-white-rgb), 0.02);
+      transition: opacity 0.4s ease, background-color 0.4s ease, border-color 0.4s ease;
+
+      .ab-gsap & {
+        opacity: 0.5;
+      }
+
+      &.ab-active {
+        opacity: 1;
+        background-color: rgba(var(--bs-primary-rgb), 0.08);
+        border-color: rgba(var(--bs-primary-rgb), 0.4) !important;
+      }
+
+      &-bar {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        background: var(--bs-primary);
+        box-shadow: 0 0 10px rgba(var(--bs-primary-rgb), 0.6);
+        transform: scaleX(0);
+        transform-origin: left center;
+      }
+    }
+  }
+
+  // ==========================================================================
+  // Sync: in-app "How to connect" guide (phone screens switch with the steps)
+  // ==========================================================================
+  &-guide {
+    &-stage {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    &-phone {
+      position: relative;
+      width: min(300px, 72vw);
+      aspect-ratio: $ab-phone-ratio-tall;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 40px 100px rgba(var(--bs-black-rgb), 0.6), 0 0 80px rgba(var(--bs-primary-rgb), 0.15);
+    }
+
+    &-shot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: translateY(4%) scale(0.98);
+      transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+
+      &.is-active {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    &-tab {
+      opacity: 0.55;
+      transition: opacity 0.3s ease, background-color 0.3s ease;
+
+      &:hover,
+      &[aria-selected="true"] {
+        opacity: 1;
+      }
+
+      &[aria-selected="true"] {
+        background-color: rgba(var(--bs-primary-rgb), 0.08) !important;
+      }
+    }
+
+    &-num {
+      color: rgba(var(--bs-white-rgb), 0.7);
+      background: rgba(var(--bs-white-rgb), 0.06);
+      transition: color 0.3s ease, background-color 0.3s ease;
+
+      [aria-selected="true"] > & {
+        color: var(--bs-dark);
+        background: var(--bs-primary);
+      }
+    }
+
+    &-bar {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--bs-primary);
+      box-shadow: 0 0 10px rgba(var(--bs-primary-rgb), 0.6);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+  }
+
+  // taller full-screen captures in a standard frame: keep the bottom, trim only the status bar
+  &-shot-bottom {
+    object-position: center bottom !important;
+  }
+
+  // ==========================================================================
+  // Vault field: the fixed WebGL canvas of encrypted bits behind the page (fades in once three.js is ready)
+  // ==========================================================================
+  &-field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+
+    &.is-ready {
+      opacity: 1;
+    }
+  }
+
+  // ==========================================================================
+  // Cursor HUD (added by JS on fine pointers; the native cursor stays visible)
+  // ==========================================================================
+  // scanner: a second copy of the background grid (same al-pattern-grid-double geometry, so the lines sit
+  // exactly on the real grid) in the primary colour, masked to a soft lens around the pointer, plus a faint bloom
+  &-scan {
+    --pattern-color: rgba(var(--bs-primary-rgb), 0.04);
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    -webkit-mask-image: radial-gradient(180px circle at var(--ab-mx, -999px) var(--ab-my, -999px), #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+    mask-image: radial-gradient(180px circle at var(--ab-mx, -999px) var(--ab-my, -999px), #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120px circle at var(--ab-mx, -999px) var(--ab-my, -999px), rgba(var(--bs-primary-rgb), 0.02), transparent 70%);
+    }
+  }
+
+  // reticle: four corner brackets (the page's bracket motif) around the pointer; JS tweens its box
+  // so it frames whatever clickable element is under the pointer
+  &-reticle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1090;
+    width: 28px;
+    height: 28px;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+
+    // centre dot while idle
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      margin: -2px 0 0 -2px;
+      border-radius: 50%;
+      background: var(--bs-primary);
+      transition: opacity 0.2s ease;
+    }
+
+    &-c {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border: 0 solid var(--bs-primary);
+      transition: width 0.3s ease, height 0.3s ease, border-color 0.2s ease;
+    }
+
+    &-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+    &-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+    &-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+    &-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+    // JS sets top/left to whichever side has room (above, below, right, left)
+    &-label {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 2px 6px;
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--bs-dark);
+      background: var(--bs-primary);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.3s ease;
+
+      &::before {
+        content: "\203A\00a0"; // "› "
+      }
+    }
+
+    // locked onto something clickable: no dot, longer brackets
+    &-locked {
+      &::after {
+        opacity: 0;
+      }
+
+      .ab-reticle-c {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
+    &-labelled .ab-reticle-label {
+      opacity: 1;
+      transform: none;
+    }
+
+    &-down .ab-reticle-c {
+      border-color: var(--bs-white);
+    }
+  }
+}
+
+@keyframes ab-orbit {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+
+@keyframes ab-breathe {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@keyframes ab-caret {
+  50% { opacity: 0; }
+}
+
+@keyframes ab-ring {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.6); }
+}
+
+@keyframes ab-dash {
+  to { background-position: 24px 0; }
+}
+
+@keyframes ab-dash-y {
+  to { background-position: 0 24px; }
+}
+
+@keyframes ab-blink {
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-marquee-track,
+  .ab-orbit,
+  .ab-band-marquee::before,
+  .ab-desk-glow,
+  .ab-sync-dot,
+  .ab-sync-ring,
+  .ab-sync-track {
+    animation: none;
+  }
+
+  .ab-desk-shot,
+  .ab-guide-shot {
+    transition: none;
+    transform: none;
+  }
+
+  // names don't type, so no caret either
+  .ab-typer-text::after {
+    display: none;
+  }
+}

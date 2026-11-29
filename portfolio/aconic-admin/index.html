@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>aConic Admin – Admin Dashboard HTML Template for eCommerce, LMS, Hospital &amp; CMS, UI/UX Case Study | Mohammad Azad</title>
+    <meta name="description" content="aConic Admin: an admin dashboard HTML template for eCommerce, learning management, hospital management and content management. Data visualisation, modular widgets, role-based access, responsive layouts and simple navigation. Designed and built by Mohammad Azad; live preview available.">
+    <meta name="keywords" content="admin dashboard template, eCommerce admin, LMS dashboard, hospital management system, CMS admin, HTML template, data visualisation, UI UX case study, aConic, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/aconic-admin/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/aconic-admin/index.html.md" title="aConic Admin (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad">
+    <meta property="og:title" content="aConic Admin – one shell, every back office">
+    <meta property="og:description" content="Admin dashboards for eCommerce, LMS, hospital and CMS in one template. Designed and built; live preview.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/aconic-admin/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/aconic-admin/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/aconic-admin/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="aConic Admin: the store, hospital and LMS dashboards, stacked">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/aconic-admin/img/og.jpg">
+    <meta name="twitter:image:alt" content="aConic Admin: the store, hospital and LMS dashboards, stacked">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "aConic Admin",
+      "headline": "aConic Admin – Admin Dashboard HTML Template for eCommerce, LMS, Hospital & CMS, UI/UX Case Study",
+      "description": "An admin dashboard HTML template for eCommerce, LMS, hospital and CMS.",
+      "url": "https://mohammadazad.com/portfolio/aconic-admin/",
+      "image": "https://mohammadazad.com/portfolio/aconic-admin/img/cover.webp",
+      "author": { "@type": "Person", "name": "Mohammad Azad", "url": "https://mohammadazad.com/" },
+      "keywords": "UI design, UX design, HTML template, admin dashboard"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (web format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioWeb.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: aConic's purple (its active menu, its icons) with the pink of its charts, on a deep violet
+     night; --pf-tint is the template's light grey. The screens are 1920 x 989; the dashboards are long and pan -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #8b3dff; --pf-accent-rgb: 139, 61, 255; --pf-accent-2: #e8245b; --pf-on-accent: #ffffff; --pf-tint: #f5f6fa; --pf-screen-ratio: 1920 / 989; --pf-screen-aspect: 1.941;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): a dashboard layout, one shell -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="M6 1H1v14h5zm9 0h-5v5h5zm0 9v5h-5v-5zM0 1a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm9 0a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1zm1 8a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1z" fill="#59ffc0"/>
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">aconic admin loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-grid-1x2 text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">aConic Admin</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#admin" data-pf-nav><i class="bi bi-grid-1x2" aria-hidden="true"></i>Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#live" data-pf-nav><i class="bi bi-play-circle" aria-hidden="true"></i>Live</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- a loose grid of dashboard tiles, each widget updating; tiles swap widgets the way a modular dashboard is rearranged (portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="widgets" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>HTML template &middot; Admin dashboards</span>
+            <h1 class="pf-hero-title" data-pf-intro>aConic Admin <em>one shell, every back office</em></h1>
+            <p class="pf-lead" data-pf-intro>An admin dashboard template for online stores, learning platforms, hospitals and content: charts and tables for clear decisions, modular widgets, role-based access and navigation that stays out of the way. Designed and built by me, and live to try.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="https://aconic.mohammadazad.com/" target="_blank" rel="noopener" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-box-arrow-up-right"></i>Live preview</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#admin" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-grid-1x2"></i>Try the dashboard</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>Design &middot; Build</b><span>My role</span></li>
+              <li><b>4</b><span>Platforms: shop, LMS, hospital, CMS</span></li>
+              <li><b>35</b><span>Screens</span></li>
+            </ul>
+          </div>
+
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack" data-pf-stack>
+              <div class="pf-stack-layer is-back">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/lms-dashboard.webp" width="1920" height="4209" alt="The learning platform&rsquo;s dashboard"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-mid">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/hospital-dashboard.webp" width="1920" height="3348" alt="The hospital&rsquo;s dashboard"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-front">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-primary-25">
+                  <div class="pf-frame-bar">
+                    <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i>aconic.mohammadazad.com</span>
+                  </div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot>
+                      <img class="pf-shot-img" src="img/ecommerce-dashboard.webp" width="1920" height="4087" fetchpriority="high" alt="The store&rsquo;s dashboard: sales, customers, affiliates, top countries and the year&rsquo;s chart">
+                    </figure>
+                    <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-shop-mini">
+                  <span class="pf-jy-ico"><i class="bi bi-shop"></i></span>
+                  <span><small>Website sales</small><b>$76,694.42</b><em>12% up &middot; 5k orders</em></span>
+                </div>
+              </div>
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-jy-ico is-alt"><i class="bi bi-shield-lock"></i></span>
+                <span class="pf-glass-num"><b>Role-based access</b><span>Each level, its own permissions</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">Complex operations, a calm screen</h2>
+        </div>
+
+        <div class="pf-bento">
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The shift</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-files"></i>Before &middot; One admin per system</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-grid-1x2"></i>After &middot; aConic</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>A new admin to learn for the shop, the courses and the hospital</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>One shell and one set of components, tailored to each platform</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Numbers buried in tables</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Headline cards, charts and the change against last period, up top</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Everyone sees everything</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Role-based access: each level sees what it may use</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 3;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Menus that bury the page you need</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>A short icon rail, filters and bulk actions on every list</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>Lead design</b><small>Dashboards for four platforms, for clarity and scale</small></li>
+              <li style="--i: 1;"><span>02</span><b>System</b><small>Cards, charts, tables, chat, inbox and settings, shared by all</small></li>
+              <li style="--i: 2;"><span>03</span><b>Build</b><small>The responsive HTML template, live online</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">In numbers</h3>
+            <div class="pf-stats">
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-tiles" aria-hidden="true"><i style="--c: #7b1fe8;"></i><i style="--c: #1f4ea8;"></i><i style="--c: #e8245b;"></i><i style="--c: #14c78a;"></i></div>
+                <b data-pf-countup="4">4</b><span>Platforms: eCommerce, LMS, hospital, CMS</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-minibars" aria-hidden="true"><i style="--v: 30;"></i><i style="--v: 55;"></i><i style="--v: 40;"></i><i style="--v: 80;"></i><i style="--v: 100;"></i><i style="--v: 60;"></i></div>
+                <b data-pf-countup="35">35</b><span>Screens, from dashboards to settings</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-tiers" aria-hidden="true"><i style="--k: 0;"></i><i style="--k: 1;"></i><i style="--k: 2;"></i></div>
+                <b>Roles</b><span>Permissions by user level</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Key features</h3>
+            <ul class="pf-sites">
+              <li><i class="bi bi-bar-chart"></i><span>Data visualisation</span><b>01</b></li>
+              <li><i class="bi bi-grid-1x2"></i><span>Modular widgets and layouts</span><b>02</b></li>
+              <li><i class="bi bi-phone"></i><span>Responsive, desktop to mobile</span><b>03</b></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">Four platforms</h3>
+            <ul class="pf-features">
+              <li class="pf-role-shop al-corner al-border al-corner-all-10 al-border-1" style="--k: 0;"><span class="pf-features-name"><i class="bi bi-bag"></i>eCommerce</span><span class="pf-features-items"><span>Orders</span><span>Products</span><span>Customers</span><span>Coupons</span><span>Affiliates</span><span>Vendors &amp; commission</span><span>Invoices</span><span>Reports</span></span></li>
+              <li class="pf-role-lms al-corner al-border al-corner-all-10 al-border-1" style="--k: 1;"><span class="pf-features-name"><i class="bi bi-easel"></i>LMS</span><span class="pf-features-items"><span>Courses</span><span>Instructors</span><span>Students</span><span>Enrolment</span></span></li>
+              <li class="pf-role-hms al-corner al-border al-corner-all-10 al-border-1" style="--k: 2;"><span class="pf-features-name"><i class="bi bi-calendar2-check"></i>Hospital</span><span class="pf-features-items"><span>Appointments</span><span>IPD &amp; OPD patients</span><span>Doctors &amp; nurses</span><span>Income</span><span>Blood bank</span><span>Birth reports</span><span>Inventory</span><span>Beds</span></span></li>
+              <li class="pf-role-cms al-corner al-border al-corner-all-10 al-border-1" style="--k: 3;"><span class="pf-features-name"><i class="bi bi-layout-sidebar"></i>CMS</span><span class="pf-features-items"><span>Pages</span><span>Posts</span><span>Media library</span><span>Plugins</span><span>Users</span><span>Settings</span></span></li>
+              <li class="pf-role-keeper al-corner al-border al-corner-all-10 al-border-1" style="--k: 4;"><span class="pf-features-name"><i class="bi bi-chat"></i>Shared</span><span class="pf-features-items"><span>Chat</span><span>Inbox</span><span>Support tickets</span><span>Search</span><span>Languages</span></span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start admin: one shell, three platforms, a role switch (portfolio.js) -->
+    <section id="admin" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">The core</span>
+          <h2 class="pf-h2">One shell, every back office</h2>
+          <p class="pf-lead mb-0">Switch between the store, the learning platform and the hospital: the menu, the headline cards, the chart and the side list change, the shell stays. Turn chart series on and off from the legend, and change the role to see which parts of the menu it opens. It plays on its own; click anything and it&rsquo;s yours.</p>
+        </div>
+
+        <div class="pf-admin al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-admin data-pf-rise>
+          <div class="pf-admin-top">
+            <div class="pf-admin-tabs" role="tablist" aria-label="Platform">
+              <button type="button" role="tab" data-pf-admin-tab aria-selected="true"><i class="bi bi-bag" aria-hidden="true"></i>eCommerce</button>
+              <button type="button" role="tab" data-pf-admin-tab aria-selected="false"><i class="bi bi-easel" aria-hidden="true"></i>LMS</button>
+              <button type="button" role="tab" data-pf-admin-tab aria-selected="false"><i class="bi bi-calendar2-check" aria-hidden="true"></i>Hospital</button>
+            </div>
+            <div class="pf-admin-roles" role="group" aria-label="Role (example)">
+              <span>Role</span>
+              <button type="button" data-pf-admin-role="admin" aria-pressed="true">Admin</button>
+              <button type="button" data-pf-admin-role="manager" aria-pressed="false">Manager</button>
+              <button type="button" data-pf-admin-role="viewer" aria-pressed="false">Viewer</button>
+            </div>
+          </div>
+          <div class="pf-admin-shell">
+            <ul class="pf-admin-nav" data-pf-admin-nav aria-label="Menu"></ul>
+            <div class="pf-admin-main">
+              <div class="pf-admin-hello"><b>Welcome back, <em>Mohammad!</em></b><small data-pf-admin-hello></small></div>
+              <ul class="pf-admin-kpis" data-pf-admin-kpis aria-live="polite"></ul>
+              <div class="pf-admin-grid">
+                <div class="pf-admin-card">
+                  <div class="pf-admin-legend" data-pf-admin-legend role="group" aria-label="Chart series"></div>
+                  <div class="pf-admin-chart" data-pf-admin-chart aria-hidden="true"></div>
+                </div>
+                <div class="pf-admin-card">
+                  <b class="pf-admin-card-title" data-pf-admin-side-title>Sales by top countries</b>
+                  <ul class="pf-admin-side" data-pf-admin-side></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end admin -->
+
+    <!-- start live: the template itself -->
+    <section id="live" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Live preview</span>
+          <h2 class="pf-h2">Try the template</h2>
+          <p class="pf-lead mb-0">aConic Admin is online. Load it here and size it as a desktop, a tablet or a phone, or open it in its own tab.</p>
+        </div>
+        <div class="pf-preview al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-live="https://aconic.mohammadazad.com/" data-pf-live-title="aConic Admin, live" data-dev="1440" data-pf-rise>
+          <div class="pf-preview-bar">
+            <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pf-preview-url"><i class="bi bi-lock-fill" aria-hidden="true"></i>aconic.mohammadazad.com</span>
+            <div class="pf-preview-devs" role="group" aria-label="Preview size">
+              <button type="button" data-pf-live-dev="1440" aria-pressed="true" title="Desktop"><i class="bi bi-display" aria-hidden="true"></i><span>Desktop</span></button>
+              <button type="button" data-pf-live-dev="820" aria-pressed="false" title="Tablet"><i class="bi bi-tablet" aria-hidden="true"></i><span>Tablet</span></button>
+              <button type="button" data-pf-live-dev="390" aria-pressed="false" title="Phone"><i class="bi bi-phone" aria-hidden="true"></i><span>Phone</span></button>
+            </div>
+            <a class="pf-preview-open" href="https://aconic.mohammadazad.com/" target="_blank" rel="noopener"><span>Open in a new tab</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="pf-preview-stage" data-pf-live-stage>
+            <img class="pf-preview-poster" src="img/ecommerce-dashboard.webp" width="1920" height="4087" loading="lazy" alt="aConic Admin: its home page">
+            <div class="pf-preview-cta">
+              <button type="button" class="pf-sbtn is-main al-corner al-border al-corner-all-6 al-border-1" data-pf-live-load><i class="bi bi-play-fill" aria-hidden="true"></i>Load the live template</button>
+              <small>It loads from aconic.mohammadazad.com</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end live -->
+
+    <!-- start screens: pinned by portfolio.js, one screen per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">35 key screens &middot; 5 parts</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-shop al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="shop"><span class="pf-tour-tab-name">eCommerce</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-lms al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="lms"><span class="pf-tour-tab-name">LMS</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-hms al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="hms"><span class="pf-tour-tab-name">Hospital</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-cms al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="cms"><span class="pf-tour-tab-name">CMS</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-keeper al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="keeper"><span class="pf-tour-tab-name">Shared</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="shop" data-pf-title="aConic Admin · Store · Dashboard"><h3>The store&rsquo;s dashboard</h3><p>Sales, customers and affiliates with their change, top countries, the year&rsquo;s orders, items and refunds, and the latest orders.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="shop" data-pf-title="aConic Admin · Orders"><h3>Orders</h3><p>Every order with its status, filters and bulk actions.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="shop" data-pf-title="aConic Admin · Products"><h3>Products</h3><p>Products with price, category, stock, date and vendor.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="shop" data-pf-title="aConic Admin · Customers"><h3>Customers</h3><p>Who bought, when, how much and from where.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="shop" data-pf-title="aConic Admin · Coupons"><h3>Coupons</h3><p>Discount codes with their type, amount, use and expiry.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="shop" data-pf-title="aConic Admin · Affiliates"><h3>Affiliates</h3><p>Affiliates with their earnings, paid and balance.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="shop" data-pf-title="aConic Admin · Vendors"><h3>Vendors</h3><p>The marketplace&rsquo;s vendors and their stores.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="shop" data-pf-title="aConic Admin · Commission"><h3>Vendor commission</h3><p>Each order&rsquo;s commission and its status.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="shop" data-pf-title="aConic Admin · Invoices"><h3>Invoices</h3><p>Invoices with their status and amount.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="shop" data-pf-title="aConic Admin · Reports"><h3>Reports</h3><p>Performance and charts: sales, net sales, orders and products sold.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="lms" data-pf-title="aConic Admin · LMS · Dashboard"><h3>The learning platform&rsquo;s dashboard</h3><p>Enrolment, sales and this week, top countries and the year&rsquo;s chart.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="lms" data-pf-title="aConic Admin · Courses"><h3>All courses</h3><p>Courses with price, category, students and instructor.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="lms" data-pf-title="aConic Admin · Instructors"><h3>Instructors</h3><p>Instructors with their courses and status.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="lms" data-pf-title="aConic Admin · Students"><h3>Students</h3><p>Students with their courses and payment status.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="lms" data-pf-title="aConic Admin · Enrolment"><h3>Enrolment</h3><p>Who enrolled in what, and when.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hms" data-pf-title="aConic Admin · Hospital · Dashboard"><h3>The hospital&rsquo;s dashboard</h3><p>IPD, OPD and laboratory income, the hospital&rsquo;s statistics and the month&rsquo;s revenue.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hms" data-pf-title="aConic Admin · Appointments"><h3>Appointments</h3><p>Appointments by department and doctor, with their status.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hms" data-pf-title="aConic Admin · Patients"><h3>IPD and OPD patients</h3><p>Patients with their bed, doctor and charges.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hms" data-pf-title="aConic Admin · Patient"><h3>A patient</h3><p>Personal information, diagnosis, prescriptions and charges.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hms" data-pf-title="aConic Admin · Doctors"><h3>Doctors and nurses</h3><p>The staff as cards, with their department and contact.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hms" data-pf-title="aConic Admin · Doctor"><h3>A doctor</h3><p>A doctor&rsquo;s profile and appointments.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hms" data-pf-title="aConic Admin · Income"><h3>Income</h3><p>Income by category, with the totals up top.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hms" data-pf-title="aConic Admin · Blood bank"><h3>Blood bank</h3><p>Stock by blood group, and the donors.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hms" data-pf-title="aConic Admin · Births"><h3>Birth reports</h3><p>Births recorded, with mother, father and report.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hms" data-pf-title="aConic Admin · Inventory"><h3>Inventory</h3><p>Items, equipment, tools and medicine in stock.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hms" data-pf-title="aConic Admin · Beds"><h3>Bed groups</h3><p>Bed groups with capacity and status.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="cms" data-pf-title="aConic Admin · Pages"><h3>Pages</h3><p>Site pages with author and date, filters and bulk actions.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="cms" data-pf-title="aConic Admin · Posts"><h3>Posts</h3><p>Posts with categories, tags and date.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="cms" data-pf-title="aConic Admin · Media"><h3>Media library</h3><p>Every image and file, in a grid.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="cms" data-pf-title="aConic Admin · Plugins"><h3>Plugins</h3><p>Plugins to activate and deactivate.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="cms" data-pf-title="aConic Admin · Users"><h3>Users</h3><p>Users with their role and last login.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="cms" data-pf-title="aConic Admin · Settings"><h3>Settings</h3><p>General, address, payments, accounts and more.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="aConic Admin · Chat"><h3>Chat</h3><p>Conversations with the contact&rsquo;s details beside them.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="aConic Admin · Inbox"><h3>Inbox</h3><p>Mail with folders and labels.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="aConic Admin · Tickets"><h3>Support tickets</h3><p>Tickets as a conversation, with the customer beside them.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 35</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <div class="pf-tour-view">
+              <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                <div class="pf-frame-bar">
+                  <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-frame-title>aConic &middot; Store &middot; Dashboard</span></span>
+                </div>
+                <div class="pf-screen" data-pf-zoom>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -75.8%; --d: 13.2s;">
+                    <img class="pf-shot-img" src="img/ecommerce-dashboard.webp" width="1920" height="4087" alt="eCommerce dashboard">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -30.3%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/ecommerce-orders.webp" width="1920" height="1418" loading="lazy" alt="Orders">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -13.0%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/ecommerce-products.webp" width="1920" height="1137" loading="lazy" alt="Products">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/ecommerce-customers.webp" width="1920" height="989" loading="lazy" alt="Customers">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/ecommerce-coupons.webp" width="1920" height="989" loading="lazy" alt="Coupons">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -32.6%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/ecommerce-affiliates.webp" width="1920" height="1467" loading="lazy" alt="Affiliates">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/ecommerce-vendors.webp" width="1920" height="989" loading="lazy" alt="Vendors">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/ecommerce-vendor-commission.webp" width="1920" height="989" loading="lazy" alt="Vendor commission">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/ecommerce-invoice.webp" width="1920" height="989" loading="lazy" alt="Invoices">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -58.2%; --d: 7.7s;">
+                    <img class="pf-shot-img" src="img/ecommerce-reports.webp" width="1920" height="2366" loading="lazy" alt="Reports">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -76.5%; --d: 13.6s;">
+                    <img class="pf-shot-img" src="img/lms-dashboard.webp" width="1920" height="4209" loading="lazy" alt="LMS dashboard">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/lms-all-courses.webp" width="1920" height="989" loading="lazy" alt="All courses">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/lms-instructor.webp" width="1920" height="989" loading="lazy" alt="Instructors">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/lms-students.webp" width="1920" height="989" loading="lazy" alt="Students">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/lms-enrollment-list.webp" width="1920" height="989" loading="lazy" alt="Enrolment list">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -70.5%; --d: 10.8s;">
+                    <img class="pf-shot-img" src="img/hospital-dashboard.webp" width="1920" height="3348" loading="lazy" alt="Hospital dashboard">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/hospital-appointment-list.webp" width="1920" height="989" loading="lazy" alt="Appointment list">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/hospital-ipd-opd-patient-lists.webp" width="1920" height="989" loading="lazy" alt="IPD and OPD patient lists">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -42.4%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/hospital-patient-details.webp" width="1920" height="1717" loading="lazy" alt="Patient details">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/hospital-doctor-and-nurse.webp" width="1920" height="989" loading="lazy" alt="Doctors and nurses">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/hospital-doctor-details.webp" width="1920" height="989" loading="lazy" alt="Doctor details">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/hospital-income.webp" width="1920" height="989" loading="lazy" alt="Income">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/hospital-blood-bank.webp" width="1920" height="989" loading="lazy" alt="Blood bank">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/hospital-birth-report.webp" width="1920" height="989" loading="lazy" alt="Birth report">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/hospital-inventory-items-reports.webp" width="1920" height="989" loading="lazy" alt="Inventory items report">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/hospital-misc.webp" width="1920" height="989" loading="lazy" alt="Bed groups">
+                  </figure>
+
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/ecommerce-pages.webp" width="1920" height="989" loading="lazy" alt="Pages">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/ecommerce-posts.webp" width="1920" height="989" loading="lazy" alt="Posts">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/ecommerce-media-library.webp" width="1920" height="989" loading="lazy" alt="Media library">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/ecommerce-plugins.webp" width="1920" height="989" loading="lazy" alt="Plugins">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/ecommerce-users.webp" width="1920" height="989" loading="lazy" alt="Users">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -59.4%; --d: 7.9s;">
+                    <img class="pf-shot-img" src="img/ecommerce-settings.webp" width="1920" height="2435" loading="lazy" alt="Settings">
+                  </figure>
+
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/ecommerce-chat.webp" width="1920" height="989" loading="lazy" alt="Chat">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/ecommerce-inbox.webp" width="1920" height="989" loading="lazy" alt="Inbox">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/ecommerce-support-tickets.webp" width="1920" height="989" loading="lazy" alt="Support tickets">
+                  </figure>
+
+                  <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                </div>
+              </div>
+
+              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="charts" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More company work</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../travel-booking-system/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-globe"></i>Travel Engine</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; HTML template</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#admin" data-pf-nav>
+          <i class="bi bi-grid-1x2 al-fs-16" aria-hidden="true"></i>Dashboard
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#live" data-pf-nav>
+          <i class="bi bi-play-circle al-fs-16" aria-hidden="true"></i>Live
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

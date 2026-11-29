@@ -1,65 +1,46 @@
-# Specifies intentionally untracked files to ignore when using Git
-# http://git-scm.com/docs/gitignore
+# .gitignore for mohammadazad.com (static HTML site)
+# Note: assets/dist/ is NOT ignored on purpose — it holds the live site's plugins.
 
-*~
-*.sw[mnpcod]
-.tmp
-*.tmp
-*.tmp.*
-UserInterfaceState.xcuserstate
+# --- Windows junk ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
 $RECYCLE.BIN/
+*.lnk
 
-*.log
-log.txt
+# --- macOS junk ---
+.DS_Store
+._*
 
-
-/.sourcemaps
-/.versions
-/coverage
-
-
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
-
-# Node
-/node_modules
-npm-debug.log
-yarn-error.log
-
-# IDEs and editors
+# --- Editors / tools ---
+.vscode/
 .idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
 *.sublime-project
 *.sublime-workspace
+.claude/
 
-# Visual Studio Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-.history/*
+# --- Secrets & local settings ---
+.env
+.env.*
+*.pem
+*.key
 
+# --- Node (if you ever add a build step) ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
 
-# Miscellaneous
-/.angular
-/.angular/cache
-.sass-cache/
-/.nx
-/.nx/cache
-/connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
+# --- Logs, temp & backups ---
+*.log
+*.tmp
+*.bak
+*.swp
+~$*
 
-# System files
-.DS_Store
-Thumbs.db
+# --- Archives & design source files (keep them out of the repo) ---
+*.zip
+*.rar
+*.7z
+*.psd
+*.ai
+*.fig

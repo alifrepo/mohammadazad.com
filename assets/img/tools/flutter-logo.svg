@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="90" viewBox="0 0 220 90">
+  <!-- Flutter tile in the same style as the other tool logos: white mark and name on black -->
+  <rect width="220" height="90" fill="#000"/>
+  <g transform="translate(34 23) scale(0.14)" fill="#fff">
+    <path d="M157.7 0L0 157.7l48.8 48.8L255.3 0z"/>
+    <path d="M156.6 145.4l-84.4 84.4 49 49.7 48.7-48.7 85.4-85.4z" opacity="0.8"/>
+    <path d="M121.1 279.5l37.1 37.1h97.1l-85.4-85.4z"/>
+  </g>
+  <text x="84" y="53" fill="#fff" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">Flutter</text>
+</svg>

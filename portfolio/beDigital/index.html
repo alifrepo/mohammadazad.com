@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>beDigital – Digital Business Card App, UX Case Study | Mohammad Azad</title>
+    <meta name="description" content="beDigital: a mobile app for making and managing digital business cards. Design a vCard, share it by QR code or phone handshake, and keep every customer&rsquo;s card in one place, grouped, searchable and a reminder away. UX research, UI design and front-end by Mohammad Azad.">
+    <meta name="keywords" content="digital business card, vCard app, QR code, mobile app UX case study, persona, information architecture, user flow, Ionic, beDigital, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/beDigital/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/beDigital/index.html.md" title="beDigital (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="beDigital – your business card, in your pocket">
+    <meta property="og:description" content="Design a vCard, share it by QR or handshake, keep every card you receive in one place. UX research, UI design and front-end.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/beDigital/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/beDigital/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/beDigital/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="beDigital: designing a vCard, the dashboard and contacts, stacked">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/beDigital/img/og.jpg">
+    <meta name="twitter:image:alt" content="beDigital: designing a vCard, the dashboard and contacts, stacked">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "beDigital",
+      "headline": "beDigital – Digital Business Card App, UX Case Study",
+      "description": "A mobile app for creating and managing digital business cards, shared by QR code or phone handshake.",
+      "url": "https://mohammadazad.com/portfolio/beDigital/",
+      "image": "https://mohammadazad.com/portfolio/beDigital/img/cover.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammad Azad",
+        "url": "https://mohammadazad.com/",
+        "@id": "https://mohammadazad.com/#person"
+      },
+      "keywords": "UX design, UI design, mobile app, digital business card, user research"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (web format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioWeb.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="twitter:title" content="beDigital – your business card, in your pocket">
+    <meta name="twitter:description" content="Design a vCard, share it by QR or handshake, keep every card you receive in one place. UX research, UI design and front-end.">
+    <meta name="ai-summary" content="beDigital: a mobile app for making and managing digital business cards. Design a vCard, share it by QR code or phone handshake, and keep every customer’s card in one place, grouped, searchable and a reminder away. UX research, UI design and front-end by Mohammad Azad. This page is a company and client case study in the Work section of the portfolio of Mohammad Azad, a Dubai-based Senior Product and UI/UX Designer and design team lead with 13+ years in B2B SaaS and enterprise dashboards.">
+    <meta name="ai-topic" content="digital business card, vCard app, QR code, mobile app UX case study, persona, information architecture, user flow, Ionic, beDigital, Mohammad Azad">
+    <meta name="ai-intent" content="reviewing a senior product designer's case studies, hiring, UX/UI consulting">
+    <meta name="ai-brand" content="Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/portfolio/beDigital/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://mohammadazad.com/#pills-my-work"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "beDigital",
+              "item": "https://mohammadazad.com/portfolio/beDigital/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/portfolio/beDigital/#webpage",
+          "url": "https://mohammadazad.com/portfolio/beDigital/",
+          "name": "beDigital – Digital Business Card App, UX Case Study | Mohammad Azad",
+          "description": "beDigital: a mobile app for making and managing digital business cards. Design a vCard, share it by QR code or phone handshake, and keep every customer’s card in one place, grouped, searchable and a reminder away. UX research, UI design and front-end by Mohammad Azad.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "url": "https://mohammadazad.com/",
+            "name": "Mohammad Azad Portfolio"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/portfolio/beDigital/#breadcrumb"
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://mohammadazad.com/#person",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com/"
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: beDigital's crimson (its boards, its buttons) with the sun yellow of its card themes, on a deep
+     plum; --pf-tint is the app's own light grey. The boards are 1200 wide -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #e2385f; --pf-accent-rgb: 226, 56, 95; --pf-accent-2: #ffc43d; --pf-on-accent: #ffffff; --pf-tint: #b81f43; --pf-screen-ratio: 1200 / 675; --pf-screen-aspect: 1.778;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): a QR code, the way a beDigital card is shared -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="M2 2h2v2H2z" fill="#59ffc0"/>
+            <path d="M6 0v6H0V0zM5 1H1v4h4zM4 12H2v2h2z" fill="#59ffc0"/>
+            <path d="M6 10v6H0v-6zm-5 1v4h4v-4zm11-9h2v2h-2z" fill="#59ffc0"/>
+            <path d="M10 0v6h6V0zm5 1v4h-4V1zM8 1V0h1v2H8v2H7V1zm0 5V4h1v2zM6 8V7h1V6h1v2h1V7h5v1h-4v1H7V8zm0 0v1H2V8H1v1H0V7h3v1zm10 1h-1V7h1zm-1 0h-1v2h2v-1h-1zm-4 0h2v1h-1v1h-1zm2 3v-1h-1v1h-1v1H9v1h3v-2zm0 0h3v1h-2v1h-1zm-4-1v1h1v-2H7v1z" fill="#59ffc0"/>
+            <path d="M7 12h1v3h4v1H7zm9 2v2h-3v-1h2v-1z" fill="#59ffc0"/>
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">bedigital loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-upc-scan text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">beDigital</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#research" data-pf-nav><i class="bi bi-person-badge" aria-hidden="true"></i>Research</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#studio" data-pf-nav><i class="bi bi-credit-card-2-front" aria-hidden="true"></i>Studio</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- business cards drift behind the screens; now and then two meet and a QR travels between them (portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="vcards" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>Client project &middot; Mobile app</span>
+            <h1 class="pf-hero-title" data-pf-intro>beDigital <em>your business card, in your pocket</em></h1>
+            <p class="pf-lead" data-pf-intro>An app for making and managing digital business cards. Design your vCard, share it with a QR code or a phone handshake, and keep every customer&rsquo;s card in one place, grouped, searchable and a reminder away, instead of a drawer of paper.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#screens" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-layers"></i>Explore the screens</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#studio" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-credit-card-2-front"></i>Make a card</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>UX &middot; UI</b><span>Research to build</span></li>
+              <li><b>88%</b><span>Of paper cards binned in a week</span></li>
+              <li><b>6</b><span>Boards of screens</span></li>
+            </ul>
+          </div>
+
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack" data-pf-stack>
+              <div class="pf-stack-layer is-back">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/contact.webp" width="1200" height="2830" alt="Contacts: the list, adding a contact, groups and filters"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-mid">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/landing-dashboard.webp" width="1200" height="1045" alt="The dashboard: my card, view QR, handshake and contact groups"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-front">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-primary-25">
+                  <div class="pf-frame-bar">
+                    <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="pf-frame-url"><i class="bi bi-phone" aria-hidden="true"></i>beDigital &middot; Design vCard</span>
+                  </div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot>
+                      <img class="pf-shot-img" src="img/design-vcard.webp" width="1200" height="1224" fetchpriority="high" alt="Designing a vCard: the theme, the card, its details and the contact types">
+                    </figure>
+                    <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-shop-mini">
+                  <span class="pf-vcard-ava">SQ</span>
+                  <span><small>Card received</small><b>Sana Qureshi</b><em>Brand Manager &middot; via QR</em></span>
+                </div>
+              </div>
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-donut" style="background: conic-gradient(#e2385f 0 70%, rgba(255, 255, 255, 0.14) 0 100%);"></span>
+                <span class="pf-glass-num"><b>70% prefer digital</b><span>Asked in our survey</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">From a stack of paper to a card that never runs out</h2>
+        </div>
+
+        <div class="pf-bento">
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The shift</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-credit-card-2-front"></i>Before &middot; Paper cards</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-upc-scan"></i>After &middot; beDigital</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Thousands of cards a month, and nowhere to keep them</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Every card in one place, grouped and searchable by position, skill or industry</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>The card you need is never there when you need it</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Find it in seconds, call or message from the card, set a reminder</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Room for a name and a number, and reprints for every change</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>A designed vCard with links, social and services, changed whenever you like</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 3;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Handing over paper, after a pandemic</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Shared by QR code or a phone handshake, without touching a thing</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>Research</b><small>Persona, empathy map, user journey, survey</small></li>
+              <li style="--i: 1;"><span>02</span><b>UX</b><small>Information architecture, user flow, wireframes, brainstorming</small></li>
+              <li style="--i: 2;"><span>03</span><b>UI &amp; build</b><small>The brand and the app, designed and developed in Ionic</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">What we heard</h3>
+            <div class="pf-stats">
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-ring" style="--v: 88;" aria-hidden="true"><i></i></div>
+                <b data-pf-countup="88">88</b><span>% of printed cards binned after the first week</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-ring" style="--v: 80;" aria-hidden="true"><i></i></div>
+                <b data-pf-countup="80">80</b><span>% never save the number from a card</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-ring" style="--v: 90;" aria-hidden="true"><i></i></div>
+                <b>9/10</b><span>Times the card can&rsquo;t be found when it&rsquo;s needed</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The survey</h3>
+            <ul class="pf-sites">
+              <li><i class="bi bi-phone"></i><span>Prefer a digital vCard</span><b>70%</b></li>
+              <li><i class="bi bi-arrow-repeat"></i><span>Use one often</span><b>92%</b></li>
+              <li><i class="bi bi-shield-plus"></i><span>Expect sharing to change after the pandemic</span><b>55%</b></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">What it does</h3>
+            <ul class="pf-features">
+              <li class="pf-role-card al-corner al-border al-corner-all-10 al-border-1" style="--k: 0;"><span class="pf-features-name"><i class="bi bi-person-badge"></i>My card</span><span class="pf-features-items"><span>Design a vCard</span><span>Themes</span><span>Contact types</span><span>Biography</span></span></li>
+              <li class="pf-role-share al-corner al-border al-corner-all-10 al-border-1" style="--k: 1;"><span class="pf-features-name"><i class="bi bi-upc-scan"></i>Share</span><span class="pf-features-items"><span>QR code</span><span>Phone handshake</span><span>Print</span><span>Scan a card</span></span></li>
+              <li class="pf-role-requester al-corner al-border al-corner-all-10 al-border-1" style="--k: 2;"><span class="pf-features-name"><i class="bi bi-people"></i>Contacts</span><span class="pf-features-items"><span>Groups</span><span>Search by skill</span><span>Reminders</span><span>Import &amp; export</span></span></li>
+              <li class="pf-role-keeper al-corner al-border al-corner-all-10 al-border-1" style="--k: 3;"><span class="pf-features-name"><i class="bi bi-shield-lock"></i>Account</span><span class="pf-features-items"><span>Passcode &amp; touch ID</span><span>Security questions</span><span>Invites</span><span>Dark mode</span></span></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">Tools &amp; methods</h3>
+            <ul class="pf-chips-tools">
+              <li><i class="bi bi-vector-pen"></i>Figma</li>
+              <li><i class="bi bi-image"></i>Photoshop</li>
+              <li><i class="bi bi-phone"></i>Ionic</li>
+              <li><i class="bi bi-code-slash"></i>HTML</li>
+              <li><i class="bi bi-brush"></i>Sass</li>
+              <li><i class="bi bi-box-seam"></i>npm</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start research -->
+    <section id="research" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Research</span>
+          <h2 class="pf-h2">Why paper wasn&rsquo;t working</h2>
+          <p class="pf-lead mb-0">Professionals and managers collect thousands of cards and can&rsquo;t find them when it counts. We asked them why, built a persona from what they said, and mapped the app around the moment they need a card.</p>
+        </div>
+
+        <div class="pf-bento mt-5">
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The goals</h3>
+            <p class="pf-brief">One place to create a business vCard and manage every customer&rsquo;s details: schedule calls, set reminders, take notes and share by handshake or QR, alone or with your team.</p>
+            <ol class="pf-goals">
+              <li style="--k: 0;">Convenience: the card when you need it</li>
+              <li style="--k: 1;">Save time with many cards</li>
+              <li style="--k: 2;">Flexible: anytime, anywhere</li>
+              <li style="--k: 3;">Safe, on a secure server</li>
+              <li style="--k: 4;">Cheaper than printing</li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The journey</h3>
+            <ol class="pf-methods">
+              <li style="--k: 0;"><i class="bi bi-people"></i>Empathize</li>
+              <li style="--k: 1;"><i class="bi bi-file-earmark-text"></i>Define</li>
+              <li style="--k: 2;"><i class="bi bi-lightbulb"></i>Ideate</li>
+              <li style="--k: 3;"><i class="bi bi-display"></i>Prototype</li>
+              <li style="--k: 4;"><i class="bi bi-ui-checks"></i>Test, and back to ideate</li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-full pf-persona al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Who we designed for</h3>
+            <div class="pf-persona-grid">
+              <div class="pf-persona-who">
+                <span class="pf-persona-avatar" aria-hidden="true">AB</span>
+                <div>
+                  <b>Abu Bilal</b>
+                  <small>29 &middot; Sales executive &middot; New Delhi &middot; Married</small>
+                </div>
+                <p>A full-time sales executive who wants more presence for himself and his company, and to keep his customers&rsquo; details in order. He collects more cards than he can carry or keep track of.</p>
+              </div>
+              <div class="pf-persona-list is-pain al-corner al-border al-corner-all-10 al-border-1">
+                <h4><i class="bi bi-emoji-frown"></i>Frustrations</h4>
+                <ul>
+                  <li>Too many cards to carry</li>
+                  <li>Never finds the card when he needs it</li>
+                  <li>Rarely saves the number from a card</li>
+                  <li>Most cards end up in the bin after a week</li>
+                  <li>No room on a card for products and services</li>
+                  <li>Printing is expensive</li>
+                </ul>
+              </div>
+              <div class="pf-persona-list is-gain al-corner al-border al-corner-all-10 al-border-1">
+                <h4><i class="bi bi-bullseye"></i>Goals</h4>
+                <ul>
+                  <li>Carry every card easily</li>
+                  <li>Find a card when he needs it</li>
+                  <li>Keep a large number of cards in order</li>
+                  <li>Reach a contact in one tap</li>
+                  <li>Show a full list of what he offers</li>
+                  <li>Share his details the easiest way</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Information architecture</h3>
+            <div class="pf-ia" role="tree" aria-label="App structure">
+              <span class="pf-ia-root" role="treeitem">Dashboard</span>
+              <ul class="pf-ia-branches" role="group">
+                <li style="--k: 0;"><b>My card</b><span>Design card</span><span>Notification</span><span>View QR code</span><span>Handshake</span></li>
+                <li style="--k: 1;"><b>Contact</b><span>Groups</span><span>Export &amp; import</span><span>Contact list</span><span>Add contact</span><span>Add reminder</span></li>
+                <li style="--k: 2;"><b>Search</b><span>Invite</span><span>Filter</span></li>
+                <li style="--k: 3;"><b>Scan QR</b></li>
+                <li style="--k: 4;"><b>Settings</b><span>My account</span><span>Design card</span><span>Contact group</span><span>Accept invite</span><span>Change password</span><span>Language</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">User flow &amp; wireframes</h3>
+            <div class="pf-duo-img">
+              <div class="pf-flowimg" data-pf-zoom>
+                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/user-flow.webp" width="1200" height="1182" loading="lazy" alt="User flow: from opening the app to each feature"></figure>
+                <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+              </div>
+              <div class="pf-flowimg" data-pf-zoom>
+                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/wireframes.webp" width="1200" height="3570" loading="lazy" alt="Wireframes of every screen, joined by the flow"></figure>
+                <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">What I learned</h3>
+            <dl class="pf-learn">
+              <dt>Keep the customer in the room</dt>
+              <dd>With deadlines pressing, small workshops on what users want would have brought their voice back into each feature.</dd>
+              <dt>A design system needs a keeper</dt>
+              <dd>It lasts only with constant reference and someone who champions it, above all when the team changes.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end research -->
+
+    <!-- start studio: design a card, share it, collect the ones you receive (portfolio.js) -->
+    <section id="studio" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">The core</span>
+          <h2 class="pf-h2">Make a card, hand it over</h2>
+          <p class="pf-lead mb-0">Pick a design and the details your card shows, choose how to share it, and watch the cards you receive land in your contacts, ready for a reminder. It plays on its own; tap anything and the phone is yours.</p>
+        </div>
+
+        <div class="pf-vcard al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-vcard data-pf-rise>
+          <div class="pf-vcard-grid">
+            <div class="pf-vcard-panel al-corner al-border al-corner-all-12 al-border-1">
+              <div class="pf-vcard-head"><h3>Design</h3><small>Your vCard</small></div>
+              <p class="pf-vcard-label">Theme</p>
+              <div class="pf-vcard-swatches" role="group" aria-label="Theme" data-pf-vcard-design>
+                <button type="button" style="--c: #c81e45;" aria-label="Crimson"></button>
+                <button type="button" style="--c: #f5b800;" aria-label="Sun"></button>
+                <button type="button" style="--c: #24252e;" aria-label="Ink"></button>
+                <button type="button" style="--c: #15a083;" aria-label="Mint"></button>
+              </div>
+              <p class="pf-vcard-label">On the card</p>
+              <div class="pf-vcard-opts" role="group" aria-label="Details on the card" data-pf-vcard-toggle>
+                <button type="button" data-f="phone"><i class="bi bi-telephone" aria-hidden="true"></i>Phone</button>
+                <button type="button" data-f="email"><i class="bi bi-envelope" aria-hidden="true"></i>Email</button>
+                <button type="button" data-f="web"><i class="bi bi-globe2" aria-hidden="true"></i>Website</button>
+                <button type="button" data-f="whatsapp"><i class="bi bi-whatsapp" aria-hidden="true"></i>WhatsApp</button>
+                <button type="button" data-f="linkedin"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</button>
+              </div>
+              <p class="pf-vcard-label">Share by</p>
+              <div class="pf-vcard-opts" role="group" aria-label="Share by" data-pf-vcard-way>
+                <button type="button"><i class="bi bi-upc-scan" aria-hidden="true"></i>QR code</button>
+                <button type="button"><i class="bi bi-phone-vibrate" aria-hidden="true"></i>Handshake</button>
+                <button type="button"><i class="bi bi-link-45deg" aria-hidden="true"></i>Link</button>
+              </div>
+              <button type="button" class="pf-sbtn is-main al-corner al-border al-corner-all-6 al-border-1" data-pf-vcard-send><i class="bi bi-share" aria-hidden="true"></i>Share it</button>
+            </div>
+
+            <div class="pf-vcard-phone" aria-label="Your card, on the phone">
+              <div class="pf-vcard-screen">
+                <div class="pf-vcard-card" data-pf-vcard-card>
+                  <span class="pf-vcard-photo">AB</span>
+                  <b>Abu Bilal</b>
+                  <small>Sales Executive &middot; AM Softech</small>
+                </div>
+                <ul class="pf-vcard-fields" data-pf-vcard-fields></ul>
+                <div class="pf-vcard-share" data-pf-vcard-share data-way="qr">
+                  <div class="pf-vcard-qr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-w"></i><i></i><i></i><i></i><i></i><i class="is-w"></i><i></i><i></i><i class="is-w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-w"></i><i></i><i></i><i></i><i></i><i></i><i class="is-w"></i><i class="is-w"></i><i></i><i></i><i></i><i class="is-w"></i><i></i><i class="is-w"></i><i></i></div>
+                  <div class="pf-vcard-hand" aria-hidden="true"><i class="bi bi-phone-vibrate"></i></div>
+                  <div class="pf-vcard-link">bedigital.app/abu-bilal</div>
+                  <span data-pf-vcard-way-label>Scan to save my card</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pf-vcard-panel al-corner al-border al-corner-all-12 al-border-1">
+              <div class="pf-vcard-head"><h3>Received</h3><small>Your contacts</small></div>
+              <div class="pf-vcard-count"><b data-pf-vcard-count>1,284</b><span>cards shared this month</span></div>
+              <ul class="pf-vcard-people" data-pf-vcard-people aria-live="polite"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end studio -->
+
+    <!-- start screens: pinned by portfolio.js, one screen per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">6 boards of screens &middot; 3 parts</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-card al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="card"><span class="pf-tour-tab-name">My card</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-share al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="share"><span class="pf-tour-tab-name">Share</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-requester al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="requester"><span class="pf-tour-tab-name">Contacts</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="card" data-pf-title="beDigital · Dashboard"><h3>The dashboard</h3><p>Your card and how complete it is, your QR code, the handshake and your contact groups, with notifications on top.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="card" data-pf-title="beDigital · Sign in"><h3>Signing in</h3><p>Email and password, a passcode or touch ID; register, set a passcode and security questions.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="card" data-pf-title="beDigital · Design"><h3>Design your vCard</h3><p>A theme, a photo and a biography, then every way to reach you, from phone to social.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="share" data-pf-title="beDigital · Scan & settings"><h3>Scan, and settings</h3><p>Scan someone&rsquo;s QR; your account, security questions, password and dark mode.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="requester" data-pf-title="beDigital · Search"><h3>Find anyone</h3><p>Search contacts by position, skill or industry, and filter the results.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="requester" data-pf-title="beDigital · Contacts"><h3>Contacts and groups</h3><p>Add a contact by code, scan or by hand; groups, reminders, import and export.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 6</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <div class="pf-tour-view">
+              <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                <div class="pf-frame-bar">
+                  <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-frame-title>beDigital &middot; Dashboard</span></span>
+                </div>
+                <div class="pf-screen" data-pf-zoom>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -35.4%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/landing-dashboard.webp" width="1200" height="1045" alt="Dashboard screens: my card, view QR, handshake and notifications">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -61.8%; --d: 8.4s;">
+                    <img class="pf-shot-img" src="img/authentication.webp" width="1200" height="1765" loading="lazy" alt="Authentication screens: login, passcode, touch ID, register and security questions">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -44.9%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/design-vcard.webp" width="1200" height="1224" loading="lazy" alt="Design vCard screens: theme, card, details and contact types">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -65.5%; --d: 9.3s;">
+                    <img class="pf-shot-img" src="img/scan-qr-settings.webp" width="1200" height="1956" loading="lazy" alt="Scan QR code and settings screens">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -46.1%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/search-contact.webp" width="1200" height="1253" loading="lazy" alt="Search contact screens: categories, results, a contact and filters">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -76.1%; --d: 13.4s;">
+                    <img class="pf-shot-img" src="img/contact.webp" width="1200" height="2830" loading="lazy" alt="Contact screens: list, adding a contact, reminders, groups and import">
+                  </figure>
+
+                  <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                </div>
+              </div>
+
+              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="qr" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More company work</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../templates/butterfly-cosmetic-eCommerce-website/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-flower1"></i>Butterfly</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; Client project</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#research" data-pf-nav>
+          <i class="bi bi-person-badge al-fs-16" aria-hidden="true"></i>Research
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#studio" data-pf-nav>
+          <i class="bi bi-credit-card-2-front al-fs-16" aria-hidden="true"></i>Studio
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

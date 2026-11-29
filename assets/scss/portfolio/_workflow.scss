@@ -1,0 +1,1109 @@
+// ==========================================================================
+// Workflow apps (first used by the security assessment case study): small number graphics, the score roll-up,
+// the lifecycle track, the role switcher, the scoring engine and the partial return. portfolio.js drives them
+// ==========================================================================
+
+@use 'base';
+
+// the maturity gauge as a half ring (hero glass card); --v is the score out of 1
+.pf-gauge-mini {
+  flex: none;
+  width: 58px;
+  height: 30px;
+  border-radius: 58px 58px 0 0;
+  background: conic-gradient(from -90deg at 50% 100%, var(--pf-accent) calc(var(--v, 0.5) * 180deg), rgba(255, 255, 255, 0.14) 0 180deg, transparent 0);
+  -webkit-mask: radial-gradient(circle at 50% 100%, transparent 18px, #000 19px);
+  mask: radial-gradient(circle at 50% 100%, transparent 18px, #000 19px);
+}
+
+// 8 roles: a row per side, one hexagon per role
+.pf-viz-sides {
+  display: grid;
+  gap: 8px;
+}
+
+.pf-viz-side {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  small {
+    width: 54px;
+    font-family: var(--bs-font-monospace);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: base.$pf-muted;
+  }
+
+  i {
+    width: 20px;
+    height: 22px;
+    background: rgba(var(--pf-accent-rgb), 0.55);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    transition: transform 0.45s base.$pf-ease calc(var(--k, 0) * 0.07s), opacity 0.45s calc(var(--k, 0) * 0.07s);
+  }
+
+  &.is-entity i {
+    background: rgba(129, 140, 248, 0.7);
+  }
+
+  &.is-viewer i {
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .pf-stat:hover & i {
+    transform: translateY(-2px);
+  }
+}
+
+// 9 steps: the line zigzags between the two sides; the returns are dashed
+.pf-viz-chain {
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 184px;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pf-viz-chain-line {
+    stroke: rgba(var(--pf-accent-rgb), 0.7);
+    stroke-width: 2;
+    stroke-dasharray: 400;
+    transition: stroke-dashoffset 1.2s base.$pf-ease;
+  }
+
+  .pf-viz-chain-back {
+    stroke: #ffb347;
+    stroke-width: 1.5;
+    stroke-dasharray: 3 4;
+    transition: opacity 0.5s 1s;
+  }
+
+  circle {
+    fill: var(--pf-accent);
+    transition: transform 0.4s base.$pf-ease;
+    transform-box: fill-box;
+    transform-origin: center;
+
+    &.is-entity {
+      fill: #818cf8;
+    }
+
+    &.is-end {
+      fill: #2fe38c;
+    }
+  }
+
+  .pf-stat:hover & circle {
+    transform: scale(1.25);
+  }
+}
+
+// a 7 x 7 waffle needs smaller tiles
+.pf-viz-waffle.is-small {
+  grid-template-columns: repeat(var(--cols, 4), 12px);
+  gap: 4px;
+
+  > span {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) {
+  .pf-viz-side i {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  .pf-viz-chain-line {
+    stroke-dashoffset: 400;
+  }
+
+  .pf-viz-chain-back {
+    opacity: 0;
+  }
+
+  .pf-rollup li,
+  .pf-domains li {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+// how a score rolls up: control to organisation, as chevrons
+.pf-rollup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding: 7px 18px 7px 16px;
+    font-family: var(--bs-font-monospace);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(var(--pf-accent-rgb), calc(0.1 + var(--k, 0) * 0.07));
+    clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%);
+    transition: transform 0.45s base.$pf-ease calc(var(--k, 0) * 0.08s), opacity 0.45s calc(var(--k, 0) * 0.08s);
+
+    &:first-child {
+      padding-left: 12px;
+      clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%);
+    }
+  }
+}
+
+.pf-domains {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    transition: transform 0.45s base.$pf-ease calc(0.3s + var(--k, 0) * 0.08s), opacity 0.45s calc(0.3s + var(--k, 0) * 0.08s), background-color 0.3s;
+    @include base.pf-cut(8px);
+
+    &:hover {
+      background: rgba(var(--pf-accent-rgb), 0.1);
+    }
+  }
+
+  i {
+    margin-bottom: 6px;
+    font-size: 20px;
+    color: var(--pf-accent);
+  }
+
+  b {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  small {
+    font-size: 12px;
+    color: base.$pf-muted;
+  }
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pf-card-note {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: base.$pf-muted;
+}
+
+// Arabic first: the two scripts, with the reading direction between them
+.pf-lang p {
+  margin: auto 0 0;
+  color: base.$pf-muted;
+}
+
+.pf-lang-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 26px 0;
+
+  > span {
+    display: grid;
+    place-items: center;
+    min-width: 92px;
+    height: 92px;
+    padding: 0 14px;
+    font-size: 30px;
+    font-weight: 700;
+    @include base.pf-cut(12px);
+  }
+
+  .pf-lang-ar {
+    font-size: 34px;
+    color: var(--pf-on-accent);
+    background: linear-gradient(140deg, var(--pf-accent), var(--pf-accent-2));
+  }
+
+  .pf-lang-en {
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .pf-lang-arrow {
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    font-size: 18px;
+    color: base.$pf-muted;
+    clip-path: none;
+  }
+}
+
+// -------------------------
+// Lifecycle: nine steps on two lanes (security team above, department below). portfolio.js draws the path through
+// the steps, moves the token, fills the path up to the step on show and draws that step's return, if it has one
+// -------------------------
+.pf-life {
+  margin-top: 48px;
+  padding: clamp(18px, 2.4vw, 32px);
+  background: base.$pf-card;
+}
+
+.pf-life-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.pf-life-track {
+  position: relative;
+  min-width: 860px;
+  height: 280px;
+  background:
+    linear-gradient(rgba(var(--pf-accent-rgb), 0.06), rgba(var(--pf-accent-rgb), 0.06)) 0 6% / 100% 42% no-repeat,
+    linear-gradient(rgba(129, 140, 248, 0.07), rgba(129, 140, 248, 0.07)) 0 94% / 100% 42% no-repeat;
+}
+
+.pf-life-lane {
+  position: absolute;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--bs-font-monospace);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+
+  &.is-top {
+    top: calc(6% + 10px);
+  }
+
+  &.is-bottom {
+    bottom: calc(6% + 10px);
+  }
+}
+
+.pf-life-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+  }
+}
+
+.pf-life-base {
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+}
+
+.pf-life-done {
+  stroke: var(--pf-accent);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 6px rgba(var(--pf-accent-rgb), 0.8));
+}
+
+.pf-life-back {
+  stroke: #ffb347;
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+  opacity: 0;
+  transition: opacity 0.3s;
+  animation: pf-life-march 0.8s linear infinite;
+
+  &.is-on {
+    opacity: 1;
+  }
+}
+
+@keyframes pf-life-march {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+
+// under the steps: it shows while it travels between them
+.pf-life-token {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(var(--pf-accent-rgb), 0.35), 0 0 18px rgba(var(--pf-accent-rgb), 1);
+  pointer-events: none;
+}
+
+// a step: its icon sits on the line, the number and name under it. The icon's border follows its cut corners:
+// the icon is filled with the line colour and ::after lays the fill 1px inside it (a box-shadow would be cut off at
+// the corners). The glow sits on the button's ::before, outside the cut
+.pf-life-node {
+  --pf-node-line: rgba(255, 255, 255, 0.22);
+  --pf-node-fill: #0d1a33;
+  --pf-node-glow: transparent;
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(var(--x) * 1%);
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 92px;
+  padding: 0;
+  border: 0;
+  color: rgba(255, 255, 255, 0.6);
+  background: none;
+  transform: translate(-50%, -24px);
+  transition: color 0.3s;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    background: var(--pf-node-glow);
+    filter: blur(14px);
+    transform: translateX(-50%);
+    transition: background-color 0.3s;
+    pointer-events: none;
+  }
+
+  i {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 6px;
+    font-size: 18px;
+    color: #fff;
+    background: var(--pf-node-line);
+    transition: background-color 0.3s, transform 0.4s base.$pf-ease, color 0.3s;
+    @include base.pf-cut(10px);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      z-index: -1;
+      background: var(--pf-node-fill);
+      transition: background-color 0.3s;
+      @include base.pf-cut(9.6px);
+    }
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    opacity: 0.6;
+  }
+
+  b {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &.is-bottom {
+    --pf-node-line: rgba(129, 140, 248, 0.6);
+  }
+
+  &.is-end {
+    --pf-node-line: rgba(47, 227, 140, 0.7);
+  }
+
+  &.is-done {
+    --pf-node-fill: #12304d;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  &:hover i,
+  &:focus-visible i {
+    transform: translateY(-3px);
+  }
+
+  &.is-active {
+    --pf-node-line: var(--pf-accent);
+    --pf-node-fill: var(--pf-accent);
+    --pf-node-glow: rgba(var(--pf-accent-rgb), 0.6);
+    color: #fff;
+
+    i {
+      color: var(--pf-on-accent);
+    }
+  }
+
+  // where the step on show sends its return
+  &.is-target {
+    --pf-node-line: #ffb347;
+    --pf-node-glow: rgba(255, 179, 71, 0.4);
+  }
+}
+
+// the step on show
+.pf-life-detail {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 18px;
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.03);
+  @include base.pf-cut(10px);
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: auto minmax(0, 1fr);
+
+    .pf-life-tags {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+    }
+  }
+}
+
+.pf-life-num {
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(120deg, #fff, rgba(var(--pf-accent-rgb), 0.9));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pf-life-copy {
+  h3 {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: base.$pf-muted;
+  }
+}
+
+.pf-life-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+
+  .pf-role {
+    --pf-role-rgb: var(--pf-accent-rgb);
+  }
+}
+
+.pf-life-ret {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 360px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #ffcf8a;
+  background: rgba(255, 179, 71, 0.12);
+  @include base.pf-cut(6px);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.pf-life-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 14px;
+    padding: 16px 18px;
+    background: rgba(255, 255, 255, 0.025);
+    @include base.pf-cut(10px);
+  }
+
+  i {
+    font-size: 20px;
+    color: #ffb347;
+  }
+
+  b {
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 600;
+  }
+
+  span {
+    font-size: 13px;
+    color: base.$pf-muted;
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// -------------------------
+// Role switcher: the roles on the left, their dashboard in the frame. A scan line wipes in each new dashboard
+// -------------------------
+.pf-roleview {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+  margin-top: 48px;
+  padding: clamp(18px, 2.4vw, 32px);
+  background: base.$pf-card;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-roleview-list {
+  display: grid;
+  gap: 6px;
+
+  @media (max-width: 991.98px) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+.pf-roleview-group {
+  margin: 12px 0 4px;
+  font-family: var(--bs-font-monospace);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pf-accent);
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  @media (max-width: 991.98px) {
+    display: none;
+  }
+}
+
+.pf-roleview-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 0;
+  overflow: hidden;
+  font-size: 14px;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.035);
+  transition: color 0.25s, background-color 0.25s;
+  @include base.pf-cut(6px);
+
+  i {
+    font-size: 16px;
+  }
+
+  b {
+    font-weight: 500;
+  }
+
+  // the time left on this role while the switcher plays on its own
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--pf-accent);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+  }
+
+  &[aria-pressed='true'] {
+    color: #fff;
+    background: rgba(var(--pf-accent-rgb), 0.18);
+
+    i {
+      color: var(--pf-accent);
+    }
+  }
+
+  &.is-timing::after {
+    animation: pf-role-time var(--pf-role-ms, 4200ms) linear forwards;
+  }
+
+  @media (max-width: 991.98px) {
+    gap: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+@keyframes pf-role-time {
+  to {
+    width: 100%;
+  }
+}
+
+.pf-roleview-view {
+  min-width: 0;
+
+  .pf-screen {
+    position: relative;
+    overflow: hidden;
+    background: var(--pf-tint);
+  }
+
+  .pf-shot-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+// a band of light that sweeps down as a dashboard changes
+.pf-roleview-scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, rgba(var(--pf-accent-rgb), 0.28) 85%, rgba(var(--pf-accent-rgb), 0.9) 100%);
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+
+  &.is-on {
+    animation: pf-role-scan 0.75s base.$pf-ease;
+  }
+}
+
+@keyframes pf-role-scan {
+  0% {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+
+  100% {
+    opacity: 0.6;
+    transform: translateY(340%);
+  }
+}
+
+.pf-roleview-scope {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: base.$pf-muted;
+
+  i {
+    margin-top: 1px;
+    color: var(--pf-accent);
+  }
+
+  b {
+    font-weight: 600;
+    color: #fff;
+  }
+}
+
+// -------------------------
+// Scoring challenge: the engine (controls in, one score out on every screen) and the partial return
+// -------------------------
+.pf-challenge {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 20px;
+  margin-top: 48px;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-engine,
+.pf-reopen {
+  padding: clamp(18px, 2.4vw, 32px);
+  background: base.$pf-card;
+}
+
+.pf-engine {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-engine-rows {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+// a control row from the design system: id and question, its weight, and the 0 to 5 score
+.pf-engine-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'id w' 'score score';
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  @include base.pf-cut(8px);
+}
+
+.pf-engine-id {
+  grid-area: id;
+  display: grid;
+  min-width: 0;
+
+  code {
+    font-size: 11px;
+    color: var(--pf-accent);
+  }
+
+  span {
+    overflow: hidden;
+    font-size: 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.pf-engine-w {
+  grid-area: w;
+  padding: 3px 8px;
+  font-family: var(--bs-font-monospace);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+  @include base.pf-cut(4px);
+}
+
+.pf-engine-score {
+  grid-area: score;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+
+  button {
+    height: 30px;
+    padding: 0;
+    border: 0;
+    font-family: var(--bs-font-monospace);
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.05);
+    transition: color 0.2s, background-color 0.2s, transform 0.2s;
+    @include base.pf-cut(5px);
+
+    &:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    // the level's colour, from red (0) to green (5), set by portfolio.js
+    &[aria-checked='true'] {
+      font-weight: 700;
+      color: #061021;
+      background: var(--c, var(--pf-accent));
+      transform: translateY(-1px);
+    }
+  }
+}
+
+.pf-engine-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: base.$pf-muted;
+
+  span {
+    font-family: var(--bs-font-monospace);
+    color: #fff;
+  }
+
+  code {
+    font-size: 12px;
+    color: var(--pf-accent);
+  }
+}
+
+.pf-engine-out {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+}
+
+// the maturity gauge: a half ring filled to --v (the score out of 1)
+.pf-gauge {
+  position: relative;
+  width: min(100%, 300px);
+  margin-inline: auto;
+
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke-width: 16;
+    stroke-linecap: round;
+  }
+
+  .pf-gauge-track {
+    stroke: rgba(255, 255, 255, 0.08);
+  }
+
+  .pf-gauge-fill {
+    stroke: var(--pf-gauge-c, var(--pf-accent));
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--v, 0.5) * 100);
+    filter: drop-shadow(0 0 10px var(--pf-gauge-c, var(--pf-accent)));
+    transition: stroke-dashoffset 0.7s base.$pf-ease, stroke 0.4s;
+  }
+}
+
+.pf-gauge-num {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  display: grid;
+  justify-items: center;
+
+  b {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  span {
+    font-size: 12px;
+    color: base.$pf-muted;
+  }
+}
+
+.pf-gauge-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-family: var(--bs-font-monospace);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.pf-engine-precise {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+  color: base.$pf-muted;
+
+  code {
+    color: #fff;
+  }
+}
+
+// the same number on three screens: they flash together when it changes
+.pf-engine-mirrors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 12px 6px;
+    background: rgba(255, 255, 255, 0.04);
+    @include base.pf-cut(8px);
+  }
+
+  i {
+    color: var(--pf-accent);
+  }
+
+  span {
+    font-size: 11px;
+    color: base.$pf-muted;
+  }
+
+  b {
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .is-flash {
+    animation: pf-mirror-flash 0.6s ease-out;
+  }
+}
+
+@keyframes pf-mirror-flash {
+  0% {
+    background: rgba(var(--pf-accent-rgb), 0.45);
+  }
+}
+
+// partial return: rows you flag reopen (amber); once anything is flagged, the rest show as frozen
+.pf-reopen {
+  display: flex;
+  flex-direction: column;
+
+  > p {
+    color: base.$pf-muted;
+  }
+}
+
+.pf-reopen-list {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-reopen-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  font-size: 13px;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.035);
+  transition: color 0.25s, background-color 0.25s, opacity 0.25s;
+  @include base.pf-cut(6px);
+
+  code {
+    font-size: 11px;
+    color: var(--pf-accent);
+  }
+
+  span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  // the status, written by portfolio.js: Validated, Reopened or Frozen
+  em {
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    font-style: normal;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #2fe38c;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  &[aria-pressed='true'] {
+    color: #fff;
+    background: rgba(255, 179, 71, 0.16);
+    box-shadow: inset 3px 0 0 #ffb347;
+
+    em {
+      color: #ffb347;
+    }
+  }
+
+  .is-frozen &:not([aria-pressed='true']) {
+    opacity: 0.6;
+
+    em {
+      color: rgba(255, 255, 255, 0.6);
+    }
+  }
+}
+
+.pf-reopen-sum {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+
+  b {
+    color: #ffb347;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-life-back,
+  .pf-roleview-scan.is-on {
+    animation: none;
+  }
+}

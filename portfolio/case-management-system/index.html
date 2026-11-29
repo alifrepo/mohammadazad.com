@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>Case Management System – Reports, Investigations &amp; Decisions, Enterprise UX Case Study | Mohammad Azad</title>
+    <meta name="description" content="A case management system for reports of abuse, theft, bribery and misconduct: the admin office records the case, the section manager assigns a team, inspectors interview both sides and report, and managers decide. Every status tracked, in Arabic. UX and UI design by Mohammad Azad.">
+    <meta name="keywords" content="case management system, incident management, investigation, misconduct reporting, compliance, workflow, SLA, Arabic RTL UI, enterprise UX case study, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/case-management-system/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/case-management-system/index.html.md" title="Case Management System (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="Case Management System – from report to decision, every step tracked">
+    <meta property="og:description" content="Report a case, investigate both sides, decide and close, with the status, owner and SLA always in view. Enterprise UX and UI design, in Arabic.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/case-management-system/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/case-management-system/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/case-management-system/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Case Management System: the inbox of case cards, a case with its interviews, and the team's report, stacked">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/case-management-system/img/og.jpg">
+    <meta name="twitter:image:alt" content="Case Management System: the inbox of case cards, a case with its interviews, and the team's report, stacked">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Case Management System",
+      "headline": "Case Management System – Reports, Investigations & Decisions, Enterprise UX Case Study",
+      "description": "A case management system for reports of misconduct: recorded by the admin office, assigned by the section manager, investigated by a team that interviews both sides, and decided by management, with every status tracked.",
+      "url": "https://mohammadazad.com/portfolio/case-management-system/",
+      "image": "https://mohammadazad.com/portfolio/case-management-system/img/cover.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammad Azad",
+        "url": "https://mohammadazad.com/",
+        "@id": "https://mohammadazad.com/#person"
+      },
+      "keywords": "UX design, UI design, enterprise web app, case management, investigation workflow, Arabic RTL"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (web format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioWeb.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="twitter:title" content="Case Management System – from report to decision, every step tracked">
+    <meta name="twitter:description" content="Report a case, investigate both sides, decide and close, with the status, owner and SLA always in view. Enterprise UX and UI design, in Arabic.">
+    <meta name="ai-summary" content="A case management system for reports of abuse, theft, bribery and misconduct: the admin office records the case, the section manager assigns a team, inspectors interview both sides and report, and managers decide. Every status tracked, in Arabic. UX and UI design by Mohammad Azad. This page is a company and client case study in the Work section of the portfolio of Mohammad Azad, a Dubai-based Senior Product and UI/UX Designer and design team lead with 13+ years in B2B SaaS and enterprise dashboards.">
+    <meta name="ai-topic" content="case management system, incident management, investigation, misconduct reporting, compliance, workflow, SLA, Arabic RTL UI, enterprise UX case study, Mohammad Azad">
+    <meta name="ai-intent" content="reviewing a senior product designer's case studies, hiring, UX/UI consulting">
+    <meta name="ai-brand" content="Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/portfolio/case-management-system/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://mohammadazad.com/#pills-my-work"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Case Management System",
+              "item": "https://mohammadazad.com/portfolio/case-management-system/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/portfolio/case-management-system/#webpage",
+          "url": "https://mohammadazad.com/portfolio/case-management-system/",
+          "name": "Case Management System – Reports, Investigations & Decisions, Enterprise UX Case Study | Mohammad Azad",
+          "description": "A case management system for reports of abuse, theft, bribery and misconduct: the admin office records the case, the section manager assigns a team, inspectors interview both sides and report, and managers decide. Every status tracked, in Arabic. UX and UI design by Mohammad Azad.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "url": "https://mohammadazad.com/",
+            "name": "Mohammad Azad Portfolio"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/portfolio/case-management-system/#breadcrumb"
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://mohammadazad.com/#person",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com/"
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: the product's azure (its rail runs #00b2ff to #017ef7) to the deeper blue of its active states,
+     on the portfolio's navy; --pf-tint is the product's pale blue canvas. The screens are 1920 x 965 -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #09a6ff; --pf-accent-rgb: 9, 166, 255; --pf-accent-2: #5b6cff; --pf-on-accent: #04101f; --pf-tint: #e9f4ff; --pf-screen-ratio: 1920 / 965; --pf-screen-aspect: 1.99;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): the inspector, as in the product's logo -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="m4.736 1.968-.892 3.269-.014.058C2.113 5.568 1 6.006 1 6.5 1 7.328 4.134 8 8 8s7-.672 7-1.5c0-.494-1.113-.932-2.83-1.205l-.014-.058-.892-3.27c-.146-.533-.698-.849-1.239-.734C9.411 1.363 8.62 1.5 8 1.5s-1.411-.136-2.025-.267c-.541-.115-1.093.2-1.239.735m.015 3.867a.25.25 0 0 1 .274-.224c.9.092 1.91.143 2.975.143a30 30 0 0 0 2.975-.143.25.25 0 0 1 .05.498c-.918.093-1.944.145-3.025.145s-2.107-.052-3.025-.145a.25.25 0 0 1-.224-.274M3.5 10h2a.5.5 0 0 1 .5.5v1a1.5 1.5 0 0 1-3 0v-1a.5.5 0 0 1 .5-.5m-1.5.5q.001-.264.085-.5H2a.5.5 0 0 1 0-1h3.5a1.5 1.5 0 0 1 1.488 1.312 3.5 3.5 0 0 1 2.024 0A1.5 1.5 0 0 1 10.5 9H14a.5.5 0 0 1 0 1h-.085q.084.236.085.5v1a2.5 2.5 0 0 1-5 0v-.14l-.21-.07a2.5 2.5 0 0 0-1.58 0l-.21.07v.14a2.5 2.5 0 0 1-5 0zm8.5-.5h2a.5.5 0 0 1 .5.5v1a1.5 1.5 0 0 1-3 0v-1a.5.5 0 0 1 .5-.5" fill="#59ffc0"/>
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">cases loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-file-earmark-lock text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">Case Management</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#case" data-pf-nav><i class="bi bi-signpost-split" aria-hidden="true"></i>The case</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- reported cases pinned like an evidence board, each with a thread to both sides; an inspector's lens circles
+           the screens and reads what it passes over. The pointer steers the lens, a click moves a case on (portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="cases" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>Company project &middot; Enterprise web app &middot; Arabic</span>
+            <h1 class="pf-hero-title" data-pf-intro>Case <em>management</em></h1>
+            <p class="pf-lead" data-pf-intro>Abuse, theft, bribery and misconduct, reported and seen through to a decision. The admin office records the case, the section manager assigns a team, inspectors hear both sides, and managers decide, while everyone can see where the case stands.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#screens" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-layers"></i>Explore the screens</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#case" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-signpost-split"></i>Follow a case</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>UX &middot; UI</b><span>My role</span></li>
+              <li><b>3</b><span>Roles</span></li>
+              <li><b>40</b><span>Screens &amp; modals</span></li>
+            </ul>
+          </div>
+
+          <!-- three real screens stacked in 3D: they turn toward the pointer, fan out on hover and as you scroll -->
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack" data-pf-stack>
+              <div class="pf-stack-layer is-back">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/team/Team%20-%20Team%20-%20Report%20Details.png" width="1920" height="965" alt="The investigation team's report: actions, searches, field visits and interviews"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-mid">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews.png" width="1920" height="965" alt="A case with its action log, for the section manager"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-front">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-primary-25">
+                  <div class="pf-frame-bar">
+                    <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i>Cases &middot; Inbox</span>
+                  </div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot>
+                      <img class="pf-shot-img" src="img/admin/Admin%20-%20Inbox.png" width="1920" height="965" fetchpriority="high"
+                        alt="The inbox: case cards with their status ribbons, type, sensitivity, importance, place and SLA">
+                    </figure>
+                    <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- a case, as on its inbox card -->
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-case-mini">
+                  <span class="pf-ribbon pf-st-progress">In progress <span lang="ar" dir="rtl">قيد الإجراء</span></span>
+                  <div class="pf-glass-head mb-0"><span>#1220240556879</span><span class="pf-status">SLA 9</span></div>
+                  <b>Bribery <span class="opacity-50" lang="ar" dir="rtl">رشوة</span></b>
+                  <small><em>Confidential</em><span>Important &middot; Head office</span></small>
+                </div>
+              </div>
+
+              <!-- the inbox in numbers -->
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-donut is-cases"></span>
+                <span class="pf-glass-num"><b>22 cases</b><span>13 closed &middot; 3 in progress</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview: the shift, my role, numbers, Arabic and what a case holds -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">From paper trails to one tracked case</h2>
+        </div>
+
+        <div class="pf-bento">
+          <!-- before / after, side by side: each row plays in turn as the card comes into view (--i staggers it) -->
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The shift</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-envelope"></i>Before &middot; By hand</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-file-earmark-lock"></i>After &middot; One system</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Reports on paper and in email, kept wherever they landed</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Every case recorded once, with both sides, its source and its files</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Nobody could say where a case stood, or who had it</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>A status, an owner and an SLA on every case card</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Interviews written up by hand, and filed apart from the case</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Both sides interviewed question by question, inside the case</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 3;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Decisions and returns lost in long email chains</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Every return, closure and re-open in the action log, with who and why</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>UX</b><small>One process for three roles, from report to archive</small></li>
+              <li style="--i: 1;"><span>02</span><b>UI design</b><small>40 screens and modals, in Arabic, right to left</small></li>
+              <li style="--i: 2;"><span>03</span><b>Design system</b><small>Case cards, status ribbons, SLA and modals</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">In numbers</h3>
+            <div class="pf-stats">
+              <!-- the three roles a case moves between -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-roles" aria-hidden="true">
+                  <span class="pf-role-intake" style="--k: 0;"><i class="bi bi-inbox"></i></span><i style="--k: 0;"></i>
+                  <span class="pf-role-decide" style="--k: 1;"><i class="bi bi-person-badge"></i></span><i style="--k: 1;"></i>
+                  <span class="pf-role-investigate" style="--k: 2;"><i class="bi bi-search"></i></span>
+                </div>
+                <b data-pf-countup="3">3</b><span>Roles, one case between them</span>
+              </div>
+              <!-- 40 designs, one tile each, coloured by role -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-waffle is-small" style="--cols: 8;" aria-hidden="true"><span class="pf-role-intake" style="--k: 0;"></span><span class="pf-role-intake" style="--k: 1;"></span><span class="pf-role-intake" style="--k: 2;"></span><span class="pf-role-intake" style="--k: 3;"></span><span class="pf-role-intake" style="--k: 4;"></span><span class="pf-role-intake" style="--k: 5;"></span><span class="pf-role-intake" style="--k: 6;"></span><span class="pf-role-intake" style="--k: 7;"></span><span class="pf-role-intake" style="--k: 8;"></span><span class="pf-role-intake" style="--k: 9;"></span><span class="pf-role-intake" style="--k: 10;"></span><span class="pf-role-decide" style="--k: 11;"></span><span class="pf-role-decide" style="--k: 12;"></span><span class="pf-role-decide" style="--k: 13;"></span><span class="pf-role-decide" style="--k: 14;"></span><span class="pf-role-decide" style="--k: 15;"></span><span class="pf-role-decide" style="--k: 16;"></span><span class="pf-role-decide" style="--k: 17;"></span><span class="pf-role-decide" style="--k: 18;"></span><span class="pf-role-decide" style="--k: 19;"></span><span class="pf-role-decide" style="--k: 20;"></span><span class="pf-role-decide" style="--k: 21;"></span><span class="pf-role-decide" style="--k: 22;"></span><span class="pf-role-decide" style="--k: 23;"></span><span class="pf-role-decide" style="--k: 24;"></span><span class="pf-role-decide" style="--k: 25;"></span><span class="pf-role-decide" style="--k: 26;"></span><span class="pf-role-decide" style="--k: 27;"></span><span class="pf-role-decide" style="--k: 28;"></span><span class="pf-role-decide" style="--k: 29;"></span><span class="pf-role-decide" style="--k: 30;"></span><span class="pf-role-decide" style="--k: 31;"></span><span class="pf-role-decide" style="--k: 32;"></span><span class="pf-role-investigate" style="--k: 33;"></span><span class="pf-role-investigate" style="--k: 34;"></span><span class="pf-role-investigate" style="--k: 35;"></span><span class="pf-role-investigate" style="--k: 36;"></span><span class="pf-role-investigate" style="--k: 37;"></span><span class="pf-role-investigate" style="--k: 38;"></span><span class="pf-role-investigate" style="--k: 39;"></span></div>
+                <b data-pf-countup="40">40</b><span>Screens and modals</span>
+              </div>
+              <!-- the statuses, as their ribbons -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-status" aria-hidden="true"><span class="pf-ribbon pf-st-new" style="--k: 0;">New</span><span class="pf-ribbon pf-st-progress" style="--k: 1;">In progress</span><span class="pf-ribbon pf-st-returned" style="--k: 2;">Returned</span><span class="pf-ribbon pf-st-final" style="--k: 3;">Final report</span><span class="pf-ribbon pf-st-reopened" style="--k: 4;">Re-opened</span><span class="pf-ribbon pf-st-closed" style="--k: 5;">Closed</span><span class="pf-ribbon pf-st-archived" style="--k: 6;">Archived</span></div>
+                <b data-pf-countup="7">7</b><span>Statuses, each with its colour</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arabic, right to left -->
+          <article class="pf-card pf-lang is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Arabic first</h3>
+            <div class="pf-lang-pair" aria-hidden="true">
+              <span class="pf-lang-ar" lang="ar" dir="rtl">بلاغ</span>
+              <span class="pf-lang-arrow"><i class="bi bi-text-right"></i></span>
+              <span class="pf-lang-en">RTL</span>
+            </div>
+            <p>Designed in Arabic from the first screen: the cards, the forms and the action log all read from the right.</p>
+          </article>
+
+          <!-- what a case holds -->
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">What a case holds</h3>
+            <ul class="pf-features">
+              <li class="pf-role-intake al-corner al-border al-corner-all-10 al-border-1" style="--k: 0;"><span class="pf-features-name"><i class="bi bi-file-earmark-text"></i>The report</span><span class="pf-features-items"><span>Classification</span><span>Sensitivity</span><span>Importance</span><span>Source</span><span>Place</span><span>Files</span></span></li>
+              <li class="pf-role-approver al-corner al-border al-corner-all-10 al-border-1" style="--k: 1;"><span class="pf-features-name"><i class="bi bi-people"></i>Both sides</span><span class="pf-features-items"><span>Who reported it</span><span>Who it is about</span><span>Internal or external</span><span>Job &amp; contact</span></span></li>
+              <li class="pf-role-investigate al-corner al-border al-corner-all-10 al-border-1" style="--k: 2;"><span class="pf-features-name"><i class="bi bi-search"></i>Investigation</span><span class="pf-features-items"><span>Interviews</span><span>Digital searches</span><span>Field visits</span><span>Uploaded reports</span></span></li>
+              <li class="pf-role-decide al-corner al-border al-corner-all-10 al-border-1" style="--k: 3;"><span class="pf-features-name"><i class="bi bi-person-badge"></i>Decision</span><span class="pf-features-items"><span>Recommendations</span><span>Comments</span><span>Return</span><span>Close</span><span>Re-open</span><span>Archive</span></span></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">Tools &amp; methods</h3>
+            <ul class="pf-tools">
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/figma-logo.png" width="220" height="90" alt="Figma" title="Figma"></li>
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/ui-ux-logo.png" width="220" height="90" alt="UI/UX design" title="UI/UX design"></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start case: one case pushed through every role; each state offers only that role's actions (portfolio.js) -->
+    <section id="case" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">The process</span>
+          <h2 class="pf-h2">Follow one case</h2>
+          <p class="pf-lead mb-0">From the admin office to the section manager and the investigation team, and back. Each role sees only what it can do next, and every move lands in the log. It plays on its own; pick a stage or an action and the case is yours.</p>
+        </div>
+
+        <div class="pf-case al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-case data-pf-rise>
+          <ol class="pf-case-steps" aria-label="Stages: pick one to jump the case there">
+            <li data-pf-case-step><button type="button" class="pf-case-tab" aria-label="Jump to Recorded"><i class="bi bi-file-earmark-plus al-corner al-border al-corner-all-10 al-border-1" aria-hidden="true"></i><b>Recorded</b><small>Admin office</small></button></li>
+            <li data-pf-case-step><button type="button" class="pf-case-tab" aria-label="Jump to Assigned"><i class="bi bi-person-badge al-corner al-border al-corner-all-10 al-border-1" aria-hidden="true"></i><b>Assigned</b><small>Section manager</small></button></li>
+            <li data-pf-case-step><button type="button" class="pf-case-tab" aria-label="Jump to Investigated"><i class="bi bi-search al-corner al-border al-corner-all-10 al-border-1" aria-hidden="true"></i><b>Investigated</b><small>The team</small></button></li>
+            <li data-pf-case-step><button type="button" class="pf-case-tab" aria-label="Jump to Decided"><i class="bi bi-file-earmark-check al-corner al-border al-corner-all-10 al-border-1" aria-hidden="true"></i><b>Decided</b><small>Section manager</small></button></li>
+            <li data-pf-case-step><button type="button" class="pf-case-tab" aria-label="Jump to Closed"><i class="bi bi-check2-circle al-corner al-border al-corner-all-10 al-border-1" aria-hidden="true"></i><b>Closed</b><small>Admin office</small></button></li>
+            <li data-pf-case-step><button type="button" class="pf-case-tab" aria-label="Jump to Archived"><i class="bi bi-archive al-corner al-border al-corner-all-10 al-border-1" aria-hidden="true"></i><b>Archived</b><small>On record</small></button></li>
+          </ol>
+
+          <div class="pf-case-body">
+            <div class="pf-case-card al-corner al-border al-corner-all-12 al-border-1">
+              <span class="pf-ribbon" data-pf-case-status aria-live="polite">Draft</span>
+              <div class="pf-case-head">
+                <i class="bi bi-file-earmark-lock" aria-hidden="true"></i>
+                <div>
+                  <small>#1220240556879</small>
+                  <b>Bribery <span lang="ar" dir="rtl">رشوة</span></b>
+                </div>
+                <span class="pf-case-sla" data-pf-case-sla-box hidden>SLA <b data-pf-case-sla>10</b></span>
+              </div>
+
+              <dl class="pf-case-facts">
+                <div><dt>Sensitivity</dt><dd><em>Confidential</em></dd></div>
+                <div><dt>Importance</dt><dd><em class="is-info">Important</em></dd></div>
+                <div><dt>Place</dt><dd>Head office, badge desk</dd></div>
+                <div><dt>Source</dt><dd>Corporate control office</dd></div>
+                <div><dt>Now with</dt><dd><span class="pf-role pf-role-intake" data-pf-case-who>Admin office</span></dd></div>
+                <div><dt>Last update</dt><dd data-pf-case-date>29-01-2024, 09:10</dd></div>
+              </dl>
+
+              <div class="pf-case-sides">
+                <span class="al-corner al-border al-corner-all-6 al-border-1" style="--c: rgb(9, 166, 255);"><i class="bi bi-megaphone" aria-hidden="true"></i><span><small>Reported by</small>An employee, internal</span></span>
+                <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+                <span class="al-corner al-border al-corner-all-6 al-border-1" style="--c: rgb(255, 120, 110);"><i class="bi bi-person-bounding-box" aria-hidden="true"></i><span><small>About</small>2 employees, IT</span></span>
+              </div>
+
+              <ul class="pf-case-counts">
+                <li><b data-pf-case-count="interviews">0</b><span>Interviews</span></li>
+                <li><b data-pf-case-count="files">3</b><span>Files</span></li>
+                <li><b data-pf-case-count="recs">0</b><span>Recommendations</span></li>
+              </ul>
+
+              <div class="pf-case-now">
+                <p class="pf-case-note"><i class="bi bi-info-circle" aria-hidden="true"></i><span data-pf-case-note>The admin office records the report.</span></p>
+                <div class="pf-case-actions" data-pf-case-actions role="group" aria-label="Actions"></div>
+              </div>
+            </div>
+
+            <div class="pf-case-logbox al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+              <div class="pf-case-loghead">
+                <h3>Action log <span lang="ar" dir="rtl">سجل الإجراءات</span></h3>
+                <small>Newest first</small>
+              </div>
+              <div class="pf-case-logwrap" tabindex="0" aria-label="Action log, scrolls">
+                <ol class="pf-case-log" data-pf-case-log aria-live="polite"></ol>
+              </div>
+            </div>
+          </div>
+
+          <ul class="pf-case-rules">
+            <li><i class="bi bi-people"></i><div><b>Both sides are heard</b><span>The team can't send its final report until it has interviewed both sides.</span></div></li>
+            <li><i class="bi bi-journal-text"></i><div><b>Nothing moves silently</b><span>Every return, closure and re-open is logged with who, when and why.</span></div></li>
+            <li><i class="bi bi-stopwatch"></i><div><b>The clock is visible</b><span>From the moment a team is assigned, the case carries its SLA.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- end case -->
+
+    <!-- start screens: pinned by portfolio.js, one screen per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <!-- chapters (one per role; ticks are added by JS) and captions -->
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">21 key screens &middot; 3 roles</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-intake al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="intake"><span class="pf-tour-tab-name">Admin office</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-decide al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="decide"><span class="pf-tour-tab-name">Section manager</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-investigate al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="investigate"><span class="pf-tour-tab-name">Investigation team</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <!-- data-pf-role picks the chapter, data-pf-title fills the frame's address bar -->
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="intake" data-pf-title="Cases · Inbox · Admin office"><h3>The admin office’s inbox</h3><p>Every case, new to closed, as a card: status, type, sensitivity, place and SLA.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="intake" data-pf-title="Cases · Outbox"><h3>The outbox</h3><p>What it has sent on, still tracked until it is closed. Every role has one.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="intake" data-pf-title="Cases · New report"><h3>Record a report</h3><p>Classification, sensitivity, importance and source, both sides, and the files.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="intake" data-pf-title="Cases · Case"><h3>The case file</h3><p>Everything recorded on one page, with the files and both sides.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="intake" data-pf-title="Cases · Case · Recommendation"><h3>Add a recommendation</h3><p>After the decision: what should change, with files.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="intake" data-pf-title="Cases · Case · Closed"><h3>Closed, with recommendations</h3><p>Archive it, or re-open it if something new turns up.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="intake" data-pf-title="Cases · Archive"><h3>The archive</h3><p>Closed and archived cases, kept and searchable. Every role has one.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="decide" data-pf-title="Cases · Inbox · Section manager"><h3>The section manager’s inbox</h3><p>Sees new reports to assign, final reports to decide and re-opened cases.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="decide" data-pf-title="Cases · Case · Assign"><h3>Assign the case</h3><p>Set the dates and the SLA, add a team, write the instructions.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="decide" data-pf-title="Cases · Case · New team"><h3>Build a team</h3><p>Pick members, mark the leader and see how many cases each already holds.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="decide" data-pf-title="Cases · Case · Team"><h3>Who is on it</h3><p>The team’s members and their open cases, the leader starred.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="decide" data-pf-title="Cases · Case · Final report"><h3>The final report</h3><p>The team’s report in the action log. Close it, return it or reassign it.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="decide" data-pf-title="Cases · Case · Team report"><h3>Read the team’s report</h3><p>Actions, searches, field visits, reports and interviews, in one view.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="decide" data-pf-title="Cases · Case · Return"><h3>Return it, with a note</h3><p>Back to the team, saying what is missing.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="decide" data-pf-title="Cases · Case · Close"><h3>Close it, with a reason</h3><p>A reason and the recommendations that go with it.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="decide" data-pf-title="Cases · Case · Re-opened"><h3>Re-opened</h3><p>A re-opened case keeps its whole history.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="investigate" data-pf-title="Cases · Inbox · Team"><h3>The team’s inbox</h3><p>Sees only the cases assigned to the team, in progress or returned, each with its SLA.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="investigate" data-pf-title="Cases · Case · Investigation"><h3>Work the case</h3><p>Actions, digital searches, field visits, uploaded reports and interviews.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="investigate" data-pf-title="Cases · Case · Interview"><h3>Interview both sides</h3><p>Internal or external, question by question, with files.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="investigate" data-pf-title="Cases · Case · Interview details"><h3>An interview, on record</h3><p>Who was heard, why, every answer and the files.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="investigate" data-pf-title="Cases · Case · Submitted"><h3>The report, submitted</h3><p>Every search, visit and interview, sent to the section manager.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 21</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <!-- screens, in caption order; modals sit over the screen they open from. Spots: --x/--y in % of the image -->
+            <div class="pf-tour-view">
+              <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                <div class="pf-frame-bar">
+                  <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-frame-title>Cases &middot; Inbox</span></span>
+                </div>
+                <div class="pf-screen" data-pf-zoom>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/admin/Admin%20-%20Inbox.png" width="1920" height="965" alt="The admin office inbox: case cards with status ribbons, filtered by status">
+                    <button type="button" class="pf-spot" style="--x: 9.6%; --y: 20.4%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Status at a glance</b>Closed, returned or in progress, as the card’s ribbon.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 17%; --y: 13.9%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Filter by status</b>All, in progress, closed and returned, with their counts.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 47.5%; --y: 51.8%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>SLA</b>Days left before the case is overdue.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 97.4%; --y: 17%;"><span>4</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Inbox, outbox, archive</b>The same three boxes for every role.</span></button>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/admin/Admin%20-%20Outbox.png" width="1920" height="965" loading="lazy" alt="The outbox: case cards sent on, each with its status and SLA">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/admin/Add%20Report.png" width="1920" height="965" loading="lazy" alt="Add a report: classification, sensitivity, importance, source, the reporters, the reported and attachments">
+                    <button type="button" class="pf-spot" style="--x: 8.9%; --y: 9.7%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Classify it</b>Corruption, abuse of office, policy breaches and more.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 63%; --y: 46%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Both sides</b>Who reported it and who it is about, internal or external.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 89.5%; --y: 89.7%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Send it on</b>Straight to the section manager, or saved as a draft.</span></button>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/admin/Report%20Details.png" width="1920" height="965" loading="lazy" alt="A case: its details, the report, attachments, the reporters and the reported">
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 30%;">
+                    <img class="pf-shot-backdrop" src="img/admin/Admin%20-%20Report%20Details%20-%20with%20interviews%20&amp;%20add%20recommendation.png" width="1920" height="965" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/admin/Add%20recommendations%20-%20Modal.png" width="775" height="717" loading="lazy" alt="Add a recommendation: After the decision: what should change, with files">
+                    </div>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/admin/Admin%20-%20Report%20Details%20-%20with%20interviews%20&amp;%20recommendation.png" width="1920" height="965" loading="lazy" alt="A closed case with its recommendations, ready to archive or re-open">
+                    <button type="button" class="pf-spot" style="--x: 51%; --y: 17.2%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Closed</b>The status and the dates it was sent, closed and approved.</span></button>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/admin/Admin%20-%20Archived.png" width="1920" height="965" loading="lazy" alt="The archive: closed case cards">
+                  </figure>
+
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/manager/Manger%20-%20Inbox.png" width="1920" height="965" loading="lazy" alt="The section manager inbox">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/manager/Manager%20-%20Report%20Details%20-%20without%20interviews-1.png" width="1920" height="965" loading="lazy" alt="Assigning a case: the start and end dates, the SLA days, teams and instructions">
+                    <button type="button" class="pf-spot" style="--x: 73%; --y: 45%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Add a team</b>One or more teams, each with its leader.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 66%; --y: 95.5%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Return or close</b>Even before it starts, with a note.</span></button>
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 46%;">
+                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20without%20interviews-1.png" width="1920" height="965" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/manager/Manager%20-%20Add%20Team%20-%20Modal.png" width="1124" height="900" loading="lazy" alt="Build a team: Pick members, mark the leader and see how many cases each already holds">
+                    </div>
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 30%;">
+                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20without%20interviews-2.png" width="1920" height="965" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/manager/Team%20Member%20List%20modal.png" width="656" height="571" loading="lazy" alt="Who is on it: The team’s members and their open cases, the leader starred">
+                    </div>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews.png" width="1920" height="965" loading="lazy" alt="A case with the final report and the action log, and the close, return and reassign actions">
+                    <button type="button" class="pf-spot" style="--x: 89.6%; --y: 9.5%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Action log</b>Every step, with who and when.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 53%; --y: 58.4%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>SLA</b>Turns red when the team runs late.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 83%; --y: 95.5%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Decide</b>Reassign, close or return.</span></button>
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 31%;">
+                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews.png" width="1920" height="965" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/manager/Manager%20-%20Team%20Report%20Details%20-%20Modal.png" width="1124" height="1556" loading="lazy" alt="Read the team’s report: Actions, searches, field visits, reports and interviews, in one view">
+                    </div>
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 30%;">
+                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews.png" width="1920" height="965" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/manager/Return%20Report%20modal.png" width="656" height="571" loading="lazy" alt="Return it, with a note: Back to the team, saying what is missing">
+                    </div>
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 30%;">
+                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews.png" width="1920" height="965" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/manager/Close%20Report%20modal.png" width="656" height="571" loading="lazy" alt="Close it, with a reason: A reason and the recommendations that go with it">
+                    </div>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews%20-%20Re-Open.png" width="1920" height="965" loading="lazy" alt="A re-opened case with its earlier report and log">
+                  </figure>
+
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/team/Team%20-%20Inbox.png" width="1920" height="965" loading="lazy" alt="The investigation team inbox">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/team/Team%20-%20Report%20Updates.png" width="1920" height="965" loading="lazy" alt="The team working a case: actions, digital search, field visits, uploaded reports and the investigation">
+                    <button type="button" class="pf-spot" style="--x: 90.6%; --y: 31%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Searches and visits</b>Counted, with their files.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 73%; --y: 68%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Interviews</b>One per person, both sides.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 88.5%; --y: 95.5%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Report up</b>To the section manager.</span></button>
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 36%;">
+                    <img class="pf-shot-backdrop" src="img/team/Team%20-%20Report%20Updates.png" width="1920" height="965" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/team/Team%20-%20Add%20Interview%20-%20Modal.png" width="1124" height="1271" loading="lazy" alt="Interview both sides: Internal or external, question by question, with files">
+                    </div>
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 31%;">
+                    <img class="pf-shot-backdrop" src="img/team/Team%20-%20Team%20-%20Report%20Details.png" width="1920" height="965" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/team/Team%20-%20Interview%20Details%20-%20Modal.png" width="1124" height="1556" loading="lazy" alt="An interview, on record: Who was heard, why, every answer and the files">
+                    </div>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/team/Team%20-%20Team%20-%20Report%20Details.png" width="1920" height="965" loading="lazy" alt="The team report as submitted: actions, searches, visits, uploaded reports and interviews">
+                  </figure>
+
+                  <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                </div>
+              </div>
+
+              <!-- filmstrip: thumbnails are built by portfolio.js -->
+              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="files" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More company work</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../bayt-company-workspace/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-shield"></i>Bayt workspace</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; Company project</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#case" data-pf-nav>
+          <i class="bi bi-signpost-split al-fs-16" aria-hidden="true"></i>The case
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

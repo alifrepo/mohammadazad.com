@@ -1,0 +1,101 @@
+// ==========================================================================
+// Overlays: countdown, damage vignette, level message, pause + results
+// dialogs (alfuix .al-clip-border panels), touch steering ring.
+// ==========================================================================
+@use '../abstracts/mixins' as *;
+
+// seam between the two players' views (shown by start() in two-player races)
+#split {
+  position: fixed; top: 0; bottom: 0; left: calc(50% - 1px); z-index: 5; display: none; width: 2px; pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--or-line-2) 14%, var(--or-line-2) 86%, transparent);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .45);
+}
+#dg {
+  position: fixed; inset: 0; z-index: 5; opacity: 0; pointer-events: none;
+  background: radial-gradient(transparent 35%, rgba(255, 16, 48, .82));
+  [data-theme='classic'] & { background: radial-gradient(transparent 38%, rgba(120, 10, 22, .8)); }
+}
+#cd {
+  position: fixed; inset: 0; z-index: 7; display: none; align-items: center; justify-content: center; pointer-events: none;
+  @include display(18vmin);
+  color: #fff;
+  text-shadow: 0 0 30px rgba(var(--or-accent-rgb), .7), 0 0 60px var(--or-alt);
+}
+
+.level-msg {
+  position: fixed; inset: 0; z-index: 7; display: none; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0 $gutter; text-align: center; pointer-events: none;
+  h2 { @include display(clamp(2rem, 5.5vw, 4rem)); margin: .5rem 0 0; color: #fff; text-shadow: 0 0 24px rgba(var(--or-accent-rgb), .55); }
+  #mp { @include eyebrow(.75rem); margin-top: .9rem; color: var(--or-ink-2); }
+  &__new { @include eyebrow(.6875rem); margin-top: 1.1rem; padding: .5rem 1.1rem; color: var(--or-on-accent); background: var(--or-cta); letter-spacing: .24em; }
+}
+
+.overlay {
+  position: fixed; inset: 0; z-index: 8; display: none; align-items: center; justify-content: center;
+  padding: $gutter; overflow-y: auto;
+  background: rgba(2, 8, 14, .6);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  animation: fade .3s $ease both;
+}
+#res { background: rgba(2, 8, 14, .72); }
+.overlay--top { z-index: 9; background: rgba(2, 8, 14, .74); } // the reload guard sits over the pause dialog
+
+.dialog {
+  width: min(420px, 100%); margin: auto; padding: 2.4rem 1.75rem 1.75rem; text-align: center;
+  @include glass(var(--or-surface-2));
+  @include frame(var(--or-line-2));
+  animation: rise .45s $ease both;
+  &--wide { width: min(620px, 100%); }
+  &__eyebrow { @include eyebrow; }
+  &__title { @include display(clamp(1.7rem, 4.2vw, 2.6rem)); margin: .6rem 0 0; color: var(--or-ink); text-shadow: var(--or-text-glow); line-height: 1.15; }
+  &__hint { margin: 1.1rem 0 0; font-size: .75rem; color: var(--or-ink-3); }
+  &__icon { width: 3.4rem; display: grid; place-items: center; margin: 0 auto 1rem; font-size: 1.4rem; color: var(--or-accent); background: rgba(var(--or-accent-rgb), .14); }
+  &__text { max-width: 22rem; margin: .8rem auto 0; font-size: .9rem; font-weight: 300; line-height: 1.6; color: var(--or-ink-2); }
+  @include down(sm) { padding: 2.2rem 1.1rem 1.4rem; }
+}
+
+// pause dialog: the controls of the game in progress (two columns with two players)
+.pz-ctl {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem 1.5rem; margin-top: 1.4rem; padding: 1rem 1rem .9rem;
+  @include glass;
+  @include frame(var(--or-line));
+  .intro__keys { gap: .55rem .85rem; }
+}
+
+.results {
+  margin-top: 1.6rem; text-align: left;
+  &__stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 1px; margin: 0;
+    background: var(--or-line); border: 1px solid var(--or-line);
+    > div { padding: .9rem 1rem; background: var(--or-surface-2); }
+    dt { @include eyebrow(.5rem); color: var(--or-ink-3); letter-spacing: .26em; }
+    dd { margin: .35rem 0 0; @include numeric(1.45rem); font-weight: 500; color: var(--or-ink); white-space: nowrap; }
+  }
+  &__hero { margin-bottom: 1rem; text-align: center; @include display(2rem); color: var(--c); text-shadow: 0 0 16px var(--c); }
+  &__board { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  &__row {
+    display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: center; gap: .75rem;
+    padding: .65rem .95rem; font-size: .9rem;
+    background: var(--or-surface); border-left: 2px solid var(--c);
+    &.is-me { font-weight: 600; background: rgba(var(--or-accent-rgb), .14); }
+  }
+  &__rank { @include numeric(1.3rem); color: var(--c); }
+  &__time { @include numeric(1rem); color: var(--or-ink-2); }
+  &__note { max-width: 32rem; margin: 1.3rem auto 0; text-align: center; font-size: .9rem; font-weight: 300; line-height: 1.65; color: var(--or-ink-2); }
+  // the saved record (high score or track record); gold when this result set it
+  &__rec {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .3rem .6rem; margin: 1rem 0 0; padding: .65rem 1rem;
+    background: var(--or-surface); border: 1px solid var(--or-line);
+    i { align-self: center; font-size: .95rem; color: var(--or-ink-3); }
+    span { @include eyebrow(.5625rem); color: var(--or-ink-3); letter-spacing: .26em; }
+    b { @include numeric(1.15rem); font-weight: 500; color: var(--or-ink); }
+    small { font-size: .78rem; color: var(--or-ink-2); &::before { content: '· '; color: var(--or-ink-3); } }
+    &.is-new { background: rgba(255, 210, 58, .1); border-color: rgba(255, 210, 58, .45);
+      i, span { color: #ffd23a; } b { color: #ffe27a; text-shadow: 0 0 12px rgba(255, 210, 58, .5); } }
+  }
+}
+
+// touch steering
+#pad { position: fixed; top: 0; left: 0; bottom: 0; width: 100%; z-index: 5; display: none; touch-action: none; -webkit-user-select: none; user-select: none; }
+#ring { position: absolute; width: 100px; height: 100px; display: none; pointer-events: none; border: 1px solid var(--or-accent); border-radius: 50%; box-shadow: 0 0 12px rgba(var(--or-accent-rgb), .45); }
+#knob { position: absolute; left: 30px; top: 30px; width: 40px; height: 40px; border-radius: 50%; background: rgba(var(--or-accent-rgb), .4); box-shadow: 0 0 12px var(--or-accent); }

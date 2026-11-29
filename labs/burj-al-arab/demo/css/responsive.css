@@ -1,0 +1,163 @@
+@media (max-width:760px) {
+  body {
+    font-size: 16px
+  }
+  .ab-chapter.ab-layout-left {
+    display: block;
+    min-height: 0;
+    padding-block: 86vh 0
+  }
+  .ab-chapter.ab-layout-left:last-of-type {
+    padding-bottom: 20vh
+  }
+  #setting {
+    min-height: 0;
+    padding-top: 86vh;
+    padding-bottom: 120vh
+  }
+  .ab-copy {
+    margin: 0
+  }
+  .ab-theme-cream .ab-copy {
+    background: rgba(253,246,236,.93)
+  }
+  .ab-theme-dark .ab-copy {
+    background: rgba(32,33,36,.88)
+  }
+  .ab-theme-photo .ab-copy {
+    background: rgba(0,0,0,.55)
+  }
+  .ab-facts dd {
+    font-size: 20px
+  }
+  .ab-rail {
+    right: max(5px,env(safe-area-inset-right,0px))
+  }
+  .ab-rail li {
+    height: 30px
+  }
+  .ab-rail li:last-child {
+    height: 10px
+  }
+  .ab-rail li::after {
+    top: 10px
+  }
+  .ab-rail button {
+    width: 10px;
+    height: 10px
+  }
+  .ab-cards {
+    grid-template-columns: 1fr;
+    gap: 40px
+  }
+  .ab-factgrid {
+    grid-template-columns: 1fr
+  }
+  .ab-track {
+    padding-inline: 11vw
+  }
+  .ab-hero-bar {
+    flex-direction: row
+  }
+  .ab-hero-credit {
+    font-size: 13px
+  }
+  .ab-explore-hint {
+    display: none
+  }
+  .ab-explore-ui {
+    top: calc(114px + env(safe-area-inset-top,0px));
+    left: max(12px,env(safe-area-inset-left,0px));
+    right: max(12px,env(safe-area-inset-right,0px));
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    gap: 8px
+  }
+  .ab-explore-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 8px
+  }
+  .ab-explore-bar .ab-group-label {
+    flex-basis: auto;
+    flex: none;
+    padding-top: 0
+  }
+  .ab-chip {
+    flex: none
+  }
+  footer nav {
+    gap: 22px
+  }
+}
+.ab-hint-btn {
+  display: none
+}
+@media (max-width:760px),
+(hover:none) and (pointer:coarse) {
+  .ab-hint-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    justify-self: end;
+    flex: none;
+    cursor: pointer;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--orange);
+    background: 0 0;
+    color: inherit;
+    font: 500 12px/1 var(--sans);
+    letter-spacing: .06em;
+    text-transform: uppercase
+  }
+  .ab-hint-btn svg {
+    width: 10px;
+    height: 10px;
+    transition: transform .25s
+  }
+  .ab-copy.ab-open .ab-hint-btn svg {
+    transform: rotate(180deg)
+  }
+  .ab-copy.ab-has-hint:not(.ab-open) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 12px 12px 18px!important;
+    cursor: pointer
+  }
+  .ab-copy.ab-has-hint:not(.ab-open) > :not(.ab-hint-src):not(.ab-hint-btn) {
+    display: none!important
+  }
+  .ab-copy.ab-has-hint:not(.ab-open) .ab-hint-src {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden
+  }
+  .ab-copy.ab-has-hint:not(.ab-open) h2.ab-hint-src span {
+    display: inline;
+    font-size: 17px;
+    line-height: 1.3
+  }
+  .ab-copy.ab-has-hint:not(.ab-open) h2.ab-hint-src .ab-the::after {
+    content: " "
+  }
+  .ab-copy.ab-has-hint:not(.ab-open) h3.ab-hint-src {
+    font-size: 16px
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ab-hero-media,
+  .ab-hero-media::after,
+  .ab-pin {
+    animation: none
+  }
+}

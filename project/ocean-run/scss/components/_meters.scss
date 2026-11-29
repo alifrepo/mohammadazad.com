@@ -1,0 +1,33 @@
+// ==========================================================================
+// Stat meters (10 chamfered alfuix segments) and the spec strip.
+// ==========================================================================
+@use '../abstracts/mixins' as *;
+
+.meters { display: grid; gap: .5rem; }
+.meter {
+  display: grid; grid-template-columns: 7.25rem 1fr 2.6rem; align-items: center; gap: .75rem;
+  &__label { font-size: .75rem; letter-spacing: .06em; color: var(--or-ink-2); }
+  &__track {
+    display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px;
+    i { height: 6px; background: rgba(var(--or-accent-rgb), .14); transform-origin: bottom; }
+    i.on { background: var(--or-accent); }
+  }
+  &__val { @include numeric(1rem); font-weight: 500; text-align: right; color: var(--or-ink);
+    small { font-family: var(--or-font-body); font-size: .6rem; color: var(--or-ink-3); } }
+}
+// segments grow in one after another whenever a new fish is shown
+.showcase__body.is-in .meter__track i.on { animation: seg-in .45s $ease both; }
+@for $i from 1 through 10 { .meter__track i:nth-child(#{$i}) { animation-delay: #{$i * 32}ms; } }
+
+.specs {
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--or-line);
+  border-bottom: 1px solid var(--or-line);
+  .spec {
+    padding: .8rem .25rem; text-align: center;
+    & + .spec { border-left: 1px solid var(--or-line); }
+    b { display: block; @include numeric(1.45rem); font-weight: 500; line-height: 1.1; color: var(--or-ink);
+      small { margin-left: .15rem; font-family: var(--or-font-body); font-size: .625rem; color: var(--or-ink-3); } }
+    span { display: block; margin-top: .3rem; @include eyebrow(.5rem); color: var(--or-ink-3); letter-spacing: .24em; }
+  }
+}

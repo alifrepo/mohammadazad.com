@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>Jaye – Home Food Delivery Apps, UX Case Study | Mohammad Azad</title>
+    <meta name="description" content="Jaye: a platform connecting approved home cooks with the neighbours around them, in three mobile apps for the diner, the cook and the delivery rider. Healthy, hygienic homemade food, and work for women cooking from home. UX research, UI design and front-end by Mohammad Azad.">
+    <meta name="keywords" content="home food delivery app, homemade food, home cooks, food delivery UX case study, three-sided marketplace, persona, information architecture, Ionic, Jaye, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/home-food-delivery/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/home-food-delivery/index.html.md" title="Jaye (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="Jaye – home-cooked, at your door">
+    <meta property="og:description" content="Three apps, one order: the diner, the home cook and the rider. UX research, UI design and front-end.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/home-food-delivery/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/home-food-delivery/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/home-food-delivery/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jaye: the diner&rsquo;s, the cook&rsquo;s and the rider&rsquo;s apps, stacked">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/home-food-delivery/img/og.jpg">
+    <meta name="twitter:image:alt" content="Jaye: the diner&rsquo;s, the cook&rsquo;s and the rider&rsquo;s apps, stacked">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Jaye",
+      "headline": "Jaye – Home Food Delivery Apps, UX Case Study",
+      "description": "A home food delivery platform in three mobile apps: diner, home cook and delivery rider.",
+      "url": "https://mohammadazad.com/portfolio/home-food-delivery/",
+      "image": "https://mohammadazad.com/portfolio/home-food-delivery/img/cover.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammad Azad",
+        "url": "https://mohammadazad.com/",
+        "@id": "https://mohammadazad.com/#person"
+      },
+      "keywords": "UX design, UI design, mobile app, food delivery, user research"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (web format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioWeb.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="twitter:title" content="Jaye – home-cooked, at your door">
+    <meta name="twitter:description" content="Three apps, one order: the diner, the home cook and the rider. UX research, UI design and front-end.">
+    <meta name="ai-summary" content="Jaye: a platform connecting approved home cooks with the neighbours around them, in three mobile apps for the diner, the cook and the delivery rider. Healthy, hygienic homemade food, and work for women cooking from home. UX research, UI design and front-end by Mohammad Azad. This page is a company and client case study in the Work section of the portfolio of Mohammad Azad, a Dubai-based Senior Product and UI/UX Designer and design team lead with 13+ years in B2B SaaS and enterprise dashboards.">
+    <meta name="ai-topic" content="home food delivery app, homemade food, home cooks, food delivery UX case study, three-sided marketplace, persona, information architecture, Ionic, Jaye, Mohammad Azad">
+    <meta name="ai-intent" content="reviewing a senior product designer's case studies, hiring, UX/UI consulting">
+    <meta name="ai-brand" content="Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/portfolio/home-food-delivery/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://mohammadazad.com/#pills-my-work"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Jaye",
+              "item": "https://mohammadazad.com/portfolio/home-food-delivery/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/portfolio/home-food-delivery/#webpage",
+          "url": "https://mohammadazad.com/portfolio/home-food-delivery/",
+          "name": "Jaye – Home Food Delivery Apps, UX Case Study | Mohammad Azad",
+          "description": "Jaye: a platform connecting approved home cooks with the neighbours around them, in three mobile apps for the diner, the cook and the delivery rider. Healthy, hygienic homemade food, and work for women cooking from home. UX research, UI design and front-end by Mohammad Azad.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "url": "https://mohammadazad.com/",
+            "name": "Mohammad Azad Portfolio"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/portfolio/home-food-delivery/#breadcrumb"
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://mohammadazad.com/#person",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com/"
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: Jaye's red (its brand, its boards) with the green of its wallet credits, on a deep warm
+     night; --pf-tint is the brand red. The boards are 1200 x 675 -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #e23a4b; --pf-accent-rgb: 226, 58, 75; --pf-accent-2: #3fbf6a; --pf-on-accent: #ffffff; --pf-tint: #c01e2e; --pf-screen-ratio: 1200 / 675; --pf-screen-aspect: 1.778;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): a home with a heart, the home kitchen -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="M8 6.982C9.664 5.309 13.825 8.236 8 12 2.175 8.236 6.336 5.309 8 6.982" fill="#59ffc0"/>
+            <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.707L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.646a.5.5 0 0 0 .708-.707L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z" fill="#59ffc0"/>
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">jaye loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-house-door text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">Jaye</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#research" data-pf-nav><i class="bi bi-person-badge" aria-hidden="true"></i>Research</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#order" data-pf-nav><i class="bi bi-bag" aria-hidden="true"></i>The order</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- home kitchens with steam over the roof; riders carry orders from them to the neighbours around (portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="kitchens" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>Client project &middot; Mobile apps</span>
+            <h1 class="pf-hero-title" data-pf-intro>Jaye <em>home-cooked, at your door</em></h1>
+            <p class="pf-lead" data-pf-intro>A platform connecting approved home cooks with the neighbours around them. Diners order wholesome, hygienic homemade food; cooks, many of them women, earn from their own kitchens; riders bring it over. Three apps, one order.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#screens" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-layers"></i>Explore the screens</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#order" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-bag"></i>Follow an order</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>UX &middot; UI</b><span>Research to build</span></li>
+              <li><b>3</b><span>Apps: diner, cook, rider</span></li>
+              <li><b>13</b><span>Boards of screens</span></li>
+            </ul>
+          </div>
+
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack" data-pf-stack>
+              <div class="pf-stack-layer is-back">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/driver-orders.webp" width="1200" height="675" alt="The rider&rsquo;s app: dashboard, orders, the route and confirming an order"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-mid">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/cook-orders.webp" width="1200" height="675" alt="The cook&rsquo;s app: dashboard, new and on-going orders, and an order"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-front">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-primary-25">
+                  <div class="pf-frame-bar">
+                    <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="pf-frame-url"><i class="bi bi-phone" aria-hidden="true"></i>Jaye &middot; Diner</span>
+                  </div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot>
+                      <img class="pf-shot-img" src="img/customer-food.webp" width="1200" height="675" fetchpriority="high" alt="The diner&rsquo;s app: meals by course, a dish, search and favourites">
+                    </figure>
+                    <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-shop-mini">
+                  <span class="pf-jy-ico"><i class="bi bi-bicycle"></i></span>
+                  <span><small>Order #56343</small><b>Rider arriving</b><em>10 minutes away</em></span>
+                </div>
+              </div>
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-donut" style="background: conic-gradient(var(--pf-accent) 0 68%, rgba(255, 255, 255, 0.14) 0 100%);"></span>
+                <span class="pf-glass-num"><b>68% prefer homemade</b><span>Over restaurant food</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">From the neighbour&rsquo;s kitchen to your table</h2>
+        </div>
+
+        <div class="pf-bento">
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The shift</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-shop"></i>Before &middot; Eating out</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-house-door"></i>After &middot; Jaye</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Restaurant or processed food most days, and it costs more</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Homemade meals from cooks nearby, usually cheaper than eating out</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>No way to know how or where the food was made</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Every kitchen inspected before its cook is onboarded</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Good home cooks with no way to sell what they make</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>A menu, orders and a wallet for every cook; women earning alongside their day</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 3;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Cooks and riders who aren&rsquo;t business people, and late, mixed-up orders</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Apps that run the order for them: confirm, mark ready, route, track, get paid</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>Research</b><small>Personas, empathy map, user journey map</small></li>
+              <li style="--i: 1;"><span>02</span><b>UX</b><small>Information architecture and flow charts for three apps, brainstorming</small></li>
+              <li style="--i: 2;"><span>03</span><b>Brand, UI &amp; build</b><small>The brand identity, then the apps, designed and developed in Ionic</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">What we heard</h3>
+            <div class="pf-stats">
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-ring" style="--v: 65;" aria-hidden="true"><i></i></div>
+                <b>65.4%</b><span>Chose home-cooked meals over eating out in a busy week</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-ring" style="--v: 71;" aria-hidden="true"><i></i></div>
+                <b>70.7%</b><span>Crave home-style food every day; 29.3% on special occasions</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-ring" style="--v: 55;" aria-hidden="true"><i></i></div>
+                <b>54.5%</b><span>Say the food they order isn&rsquo;t as good as they expected</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Key metrics</h3>
+            <ul class="pf-sites">
+              <li><i class="bi bi-house-door"></i><span>Prefer homemade food to restaurant food</span><b>68%</b></li>
+              <li><i class="bi bi-arrow-repeat"></i><span>Eat homemade food often</span><b>96%</b></li>
+              <li><i class="bi bi-people"></i><span>Sides of the platform: diner, cook, rider</span><b>3</b></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">Three apps</h3>
+            <ul class="pf-features">
+              <li class="pf-role-customer al-corner al-border al-corner-all-10 al-border-1" style="--k: 0;"><span class="pf-features-name"><i class="bi bi-person"></i>Diner</span><span class="pf-features-items"><span>Cooks nearby</span><span>Meals by course</span><span>Favourites</span><span>Cart &amp; checkout</span><span>Track the rider</span><span>Wallet</span></span></li>
+              <li class="pf-role-cook al-corner al-border al-corner-all-10 al-border-1" style="--k: 1;"><span class="pf-features-name"><i class="bi bi-house-door"></i>Cook</span><span class="pf-features-items"><span>Today&rsquo;s takings</span><span>New &amp; on-going orders</span><span>Mark ready</span><span>Menu &amp; items</span><span>Wallet</span></span></li>
+              <li class="pf-role-driver al-corner al-border al-corner-all-10 al-border-1" style="--k: 2;"><span class="pf-features-name"><i class="bi bi-bicycle"></i>Rider</span><span class="pf-features-items"><span>Orders by distance</span><span>The route</span><span>Confirm pick-up</span><span>History</span><span>Wallet</span></span></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">Tools</h3>
+            <ul class="pf-chips-tools">
+              <li><i class="bi bi-vector-pen"></i>Adobe XD</li>
+              <li><i class="bi bi-image"></i>Photoshop</li>
+              <li><i class="bi bi-phone"></i>Ionic</li>
+              <li><i class="bi bi-code-slash"></i>HTML</li>
+              <li><i class="bi bi-brush"></i>Sass</li>
+              <li><i class="bi bi-box-seam"></i>npm</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start research -->
+    <section id="research" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Research</span>
+          <h2 class="pf-h2">Three sides, none of them a business</h2>
+          <p class="pf-lead mb-0">The client, in Saudi Arabia, asked for a brand and a product to lead its market. Jaye depends on cooks for the food and freelance riders to deliver it, and most of them had never run a business. We talked to diners, built personas from what they said, and mapped an app for each side.</p>
+        </div>
+
+        <div class="pf-bento mt-5">
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The problem, and the answer</h3>
+            <p class="pf-brief mb-3">Most cooks and riders are hobbyists or doing it for the first time. They don&rsquo;t necessarily understand handling customers, and small things go wrong: late deliveries, mixed messages, a diner&rsquo;s likes forgotten.</p>
+            <p class="pf-brief mb-0">So Jaye works closely with its cooks and riders, and inspects every kitchen before a cook joins. That takes time, and leaves a waiting list of cooks: a good problem to have, but a problem, so the apps carry as much of the work as they can.</p>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The goals</h3>
+            <ol class="pf-goals">
+              <li style="--k: 0;">Convenience: every kitchen checked before it joins</li>
+              <li style="--k: 1;">Save time: less tired, rushed and stressed</li>
+              <li style="--k: 2;">Flexible: cheaper than eating out</li>
+              <li style="--k: 3;">Safe: food made with home hygiene</li>
+              <li style="--k: 4;">Empowering: women earn from their own kitchens</li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-full pf-persona al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Who we designed for</h3>
+            <div class="pf-persona-grid">
+              <div class="pf-persona-who">
+                <span class="pf-persona-avatar" aria-hidden="true">AB</span>
+                <div>
+                  <b>Abu Bilal</b>
+                  <small>29 &middot; Designer &middot; New Delhi &middot; Married</small>
+                </div>
+                <p>A designer who lives on his own in Delhi. Busy with work, he orders from the nearest restaurant, doesn&rsquo;t get healthy food, and too often ends up sick.</p>
+              </div>
+              <div class="pf-persona-list is-pain al-corner al-border al-corner-all-10 al-border-1">
+                <h4><i class="bi bi-emoji-frown"></i>Frustrations</h4>
+                <ul>
+                  <li>Misses home-cooked food</li>
+                  <li>Unhealthy, unhygienic meals</li>
+                  <li>No time to cook after work</li>
+                </ul>
+              </div>
+              <div class="pf-persona-list is-gain al-corner al-border al-corner-all-10 al-border-1">
+                <h4><i class="bi bi-bullseye"></i>Goals</h4>
+                <ul>
+                  <li>Meals that feel home-cooked</li>
+                  <li>Healthy, hygienic food</li>
+                  <li>Motivated by: healthy, hygienic, tasty, homemade, convenient, quality</li>
+                </ul>
+              </div>
+            </div>
+            <div class="pf-persona-grid mt-4">
+              <div class="pf-persona-who">
+                <span class="pf-persona-avatar" aria-hidden="true">BA</span>
+                <div>
+                  <b>Bilal Azad</b>
+                  <small>16 &middot; Student &middot; New Delhi &middot; Single</small>
+                </div>
+                <p>In his first year at college, living in a hostel and spending most of his time on his studies. He orders on his phone or laptop and picks the food up at the gate.</p>
+              </div>
+              <div class="pf-persona-list is-pain al-corner al-border al-corner-all-10 al-border-1">
+                <h4><i class="bi bi-emoji-frown"></i>Frustrations</h4>
+                <ul>
+                  <li>Going to a restaurant wastes time</li>
+                  <li>A very limited budget</li>
+                  <li>No time to cook, busy with studies</li>
+                </ul>
+              </div>
+              <div class="pf-persona-list is-gain al-corner al-border al-corner-all-10 al-border-1">
+                <h4><i class="bi bi-bullseye"></i>Goals</h4>
+                <ul>
+                  <li>Explore new dishes</li>
+                  <li>Tasty meals</li>
+                  <li>A quicker way to order</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Information architecture</h3>
+            <div class="pf-ia-set">
+              <h4 class="pf-ia-label pf-role-customer"><i class="bi bi-person"></i>Diner</h4>
+              <div class="pf-ia" role="tree" aria-label="The diner&rsquo;s app">
+                <span class="pf-ia-root" role="treeitem">Login &middot; Home</span>
+                <ul class="pf-ia-branches" role="group">
+                  <li style="--k: 0;"><b>Cooks</b><span>Cook&rsquo;s menu</span></li>
+                  <li style="--k: 1;"><b>Explore</b><span>Dish</span></li>
+                  <li style="--k: 2;"><b>Search</b></li>
+                  <li style="--k: 3;"><b>Favourites</b></li>
+                  <li style="--k: 4;"><b>My cart</b><span>Checkout</span></li>
+                  <li style="--k: 5;"><b>My account</b><span>My orders</span><span>Order details</span><span>Track rider</span><span>Wallet</span><span>Add &amp; withdraw</span></li>
+                </ul>
+              </div>
+              <h4 class="pf-ia-label pf-role-cook"><i class="bi bi-house-door"></i>Cook</h4>
+              <div class="pf-ia" role="tree" aria-label="The cook&rsquo;s app">
+                <span class="pf-ia-root" role="treeitem">Login &middot; Dashboard</span>
+                <ul class="pf-ia-branches" role="group">
+                  <li style="--k: 0;"><b>Orders</b><span>On-going</span><span>Filter</span><span>Order details</span><span>Track rider</span></li>
+                  <li style="--k: 1;"><b>Order history</b><span>Filter</span></li>
+                  <li style="--k: 2;"><b>Menu</b><span>Items</span><span>Add item</span></li>
+                  <li style="--k: 3;"><b>Wallet</b><span>Transactions</span><span>Add &amp; withdraw</span></li>
+                  <li style="--k: 4;"><b>My account</b></li>
+                </ul>
+              </div>
+              <h4 class="pf-ia-label pf-role-driver"><i class="bi bi-bicycle"></i>Rider</h4>
+              <div class="pf-ia" role="tree" aria-label="The rider&rsquo;s app">
+                <span class="pf-ia-root" role="treeitem">Login &middot; Dashboard</span>
+                <ul class="pf-ia-branches" role="group">
+                  <li style="--k: 0;"><b>Orders</b><span>Order details</span></li>
+                  <li style="--k: 1;"><b>Order history</b><span>Filter</span></li>
+                  <li style="--k: 2;"><b>Wallet</b><span>Transactions</span><span>Add &amp; withdraw</span></li>
+                  <li style="--k: 3;"><b>My account</b></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">Wireframes, one app each</h3>
+            <div class="pf-duo-img is-three">
+              <div class="pf-flowimg" data-pf-zoom>
+                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/wireframes-diner.webp" width="1200" height="3575" loading="lazy" alt="Wireframes of the diner&rsquo;s app, joined by the flow"></figure>
+                <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Diner</button>
+              </div>
+              <div class="pf-flowimg" data-pf-zoom>
+                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/wireframes-cook.webp" width="1200" height="2194" loading="lazy" alt="Wireframes of the cook&rsquo;s app, joined by the flow"></figure>
+                <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Cook</button>
+              </div>
+              <div class="pf-flowimg" data-pf-zoom>
+                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/wireframes-rider.webp" width="850" height="1063" loading="lazy" alt="Wireframes of the rider&rsquo;s app, joined by the flow"></figure>
+                <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Rider</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The journey</h3>
+            <ol class="pf-methods">
+              <li style="--k: 0;"><i class="bi bi-people"></i>Empathize</li>
+              <li style="--k: 1;"><i class="bi bi-file-earmark-text"></i>Define</li>
+              <li style="--k: 2;"><i class="bi bi-lightbulb"></i>Ideate</li>
+              <li style="--k: 3;"><i class="bi bi-display"></i>Prototype</li>
+              <li style="--k: 4;"><i class="bi bi-ui-checks"></i>Test, and back to ideate</li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">The diner&rsquo;s flow</h3>
+            <div class="pf-flowimg" data-pf-zoom>
+              <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/diner-flow.webp" width="1200" height="675" loading="lazy" alt="The diner&rsquo;s flow: log in, search or browse, refine with filters, open a dish, add to cart, check out"></figure>
+              <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+            </div>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">What I learned</h3>
+            <dl class="pf-learn">
+              <dt>Bring the user back into the room</dt>
+              <dd>On a tight budget, it was hard to turn the client from the next feature to the customer. Short workshops on what users want would have helped.</dd>
+              <dt>Out of sight, out of mind</dt>
+              <dd>A design system needs constant reference and someone who champions it, above all when the team changes.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end research -->
+
+    <!-- start order: one order across the three apps (portfolio.js) -->
+    <section id="order" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">The core</span>
+          <h2 class="pf-h2">One order, three phones</h2>
+          <p class="pf-lead mb-0">Follow order #56343 from the diner&rsquo;s cart to the cook&rsquo;s kitchen and onto the rider&rsquo;s route, on the real screens of each app. The phone whose turn it is comes forward. It plays on its own; pick a step and it&rsquo;s yours.</p>
+        </div>
+
+        <div class="pf-trio al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-trio data-pf-rise>
+          <div class="pf-trio-top">
+            <div class="pf-trio-order">
+              <span class="pf-jy-ico"><i class="bi bi-bag" aria-hidden="true"></i></span>
+              <span><small>Order #56343</small><b data-pf-trio-status aria-live="polite">Browsing</b></span>
+            </div>
+            <div class="pf-trio-steps" role="tablist" aria-label="The order, step by step">
+              <button type="button" role="tab" data-pf-trio-step aria-selected="true"><span>01</span>Order</button>
+              <button type="button" role="tab" data-pf-trio-step aria-selected="false"><span>02</span>Pay</button>
+              <button type="button" role="tab" data-pf-trio-step aria-selected="false"><span>03</span>Confirm</button>
+              <button type="button" role="tab" data-pf-trio-step aria-selected="false"><span>04</span>Cook</button>
+              <button type="button" role="tab" data-pf-trio-step aria-selected="false"><span>05</span>Deliver</button>
+              <button type="button" role="tab" data-pf-trio-step aria-selected="false"><span>06</span>Done</button>
+            </div>
+          </div>
+          <div class="pf-trio-bar" aria-hidden="true"><i data-pf-trio-bar></i></div>
+
+          <div class="pf-trio-grid">
+            <figure class="pf-trio-phone pf-role-customer" data-pf-trio-phone>
+              <div class="pf-trio-screen"><img src="img/app-c03.webp" width="362" height="650" alt="The diner&rsquo;s app"></div>
+              <figcaption><b><i class="bi bi-person" aria-hidden="true"></i>Diner</b><span data-pf-trio-say></span></figcaption>
+            </figure>
+            <figure class="pf-trio-phone pf-role-cook" data-pf-trio-phone>
+              <div class="pf-trio-screen"><img src="img/app-s02.webp" width="362" height="650" alt="The cook&rsquo;s app"></div>
+              <figcaption><b><i class="bi bi-house-door" aria-hidden="true"></i>Cook</b><span data-pf-trio-say></span></figcaption>
+            </figure>
+            <figure class="pf-trio-phone pf-role-driver" data-pf-trio-phone>
+              <div class="pf-trio-screen"><img src="img/app-d02.webp" width="362" height="650" alt="The rider&rsquo;s app"></div>
+              <figcaption><b><i class="bi bi-bicycle" aria-hidden="true"></i>Rider</b><span data-pf-trio-say></span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end order -->
+
+    <!-- start screens: pinned by portfolio.js, one screen per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">13 boards of screens &middot; 3 parts</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-customer al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="customer"><span class="pf-tour-tab-name">Diner</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-cook al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="cook"><span class="pf-tour-tab-name">Cook</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-driver al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="driver"><span class="pf-tour-tab-name">Rider</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="customer" data-pf-title="Jaye · Diner · Start"><h3>Getting started</h3><p>Homemade food, a rider and you: then a phone number and a one-time code, no password.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="customer" data-pf-title="Jaye · Diner · Home"><h3>Cooks and meals nearby</h3><p>Meals by course, meals nearby and featured cooks; every cook with a rating and a distance.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="customer" data-pf-title="Jaye · Diner · Food"><h3>Choosing a dish</h3><p>Meals by course, a dish with its ingredients, search and favourites.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="customer" data-pf-title="Jaye · Diner · Cart"><h3>Cart, checkout, orders</h3><p>The cart with a discount, checkout from the wallet, card or cash, and every order with its status.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="customer" data-pf-title="Jaye · Diner · Track"><h3>Tracking the order</h3><p>The order with its OTP, call or track the rider on the map, and the account.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="customer" data-pf-title="Jaye · Diner · Wallet"><h3>The wallet</h3><p>Balance, transactions with filters, add funds and withdraw to a bank account.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="cook" data-pf-title="Jaye · Cook · Orders"><h3>The kitchen&rsquo;s orders</h3><p>Today&rsquo;s takings, new and on-going orders, mark ready, and an order to confirm.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="cook" data-pf-title="Jaye · Cook · Track"><h3>Status and the rider</h3><p>Set an order&rsquo;s status, see the rider coming, and the order history.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="cook" data-pf-title="Jaye · Cook · Menu"><h3>The menu</h3><p>Courses, the items in each, and adding a dish with its price and photo.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="cook" data-pf-title="Jaye · Cook · Wallet"><h3>Getting paid</h3><p>Earnings in the wallet, transactions, withdrawals and the account.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="driver" data-pf-title="Jaye · Rider · Orders"><h3>The rider&rsquo;s run</h3><p>Orders with distance and time to deliver, the route on the map, and confirming the pick-up.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="driver" data-pf-title="Jaye · Rider · History"><h3>History and account</h3><p>Every delivery made, filtered by date, and the account.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="driver" data-pf-title="Jaye · Rider · Wallet"><h3>The rider&rsquo;s wallet</h3><p>Pay per delivery, transactions, withdraw and add funds.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 13</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <div class="pf-tour-view">
+              <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                <div class="pf-frame-bar">
+                  <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-frame-title>Jaye &middot; Diner &middot; Start</span></span>
+                </div>
+                <div class="pf-screen" data-pf-zoom>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/customer-sign-in.webp" width="1200" height="675" alt="The diner&rsquo;s onboarding, phone number and OTP">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/customer-home.webp" width="1200" height="675" loading="lazy" alt="Home, the cooks nearby and a cook&rsquo;s menu">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/customer-food.webp" width="1200" height="675" loading="lazy" alt="Meals by course, a dish, search and favourites">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/customer-cart.webp" width="1200" height="675" loading="lazy" alt="Cart, checkout and my orders">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/customer-track.webp" width="1200" height="675" loading="lazy" alt="Order details, the rider on the map and my account">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/customer-wallet.webp" width="1200" height="675" loading="lazy" alt="Wallet, transactions, withdraw and add funds">
+                  </figure>
+
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/cook-orders.webp" width="1200" height="675" loading="lazy" alt="The cook&rsquo;s dashboard, new and on-going orders, and an order">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/cook-track.webp" width="1200" height="675" loading="lazy" alt="Order status, tracking the rider and order history">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/cook-menu.webp" width="1200" height="675" loading="lazy" alt="Menu, items and adding an item">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/cook-wallet.webp" width="1200" height="675" loading="lazy" alt="The cook&rsquo;s wallet, transactions, withdraw and account">
+                  </figure>
+
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/driver-orders.webp" width="1200" height="675" loading="lazy" alt="The rider&rsquo;s dashboard, orders, route and confirm">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/driver-history.webp" width="1200" height="675" loading="lazy" alt="Order history, date filter and account">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/driver-wallet.webp" width="1200" height="675" loading="lazy" alt="The rider&rsquo;s wallet, transactions, withdraw and add funds">
+                  </figure>
+
+                  <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                </div>
+              </div>
+
+              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="bowls" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More company work</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../product/alif-islamic-dawah/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-moon-stars"></i>Alif</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; Client project</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#research" data-pf-nav>
+          <i class="bi bi-person-badge al-fs-16" aria-hidden="true"></i>Research
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#order" data-pf-nav>
+          <i class="bi bi-bag al-fs-16" aria-hidden="true"></i>The order
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="or-preload">
+<head>
+    <meta charset="UTF-8">
+    <!-- theme: apply the saved light/dark choice before paint -->
+    <script>(function(){try{if(sessionStorage.getItem("ma-theme")==="light"){document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";}}catch(e){}})();</script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- ===== SEO: search results ===== -->
+    <title>Ocean Run – Underwater Racing Game in three.js, Case Study | Mohammad Azad</title>
+    <meta name="description" content="Case study: Ocean Run, an underwater racing game that runs in the browser. Fifteen fish with special abilities, eight tracks, a Mega Shark chase, a three-lap race against rivals you pick, an eight-round Championship and a two-player split screen, in a realistic Classic ocean or a neon Cyber tunnel. three.js, GLSL and Web Audio, with no sound files.">
+    <meta name="keywords" content="Ocean Run, browser game, three.js game, WebGL racing game, split screen racing game, GLSL caustics, Web Audio synthesis, synthesised ocean sounds, underwater game, Classic and Cyber themes, game case study, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://mohammadazad.com/labs/ocean-run/">
+    <link rel="alternate" hreflang="en" href="https://mohammadazad.com/labs/ocean-run/">
+    <link rel="alternate" hreflang="x-default" href="https://mohammadazad.com/labs/ocean-run/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/labs/ocean-run/index.html.md" title="Ocean Run (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- ===== Social previews (Facebook, LinkedIn, WhatsApp, Slack, X) ===== -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="Ocean Run – outswim the Mega Shark in your browser">
+    <meta property="og:description" content="An underwater racing game built with three.js: fifteen fish with special abilities, eight tracks, a shark chase, a nitro race, an eight-round Championship and a two-player split screen, in Classic and Cyber looks.">
+    <meta property="og:url" content="https://mohammadazad.com/labs/ocean-run/">
+    <meta property="og:image" content="https://mohammadazad.com/labs/ocean-run/img/ocean-run-og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/labs/ocean-run/img/ocean-run-og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Mega Shark closing in over a sunlit canyon floor in Ocean Run">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ocean Run – Underwater Racing Game in three.js">
+    <meta name="twitter:description" content="Fifteen fish, eight tracks, a Mega Shark chase, a nitro race, an eight-round Championship and two-player split screen. Classic and Cyber looks, the ocean synthesised live.">
+    <meta name="twitter:image" content="https://mohammadazad.com/labs/ocean-run/img/ocean-run-og.jpg">
+    <meta name="twitter:image:alt" content="The Mega Shark closing in over a sunlit canyon floor in Ocean Run">
+
+    <!-- ===== AI assistants and answer engines (same convention as the rest of the site) ===== -->
+    <meta name="ai-summary" content="Ocean Run is an underwater racing game that runs in the browser, built by Mohammad Azad as a personal showcase (not a product). Players pick one of fifteen fish, each with four stats and one passive special ability (for example the Squid's ink jet or the Spanish Mackerel's slipstream), and one of eight tracks: four generated from a single equation each (Coral Circuit, Twin Trench, Abyss Dive, Rapid Slalom) and four traced from track maps (Manta Ridge, Shipwreck Bay, Volcanic Vents, Pearl Strait). Run and Escape chases the player with a Mega Shark over four levels, with five tools that unlock with score (Turbo, Magnet, 2X Points, Shield, Laser). Grand Race is three laps against three AI rivals, picked on a Rivals step or drawn at random, raced with gas, slow and nitro while every racer holds the canyon's middle depth. Championship is a single-player season of eight rounds, one per track, against the same three rivals: only a win unlocks the next track, points go 25, 18, 15 and 12 for 1st to 4th, and the season is saved per player so it carries on after the browser is closed. In Run and Escape a track opens as a start once a run reaches it. A two-player race splits the screen on one keyboard, head to head or with one or two rivals. At the finish the top three line up on a podium with confetti before the results, which give every racer a time (projected from their pace if still racing) and the gap to the winner. Players enter their names, and each keeps a Captain's log of scores, race times and recent results, with a hall of fame across players, saved in cookies. Three difficulties bring in five kinds of hazard level by level, and obstacles build up over the laps. A result card can be shared. It has a realistic Classic theme and a neon Cyber theme, keyboard and touch controls, ocean sounds (surf, a far-off swell and distant seagulls) and sound effects synthesised with Web Audio, and an embedded Draco-compressed dolphin model. Built with three.js r128, GLSL shaders, Bootstrap 5.3, Alfuix and Sass.">
+    <meta name="ai-intent" content="case study, browser game, three.js, WebGL, game design, designer portfolio">
+    <meta name="ai-brand" content="Ocean Run, a game by Mohammad Azad">
+
+    <!-- ===== Structured data: page, game, person, breadcrumb ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/labs/ocean-run/#webpage",
+          "url": "https://mohammadazad.com/labs/ocean-run/",
+          "name": "Ocean Run – Underwater Racing Game in three.js, Case Study",
+          "description": "Case study of Ocean Run, a browser racing game with fifteen fish, eight tracks, a shark chase, a nitro race, an eight-round Championship and a two-player split screen, in Classic and Cyber looks.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com"
+          },
+          "about": {
+            "@id": "https://mohammadazad.com/labs/ocean-run/#game"
+          },
+          "mainEntity": {
+            "@id": "https://mohammadazad.com/labs/ocean-run/#game"
+          },
+          "author": {
+            "@id": "https://mohammadazad.com/#person"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/labs/ocean-run/#breadcrumb"
+          },
+          "primaryImageOfPage": "https://mohammadazad.com/labs/ocean-run/img/ocean-run-cover.webp"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/labs/ocean-run/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Labs",
+              "item": "https://mohammadazad.com/#pills-labs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Ocean Run",
+              "item": "https://mohammadazad.com/labs/ocean-run/"
+            }
+          ]
+        },
+        {
+          "@type": "VideoGame",
+          "@id": "https://mohammadazad.com/labs/ocean-run/#game",
+          "name": "Ocean Run",
+          "url": "https://mohammadazad.com/labs/ocean-run/play/",
+          "genre": [
+            "Racing",
+            "Endless runner"
+          ],
+          "gamePlatform": "Web browser",
+          "playMode": [
+            "SinglePlayer",
+            "MultiPlayer"
+          ],
+          "numberOfPlayers": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2
+          },
+          "applicationCategory": "Game",
+          "operatingSystem": "Any (WebGL browser)",
+          "description": "An underwater racing game in three.js: escape the Mega Shark over four levels, race three AI rivals of your choosing over three laps with gas, slow and nitro, win an eight-round Championship where each win unlocks the next track, or race a friend in split screen, on eight tracks with fifteen fish, in a realistic Classic ocean or a neon Cyber tunnel.",
+          "inLanguage": "en",
+          "dateCreated": "2026",
+          "image": [
+            "https://mohammadazad.com/labs/ocean-run/img/ocean-run-cover.webp",
+            "https://mohammadazad.com/labs/ocean-run/img/mode-race-grid-cyber.webp",
+            "https://mohammadazad.com/labs/ocean-run/img/mode-duo-classic.webp",
+            "https://mohammadazad.com/labs/ocean-run/img/mode-champ-cyber.webp",
+            "https://mohammadazad.com/labs/ocean-run/img/theme-classic.webp",
+            "https://mohammadazad.com/labs/ocean-run/img/theme-cyber.webp",
+            "https://mohammadazad.com/labs/ocean-run/img/share-card-cyber.webp"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "author": {
+            "@id": "https://mohammadazad.com/#person"
+          },
+          "creator": {
+            "@id": "https://mohammadazad.com/#person"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://mohammadazad.com/#person",
+          "name": "Mohammad Azad",
+          "url": "https://mohammadazad.com",
+          "jobTitle": [
+            "Senior UI/UX Designer",
+            "Senior Product Designer",
+            "Senior UI Developer",
+            "Senior UI Engineer"
+          ],
+          "sameAs": [
+            "https://www.linkedin.com/in/mohammad-azad",
+            "https://dribbble.com/mohammad-azad",
+            "https://www.behance.net/iazad",
+            "https://cssbattle.dev/player/mohammad_azad"
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- hero is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('or-preload'); }, 3000);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- three.js for the fish school, fetched while the page loads -->
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- alif -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- ocean run case study page -->
+    <!-- ?v= busts browser caches; bump it whenever oceanRun.css changes -->
+    <link rel="stylesheet" href="../../assets/dist/css/oceanRun.css?v=11">
+    <link rel="stylesheet" href="../../assets/dist/css/awards.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <link rel="stylesheet" href="../../assets/dist/css/light-pages.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="ai-topic" content="Ocean Run, browser game, three.js game, WebGL racing game, split screen racing game, GLSL caustics, Web Audio synthesis, synthesised ocean sounds, underwater game, Classic and Cyber themes, game case study, Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<body class="overflow-x-hidden or-has-tabbar">
+
+  <!-- the game's mark (a fin over three waves), used like an icon font via <use> -->
+  <svg width="0" height="0" class="position-absolute" aria-hidden="true" focusable="false">
+    <symbol id="or-i-fin" viewBox="0 0 32 32">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21C11 13.5 15.5 7.5 23 5.5c-2.2 4.8-2.6 10-1.2 15.5" />
+        <path d="M4.5 25c2.5-1.4 5-1.4 7.5 0s5 1.4 7.5 0 5-1.4 7.5 0" />
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by oceanRun.js) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center Ocean Run mark: the fin glyph from the header (Pulsing Core) -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(0.85) translate(-16, -15.5)" fill="none" stroke="#59ffc0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21C11 13.5 15.5 7.5 23 5.5c-2.2 4.8-2.6 10-1.2 15.5" />
+            <path d="M4.5 25c2.5-1.4 5-1.4 7.5 0s5 1.4 7.5 0 5-1.4 7.5 0" />
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">ocean run loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+  <!-- the fish school: one fixed WebGL canvas behind the whole page. The school swirls, flees the pointer (you are
+       the shark) or swims the picked track, to match the section on screen (data-or-scene); a click is a lunge -->
+  <canvas class="or-field" aria-hidden="true" data-or-field></canvas>
+
+  <!-- start header -->
+  <header class="or-chrome position-sticky top-0 z-3 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32 theme-dark-only" /><span class="lp-logo al-corner al-corner-all-7 al-size-32 theme-light-only" role="img" aria-label="Mohammad Azad Logo"></span>
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <svg class="or-glyph al-size-24 text-primary" aria-hidden="true"><use href="#or-i-fin" /></svg>
+              <span class="al-fs-15 fw-semibold">Ocean Run</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="or-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#brief" data-or-nav><i class="bi bi-compass" aria-hidden="true"></i>Brief</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#gameplay" data-or-nav><i class="bi bi-joystick" aria-hidden="true"></i>Gameplay</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#fish" data-or-nav><i class="bi bi-water" aria-hidden="true"></i>Fish</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#tracks" data-or-nav><i class="bi bi-bezier2" aria-hidden="true"></i>Tracks</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#modes" data-or-nav><i class="bi bi-brightness-alt-high" aria-hidden="true"></i>Modes</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#build" data-or-nav><i class="bi bi-code-slash" aria-hidden="true"></i>Build</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#maker" data-or-nav><i class="bi bi-person" aria-hidden="true"></i>Maker</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#awards" data-or-nav><i class="bi bi-award" aria-hidden="true"></i>Awards</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <!-- start theme switch -->
+        <div class="col-auto">
+          <button type="button" class="lp-theme-btn btn p-0 border-0 bg-transparent" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false">
+            <span class="d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Switch to light mode" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-sun al-fs-12" data-theme-icon aria-hidden="true"></i>
+            </span>
+          </button>
+        </div>
+        <!-- end theme switch -->
+
+        <div class="col-auto">
+          <!-- the game itself: a static site in labs/ocean-run/play/ -->
+          <a href="play/" target="_blank" rel="noopener" data-or-cursor="Dive" class="or-btn or-btn-primary al-corner al-corner-all-8 or-header-btn al-fs-13">
+            <i class="bi bi-play-fill"></i>
+            <span class="d-none d-sm-inline">Play the game</span>
+            <span class="d-sm-none">Play</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="or-progress" data-or-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero: the copy on the left; on the right the school of fish swirls like a bait ball -->
+    <section class="or-hero container-xxl px-4 px-lg-5 position-relative" data-or-scene="swirl">
+      <div class="or-hero-glow" aria-hidden="true"></div>
+
+      <div class="row g-5 align-items-center flex-grow-1">
+        <div class="col-lg-7 col-xl-6">
+          <ul class="or-badges list-unstyled d-flex flex-wrap align-items-center al-fs-12 mb-4" data-or-hero>
+            <li class="text-primary fw-semibold"><span class="or-bubble-dot" aria-hidden="true"></span> Case study</li>
+            <li>Browser game</li>
+            <li class="d-none d-sm-inline-flex">Not a product</li>
+          </ul>
+
+          <h1 class="or-display fw-bold mb-4">
+            <span class="or-line"><span class="d-block" data-or-rise>Dive into</span></span>
+            <span class="or-line"><span class="d-block or-gradient" data-or-rise>Ocean Run.</span></span>
+          </h1>
+
+          <p class="or-lead or-measure mb-0" data-or-hero>
+            An underwater racing game that runs in a web page. Pick one of fifteen fish and one of eight tracks, then outswim the Mega Shark, race three rivals you pick, fight for an eight-round Championship or take on a friend in split screen, through a sunlit canyon or a neon tunnel. <strong class="text-white">The ocean, the coral and the sound of the surf are all made in code.</strong>
+          </p>
+
+          <!-- start call to action buttons -->
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-5" data-or-hero>
+            <a href="play/" target="_blank" rel="noopener" data-or-cursor="Dive" class="or-btn or-btn-primary al-corner al-corner-all-8 or-btn-lg">
+              <i class="bi bi-play-fill"></i>
+              <span>Play Ocean Run</span>
+            </a>
+            <a href="#brief" data-or-cursor="Read" class="or-btn or-btn-ghost or-btn-lg al-corner al-corner-all-8 al-border al-border-1 al-border-white-25">
+              <i class="bi bi-arrow-down"></i>
+              <span>Read the case study</span>
+            </a>
+          </div>
+          <!-- end call to action buttons -->
+        </div>
+      </div>
+
+      <!-- start hero band: the game in four numbers, each with something to play with along its bottom (they count
+           in first): point at a fish, watch the tracks light up in turn, listen to the ocean, switch the page to Cyber -->
+      <div class="or-band" data-or-hero>
+        <!-- 15 fish: each dot is one, in its Cyber colour; point at (or focus) a dot to read its name and ability.
+             A click takes you to that fish in The shoal -->
+        <div class="or-stat or-tile al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-fish>
+          <div class="or-stat-num font-monospace" data-or-count>15</div>
+          <div class="or-stat-label" data-or-fish-label>Fish, each with its own ability</div>
+          <div class="or-tile-play">
+            <div class="or-fish-dots" role="group" aria-label="The fifteen fish">
+              <button type="button" class="or-fish-dot" style="--or-dot: #00e5ff" data-or-fish-dot="0" aria-label="Sailfish: Sail trim"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #3a7bff" data-or-fish-dot="1" aria-label="Bluefin Tuna: Warm blood"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #ff2bd6" data-or-fish-dot="2" aria-label="Mako Shark: Hunter's reach"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #b6ff00" data-or-fish-dot="3" aria-label="Barracuda: Lightning reflex"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #7dfff0" data-or-fish-dot="4" aria-label="Bottlenose Dolphin: Echolocation"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #ff6a2b" data-or-fish-dot="5" aria-label="Great White: Apex fear"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #ffc21a" data-or-fish-dot="6" aria-label="Yellowtail Amberjack: Current rider"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #ff3344" data-or-fish-dot="7" aria-label="Tiger Shark: Iron jaws"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #8c8cff" data-or-fish-dot="8" aria-label="Sturgeon: Armour plates"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #2bff7a" data-or-fish-dot="9" aria-label="Mahi-Mahi: Colour flash"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #e6f2ff" data-or-fish-dot="10" aria-label="Bonefish: Flats sprint"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #4fb4ff" data-or-fish-dot="11" aria-label="Spanish Mackerel: Slipstream"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #ff6fae" data-or-fish-dot="12" aria-label="Squid: Ink jet"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #d9a46c" data-or-fish-dot="13" aria-label="Flounder: Seafloor ghost"></button>
+              <button type="button" class="or-fish-dot" style="--or-dot: #a64dff" data-or-fish-dot="14" aria-label="Triggerfish: Barrel roll"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 tracks: each one's real shape seen from above, drawn from its equation or its traced points (JS). They
+             light up in turn with a fish swimming the lit one; point at (or focus) a track to light it and read its name -->
+        <div class="or-stat or-tile al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-routes>
+          <div class="or-stat-num font-monospace" data-or-count>8</div>
+          <div class="or-stat-label">Tracks &middot; <span data-or-routes-name>from maths and maps</span></div>
+          <div class="or-tile-play">
+            <div class="or-routes" role="group" aria-label="The eight tracks, seen from above">
+              <button type="button" class="or-route" data-or-route="0" aria-label="Coral Circuit, a smooth wide loop"></button>
+              <button type="button" class="or-route" data-or-route="1" aria-label="Twin Trench, a figure-8 crossover"></button>
+              <button type="button" class="or-route" data-or-route="2" aria-label="Abyss Dive, steep drops and climbs"></button>
+              <button type="button" class="or-route" data-or-route="3" aria-label="Rapid Slalom, tight twisty turns"></button>
+              <button type="button" class="or-route" data-or-route="4" aria-label="Manta Ridge, a long ridge with a hairpin at the end"></button>
+              <button type="button" class="or-route" data-or-route="5" aria-label="Shipwreck Bay, technical, with a corkscrew"></button>
+              <button type="button" class="or-route" data-or-route="6" aria-label="Volcanic Vents, a figure-8 with a dive under"></button>
+              <button type="button" class="or-route" data-or-route="7" aria-label="Pearl Strait, a fast strait with tight ends"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 0 sound files: press to hear the game's ocean, synthesised: a wave rolls in, a gull calls far off, a coin dings -->
+        <button type="button" class="or-stat or-tile or-tile-btn al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-cursor="Listen" data-or-synth>
+          <span class="or-stat-num font-monospace text-primary" data-or-count>0</span>
+          <span class="or-stat-label">Sound files: the ocean is synthesised<span class="visually-hidden"> (press to hear it)</span></span>
+          <span class="or-tile-play" aria-hidden="true">
+            <span class="or-eq" data-or-eq><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+        </button>
+
+        <!-- 2 looks: this switch flips the whole page, like the one in the Modes section -->
+        <div class="or-stat or-tile al-corner al-corner-all-12 al-border al-border-1 al-border-white-10">
+          <div class="or-stat-num font-monospace or-text-gold" data-or-count>2</div>
+          <div class="or-stat-label">Looks: Classic and Cyber</div>
+          <div class="or-tile-play">
+            <button type="button" class="or-switch or-switch-sm al-corner al-corner-all-6 al-border al-border-1 al-border-white-10" role="switch" aria-checked="false" aria-label="Cyber look for this page" data-or-cyber-switch>
+              <span class="or-switch-opt">Classic</span>
+              <span class="or-switch-opt">Cyber</span>
+              <span class="or-switch-thumb al-corner al-corner-all-4" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- end hero band -->
+    </section>
+    <!-- end hero -->
+
+    <!-- start brief: the story and the facts beside it, then the case in three cards -->
+    <section id="brief" class="or-section or-py" data-or-scene="drift">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-7">
+            <p class="or-eyebrow al-ff-jura text-primary mb-3" data-or-reveal>01 &mdash; The brief</p>
+            <h2 class="or-heading fw-bold mb-4" data-or-reveal>A whole ocean, <span class="or-gradient">in one web page.</span></h2>
+            <p class="or-lead or-measure mb-0" data-or-reveal>
+              I wanted a racing game that feels like a holiday brochure for the deep sea: choose a fish, choose a route, and swim. No engine and no asset pipeline. The canyon is a tube bent along an equation or a traced circuit, the coral is instanced geometry, the light is a shader, and the surf and the seagulls are synthesised by the browser as you race.
+            </p>
+          </div>
+
+          <div class="col-lg-5">
+            <dl class="or-card or-facts al-fs-14 mb-0 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-reveal>
+              <div><dt>Role</dt><dd>Concept, game design &amp; development</dd></div>
+              <div><dt>Type</dt><dd>Personal showcase, free to play</dd></div>
+              <div><dt>Built with</dt><dd>three.js r128, GLSL, Web Audio, Bootstrap 5.3, Alfuix, Sass</dd></div>
+              <div><dt>Plays on</dt><dd>Keyboard on desktop, touch on phones; two players share one keyboard</dd></div>
+              <div><dt>Year</dt><dd class="font-monospace">2026</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4 or-mt-xl" data-or-stagger>
+          <div class="col">
+            <article class="or-card or-case h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-glow>
+              <span class="or-case-tag al-corner al-corner-all-4 al-border al-border-1 al-border-primary-25"><i class="bi bi-flag" aria-hidden="true"></i> Challenge</span>
+              <h3 class="al-fs-18 fw-bold mb-3">Speed, a chase and rivals</h3>
+              <p class="al-fs-14 opacity-75 mb-0">A racer that feels fast, a predator that is always closing in, rivals to beat, a season to win and a friend to race, scores to keep, loading like a page and running on a phone.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="or-card or-case h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-glow>
+              <span class="or-case-tag al-corner al-corner-all-4 al-border al-border-1 al-border-primary-25"><i class="bi bi-diagram-3" aria-hidden="true"></i> Approach</span>
+              <h3 class="al-fs-18 fw-bold mb-3">Equations, shaders, synths</h3>
+              <p class="al-fs-14 opacity-75 mb-0">Each track is one closed curve, from an equation or traced from a map. Caustics, fog and both looks are hand-written GLSL, and Web Audio synthesises the surf, the gulls and every sound effect.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="or-card or-case h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-glow>
+              <span class="or-case-tag al-corner al-corner-all-4 al-border al-border-1 al-border-primary-25"><i class="bi bi-check2-circle" aria-hidden="true"></i> Outcome</span>
+              <h3 class="al-fs-18 fw-bold mb-3">Four ways to play, two looks</h3>
+              <p class="al-fs-14 opacity-75 mb-0">Run &amp; Escape, Grand Race, a two-player split screen and an eight-round Championship, with fifteen fish on eight tracks, in a realistic Classic ocean or a neon Cyber tunnel, and a log and a season for every player, from 2,200 lines of JavaScript.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end brief -->
+
+    <!-- start gameplay: the four ways to play as framed captures, then a toy for each mode (the tools that unlock
+         with score, the gas and nitro of a race) and the hazards each difficulty brings. Here the school behind the
+         page flees the pointer: you are the shark -->
+    <section id="gameplay" class="or-section or-py or-section-alt" data-or-scene="flee">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4 align-items-end">
+          <div class="col-lg-8">
+            <p class="or-eyebrow al-ff-jura text-primary mb-3" data-or-reveal>02 &mdash; How it plays</p>
+            <h2 class="or-heading fw-bold mb-3" data-or-reveal>Outswim the shark, <span class="or-gradient">outrace the field, a friend or a whole season.</span></h2>
+            <p class="opacity-50 al-fs-17 or-measure mb-0" data-or-reveal>Four ways to play on the same eight tracks, with the arrow keys, W A S D, touch buttons or a drag: swim in four directions to escape the shark, or steer left and right in a race. A six-step start screen sets up the mode, the players, the fish, the track (a Championship calendar during a season), the rivals and the difficulty.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end" data-or-reveal>
+            <span class="or-hint font-monospace al-fs-12 al-corner al-corner-all-6 al-border al-border-1 al-border-primary-25"><i class="bi bi-cursor" aria-hidden="true"></i> Move your pointer: you are the shark</span>
+          </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 g-4 or-mt-xl" data-or-stagger>
+          <div class="col">
+            <article class="or-card or-mode h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-glow>
+              <div class="or-mode-img al-corner al-corner-all-10">
+                <img src="img/mode-run-chomp.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Run and Escape: the Mega Shark closes in over the sunlit canyon floor, a line of yellow fish ahead of it" />
+                <span class="or-mode-tag font-monospace al-fs-11 al-corner al-corner-all-4">Classic</span>
+              </div>
+              <p class="or-label mt-4 mb-2">Solo &middot; High score</p>
+              <h3 class="al-fs-22 fw-bold mb-2">Run &amp; Escape</h3>
+              <p class="al-fs-15 opacity-75 mb-3">Collect small fish, dodge obstacles and stay ahead of the Mega Shark across four levels, a track each. Every hit costs speed and the gap closes; if the shark catches you, the run is over. Only track I is open at first: reaching a track in a run unlocks it as a start.</p>
+              <p class="or-spec font-monospace al-fs-12 mb-0">4 levels &middot; 5 tools &middot; combo up to x5 &middot; tracks unlock as you reach them</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="or-card or-mode h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-glow>
+              <div class="or-mode-img al-corner al-corner-all-10">
+                <img src="img/mode-race-grid-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Grand Race: four neon fish side by side at the start inside the Cyber tunnel, each under a plate with its name, a neon road running ahead" />
+                <span class="or-mode-tag or-mode-tag-cyber font-monospace al-fs-11 al-corner al-corner-all-4">Cyber</span>
+              </div>
+              <p class="or-label mt-4 mb-2">Solo &middot; Versus</p>
+              <h3 class="al-fs-22 fw-bold mb-2">Grand Race</h3>
+              <p class="al-fs-15 opacity-75 mb-3">Three laps against three AI rivals you pick, or a fresh random field. Every racer holds the canyon&rsquo;s middle depth, so it is all about your line: hold the gas, slow for the sharp bends and fire nitro on the straights. The rivals follow the same physics and grab the same nitro cells.</p>
+              <p class="or-spec font-monospace al-fs-12 mb-0">3 laps &middot; 3 rivals you pick &middot; gas, slow &amp; nitro</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="or-card or-mode h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-glow>
+              <div class="or-mode-img al-corner al-corner-all-10">
+                <img src="img/mode-duo-classic.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Two-player race: the screen split down the middle, each half with its own position, lap and speed gauge, and a shared map and race clock at the top" />
+                <span class="or-mode-tag font-monospace al-fs-11 al-corner al-corner-all-4">Classic</span>
+              </div>
+              <p class="or-label mt-4 mb-2">Split screen &middot; Versus</p>
+              <h3 class="al-fs-22 fw-bold mb-2">Two-player race</h3>
+              <p class="al-fs-15 opacity-75 mb-3">Race a friend side by side on one keyboard: Player 1 on the left with W A S D, Player 2 on the right with the arrows, each with a nitro tank and a name over their fish. Go head to head, or bring one or two AI rivals.</p>
+              <p class="or-spec font-monospace al-fs-12 mb-0">2 players &middot; 0 to 2 rivals &middot; one keyboard</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="or-card or-mode h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-glow>
+              <div class="or-mode-img al-corner al-corner-all-10">
+                <img src="img/mode-champ-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Championship calendar in Cyber: rounds I to III won with trophies, round IV Rapid Slalom on its second try, rounds V to VIII locked, and the season's round strip below the live track map" />
+                <span class="or-mode-tag or-mode-tag-cyber font-monospace al-fs-11 al-corner al-corner-all-4">Cyber</span>
+              </div>
+              <p class="or-label mt-4 mb-2">Solo &middot; Season</p>
+              <h3 class="al-fs-22 fw-bold mb-2">Championship</h3>
+              <p class="al-fs-15 opacity-75 mb-3">A season of eight Grand Race rounds, one per track in order, against the same three rivals at the same difficulty. Only a win unlocks the next track; lose and you race that round again. Points build into standings, the rivals sharpen every round, and the season is saved under your name, so you can pick it up after closing the browser.</p>
+              <p class="or-spec font-monospace al-fs-12 mb-0">8 rounds &middot; 25 &middot; 18 &middot; 15 &middot; 12 pts &middot; win to unlock</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- a toy per mode: Run & Escape's tools (drag the score, or let it play) and Grand Race's gas and nitro -->
+        <div class="row g-4 or-mt-xl">
+          <div class="col-xl-6">
+            <div class="or-card or-tools h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-tools data-or-reveal>
+              <p class="or-label mb-2">Run &amp; Escape &middot; Try it: earn points</p>
+              <h3 class="al-fs-20 fw-bold mb-2">Five tools unlock with your score</h3>
+              <p class="al-fs-14 opacity-75 mb-4">Each has its own key and a cooldown: Turbo bursts ahead, Magnet pulls fish in, 2X doubles your points, Shield smashes whatever you touch and Laser clears the next 140 m. A race has none of them.</p>
+              <p class="font-monospace al-fs-13 mb-3"><span class="opacity-50">score</span> <strong class="text-primary" data-or-tools-score>0</strong></p>
+              <div class="or-ladder">
+                <span class="or-ladder-fill" data-or-tools-fill></span>
+                <ol class="or-ladder-tools list-unstyled mb-0">
+                  <li style="--or-at: 20%" data-or-tool="50"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i><span>Turbo</span><small>50</small></li>
+                  <li style="--or-at: 40%" data-or-tool="100"><i class="bi bi-magnet" aria-hidden="true"></i><span>Magnet</span><small>100</small></li>
+                  <li style="--or-at: 60%" data-or-tool="250"><i class="bi bi-stars" aria-hidden="true"></i><span>2X Points</span><small>250</small></li>
+                  <li style="--or-at: 80%" data-or-tool="500"><i class="bi bi-shield-shaded" aria-hidden="true"></i><span>Shield</span><small>500</small></li>
+                  <li style="--or-at: 100%" data-or-tool="800"><i class="bi bi-crosshair" aria-hidden="true"></i><span>Laser</span><small>800</small></li>
+                </ol>
+                <!-- the range is the position along the line; JS turns it into points between the tools' thresholds -->
+                <label class="visually-hidden" for="or-score">Score in the current run</label>
+                <input type="range" class="or-ladder-range" id="or-score" min="0" max="100" step="1" value="0" data-or-cursor="Drag" data-or-tools-range>
+              </div>
+            </div>
+          </div>
+
+          <!-- the race gauge, run on the game's own numbers for the fish picked in The shoal: hold the gas (or slow, or
+               nitro) with the pointer, or with Space / Enter on a focused button -->
+          <div class="col-xl-6">
+            <div class="or-card or-throttle h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-throttle data-or-reveal>
+              <p class="or-label mb-2">Grand Race &middot; Try it: hold the gas</p>
+              <h3 class="al-fs-20 fw-bold mb-2">Gas, slow and nitro</h3>
+              <p class="al-fs-14 opacity-75 mb-4">Off the gas, the water slows you to a cruise; hold Slow to flare the fins and drop hard before a bend. Nitro takes you past top speed while the tank lasts, and nitro cells on the track refill it.</p>
+
+              <div class="or-gauge al-corner al-corner-all-10 al-border al-border-1" aria-hidden="true">
+                <div class="or-gauge-top">
+                  <span class="or-gauge-v font-monospace" data-or-gauge-v>0</span>
+                  <span class="or-gauge-unit font-monospace">km/h <span data-or-gauge-state>&middot; cruising</span></span>
+                  <span class="or-gauge-fish font-monospace">as the <b data-or-gauge-fish>Sailfish</b></span>
+                </div>
+                <div class="or-gauge-bar"><span class="or-gauge-fill" data-or-gauge-fill></span><span class="or-gauge-mark" data-or-gauge-mark></span></div>
+                <div class="or-gauge-tank font-monospace">
+                  <span>Nitro</span>
+                  <span class="or-gauge-cells" data-or-gauge-cells><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <b data-or-gauge-tank>100%</b>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
+                <button type="button" class="or-pedal or-pedal-gas al-corner al-corner-all-8 al-border al-border-1 al-border-white-25" aria-pressed="false" data-or-pedal="gas" data-or-cursor="Hold"><i class="bi bi-chevron-double-up" aria-hidden="true"></i>Gas</button>
+                <button type="button" class="or-pedal al-corner al-corner-all-8 al-border al-border-1 al-border-white-25" aria-pressed="false" data-or-pedal="slow" data-or-cursor="Hold"><i class="bi bi-chevron-double-down" aria-hidden="true"></i>Slow</button>
+                <button type="button" class="or-pedal or-pedal-nitro al-corner al-corner-all-8 al-border al-border-1 al-border-white-25" aria-pressed="false" data-or-pedal="nitro" data-or-cursor="Hold"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>Nitro</button>
+                <button type="button" class="or-pedal al-corner al-corner-all-8 al-border al-border-1 al-border-white-25" data-or-pedal="cell"><i class="bi bi-capsule" aria-hidden="true"></i>Nitro cell +40%</button>
+                <a href="#fish" class="or-gauge-change al-fs-12 ms-auto">Change fish <i class="bi bi-arrow-down-short" aria-hidden="true"></i></a>
+              </div>
+              <p class="visually-hidden" aria-live="polite" data-or-gauge-live></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- hazards: five kinds, brought in level by level; pick a difficulty to see its ladder (JS fills it from the
+             game's own table). The names follow this page's look -->
+        <div class="or-card or-hazards or-mt-xl al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-hazards data-or-reveal>
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-4">
+              <p class="or-label mb-2">Try it: pick a difficulty</p>
+              <h3 class="al-fs-20 fw-bold mb-2">Five hazards, one level at a time</h3>
+              <p class="al-fs-14 opacity-75 mb-4" data-or-hz-note>The intended challenge: obstacles build up over the laps, and a new kind joins at every level.</p>
+              <div class="or-seg al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" role="radiogroup" aria-label="Difficulty" data-or-hz-diff>
+                <button type="button" class="or-seg-btn al-corner al-corner-all-6" role="radio" aria-checked="false" tabindex="-1" data-or-diff="0">Easy</button>
+                <button type="button" class="or-seg-btn al-corner al-corner-all-6" role="radio" aria-checked="true" data-or-diff="1">Normal</button>
+                <button type="button" class="or-seg-btn al-corner al-corner-all-6" role="radio" aria-checked="false" tabindex="-1" data-or-diff="2">Hard</button>
+              </div>
+              <dl class="or-hz-facts font-monospace al-fs-12 mt-4 mb-0">
+                <div><dt>Threat at the start</dt><dd data-or-hz-start>8%</dd></div>
+                <div><dt>Speed kept after a hit</dt><dd data-or-hz-hit>50%</dd></div>
+                <div><dt>Obstacle size</dt><dd data-or-hz-size>&times;1.0</dd></div>
+                <div><dt>Moving ones</dt><dd data-or-hz-move>&times;1.0</dd></div>
+              </dl>
+            </div>
+            <div class="col-lg-8">
+              <ol class="or-hz-ladder list-unstyled mb-2" data-or-hz-ladder>
+                <li><span class="or-hz-lv font-monospace">Level I</span><span class="or-hz-chips"><span class="or-hz" style="--or-hz: #ff5a5a"><i class="bi bi-octagon-fill" aria-hidden="true"></i><span class="or-if-classic">Pufferfish</span><span class="or-if-cyber">Data blocks</span></span><span class="or-hz" style="--or-hz: #b48cff"><i class="bi bi-arrow-bar-up" aria-hidden="true"></i><span class="or-if-classic">Rock spires</span><span class="or-if-cyber">Pylons</span></span></span><span class="or-hz-n font-monospace">up to <b>45%</b> &middot; 110 m apart</span></li>
+                <li><span class="or-hz-lv font-monospace">Level II</span><span class="or-hz-chips"><span class="or-hz" style="--or-hz: #ff5a5a"><i class="bi bi-octagon-fill" aria-hidden="true"></i><span class="or-if-classic">Pufferfish</span><span class="or-if-cyber">Data blocks</span></span><span class="or-hz" style="--or-hz: #b48cff"><i class="bi bi-arrow-bar-up" aria-hidden="true"></i><span class="or-if-classic">Rock spires</span><span class="or-if-cyber">Pylons</span></span><span class="or-hz is-new" style="--or-hz: #ffa040"><i class="bi bi-asterisk" aria-hidden="true"></i><span class="or-if-classic">Sea nettles</span><span class="or-if-cyber">Neon mines</span><span class="visually-hidden"> (new)</span></span></span><span class="or-hz-n font-monospace">up to <b>55%</b> &middot; 100 m apart</span></li>
+                <li><span class="or-hz-lv font-monospace">Level III</span><span class="or-hz-chips"><span class="or-hz" style="--or-hz: #ff5a5a"><i class="bi bi-octagon-fill" aria-hidden="true"></i><span class="or-if-classic">Pufferfish</span><span class="or-if-cyber">Data blocks</span></span><span class="or-hz" style="--or-hz: #b48cff"><i class="bi bi-arrow-bar-up" aria-hidden="true"></i><span class="or-if-classic">Rock spires</span><span class="or-if-cyber">Pylons</span></span><span class="or-hz" style="--or-hz: #ffa040"><i class="bi bi-asterisk" aria-hidden="true"></i><span class="or-if-classic">Sea nettles</span><span class="or-if-cyber">Neon mines</span></span><span class="or-hz is-new" style="--or-hz: #ff4f8a"><i class="bi bi-lightning-fill" aria-hidden="true"></i><span class="or-if-classic">Moray eels</span><span class="or-if-cyber">Laser lances</span><span class="visually-hidden"> (new)</span></span></span><span class="or-hz-n font-monospace">up to <b>65%</b> &middot; 92 m apart</span></li>
+                <li><span class="or-hz-lv font-monospace">Level IV</span><span class="or-hz-chips"><span class="or-hz" style="--or-hz: #ff5a5a"><i class="bi bi-octagon-fill" aria-hidden="true"></i><span class="or-if-classic">Pufferfish</span><span class="or-if-cyber">Data blocks</span></span><span class="or-hz" style="--or-hz: #b48cff"><i class="bi bi-arrow-bar-up" aria-hidden="true"></i><span class="or-if-classic">Rock spires</span><span class="or-if-cyber">Pylons</span></span><span class="or-hz" style="--or-hz: #ffa040"><i class="bi bi-asterisk" aria-hidden="true"></i><span class="or-if-classic">Sea nettles</span><span class="or-if-cyber">Neon mines</span></span><span class="or-hz" style="--or-hz: #ff4f8a"><i class="bi bi-lightning-fill" aria-hidden="true"></i><span class="or-if-classic">Moray eels</span><span class="or-if-cyber">Laser lances</span></span><span class="or-hz is-new" style="--or-hz: #45f0a0"><i class="bi bi-bullseye" aria-hidden="true"></i><span class="or-if-classic">Reef arches</span><span class="or-if-cyber">Hex barriers</span><span class="visually-hidden"> (new)</span></span></span><span class="or-hz-n font-monospace">up to <b>75%</b> &middot; 85 m apart</span></li>
+                <li class="is-race"><span class="or-hz-lv font-monospace">Race</span><span class="or-hz-chips"><span class="or-hz" style="--or-hz: #ff5a5a"><i class="bi bi-octagon-fill" aria-hidden="true"></i><span class="or-if-classic">Pufferfish</span><span class="or-if-cyber">Data blocks</span></span><span class="or-hz" style="--or-hz: #b48cff"><i class="bi bi-arrow-bar-up" aria-hidden="true"></i><span class="or-if-classic">Rock spires</span><span class="or-if-cyber">Pylons</span></span><span class="or-hz" style="--or-hz: #ffa040"><i class="bi bi-asterisk" aria-hidden="true"></i><span class="or-if-classic">Sea nettles</span><span class="or-if-cyber">Neon mines</span></span></span><span class="or-hz-n font-monospace">up to <b>65%</b> &middot; 120 m apart</span></li>
+              </ol>
+              <p class="al-fs-12 opacity-50 mb-0"><span class="or-hz-key" aria-hidden="true"></span> joins at this level. Obstacles stand in slots a set gap apart; the threat, the share of slots in use, climbs to the cap by the end of lap 2. None appears within 120 m ahead of you, and each track keeps the same layout every retry.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end gameplay -->
+
+    <!-- start fish: the fifteen fish as a roster (portraits the game renders of its own models, in this page's look);
+         the picked one fills the card beside it with its stats and its ability. The race gauge in Gameplay runs on
+         the picked fish's numbers too -->
+    <section id="fish" class="or-section or-py" data-or-scene="drift">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <p class="or-eyebrow al-ff-jura text-primary mb-3" data-or-reveal>03 &mdash; The shoal</p>
+            <h2 class="or-heading fw-bold mb-3" data-or-reveal>Fifteen fish. <span class="or-gradient">Fifteen special moves.</span></h2>
+            <p class="opacity-50 al-fs-17 or-measure mb-0" data-or-reveal>Every fish has four stats and one ability. Each ability is passive or automatic, so there are no extra keys to learn, and the AI rivals use theirs too. Pick a fish; you can recolour yours in the game.</p>
+          </div>
+        </div>
+
+        <div class="row g-4 g-xl-5 or-mt-xl">
+          <!-- the picked fish (JS fills it from the roster's data) -->
+          <div class="col-lg-7 order-2 order-lg-1">
+            <article class="or-card or-fishcard h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" role="tabpanel" id="or-fish-panel" aria-labelledby="or-fish-tab-0" tabindex="0" style="--or-fc: #00e5ff" data-or-fish-panel data-or-reveal>
+              <div class="or-fishcard-stage al-corner al-corner-all-10">
+                <img class="or-pic-classic" src="img/fish/sailfish-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="Sailfish, side view" data-or-fish-pic="classic" />
+                <img class="or-pic-cyber" src="img/fish/sailfish-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="Sailfish in neon, side view" data-or-fish-pic="cyber" />
+                <span class="or-fishcard-no font-monospace al-fs-11" data-or-f="no">01 / 15</span>
+              </div>
+
+              <div class="or-fishcard-body">
+                <div>
+                  <p class="or-label mb-1" data-or-f="kick">Needle-bill sprinter</p>
+                  <h3 class="or-fishcard-name fw-bold mb-0" data-or-f="name">Sailfish</h3>
+                  <p class="or-fishcard-sci mb-3" data-or-f="sci">Istiophorus platypterus</p>
+                  <p class="al-fs-14 opacity-75 mb-4" data-or-f="desc">The fastest swimmer in the ocean. Blazing top speed, wide turning arcs. Best on smooth tracks.</p>
+                  <div class="or-ability al-corner al-corner-all-10 al-border al-border-1">
+                    <span class="or-ability-icon al-hexa" aria-hidden="true"><i class="bi bi-wind" data-or-f="icon"></i></span>
+                    <div>
+                      <p class="or-label mb-1">Special ability</p>
+                      <h4 class="al-fs-16 fw-bold mb-1" data-or-f="ab">Sail trim</h4>
+                      <p class="al-fs-13 opacity-75 mb-0" data-or-f="abd">After 1.2 s on a straight it raises its sail for +6% top speed, until the next bend.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <dl class="or-fishstats font-monospace mb-4" data-or-fish-stats>
+                    <div style="--or-v: 10"><dt>Speed</dt><dd><i aria-hidden="true"></i><b>10</b></dd></div>
+                    <div style="--or-v: 6"><dt>Acceleration</dt><dd><i aria-hidden="true"></i><b>6</b></dd></div>
+                    <div style="--or-v: 6"><dt>Handling</dt><dd><i aria-hidden="true"></i><b>6</b></dd></div>
+                    <div style="--or-v: 5"><dt>Attack</dt><dd><i aria-hidden="true"></i><b>5</b></dd></div>
+                  </dl>
+                  <dl class="or-fishfacts font-monospace mb-0">
+                    <div><dt>Top speed</dt><dd><b data-or-f="top">314</b> km/h</dd></div>
+                    <div><dt>Nitro</dt><dd><b data-or-f="nitro">+65</b>%</dd></div>
+                    <div><dt>Full tank</dt><dd><b data-or-f="tank">3.6</b> s</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- the roster: one portrait per fish, in this page's look -->
+          <div class="col-lg-5 order-1 order-lg-2">
+            <div class="or-roster" role="tablist" aria-label="The fifteen fish" data-or-roster data-or-stagger>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-0" aria-controls="or-fish-panel" aria-selected="true" style="--or-fc: #00e5ff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/sailfish-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/sailfish-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Sailfish</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-1" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #3a7bff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/bluefin-tuna-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/bluefin-tuna-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Bluefin Tuna</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-2" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ff2bd6" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/mako-shark-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/mako-shark-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Mako Shark</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-3" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #b6ff00" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/barracuda-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/barracuda-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Barracuda</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-4" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #7dfff0" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/bottlenose-dolphin-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/bottlenose-dolphin-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Dolphin</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-5" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ff6a2b" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/great-white-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/great-white-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Great White</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-6" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ffc21a" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/yellowtail-amberjack-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/yellowtail-amberjack-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Amberjack</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-7" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ff3344" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/tiger-shark-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/tiger-shark-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Tiger Shark</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-8" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #8c8cff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/sturgeon-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/sturgeon-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Sturgeon</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-9" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #2bff7a" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/mahi-mahi-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/mahi-mahi-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Mahi-Mahi</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-10" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #e6f2ff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/bonefish-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/bonefish-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Bonefish</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-11" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #4fb4ff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/spanish-mackerel-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/spanish-mackerel-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Mackerel</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-12" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ff6fae" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/squid-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/squid-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Squid</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-13" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #d9a46c" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/flounder-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/flounder-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Flounder</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-14" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #a64dff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/triggerfish-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/triggerfish-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Triggerfish</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end fish -->
+
+    <!-- start tracks: pick a route; its map and its maths show here, and the school behind the page swims it. The
+         intro sits over the list and the code beside the map, so the whole section fits one screen -->
+    <section id="tracks" class="or-section or-py or-section-alt" data-or-scene="track">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4 g-xl-5">
+          <div class="col-lg-5 d-flex flex-column gap-4">
+            <div class="mb-2">
+              <p class="or-eyebrow al-ff-jura text-primary mb-3" data-or-reveal>04 &mdash; The tracks</p>
+              <h2 class="or-heading fw-bold mb-3" data-or-reveal>Eight routes, <span class="or-gradient">drawn two ways.</span></h2>
+              <p class="opacity-50 al-fs-17 or-measure mb-0" data-or-reveal>Four tracks are one line of maths each; four are traced from track maps. Either way, the game wraps a 14-metre tube around a closed curve. Pick one: the school of fish behind this page swims it.</p>
+            </div>
+
+            <!-- equations down the left, traced circuits down the right -->
+            <div class="or-track-pick" data-or-reveal>
+              <div class="or-track-heads font-monospace" aria-hidden="true"><span>f(t) &middot; equations</span><span>Traced from maps</span></div>
+              <div class="or-track-list" role="tablist" aria-label="The eight tracks" data-or-track-tabs>
+                <button type="button" class="or-track-tab al-corner al-corner-all-10 al-border al-border-1 al-border-white-10" role="tab" id="or-trk-tab-0" aria-controls="or-trk-0" aria-selected="true" data-or-cursor="Swim" data-or-track="0">
+                  <span class="or-track-no font-monospace">I</span>
+                  <span class="or-track-name">Coral Circuit<small>Smooth wide loop</small></span>
+                  <span class="or-track-km font-monospace">2.1 km</span>
+                </button>
+                <button type="button" class="or-track-tab al-corner al-corner-all-10 al-border al-border-1 al-border-white-10" role="tab" id="or-trk-tab-1" aria-controls="or-trk-1" aria-selected="false" tabindex="-1" data-or-cursor="Swim" data-or-track="1">
+                  <span class="or-track-no font-monospace">II</span>
+                  <span class="or-track-name">Twin Trench<small>Figure-8 crossover</small></span>
+                  <span class="or-track-km font-monospace">2.1 km</span>
+                </button>
+                <button type="button" class="or-track-tab al-corner al-corner-all-10 al-border al-border-1 al-border-white-10" role="tab" id="or-trk-tab-2" aria-controls="or-trk-2" aria-selected="false" tabindex="-1" data-or-cursor="Swim" data-or-track="2">
+                  <span class="or-track-no font-monospace">III</span>
+                  <span class="or-track-name">Abyss Dive<small>Steep drops and climbs</small></span>
+                  <span class="or-track-km font-monospace">2.2 km</span>
+                </button>
+                <button type="button" class="or-track-tab al-corner al-corner-all-10 al-border al-border-1 al-border-white-10" role="tab" id="or-trk-tab-3" aria-controls="or-trk-3" aria-selected="false" tabindex="-1" data-or-cursor="Swim" data-or-track="3">
+                  <span class="or-track-no font-monospace">IV</span>
+                  <span class="or-track-name">Rapid Slalom<small>Tight twisty turns</small></span>
+                  <span class="or-track-km font-monospace">2.5 km</span>
+                </button>
+                <button type="button" class="or-track-tab al-corner al-corner-all-10 al-border al-border-1 al-border-white-10" role="tab" id="or-trk-tab-4" aria-controls="or-trk-4" aria-selected="false" tabindex="-1" data-or-cursor="Swim" data-or-track="4">
+                  <span class="or-track-no font-monospace">V</span>
+                  <span class="or-track-name">Manta Ridge<small>Long ridge, hairpin at the end</small></span>
+                  <span class="or-track-km font-monospace">2.1 km</span>
+                </button>
+                <button type="button" class="or-track-tab al-corner al-corner-all-10 al-border al-border-1 al-border-white-10" role="tab" id="or-trk-tab-5" aria-controls="or-trk-5" aria-selected="false" tabindex="-1" data-or-cursor="Swim" data-or-track="5">
+                  <span class="or-track-no font-monospace">VI</span>
+                  <span class="or-track-name">Shipwreck Bay<small>Technical, with a corkscrew</small></span>
+                  <span class="or-track-km font-monospace">2.3 km</span>
+                </button>
+                <button type="button" class="or-track-tab al-corner al-corner-all-10 al-border al-border-1 al-border-white-10" role="tab" id="or-trk-tab-6" aria-controls="or-trk-6" aria-selected="false" tabindex="-1" data-or-cursor="Swim" data-or-track="6">
+                  <span class="or-track-no font-monospace">VII</span>
+                  <span class="or-track-name">Volcanic Vents<small>Figure-8 with a dive under</small></span>
+                  <span class="or-track-km font-monospace">2.2 km</span>
+                </button>
+                <button type="button" class="or-track-tab al-corner al-corner-all-10 al-border al-border-1 al-border-white-10" role="tab" id="or-trk-tab-7" aria-controls="or-trk-7" aria-selected="false" tabindex="-1" data-or-cursor="Swim" data-or-track="7">
+                  <span class="or-track-no font-monospace">VIII</span>
+                  <span class="or-track-name">Pearl Strait<small>Fast strait, tight ends</small></span>
+                  <span class="or-track-km font-monospace">2.4 km</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- the route from above beside its equation (side by side from xxl, the equation under the map below).
+               The map is open water: the school of fish behind the page lines up with the drawn route and swims it
+               (without WebGL a single racer runs the line instead) -->
+          <div class="col-lg-7">
+            <div class="or-track-panel h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-reveal>
+              <div class="or-track-stage" data-or-track-stage>
+                <canvas class="or-track-map" aria-hidden="true" data-or-track-map></canvas>
+                <span class="or-track-stage-tag font-monospace al-fs-11 al-corner al-corner-all-4"><i class="bi bi-eye" aria-hidden="true"></i> Top view</span>
+                <span class="or-track-stage-legend font-monospace al-fs-11" aria-hidden="true"><span>deep</span><i></i><span>shallow</span></span>
+              </div>
+
+              <!-- the picked track's maths as written in the game's config.js: an equation, or the traced points -->
+              <div class="or-track-eq">
+<pre class="or-code-panel or-track-code" role="tabpanel" id="or-trk-0" aria-labelledby="or-trk-tab-0" tabindex="0"><code><span class="c">// I · Coral Circuit:</span>
+<span class="c">// a circle that breathes three times a lap</span>
+<span class="k">const</span> r = <span class="n">300</span> + <span class="n">55</span> * Math.<span class="f">sin</span>(t * <span class="n">3</span>);
+<span class="k">return</span> [
+  Math.<span class="f">cos</span>(t) * r,
+  <span class="n">40</span> * Math.<span class="f">sin</span>(t * <span class="n">2</span>) + <span class="n">25</span> * Math.<span class="f">cos</span>(t * <span class="n">3</span>),
+  Math.<span class="f">sin</span>(t) * r,
+];</code></pre>
+<pre class="or-code-panel or-track-code" role="tabpanel" id="or-trk-1" aria-labelledby="or-trk-tab-1" tabindex="0" hidden><code><span class="c">// II · Twin Trench: a lemniscate,</span>
+<span class="c">// one lobe 70 m above the other</span>
+<span class="k">const</span> k = <span class="n">1</span> + Math.<span class="f">sin</span>(t) ** <span class="n">2</span>;
+<span class="k">return</span> [
+  <span class="n">380</span> * Math.<span class="f">cos</span>(t) / k,
+  <span class="n">70</span> * Math.<span class="f">sin</span>(t),
+  <span class="n">440</span> * Math.<span class="f">sin</span>(t) * Math.<span class="f">cos</span>(t) / k,
+];</code></pre>
+<pre class="or-code-panel or-track-code" role="tabpanel" id="or-trk-2" aria-labelledby="or-trk-tab-2" tabindex="0" hidden><code><span class="c">// III · Abyss Dive: twice a lap</span>
+<span class="c">// it plunges 140 m and climbs back</span>
+<span class="k">const</span> r = <span class="n">290</span> + <span class="n">50</span> * Math.<span class="f">sin</span>(t * <span class="n">2</span>);
+<span class="k">return</span> [
+  Math.<span class="f">cos</span>(t) * r,
+  <span class="n">140</span> * Math.<span class="f">sin</span>(t * <span class="n">2</span>),
+  Math.<span class="f">sin</span>(t) * r,
+];</code></pre>
+<pre class="or-code-panel or-track-code" role="tabpanel" id="or-trk-3" aria-labelledby="or-trk-tab-3" tabindex="0" hidden><code><span class="c">// IV · Rapid Slalom:</span>
+<span class="c">// five bends in and out every lap</span>
+<span class="k">const</span> r = <span class="n">270</span> + <span class="n">80</span> * Math.<span class="f">sin</span>(t * <span class="n">5</span>);
+<span class="k">return</span> [
+  Math.<span class="f">cos</span>(t) * r,
+  <span class="n">45</span> * Math.<span class="f">sin</span>(t * <span class="n">3</span>),
+  Math.<span class="f">sin</span>(t) * r,
+];</code></pre>
+<pre class="or-code-panel or-track-code" role="tabpanel" id="or-trk-4" aria-labelledby="or-trk-tab-4" tabindex="0" hidden><code><span class="c">// V · Manta Ridge: traced from a map,</span>
+<span class="c">// 22 points of [x, z, depth], 6 m a pixel</span>
+cp: <span class="f">circuit</span>(<span class="n">6</span>, [
+  [<span class="n">150</span>, <span class="n">38</span>, <span class="n">0</span>], [<span class="n">162</span>, <span class="n">30</span>, <span class="n">10</span>], [<span class="n">160</span>, <span class="n">20</span>, <span class="n">22</span>],
+  [<span class="n">148</span>, <span class="n">17</span>, <span class="n">26</span>], [<span class="n">125</span>, <span class="n">20</span>, <span class="n">22</span>], [<span class="n">105</span>, <span class="n">24</span>, <span class="n">16</span>],
+  [<span class="n">92</span>, <span class="n">30</span>, <span class="n">10</span>], [<span class="n">86</span>, <span class="n">40</span>, <span class="n">4</span>], [<span class="n">72</span>, <span class="n">52</span>, <span class="n">-6</span>],
+  <span class="c">// … 13 more, down to 34 m below the start</span>
+]),</code></pre>
+<pre class="or-code-panel or-track-code" role="tabpanel" id="or-trk-5" aria-labelledby="or-trk-tab-5" tabindex="0" hidden><code><span class="c">// VI · Shipwreck Bay: traced from a map,</span>
+<span class="c">// 25 points, a corkscrew from +32 m to −20 m</span>
+cp: <span class="f">circuit</span>(<span class="n">5.6</span>, [
+  [<span class="n">96</span>, <span class="n">136</span>, <span class="n">-18</span>], [<span class="n">70</span>, <span class="n">140</span>, <span class="n">-20</span>], [<span class="n">40</span>, <span class="n">140</span>, <span class="n">-20</span>],
+  [<span class="n">22</span>, <span class="n">136</span>, <span class="n">-18</span>], [<span class="n">16</span>, <span class="n">122</span>, <span class="n">-12</span>], [<span class="n">18</span>, <span class="n">100</span>, <span class="n">-6</span>],
+  [<span class="n">24</span>, <span class="n">84</span>, <span class="n">0</span>], [<span class="n">34</span>, <span class="n">72</span>, <span class="n">8</span>], [<span class="n">30</span>, <span class="n">58</span>, <span class="n">18</span>],
+  <span class="c">// … 16 more points</span>
+]),</code></pre>
+<pre class="or-code-panel or-track-code" role="tabpanel" id="or-trk-6" aria-labelledby="or-trk-tab-6" tabindex="0" hidden><code><span class="c">// VII · Volcanic Vents: a traced figure-8;</span>
+<span class="c">// the low pass dives 80 m under the high one</span>
+cp: <span class="f">circuit</span>(<span class="n">5.6</span>, [
+  [<span class="n">75</span>, <span class="n">60</span>, <span class="n">-40</span>], [<span class="n">95</span>, <span class="n">72</span>, <span class="n">-34</span>], [<span class="n">118</span>, <span class="n">84</span>, <span class="n">-22</span>],
+  [<span class="n">138</span>, <span class="n">82</span>, <span class="n">-8</span>], [<span class="n">146</span>, <span class="n">66</span>, <span class="n">0</span>], [<span class="n">140</span>, <span class="n">46</span>, <span class="n">8</span>],
+  [<span class="n">128</span>, <span class="n">30</span>, <span class="n">16</span>], [<span class="n">110</span>, <span class="n">22</span>, <span class="n">24</span>], [<span class="n">92</span>, <span class="n">26</span>, <span class="n">32</span>],
+  <span class="c">// … 11 more points</span>
+]),</code></pre>
+<pre class="or-code-panel or-track-code" role="tabpanel" id="or-trk-7" aria-labelledby="or-trk-tab-7" tabindex="0" hidden><code><span class="c">// VIII · Pearl Strait: traced from a map,</span>
+<span class="c">// a long strait with a hairpin at each end</span>
+cp: <span class="f">circuit</span>(<span class="n">7.5</span>, [
+  [<span class="n">30</span>, <span class="n">26</span>, <span class="n">0</span>], [<span class="n">60</span>, <span class="n">20</span>, <span class="n">4</span>], [<span class="n">90</span>, <span class="n">14</span>, <span class="n">8</span>],
+  [<span class="n">118</span>, <span class="n">10</span>, <span class="n">10</span>], [<span class="n">134</span>, <span class="n">14</span>, <span class="n">12</span>], [<span class="n">138</span>, <span class="n">26</span>, <span class="n">10</span>],
+  [<span class="n">128</span>, <span class="n">36</span>, <span class="n">4</span>], [<span class="n">118</span>, <span class="n">45</span>, <span class="n">-2</span>], [<span class="n">118</span>, <span class="n">57</span>, <span class="n">-8</span>],
+  <span class="c">// … 10 more points</span>
+]),</code></pre>
+                <ul class="or-code-foot list-unstyled font-monospace al-fs-12 mb-0">
+                  <li><i class="bi bi-arrows-vertical" aria-hidden="true"></i> climb <span data-or-track-climb>124 m</span></li>
+                  <li><i class="bi bi-arrow-return-right" aria-hidden="true"></i> tightest bend <span data-or-track-bend>110 m</span></li>
+                  <li><i class="bi bi-flower1" aria-hidden="true"></i> 1,260 plants &amp; corals</li>
+                </ul>
+
+                <!-- the same track side on: its height over one lap, against the deepest any track goes (JS draws it) -->
+                <figure class="or-track-profile mb-0">
+                  <figcaption class="or-label mb-2">Side view &middot; depth over one lap</figcaption>
+                  <div class="or-track-profile-plot">
+                    <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="or-depth" x1="0" y1="4" x2="0" y2="56" gradientUnits="userSpaceOnUse">
+                          <stop offset="0" class="or-depth-high" />
+                          <stop offset="0.5" class="or-depth-mid" />
+                          <stop offset="1" class="or-depth-low" />
+                        </linearGradient>
+                      </defs>
+                      <path class="or-track-profile-zero" d="M0 30H300" />
+                      <path class="or-track-profile-line" d="" data-or-track-profile />
+                    </svg>
+                    <span class="or-track-profile-scale font-monospace" aria-hidden="true"><span>+140 m</span><span>&minus;140 m</span></span>
+                  </div>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end tracks -->
+
+    <!-- start modes: drag across the same shot in Classic and Cyber, or switch this page to Cyber -->
+    <section id="modes" class="or-section or-py" data-or-scene="drift">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <p class="or-eyebrow al-ff-jura text-primary mb-3" data-or-reveal>05 &mdash; Classic | Cyber</p>
+            <h2 class="or-heading fw-bold mb-3" data-or-reveal>One ocean, <span class="or-gradient">two moods.</span></h2>
+            <p class="opacity-50 al-fs-17 or-measure mb-0" data-or-reveal>Same tracks, same physics, same fish. The materials, the shaders, the hazards&rsquo; costumes and the lens on top change, and you can switch at the top of the start screen. Even the browser tab&rsquo;s icon follows.</p>
+          </div>
+        </div>
+
+        <div class="row g-4 g-xl-5 or-mt-xl">
+          <div class="col-xxl-8" data-or-reveal>
+            <div class="or-compare al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" style="--or-split: 50%" data-or-compare>
+              <img class="or-compare-img" src="img/theme-classic.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Classic: the dolphin swims a sunlit canyon of rock and sand, with coral, kelp and caustics on the floor" />
+              <img class="or-compare-img or-compare-top" src="img/theme-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Cyber: the same spot as a glowing grid tunnel, the dolphin and fish drawn in neon" />
+              <span class="or-compare-tag or-compare-tag-start font-monospace al-fs-11 al-corner al-corner-all-4">Classic</span>
+              <span class="or-compare-tag or-compare-tag-end font-monospace al-fs-11 al-corner al-corner-all-4">Cyber</span>
+              <span class="or-compare-handle" aria-hidden="true"><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span>
+              <input type="range" class="or-compare-range" min="0" max="100" value="50" aria-label="Drag to compare the Classic and Cyber looks" data-or-cursor="Drag" data-or-compare-range>
+            </div>
+          </div>
+
+          <div class="col-xxl-4">
+            <div class="or-card or-mode-card d-flex flex-column h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-glow data-or-reveal>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="d-inline-flex al-flex-center al-size-40 al-corner al-corner-all-8 bg-primary bg-opacity-10 text-primary flex-shrink-0" aria-hidden="true"><i class="bi bi-brightness-alt-high al-fs-18"></i></span>
+                <div>
+                  <p class="or-label mb-1">Try it here</p>
+                  <h3 class="al-fs-17 fw-bold mb-0">Switch this page to Cyber</h3>
+                </div>
+              </div>
+
+              <table class="or-modes-table al-fs-13 mb-4">
+                <caption class="visually-hidden">What changes between the Classic and Cyber looks</caption>
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="visually-hidden">Part</span></th>
+                    <th scope="col" class="is-classic"><span class="or-swatch or-swatch-classic" aria-hidden="true"></span>Classic</th>
+                    <th scope="col" class="is-cyber"><span class="or-swatch or-swatch-cyber" aria-hidden="true"></span>Cyber</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Water</th><td class="is-classic">Sunlit canyon</td><td class="is-cyber">Grid tunnel</td></tr>
+                  <tr><th scope="row">Fish</th><td class="is-classic">Shaded anatomy</td><td class="is-cyber">Glowing particles</td></tr>
+                  <tr><th scope="row">Hazards</th><td class="is-classic">Pufferfish, eels</td><td class="is-cyber">Data blocks, lances</td></tr>
+                  <tr><th scope="row">Nitro</th><td class="is-classic">Golden pearls</td><td class="is-cyber">Cyan capsules</td></tr>
+                  <tr><th scope="row">Race line</th><td class="is-classic">Canyon floor</td><td class="is-cyber">Neon road</td></tr>
+                  <tr><th scope="row">Lens</th><td class="is-classic">Soft bloom</td><td class="is-cyber">Chromatic, scanlines</td></tr>
+                </tbody>
+              </table>
+
+              <!-- a live window on the look this page is in: Classic is sun through water over a caustic floor, Cyber
+                   is rings rushing down a grid tunnel. It cross-fades when the switch flips; the fish take the accent -->
+              <div class="or-mood flex-grow-1 mb-4 al-corner al-corner-all-10" aria-hidden="true">
+                <span class="or-mood-classic"><i></i></span>
+                <span class="or-mood-cyber"><i></i><i></i><i></i><i></i></span>
+                <svg class="or-mood-fish" viewBox="0 0 22 12"><path d="M0 1 6 6 0 11ZM5 6C9 0 18 0 22 6 18 12 9 12 5 6Z" /></svg>
+                <svg class="or-mood-fish" viewBox="0 0 22 12"><path d="M0 1 6 6 0 11ZM5 6C9 0 18 0 22 6 18 12 9 12 5 6Z" /></svg>
+                <svg class="or-mood-fish" viewBox="0 0 22 12"><path d="M0 1 6 6 0 11ZM5 6C9 0 18 0 22 6 18 12 9 12 5 6Z" /></svg>
+                <span class="or-mood-tag font-monospace al-fs-11 al-corner al-corner-all-4"><span class="or-mood-if-classic">Live &middot; sunlit canyon</span><span class="or-mood-if-cyber">Live &middot; grid tunnel</span></span>
+                <span class="or-mood-swatches"><i></i><i></i><i></i></span>
+              </div>
+
+              <div class="mt-auto">
+                <button type="button" class="or-switch al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" role="switch" aria-checked="false" aria-label="Cyber look for this page" data-or-cyber-switch>
+                  <span class="or-switch-opt">Classic</span>
+                  <span class="or-switch-opt">Cyber</span>
+                  <span class="or-switch-thumb al-corner al-corner-all-6" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end modes -->
+
+    <!-- start build: real code from the game beside its HUD, then the systems that make it work and the card it
+         draws for sharing a result -->
+    <section id="build" class="or-section or-py or-section-alt" data-or-scene="drift">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <p class="or-eyebrow al-ff-jura text-primary mb-3" data-or-reveal>06 &mdash; Under the hood</p>
+            <h2 class="or-heading fw-bold mb-3" data-or-reveal>No engine. <span class="or-gradient">Just the browser.</span></h2>
+            <p class="opacity-50 al-fs-17 or-measure mb-0" data-or-reveal>2,200 lines of JavaScript in thirteen plain scripts on top of three.js. No game engine, no build step for the code, and no sound or texture files.</p>
+          </div>
+        </div>
+
+        <div class="row g-4 or-mt-xl">
+          <!-- code: four real excerpts, one per tab -->
+          <div class="col-lg-6">
+            <div class="or-card or-code h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-reveal>
+              <div class="or-code-tabs" role="tablist" aria-label="Code from the game" data-or-tabs>
+                <button type="button" class="or-code-tab al-corner al-ts-8 al-te-8" role="tab" id="or-code-tab-1" aria-controls="or-code-1" aria-selected="true">world.js</button>
+                <button type="button" class="or-code-tab al-corner al-ts-8 al-te-8" role="tab" id="or-code-tab-3" aria-controls="or-code-3" aria-selected="false" tabindex="-1">game.js</button>
+                <button type="button" class="or-code-tab al-corner al-ts-8 al-te-8" role="tab" id="or-code-tab-4" aria-controls="or-code-4" aria-selected="false" tabindex="-1">abilities.js</button>
+                <button type="button" class="or-code-tab al-corner al-ts-8 al-te-8" role="tab" id="or-code-tab-2" aria-controls="or-code-2" aria-selected="false" tabindex="-1">audio.js</button>
+              </div>
+<pre class="or-code-panel" role="tabpanel" id="or-code-1" aria-labelledby="or-code-tab-1" tabindex="0"><code><span class="c">// a track: a traced circuit's own points, or 24 samples of its equation</span>
+<span class="k">const</span> pts = TK.cp ? TK.cp.<span class="f">map</span>((p) =&gt; <span class="k">new</span> <span class="f">V3</span>(...p))
+  : Array.<span class="f">from</span>({ length: <span class="n">24</span> }, (_, i) =&gt; <span class="k">new</span> <span class="f">V3</span>(...TK.<span class="f">f</span>(i / <span class="n">24</span> * TAU)));
+curve = <span class="k">new</span> THREE.<span class="f">CatmullRomCurve3</span>(pts, <span class="k">true</span>);
+<span class="c">// the canyon: a 14 m tube along it, 900 rings deep</span>
+<span class="k">const</span> tube = <span class="k">new</span> THREE.<span class="f">TubeGeometry</span>(curve, <span class="n">900</span>, <span class="n">14</span>, <span class="n">24</span>, <span class="k">true</span>);</code></pre>
+<pre class="or-code-panel" role="tabpanel" id="or-code-2" aria-labelledby="or-code-tab-2" tabindex="0" hidden><code><span class="c">// one wave of surf, from looped noise: it builds louder for 2–4 s,</span>
+<span class="c">// crests, then washes out over 3–5.5 s (its filter opens and closes</span>
+<span class="c">// with it, and foam fizzes in at the crest)</span>
+<span class="k">const</span> up = <span class="n">2</span> + Math.<span class="f">random</span>() * <span class="n">1.8</span>, top = t + up + <span class="n">0.2</span> + Math.<span class="f">random</span>() * <span class="n">0.5</span>,
+  end = top + <span class="n">3</span> + Math.<span class="f">random</span>() * <span class="n">2.5</span>, pk = <span class="n">0.5</span> + Math.<span class="f">random</span>() * <span class="n">0.5</span>;
+g.<span class="f">setValueAtTime</span>(<span class="n">0.1</span>, t); g.<span class="f">linearRampToValueAtTime</span>(pk, t + up);
+g.<span class="f">setValueAtTime</span>(pk, top); g.<span class="f">linearRampToValueAtTime</span>(<span class="n">0.1</span>, end);</code></pre>
+<pre class="or-code-panel" role="tabpanel" id="or-code-3" aria-labelledby="or-code-tab-3" tabindex="0" hidden><code><span class="c">// Grand Race: the gas pulls hard at low speed and fades near the top,</span>
+<span class="c">// like climbing through the gears</span>
+<span class="k">const</span> throttle = (ac, v, top) =&gt; ac * <span class="n">0.45</span> * Math.<span class="f">max</span>(<span class="n">0.2</span>, <span class="n">1</span> - <span class="n">0.55</span> * v / top);
+<span class="c">// off the gas the water drags you back towards a cruise; Slow flares</span>
+<span class="c">// the fins: 14 m/s² more, down to a crawl at 20% of top speed</span>
+<span class="k">const</span> DRAG = (v) =&gt; <span class="n">6</span> + v * <span class="n">0.09</span>, SLOW = <span class="n">14</span>, CRAWL = <span class="n">0.2</span>;
+<span class="c">// nitro: how long a full tank lasts, how far past top speed it takes you</span>
+<span class="k">const</span> nitroT = (sp) =&gt; <span class="n">2.6</span> + <span class="n">0.2</span> * sp[<span class="n">3</span>], nitroMul = (sp) =&gt; <span class="n">1.45</span> + <span class="n">0.04</span> * sp[<span class="n">3</span>];</code></pre>
+<pre class="or-code-panel" role="tabpanel" id="or-code-4" aria-labelledby="or-code-tab-4" tabindex="0" hidden><code><span class="c">// Slipstream (Spanish Mackerel), in a race: 3 to 25 m behind</span>
+<span class="c">// another racer and within 4 m of its line, +8% top speed</span>
+<span class="k">if</span> (r.ab == <span class="s">'draft'</span>) r.drf = FM &amp;&amp; <span class="f">RAC</span>().<span class="f">some</span>((o) =&gt; {
+  <span class="k">if</span> (o === r) <span class="k">return</span> <span class="k">false</span>;
+  <span class="k">const</span> du = <span class="f">wrapS</span>(o.p - r.p) * LEN;
+  <span class="k">return</span> du &gt; <span class="n">3</span> &amp;&amp; du &lt; <span class="n">25</span> &amp;&amp; Math.<span class="f">hypot</span>(o.x - r.x, o.y - r.y) &lt; <span class="n">4</span>;
+});</code></pre>
+              <ul class="or-code-foot list-unstyled font-monospace al-fs-12 mb-0">
+                <li><i class="bi bi-file-earmark-code" aria-hidden="true"></i> 2,200 lines, 13 scripts</li>
+                <li><i class="bi bi-soundwave" aria-hidden="true"></i> 0 audio files</li>
+                <li><i class="bi bi-box" aria-hidden="true"></i> three.js r128</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- the HUD of each mode, mid-run in Cyber: the switch swaps the capture and its caption -->
+          <div class="col-lg-6">
+            <figure class="or-card or-hud h-100 mb-0 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-hud data-or-reveal>
+              <div class="or-hud-img al-corner al-corner-all-10">
+                <img src="img/hud-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Run and Escape HUD in Cyber: level, lap, distance, time and threat top left, score, shark gap and a live minimap top right, five tools bottom left and the speed gauge at the bottom" data-or-hud-pane="0" />
+                <img src="img/hud-race-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Grand Race HUD in Cyber: the player's Mako Shark under its name plate beside a Spanish Mackerel rival under its own, a HAIRPIN LEFT sign at the top, position and minimap top right, and the speed gauge with its nitro tank and the fish's ability at the bottom" data-or-hud-pane="1" hidden />
+              </div>
+              <figcaption class="mt-3">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <p class="or-label mb-0">The HUD, mid-run in Cyber</p>
+                  <div class="or-seg or-seg-sm al-corner al-corner-all-6 al-border al-border-1 al-border-white-10" role="radiogroup" aria-label="Which mode's HUD" data-or-hud-switch>
+                    <button type="button" class="or-seg-btn al-corner al-corner-all-4" role="radio" aria-checked="true" data-or-hud-pick="0">Run &amp; Escape</button>
+                    <button type="button" class="or-seg-btn al-corner al-corner-all-4" role="radio" aria-checked="false" tabindex="-1" data-or-hud-pick="1">Grand Race</button>
+                  </div>
+                </div>
+                <p class="al-fs-14 opacity-75 mb-0" data-or-hud-pane="0">Lap, time and threat, the shark&rsquo;s distance, a live minimap of the route and the five tools, each with its key and cooldown. The gauge&rsquo;s last line is the fish&rsquo;s ability.</p>
+                <p class="al-fs-14 opacity-75 mb-0" data-or-hud-pane="1" hidden>Position and lap, a name plate over every racer, a turn sign on Easy that says EASE OFF! when you are too fast for the bend ahead, and a speed gauge with the nitro tank in ten cells.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- the systems that make it work -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 mt-1" data-or-stagger>
+          <div class="col">
+            <article class="or-card or-sys h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-glow>
+              <i class="bi bi-brightness-high or-sys-icon" aria-hidden="true"></i>
+              <h3 class="al-fs-17 fw-bold mb-2">Caustics in a shader</h3>
+              <p class="al-fs-14 opacity-75 mb-0">Moving cellular caustics light the rock, coral and fish, with exponential fog below and a rippling Snell&rsquo;s window overhead.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="or-card or-sys h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-glow>
+              <i class="bi bi-file-binary or-sys-icon" aria-hidden="true"></i>
+              <h3 class="al-fs-17 fw-bold mb-2">A dolphin in a string</h3>
+              <p class="al-fs-14 opacity-75 mb-0">The dolphin is a Draco-compressed .glb stored as base64 and decoded at start. Players can load their own .glb in its place.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="or-card or-sys h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-glow>
+              <i class="bi bi-layers or-sys-icon" aria-hidden="true"></i>
+              <h3 class="al-fs-17 fw-bold mb-2">1,260 plants, five draws</h3>
+              <p class="al-fs-14 opacity-75 mb-0">Kelp, branching and brain coral, sponges and sea grass are instanced, and they sway in the vertex shader, not in JavaScript.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="or-card or-sys h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-glow>
+              <i class="bi bi-layout-split or-sys-icon" aria-hidden="true"></i>
+              <h3 class="al-fs-17 fw-bold mb-2">Two views, one pass</h3>
+              <p class="al-fs-14 opacity-75 mb-0">In split screen both cameras draw into one render target side by side, then share a single post-processing pass that centres its lens effects on each half.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="or-card or-sys h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-glow>
+              <i class="bi bi-cpu or-sys-icon" aria-hidden="true"></i>
+              <h3 class="al-fs-17 fw-bold mb-2">Rivals with no shortcuts</h3>
+              <p class="al-fs-14 opacity-75 mb-0">You pick the AI rivals, or the game draws a new field each race; in a Championship the same three return every round, a little sharper each time. They use the players&rsquo; physics and abilities, ease off in time for every bend, steer round what is ahead and fire nitro only when the way is clear.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="or-card or-sys h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-glow>
+              <i class="bi bi-shield-check or-sys-icon" aria-hidden="true"></i>
+              <h3 class="al-fs-17 fw-bold mb-2">Fair by design</h3>
+              <p class="al-fs-14 opacity-75 mb-0">Obstacles stand a set gap apart and never on a trail of small fish, nothing comes in a lap&rsquo;s first 220 m, nothing pops in within 120 m ahead, and a retry gives the same layout.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="or-card or-sys h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-glow>
+              <i class="bi bi-water or-sys-icon" aria-hidden="true"></i>
+              <h3 class="al-fs-17 fw-bold mb-2">Surf from noise</h3>
+              <p class="al-fs-14 opacity-75 mb-0">The ocean behind the game is filtered noise: two waves roll in and wash out on their own timers over a far-off swell, and now and then a gull calls, from a rasping oscillator. No music, no files.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="or-card or-sys h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-or-glow>
+              <i class="bi bi-journal-text or-sys-icon" aria-hidden="true"></i>
+              <h3 class="al-fs-17 fw-bold mb-2">A log and a season for every player</h3>
+              <p class="al-fs-14 opacity-75 mb-0">Type a name and the game keeps that player&rsquo;s Captain&rsquo;s log in cookies: best score, race wins, best time on each track and the last 12 results, with a hall of fame across the device. Their Championship season and unlocked tracks are saved the same way.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- the result card: the game draws it on a canvas at the end of a run, in the look it is played in; this
+             page shows the one for its own look -->
+        <div class="or-card or-share or-mt-xl al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-reveal>
+          <div class="row g-4 g-xl-5 align-items-center">
+            <div class="col-lg-7">
+              <figure class="or-share-card mb-0">
+                <img class="or-pic-classic al-corner al-corner-all-10" src="img/share-card-classic.webp" width="1200" height="630" loading="lazy" decoding="async" alt="The Classic result card: Grand Race, 1st of 4, Mahi-Mahi on Manta Ridge, with the player's name, the race time, the difficulty, the track's map and the game's address" />
+                <img class="or-pic-cyber al-corner al-corner-all-10" src="img/share-card-cyber.webp" width="1200" height="630" loading="lazy" decoding="async" alt="The Cyber result card: Grand Race, 1st of 4, Mahi-Mahi on Manta Ridge, with the player's name, in neon over the grid tunnel" />
+              </figure>
+            </div>
+            <div class="col-lg-5">
+              <p class="or-label mb-2">Show it off</p>
+              <h3 class="al-fs-22 fw-bold mb-3">A podium, then a result card</h3>
+              <p class="al-fs-15 opacity-75 mb-3">When a race ends, the top three line up on a podium past the line: the winner barrel-rolls in the middle under confetti and a banner with their name and time. The results then give every racer a time, projected from their pace if they were still swimming, and the gap to the winner.</p>
+              <p class="al-fs-15 opacity-75 mb-4">At the end of a run or race the game paints a 1200&times;630 card on a canvas, in the look you played in, with your name, your fish&rsquo;s own portrait and the track&rsquo;s map. Switch this page&rsquo;s look to see the other one.</p>
+              <ul class="or-share-ways list-unstyled font-monospace al-fs-12 mb-0">
+                <li><i class="bi bi-box-arrow-up" aria-hidden="true"></i> Share sheet</li>
+                <li><i class="bi bi-at" aria-hidden="true"></i> X, Facebook, WhatsApp, LinkedIn, Telegram, Reddit</li>
+                <li><i class="bi bi-download" aria-hidden="true"></i> Download</li>
+                <li><i class="bi bi-clipboard" aria-hidden="true"></i> Copy picture or text</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end build -->
+
+    <!-- start launch: the school swirls again beside the call to action -->
+    <section id="launch" class="or-section or-py" data-or-scene="swirl">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="or-portal al-corner al-corner-all-24 al-border al-border-1 al-border-primary-25" data-or-portal>
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <svg class="or-portal-glyph text-primary mb-4" aria-hidden="true" data-or-draw><use href="#or-i-fin" /></svg>
+              <h2 class="or-heading fw-bold mb-3">Dive in <span class="or-gradient">yourself.</span></h2>
+              <p class="opacity-50 al-fs-17 or-measure mb-4">Type your name, pick a fish and a track, then see how long you can stay ahead of the Mega Shark, beat three rivals, win an eight-round season, or race a friend on the same keyboard. Best with a keyboard; it plays on phones with touch controls too.</p>
+
+              <ul class="or-portal-meta list-unstyled d-flex flex-wrap al-fs-13 mb-5">
+                <li><span class="opacity-50">Runs in</span> <strong>Any WebGL browser</strong></li>
+                <li><span class="opacity-50">Players</span> <strong>1 or 2</strong></li>
+                <li><span class="opacity-50">Controls</span> <strong>Keyboard &amp; touch</strong></li>
+                <li><span class="opacity-50">Price</span> <strong class="text-primary">Free</strong></li>
+              </ul>
+
+              <div class="d-flex flex-wrap gap-3">
+                <a href="play/" target="_blank" rel="noopener" data-or-cursor="Dive" class="or-btn or-btn-primary al-corner al-corner-all-8 or-btn-lg">
+                  <i class="bi bi-play-fill"></i>
+                  <span>Play Ocean Run</span>
+                </a>
+                <a href="../../" data-or-cursor="Back" class="or-btn or-btn-ghost or-btn-lg al-corner al-corner-all-8 al-border al-border-1 al-border-white-25">
+                  <i class="bi bi-grid"></i>
+                  <span>More of my work</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end launch -->
+
+    <!-- start maker: the person behind the game at the centre of a sonar, and the five hats worn making it as its
+         contacts. The sweep finds them in turn and the readout beside it reports each one; pick a contact (or use the
+         arrow keys) and the sweep locks on to it -->
+    <section id="maker" class="or-section or-py or-section-alt" data-or-scene="drift">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <p class="or-eyebrow al-ff-jura text-primary mb-3" data-or-reveal>07 &mdash; The maker</p>
+            <h2 class="or-heading fw-bold mb-3" data-or-reveal>One maker. <span class="or-gradient">Five hats on the sonar.</span></h2>
+            <p class="opacity-50 al-fs-17 or-measure mb-0" data-or-reveal>I made Ocean Run on my own, from the first idea to the last line of code. Each contact on this sonar is one of the hats I wore: let the sweep find them, or pick one.</p>
+          </div>
+        </div>
+
+        <div class="row g-4 g-xl-5 align-items-center or-mt-xl">
+          <!-- the scope: each contact sits at its bearing (--b, degrees) and range (--r, 0 to 1) -->
+          <div class="col-lg-5" data-or-reveal>
+            <div class="or-sonar" data-or-sonar>
+              <span class="or-sonar-sweep" aria-hidden="true" data-or-sonar-sweep></span>
+              <span class="or-sonar-brg font-monospace" aria-hidden="true"><b>000</b><b>090</b><b>180</b><b>270</b></span>
+              <span class="or-sonar-me"><img src="../../assets/img/mohammad-azad-photo.jpeg" width="928" height="928" loading="lazy" decoding="async" alt="Mohammad Azad" /></span>
+              <div role="tablist" aria-label="Five hats, one contact each" data-or-sonar-tabs>
+                <button type="button" class="or-blip" role="tab" id="or-hat-tab-1" aria-controls="or-hat-1" aria-selected="true" style="--b: 38; --r: 0.74" data-or-cursor="Ping"><span class="or-blip-lock" aria-hidden="true"></span><span class="or-blip-label">Product</span></button>
+                <button type="button" class="or-blip" role="tab" id="or-hat-tab-2" aria-controls="or-hat-2" aria-selected="false" tabindex="-1" style="--b: 112; --r: 0.56" data-or-cursor="Ping"><span class="or-blip-lock" aria-hidden="true"></span><span class="or-blip-label">UI design</span></button>
+                <button type="button" class="or-blip" role="tab" id="or-hat-tab-3" aria-controls="or-hat-3" aria-selected="false" tabindex="-1" style="--b: 200; --r: 0.66" data-or-cursor="Ping"><span class="or-blip-lock" aria-hidden="true"></span><span class="or-blip-label">UX design</span></button>
+                <button type="button" class="or-blip" role="tab" id="or-hat-tab-4" aria-controls="or-hat-4" aria-selected="false" tabindex="-1" style="--b: 246; --r: 0.6" data-or-cursor="Ping"><span class="or-blip-lock" aria-hidden="true"></span><span class="or-blip-label">UI dev</span></button>
+                <button type="button" class="or-blip" role="tab" id="or-hat-tab-5" aria-controls="or-hat-5" aria-selected="false" tabindex="-1" style="--b: 312; --r: 0.8" data-or-cursor="Ping"><span class="or-blip-lock" aria-hidden="true"></span><span class="or-blip-label">Code</span></button>
+              </div>
+            </div>
+            <p class="or-sonar-cap font-monospace al-fs-12 text-center mt-4 mb-0"><i class="bi bi-hand-index" aria-hidden="true"></i> Pick a contact<span class="d-none d-lg-inline">, or use the arrow keys</span></p>
+          </div>
+
+          <!-- the readout: the contact the sweep (or you) picked -->
+          <div class="col-lg-7">
+            <div class="or-card or-readout al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-readout data-or-reveal>
+              <div class="or-readout-head font-monospace al-fs-11">
+                <span><span class="or-readout-live" aria-hidden="true"></span>Sonar readout</span>
+                <span class="opacity-75">Mohammad Azad &middot; Senior UI/UX Designer &amp; UI Engineer</span>
+              </div>
+
+              <div class="or-hats">
+                <div class="or-hat" role="tabpanel" id="or-hat-1" aria-labelledby="or-hat-tab-1" tabindex="0">
+                  <p class="or-hat-fix font-monospace al-fs-12"><span>Contact 01 / 05</span><span>BRG 038&deg;</span><span>RNG 0.74</span></p>
+                  <h3 class="or-hat-title fw-bold">Product designer</h3>
+                  <p class="opacity-75 mb-4">I decided what Ocean Run is, and what it isn&rsquo;t: a racer that loads like a web page and plays on a phone, four ways to play on eight tracks, a season that unlocks one track per win, fifteen fish that each do one thing best, two looks, a log for every player, and no engine or asset files to download first.</p>
+                  <ul class="or-hat-chips list-unstyled font-monospace al-fs-12 mb-0"><li>browser game</li><li>4 modes</li><li>2 looks</li></ul>
+                </div>
+                <div class="or-hat" role="tabpanel" id="or-hat-2" aria-labelledby="or-hat-tab-2" tabindex="0" hidden>
+                  <p class="or-hat-fix font-monospace al-fs-12"><span>Contact 02 / 05</span><span>BRG 112&deg;</span><span>RNG 0.56</span></p>
+                  <h3 class="or-hat-title fw-bold">UI designer</h3>
+                  <p class="opacity-75 mb-4">I designed what you see: a six-step start screen (mode, players, fish, track, rivals, briefing) with a live preview, a Championship calendar with trophies and locked rounds, a HUD for each mode and a split one for two players, name plates over the racers, the winner&rsquo;s podium, the result card you share, and both looks, sunlit Classic and neon Cyber.</p>
+                  <ul class="or-hat-chips list-unstyled font-monospace al-fs-12 mb-0"><li>start screen</li><li>HUD</li><li>share card</li></ul>
+                </div>
+                <div class="or-hat" role="tabpanel" id="or-hat-3" aria-labelledby="or-hat-tab-3" tabindex="0" hidden>
+                  <p class="or-hat-fix font-monospace al-fs-12"><span>Contact 03 / 05</span><span>BRG 200&deg;</span><span>RNG 0.66</span></p>
+                  <h3 class="or-hat-title fw-bold">UX designer</h3>
+                  <p class="opacity-75 mb-4">I shaped how it feels to play: keys, touch buttons or a drag, a race steered left and right with gas, slow and nitro, a turn sign on Easy, three difficulties whose hazards build up over the laps, a season where only a win moves you on, and abilities that need no extra keys.</p>
+                  <ul class="or-hat-chips list-unstyled font-monospace al-fs-12 mb-0"><li>keys &amp; touch</li><li>3 difficulties</li><li>no extra keys</li></ul>
+                </div>
+                <div class="or-hat" role="tabpanel" id="or-hat-4" aria-labelledby="or-hat-tab-4" tabindex="0" hidden>
+                  <p class="or-hat-fix font-monospace al-fs-12"><span>Contact 04 / 05</span><span>BRG 246&deg;</span><span>RNG 0.60</span></p>
+                  <h3 class="or-hat-title fw-bold">UI developer</h3>
+                  <p class="opacity-75 mb-4">I built the screens around the race, the start screen with its Captain&rsquo;s log, the HUDs, the help pages and the touch controls, in HTML and CSS with Bootstrap 5.3, my own Alfuix shapes and Sass, laid out to work on a phone as well as a desktop.</p>
+                  <ul class="or-hat-chips list-unstyled font-monospace al-fs-12 mb-0"><li>Bootstrap 5.3</li><li>Alfuix</li><li>Sass</li></ul>
+                </div>
+                <div class="or-hat" role="tabpanel" id="or-hat-5" aria-labelledby="or-hat-tab-5" tabindex="0" hidden>
+                  <p class="or-hat-fix font-monospace al-fs-12"><span>Contact 05 / 05</span><span>BRG 312&deg;</span><span>RNG 0.80</span></p>
+                  <h3 class="or-hat-title fw-bold">Coder</h3>
+                  <p class="opacity-75 mb-4">I wrote the game in plain JavaScript on three.js r128, with no engine: 2,200 lines in thirteen scripts, eight tracks from equations and traced points, AI rivals that ease off for bends, fifteen abilities, a saved Championship season, an ocean synthesised from noise, and two players in one render pass.</p>
+                  <ul class="or-hat-chips list-unstyled font-monospace al-fs-12 mb-0"><li>three.js r128</li><li>13 scripts</li><li>no engine</li></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- the numbers count up when they arrive -->
+            <dl class="or-gauges mt-4 mb-0" data-or-stagger>
+              <div><dt>Years</dt><dd><span data-or-tally="13">13</span><b>+</b></dd></div>
+              <div><dt>Hats</dt><dd><span data-or-tally="5">5</span></dd></div>
+              <div><dt>Lines of JS</dt><dd><span data-or-tally="2200">2,200</span></dd></div>
+              <div><dt>Scripts</dt><dd><span data-or-tally="13">13</span></dd></div>
+            </dl>
+          </div>
+        </div>
+        <!-- references: what the game and this page are built on, and the one model in the game that isn't mine -->
+        <div class="or-mt-xl" data-or-reveal>
+          <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+            <h3 class="or-label mb-0">References &amp; credits</h3>
+            <p class="al-fs-12 opacity-50 mb-0">Personal project, not a product. All images on this page are captures from the game. The dolphin is used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="text-reset">CC BY 4.0</a>.</p>
+          </div>
+          <ul class="or-refs list-unstyled mb-0">
+            <li><a class="or-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://threejs.org/" target="_blank" rel="noopener" data-or-cursor="Open"><strong>three.js r128</strong><span>The 3D library the game runs on</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="or-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://skfb.ly/oTOws" target="_blank" rel="noopener" data-or-cursor="Open"><strong>Dolphin model</strong><span>By Alex_Pfe, licensed CC BY 4.0</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="or-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://google.github.io/draco/" target="_blank" rel="noopener" data-or-cursor="Open"><strong>Draco</strong><span>Compresses the dolphin&rsquo;s .glb</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="or-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener" data-or-cursor="Open"><strong>Web Audio API</strong><span>Synthesises the ocean and every sound effect</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="or-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://getbootstrap.com/" target="_blank" rel="noopener" data-or-cursor="Open"><strong>Bootstrap 5.3</strong><span>Layout for the start screen and the HUD</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="or-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="../../product/alfuix/" data-or-cursor="Open"><strong>Alfuix</strong><span>My own CSS toolkit, for the UI shapes</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="or-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://sass-lang.com/" target="_blank" rel="noopener" data-or-cursor="Open"><strong>Sass</strong><span>The game&rsquo;s styles</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="or-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://gsap.com/" target="_blank" rel="noopener" data-or-cursor="Open"><strong>GSAP</strong><span>This page&rsquo;s scroll motion</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- start awards -->
+    <section id="awards" class="or-section or-py">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <p class="or-eyebrow al-ff-jura text-primary mb-3" data-or-reveal>07 &mdash; Recognition</p>
+            <h2 class="or-heading fw-bold mb-3" data-or-reveal>Awards for <span class="or-gradient">this project.</span></h2>
+            <p class="opacity-50 al-fs-17 or-measure mb-0" data-or-reveal>Recognised by the Web Guru Awards. More may follow as other entries are judged.</p>
+          </div>
+        </div>
+        <div class="lab-awards-grid row row-cols-1 row-cols-xl-2 g-4" data-or-stagger>
+          <div class="col">
+            <article class="am-award am-spot position-relative h-100 d-flex flex-column flex-sm-row gap-4 p-3 p-sm-4 al-corner al-corner-all-16 al-border al-border-1 al-border-warning-25 bg-body bg-opacity-50 am-blur-1" data-am-spot data-am-award>
+              <span class="am-award-shine" aria-hidden="true"></span>
+              <canvas class="awc-fx" data-award-field="ocean" aria-hidden="true"></canvas>
+              <a href="../../assets/certificate/astonishing-awards_certificate-ocean-run.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden" aria-label="Open the Astonishing Awards Site of the Day certificate for Ocean Run &ndash; Underwater Racing (PDF)">
+                <img src="../../assets/certificate/astonishing-awards.svg" alt="Astonishing Awards Site of the Day certificate for Ocean Run &ndash; Underwater Racing" width="560" height="793" loading="lazy" class="d-block w-75 h-auto" />
+                <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-arrows-angle-expand"></i> View</span>
+              </a>
+              <div class="d-flex flex-column flex-fill position-relative">
+                                <span class="d-inline-flex align-items-center gap-2 al-ff-jura al-fs-12 text-uppercase text-warning mb-2"><img src="../../assets/certificate/astonishing-logo.svg" alt="" width="20" height="20" class="am-award-logo" aria-hidden="true" /> Astonishing Awards</span>
+                <strong class="am-award-title d-block fs-4 lh-1 mb-2">Site of the Day</strong>
+                <span class="al-fs-15 mb-3">Ocean Run &ndash; Underwater Racing</span>
+                <dl class="am-award-meta d-flex flex-wrap gap-3 al-fs-12">
+                  <a href="https://astonishingawards.com/nominee/ocean-run/" target="_blank" rel="noopener" class="am-award-link d-inline-flex align-items-center gap-2 px-3 py-2 al-fs-13 al-corner al-corner-all-6 al-border al-border-1 al-border-white-10 text-white text-decoration-none">See the award <i class="bi bi-box-arrow-up-right al-fs-12"></i></a>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="am-award am-spot position-relative h-100 d-flex flex-column flex-sm-row gap-4 p-3 p-sm-4 al-corner al-corner-all-16 al-border al-border-1 al-border-warning-25 bg-body bg-opacity-50 am-blur-1" data-am-spot data-am-award>
+              <span class="am-award-shine" aria-hidden="true"></span>
+              <canvas class="awc-fx" data-award-field="ocean" aria-hidden="true"></canvas>
+              <a href="../../assets/certificate/GURU-OF-THE-DAY-ocean-run-underwater-racing.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden" aria-label="Open the Guru of the Day certificate for Ocean Run &ndash; Underwater Racing (PDF)">
+                <img src="../../assets/certificate/GOTD_transparent.png" alt="Web Guru Awards Guru of the Day certificate for Ocean Run &ndash; Underwater Racing" width="560" height="793" loading="lazy" class="d-block w-75 h-auto" />
+                <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-arrows-angle-expand"></i> View</span>
+              </a>
+              <div class="d-flex flex-column flex-fill position-relative">
+                <span class="d-inline-flex align-items-center gap-2 al-ff-jura al-fs-12 text-uppercase text-warning mb-2"><img src="../../assets/certificate/web-guru-awards-logo.webp" alt="" width="20" height="20" class="am-award-logo" aria-hidden="true" /> Web Guru Awards</span>
+                <strong class="am-award-title d-block fs-4 lh-1 mb-2">Guru of the Day</strong>
+                <span class="al-fs-15 mb-3">Ocean Run &ndash; Underwater Racing</span>
+                <dl class="am-award-meta d-flex flex-wrap gap-3 al-fs-12">
+                  <a href="https://www.webguruawards.com/sites/ocean-run-underwater-racing" target="_blank" rel="noopener" class="am-award-link d-inline-flex align-items-center gap-2 px-3 py-2 al-fs-13 al-corner al-corner-all-6 al-border al-border-1 al-border-white-10 text-white text-decoration-none">See the award <i class="bi bi-box-arrow-up-right al-fs-12"></i></a>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end awards -->
+
+    <!-- end maker -->
+
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="or-chrome border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center al-fs-13">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2 text-white text-opacity-75 text-decoration-none al-hover-text-primary">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; Showcase, not a product</span>
+            <a href="../../disclosure.html" class="text-white text-opacity-75 text-decoration-none al-hover-text-primary">Disclosures</a>
+            <a href="mailto:iazad@outlook.com" class="text-white text-opacity-75 text-decoration-none al-hover-text-primary">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">
+          &copy; 2026
+          <!-- names type in and out; screen readers get the full list once -->
+          <span class="or-typer" data-or-typer="Mohammad Azad|Abu Bilal Azad|Ubaidullah Azad">
+            <span class="visually-hidden">Mohammad Azad, Abu Bilal Azad and Ubaidullah Azad</span>
+            <span class="or-typer-size" aria-hidden="true">Mohammad Azad</span>
+            <span class="or-typer-size" aria-hidden="true">Abu Bilal Azad</span>
+            <span class="or-typer-size" aria-hidden="true">Ubaidullah Azad</span>
+            <span class="or-typer-text" aria-hidden="true" data-or-typer-text>Mohammad Azad</span>
+          </span>
+          &middot; Ocean Run
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="or-tabbar d-lg-none position-fixed bottom-0 start-0 end-0 z-3 px-3" aria-label="Page sections" data-or-tabbar>
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-6 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 py-2 al-fs-11 lh-1 text-nowrap" href="#brief" data-or-nav>
+          <i class="bi bi-compass al-fs-18" aria-hidden="true"></i>Brief
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 py-2 al-fs-11 lh-1 text-nowrap" href="#gameplay" data-or-nav>
+          <i class="bi bi-joystick al-fs-18" aria-hidden="true"></i>Play
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 py-2 al-fs-11 lh-1 text-nowrap" href="#fish" data-or-nav>
+          <i class="bi bi-water al-fs-18" aria-hidden="true"></i>Fish
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 py-2 al-fs-11 lh-1 text-nowrap" href="#tracks" data-or-nav>
+          <i class="bi bi-bezier2 al-fs-18" aria-hidden="true"></i>Tracks
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 py-2 al-fs-11 lh-1 text-nowrap" href="#maker" data-or-nav>
+          <i class="bi bi-person al-fs-18" aria-hidden="true"></i>Maker
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="or-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!--ocean run js-->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/theme-switch.js"></script>
+  <script src="../../assets/dist/js/oceanRun.js?v=11"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/award-fields.js"></script>
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

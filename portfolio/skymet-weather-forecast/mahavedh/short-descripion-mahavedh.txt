@@ -1,0 +1,13 @@
+Mahavedh - Weather Forecasting Website
+
+Mahavedh is an advanced weather forecasting platform designed to provide real-time weather updates, forecasts, and agricultural insights. It’s built specifically to help farmers, agricultural professionals, and the general public access precise weather data, climate analysis, and risk management tools. The website combines cutting-edge meteorological data with a user-friendly interface to offer essential weather-related information for planning and decision-making.
+
+Key Features:
+
+Real-Time Weather Updates: Instant access to live weather conditions and localized forecasts.
+Agriculture Insights: Provides weather-related advice to help farmers plan their activities.
+Interactive Maps: Detailed visual data for rainfall, temperature, and wind patterns.
+Weather Alerts: Custom notifications for severe weather conditions.
+Responsive Design: Fully optimized for mobile and desktop to ensure ease of use.
+
+My Role: I handled the UI/UX design, focusing on making complex weather data accessible and easy to interpret for both agricultural professionals and the general public. The clean, intuitive interface ensures users can quickly find the information they need to make informed decisions.

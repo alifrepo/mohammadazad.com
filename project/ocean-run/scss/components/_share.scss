@@ -1,0 +1,45 @@
+// ==========================================================================
+// Share panel: the result card (drawn at run time by js/share.js), the
+// share-sheet button, social links, download and copy.
+// ==========================================================================
+@use '../abstracts/mixins' as *;
+
+.dialog.dialog--share { position: relative; width: min(640px, 100%); } // .dialog (layout/overlays) loads later
+.dialog__close { position: absolute; top: 1.1rem; right: 1.1rem; z-index: 1; }
+
+.share {
+  // the card keeps its 1200 × 630 shape while it is drawn, with a light sweep until it is ready
+  &__fig {
+    position: relative; margin: 1.4rem 0 0; aspect-ratio: 1200 / 630; overflow: hidden;
+    background: var(--or-surface);
+    @include frame(var(--or-line-2));
+    &.is-busy::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(100deg, transparent 30%, rgba(var(--or-accent-rgb), .16) 50%, transparent 70%) 0 0 / 220% 100%;
+      animation: share-sweep 1.1s linear infinite;
+    }
+  }
+  // the picture can be long-pressed or right-clicked to save (the rest of the game blocks that menu)
+  &__img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-touch-callout: default; user-select: auto; }
+  &__main { width: 100%; margin-top: 1rem; &[hidden] { display: none; } }
+  &__label { @include eyebrow(.5625rem); margin: 1.5rem 0 .6rem; color: var(--or-ink-3); letter-spacing: .26em; }
+  &__nets { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; @include down(sm) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  &__net {
+    display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .65rem .2rem .55rem;
+    font-size: .625rem; font-weight: 500; letter-spacing: .08em; color: var(--or-ink-2); text-decoration: none;
+    @include glass;
+    @include frame(var(--or-line));
+    transition: color .2s $ease, background .2s $ease;
+    i { font-size: 1.15rem; color: var(--or-ink); transition: color .2s $ease; }
+    &:hover, &:focus-visible { color: var(--or-ink); background: rgba(var(--or-accent-rgb), .14); outline: 0; @include frame(var(--or-accent)); i { color: var(--or-accent); } }
+  }
+  // one even row of equal buttons (two when Copy picture is not offered); stacked on phones
+  &__tools {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-top: .8rem;
+    > button { justify-content: center; padding-inline: .5rem; letter-spacing: .14em; white-space: nowrap; }
+    > [hidden] { display: none; }
+    @include down(sm) { grid-auto-flow: row; }
+  }
+  &__main:disabled, &__tools > button:disabled { opacity: .45; pointer-events: none; }
+}
+@keyframes share-sweep { from { background-position: 120% 0; } to { background-position: -120% 0; } }

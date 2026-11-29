@@ -1,0 +1,215 @@
+// ==========================================================================
+// Help (Concierge): a fixed-size Bootstrap modal with a side menu and card
+// pages: mode / theme / tool / track / hazard / fish cards, key caps, number
+// tiles and an FAQ accordion. Cards built by renderHelp() in js/ui.js.
+// ==========================================================================
+@use '../abstracts/mixins' as *;
+
+.modal-backdrop { --bs-backdrop-bg: #01060b; --bs-backdrop-opacity: .72; }
+
+.help.modal-content {
+  color: var(--or-ink);
+  background: var(--or-surface-2);
+  border: 0; border-radius: 0;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  @include frame(var(--or-line-2));
+  .modal-header { align-items: flex-start; padding: 1.5rem 1.75rem 1rem; border-bottom: 1px solid var(--or-line); }
+  .modal-title { @include display(2.1rem); text-shadow: var(--or-text-glow); }
+  .modal-body { padding: 0; }
+  .btn-close { filter: invert(1) grayscale(1) brightness(1.8); opacity: .65; &:hover { opacity: 1; } }
+  @include down(sm) { .modal-header { padding: 1.1rem 1.1rem .8rem; } .modal-title { font-size: calc(1.6rem * var(--or-display-scale)); } }
+}
+
+// fixed size: the dialog never jumps between topics; only the page scrolls
+.help__body {
+  display: grid; grid-template-columns: 13rem minmax(0, 1fr);
+  height: min(74vh, 700px);
+  @include down(md) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: calc(100vh - 10rem); height: calc(100dvh - 10rem); }
+}
+.help__nav {
+  padding: 1rem .8rem; border-right: 1px solid var(--or-line); overflow-y: auto;
+  .nav { flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+  .nav-link {
+    display: flex; align-items: center; gap: .8rem; padding: .7rem .9rem; text-align: left;
+    font-size: .6875rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--or-ink-2); background: transparent; border: 0; border-radius: 0;
+    user-select: none; -webkit-user-select: none;
+    transition: color .2s $ease, background .2s $ease;
+    i { font-size: 1rem; color: var(--or-accent); transition: color .2s $ease; }
+    &:hover { color: var(--or-ink); background: var(--or-surface-hi); }
+    &.active { color: var(--or-on-accent); background: var(--or-cta); i { color: inherit; } }
+    &:focus-visible { outline: 0; box-shadow: inset 0 0 0 1px var(--or-accent-2); }
+  }
+  // phones: a swipeable strip of topics above the page
+  @include down(md) {
+    padding: .6rem .75rem; border-right: 0; border-bottom: 1px solid var(--or-line); overflow: hidden;
+    .nav { flex-direction: row; overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+    .nav-link { flex: none; padding: .55rem .75rem; }
+  }
+}
+.help__panes {
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 1.5rem 1.75rem 2rem;
+  scrollbar-width: thin; scrollbar-color: var(--or-line-2) transparent;
+  font-size: .9rem; font-weight: 300; line-height: 1.6; color: var(--or-ink-2);
+  b { font-weight: 600; color: var(--or-ink); }
+  a { color: var(--or-accent-2); }
+  h3 { @include eyebrow; margin: 1.75rem 0 .75rem; }
+  .tab-pane > :first-child { margin-top: 0; }
+  @include down(sm) { padding: 1.1rem 1rem 1.5rem; }
+}
+.help__lead { margin: 0 0 1.25rem; max-width: 46rem; font-size: 1rem; line-height: 1.6; color: var(--or-ink-2); }
+.help__note { margin: 1rem 0 0; font-size: .8125rem; line-height: 1.6; color: var(--or-ink-3); }
+.help__credit { margin: 1.5rem 0 0; padding-top: .9rem; font-size: .8125rem; color: var(--or-ink-3); border-top: 1px solid var(--or-line); }
+
+// ---- card grids: fit as many columns as the dialog has room for ----
+.hgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 1rem;
+  &--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
+  &--tiles { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+  // four tiles: 2 × 2, or one row of four when the dialog is wide, never 3 + 1
+  &--quad { grid-template-columns: repeat(2, minmax(0, 1fr)); @include up(xl) { grid-template-columns: repeat(4, minmax(0, 1fr)); } } }
+
+// ---- cards ----
+.hcard {
+  height: 100%; padding: 1.1rem 1.15rem 1.15rem;
+  @include glass;
+  @include frame(var(--or-line));
+  transition: background .25s $ease, transform .25s $ease;
+  &:hover { transform: translateY(-2px); background: var(--or-surface-hi); @include frame(var(--or-line-2)); }
+  &__head { display: flex; align-items: center; gap: .85rem; margin-bottom: .75rem; .hcard__icon { margin: 0; } }
+  &__icon {
+    width: 2.7rem; display: grid; place-items: center; margin-bottom: .8rem;
+    font-size: 1.1rem; color: var(--or-accent); background: rgba(var(--or-accent-rgb), .12);
+    &--hz { color: var(--hc); background: color-mix(in srgb, var(--hc) 16%, transparent); }
+  }
+  &__keys { display: flex; gap: 4px; margin-left: auto; .keycap { min-width: 1.9rem; height: 1.9rem; font-size: .72rem; } }
+  &__kicker { @include eyebrow(.5rem); margin: 0 0 .25rem; letter-spacing: .26em; }
+  &__title { @include display(1.3rem); margin: 0 0 .45rem; color: var(--or-ink); }
+  p { margin: 0; font-size: .82rem; line-height: 1.55; }
+  &__meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: .8rem;
+    span { padding: .22rem .55rem; font-size: .5625rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--or-ink-2); background: var(--or-surface-hi); } }
+  &__corners { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin-top: .75rem;
+    > span { @include eyebrow(.5rem); color: var(--or-ink-3); letter-spacing: .24em; }
+    .pips { margin: 0; }
+    small { font-size: .75rem; color: var(--or-ink-2); } }
+  // themes
+  &--theme { display: flex; align-items: center; gap: 1rem; .hcard__title { margin-bottom: .25rem; } }
+  // tracks: map left, facts right
+  &--track { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; align-items: center; @include down(sm) { grid-template-columns: 5.5rem minmax(0, 1fr); } }
+  // fish: a picture of the fish on a small stage, then name and stat bars
+  &__fish { height: 7.5rem; margin-bottom: .85rem; display: grid; place-items: center; overflow: hidden; background: var(--or-stage);
+    img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .35s $ease; } }
+  &--fish:hover .hcard__fish img { transform: scale(1.06); }
+  &--fish .hcard__title { margin: 0; }
+  &--fish .hcard__kicker { margin: .2rem 0 0; }
+  &--fish > p { margin-top: .75rem; }
+}
+.theme-chip {
+  flex: none; width: 3.25rem; height: 3.25rem;
+  &--classic { background: linear-gradient(135deg, #0b2235 0 45%, #c9a86a 46% 58%, #f4ede1 59%); }
+  &--cyber { background: linear-gradient(135deg, #02060c 0 40%, #ff2bd6 41% 58%, #00f0ff 59%); box-shadow: 0 0 18px rgba(0, 240, 255, .25); }
+}
+.hmap { display: block; width: 100%; aspect-ratio: 1; background: radial-gradient(70% 65% at 50% 50%, rgba(var(--or-accent-rgb), .09), transparent 72%); }
+.hfacts {
+  display: grid; grid-template-columns: repeat(3, 1fr); margin: .85rem 0 0;
+  border-top: 1px solid var(--or-line); border-bottom: 1px solid var(--or-line);
+  > div { padding: .55rem .25rem; text-align: center; & + div { border-left: 1px solid var(--or-line); } }
+  dt { @include eyebrow(.5rem); color: var(--or-ink-3); letter-spacing: .2em; }
+  dd { margin: .2rem 0 0; @include numeric(.95rem); color: var(--or-ink); }
+}
+.hbars { display: grid; gap: 5px;
+  > div { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr) 1.3rem; align-items: center; gap: .5rem; }
+  span { font-size: .5625rem; letter-spacing: .16em; color: var(--or-ink-3); }
+  i { display: block; height: 4px; background: rgba(var(--or-accent-rgb), .15); }
+  u { display: block; height: 100%; background: var(--or-accent); text-decoration: none; }
+  b { @include numeric(.8rem); font-weight: 500; text-align: right; } }
+
+// the start-screen steps (Rivals is Grand Race only), drawn like the lobby stepper: hex numbers joined by a line, left to right
+// (top to bottom on phones); renderHelp marks the step you are on when Help opens from the start screen
+.hsteps {
+  --no: 2.6rem;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none;
+  &__item { position: relative;
+    // the connector: from this badge to the next one, fading from the accent into the line colour
+    &:not(:last-child)::after { content: ''; position: absolute; top: calc(var(--no)*.5); left: calc(var(--no) + .6rem); right: -.4rem; height: 1px;
+      background: linear-gradient(90deg, rgba(var(--or-accent-rgb), .7), var(--or-line-2)); }
+  }
+  &__no {
+    width: var(--no); display: grid; place-items: center;
+    @include numeric(.9rem); color: var(--or-accent);
+    --al-border: 1px; --al-border-bg: rgba(var(--or-accent-rgb), .55);
+    background: var(--or-surface);
+  }
+  &__txt { margin-top: .75rem; padding-right: .5rem; }
+  b { display: flex; align-items: center; gap: .45rem; @include eyebrow(.6875rem); color: var(--or-ink); letter-spacing: .24em;
+    i { font-size: .95rem; color: var(--or-accent); letter-spacing: 0; } }
+  small { display: block; margin-top: .35rem; font-size: .75rem; line-height: 1.45; color: var(--or-ink-3); }
+  &__here { display: none; margin-top: .5rem; @include eyebrow(.5rem); font-style: normal; letter-spacing: .22em; color: var(--or-accent); }
+  .is-on {
+    .hsteps__no { color: var(--or-on-accent); background: var(--or-accent); --al-border-bg: var(--or-accent); }
+    .hsteps__here { display: block; }
+  }
+  // phones: a vertical timeline, badge on the left and the connector running down to the next one
+  @include down(md) {
+    grid-template-columns: 1fr; gap: 1.1rem;
+    &__item { display: flex; align-items: flex-start; gap: .9rem;
+      &:not(:last-child)::after { top: calc(var(--no) + .35rem); bottom: -.85rem; left: calc(var(--no)*.5); right: auto; width: 1px; height: auto;
+        background: linear-gradient(180deg, rgba(var(--or-accent-rgb), .7), var(--or-line-2)); } }
+    &__no { flex: none; }
+    &__txt { margin-top: .2rem; }
+  }
+}
+
+// ---- controls: key caps ----
+.seg--help { display: flex; flex-wrap: wrap; margin-bottom: 1.25rem; .seg__opt { flex: 1 1 auto; padding: 0 .9rem; letter-spacing: .14em; } }
+.keycap {
+  min-width: 2.35rem; height: 2.35rem; padding: 0 .6rem; display: inline-grid; place-items: center;
+  font-family: var(--or-font-body); font-size: .8rem; font-weight: 600; line-height: 1; color: var(--or-ink); white-space: nowrap;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02)), var(--or-surface-2);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .35);
+  &--icon { min-width: 2.6rem; font-size: 1.1rem; color: var(--or-accent); }
+}
+.keycard {
+  height: 100%; display: flex; flex-direction: column; gap: .4rem; padding: 1rem 1.1rem 1.05rem;
+  @include glass;
+  @include frame(var(--or-line));
+  &__keys { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 2.6rem; margin-bottom: .2rem;
+    em { margin: 0 .3rem; font-style: normal; font-size: .6875rem; color: var(--or-ink-3); } }
+  > b { @include eyebrow(.625rem); color: var(--or-ink); letter-spacing: .22em; }
+  > small { font-size: .78rem; line-height: 1.5; color: var(--or-ink-3); }
+  &--player { gap: 0; @include frame(color-mix(in srgb, var(--pc) 45%, transparent)); }
+  &__who { margin-bottom: .5rem; color: var(--pc) !important; }
+}
+.keyrow { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-top: 1px solid var(--or-line);
+  > span { @include eyebrow(.5625rem); color: var(--or-ink-3); letter-spacing: .22em; }
+  > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px; }
+  em { margin: 0 .25rem; font-style: normal; font-size: .6875rem; color: var(--or-ink-3); }
+  .keycap { min-width: 2rem; height: 2rem; font-size: .72rem; } }
+.keystrip { display: flex; flex-wrap: wrap; gap: .6rem;
+  > span { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .75rem; font-size: .8rem; @include glass; @include frame(var(--or-line)); } }
+
+// ---- number tiles (scoring, fish stats) ----
+.tile {
+  height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem;
+  padding: 1rem .75rem .9rem; text-align: center;
+  @include glass;
+  @include frame(var(--or-line));
+  > i { font-size: 1.25rem; color: var(--or-accent); }
+  &__dot { font-size: calc(1.35rem * var(--s)) !important; color: #f0c419 !important; }
+  &__num { @include numeric(2rem); font-weight: 500; line-height: 1; color: var(--or-ink); text-shadow: var(--or-text-glow); }
+  &__lbl { @include eyebrow(.625rem); color: var(--or-ink); }
+  small { font-size: .75rem; line-height: 1.4; color: var(--or-ink-3); }
+  &--warn .tile__num { color: #ff6b7d; text-shadow: none; }
+}
+
+// ---- FAQ accordion ----
+.faq { display: grid; gap: 1rem;
+  &__item { @include glass; @include frame(var(--or-line)); transition: background .25s $ease; &:has(.collapse.show) { background: var(--or-surface-hi); @include frame(var(--or-line-2)); } }
+  &__q { margin: 0;
+    button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem; text-align: left;
+      font-family: var(--or-font-body); font-size: .9375rem; font-weight: 500; color: var(--or-ink); background: none; border: 0; cursor: pointer;
+      i { flex: none; color: var(--or-accent); transition: transform .3s $ease; }
+      &:not(.collapsed) i { transform: rotate(180deg); }
+      &:hover { color: var(--or-accent-2); }
+      &:focus-visible { outline: 0; box-shadow: inset 0 0 0 1px var(--or-accent-2); } } }
+  p { margin: 0; padding: 0 1.25rem 1.15rem; font-size: .875rem; line-height: 1.65; }
+}

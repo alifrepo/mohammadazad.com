@@ -1,0 +1,351 @@
+// ==========================================================================
+// Lobby (start screen): a console-style front end. One screen per decision
+// (mode → fish → track → rivals → briefing) between a top bar (brand, stepper,
+// settings) and a bottom action bar (back, your choices, next / start).
+// The page itself never scrolls on desktop; only the stage does if needed.
+// ==========================================================================
+@use '../abstracts/mixins' as *;
+
+.lobby {
+  position: fixed; inset: 0; z-index: 2;
+  display: flex; flex-direction: column;
+  .container-xxl { --bs-gutter-x: #{$gutter * 2}; @include up(lg) { --bs-gutter-x: 3rem; } }
+}
+
+// ---- top bar ----
+.lobby-bar {
+  flex: none; padding: .75rem 0;
+  @include glass(var(--or-bar));
+  border-bottom: 1px solid var(--or-line);
+  @include down(sm) { padding: .55rem 0; }
+  &__in { display: flex; align-items: center; gap: .75rem 1.25rem; @include down(lg) { flex-wrap: wrap; } }
+  &__tools { display: flex; align-items: center; gap: .5rem; margin-left: auto;
+    > * { flex: none; } } // never squeezed: a squeezed theme switch would clip its own frame
+}
+.brand {
+  flex: none; display: flex; align-items: center; gap: .8rem;
+  color: var(--or-ink); text-decoration: none;
+  &:hover { color: var(--or-ink); }
+  &__mark {
+    width: 2.6rem; height: 2.6rem; display: grid; place-items: center;
+    color: var(--or-accent);
+    @include glass;
+    @include frame(var(--or-line-2));
+    svg { width: 1.45rem; height: 1.45rem; }
+  }
+  &__name { display: block; @include display(1.45rem); line-height: 1; }
+  // phones: the mark alone, so the settings fit on the same row
+  @include down(sm) { &__text { display: none; } }
+  &__tag { display: block; margin-top: .35rem; @include eyebrow(.5625rem); color: var(--or-ink-3); letter-spacing: .3em; @include down(xxl) { display: none; } }
+}
+// below md the theme switch takes what is left of the row beside the round buttons (its labels go on phones, so it can shrink)
+.seg--theme { @include down(md) { flex: 1 1 auto !important; min-width: 0; } @include down(sm) { .seg__opt { padding: 0 .7rem; } span { display: none; } } }
+
+// stepper: where you are in the setup; every step is clickable
+.stepper {
+  flex: 1 1 auto; display: flex; justify-content: center;
+  @include down(lg) { order: 3; flex-basis: 100%; }
+  &__list { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+  li { display: flex; align-items: center;
+    & + li::before { content: ''; width: clamp(.75rem, 1.4vw, 1.4rem); height: 1px; margin: 0 .4rem; background: var(--or-line-2); }
+    &[hidden] { display: none; } // the Rivals step outside Grand Race
+    @include down(sm) { & + li::before { width: .55rem; margin: 0 .2rem; } } } // phones: six steps on one row
+  &__item {
+    display: inline-flex; align-items: center; gap: .6rem; padding: .25rem .3rem;
+    color: var(--or-ink-3); background: none; border: 0; cursor: pointer;
+    transition: color .25s $ease;
+    &:hover { color: var(--or-ink); }
+    &:focus-visible { outline: 1px solid var(--or-accent); outline-offset: 2px; }
+  }
+  &__no {
+    width: 2.15rem; display: grid; place-items: center;
+    @include numeric(.8rem); color: inherit;
+    --al-border: 1px; --al-border-bg: var(--or-line-2);
+    background: var(--or-surface);
+    transition: background .25s $ease, color .25s $ease;
+  }
+  &__label { @include eyebrow(.625rem); color: inherit; letter-spacing: .26em; }
+  .is-done { color: var(--or-ink-2); .stepper__no { color: var(--or-accent); } }
+  .is-on { color: var(--or-ink); .stepper__no { color: var(--or-on-accent); background: var(--or-accent); --al-border-bg: var(--or-accent); } }
+  // numbers, plus the current step's name (all six names don't fit beside the brand and the settings); phones show
+  // numbers only, the screen's own heading names the step
+  &__item:not(.is-on) .stepper__label { display: none; }
+  @include down(sm) { &__label { display: none; } &__item { gap: 0; } }
+}
+.lobby-bar .icon-btn--label span { @include down(xxl) { display: none; } } // below 1400 px: Help as an icon
+
+// ---- stage: the current screen, centred in the space between the bars ----
+.lobby-stage {
+  flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--or-line-2) transparent;
+}
+.screen {
+  width: 100%; margin: auto 0; padding: clamp(1rem, 3.5vh, 2.5rem) 0;
+  animation: rise .45s $ease both;
+  &[hidden] { display: none; }
+  &__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .75rem 1.5rem; margin-bottom: clamp(1rem, 2.6vh, 1.75rem); }
+  &__title { @include display(clamp(1.9rem, 3.2vw, 2.6rem)); margin: .35rem 0 0; text-shadow: var(--or-text-glow); }
+}
+.field-label { @include eyebrow(.5625rem); color: var(--or-ink-3); margin-bottom: .6rem; }
+.field-note { margin: .6rem 0 0; font-size: .78rem; line-height: 1.5; color: var(--or-ink-3); }
+
+// 01 · the title screen
+.hero {
+  text-align: center; margin-bottom: clamp(1.5rem, 5vh, 3.25rem);
+  &__title {
+    @include display(clamp(3.25rem, 8vw, 6rem));
+    margin: .6rem 0 .8rem;
+    color: var(--or-ink);
+    text-shadow: var(--or-text-glow);
+    em { font-style: italic; color: var(--or-accent); }
+    [data-theme='cyber'] & em { font-style: normal; color: var(--or-alt); text-shadow: 0 0 22px rgba(255, 43, 214, .6); }
+  }
+  &__lead { max-width: 34rem; margin: 0 auto; font-size: 1.0625rem; font-weight: 300; line-height: 1.6; color: var(--or-ink-2); }
+}
+
+// panels on the fish, track and briefing screens
+.panel {
+  height: 100%; padding: 1.5rem 1.5rem 1.35rem;
+  @include glass(var(--or-surface-2));
+  @include frame(var(--or-line-2));
+  @include down(sm) { padding: 1.25rem 1.1rem 1.1rem; }
+}
+
+// 02 · 3D fish preview + info
+.showcase {
+  position: relative; height: 100%; min-height: clamp(240px, 50vh, 540px); overflow: hidden;
+  background: var(--or-stage);
+  @include frame(var(--or-line-2));
+  @include down(lg) { min-height: clamp(220px, 36vh, 360px); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  &__badge { position: absolute; left: 1rem; top: .9rem; z-index: 1; display: flex; align-items: center; gap: .45rem; @include eyebrow(.5rem); color: var(--or-ink-2); }
+  &__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--or-accent); animation: pulse 2.2s ease-in-out infinite; }
+  &__tools { position: absolute; right: .8rem; bottom: .8rem; display: flex; gap: .35rem; }
+  &__body { &.is-in { animation: rise .5s $ease both; } }
+  &__kicker { @include eyebrow(.5625rem); }
+  &__name { @include display(2.2rem); margin: .35rem 0 .1rem; text-shadow: var(--or-text-glow); }
+  &__sci { margin: 0 0 .65rem; font-family: var(--or-font-display); font-style: italic; font-size: 1rem; color: var(--or-ink-3);
+    [data-theme='cyber'] & { font-family: var(--or-font-body); font-size: .8rem; } }
+  &__desc { margin: 0 0 1.1rem; font-size: .875rem; font-weight: 300; line-height: 1.6; color: var(--or-ink-2); }
+  // the fish's special ability: clear air above (after the description) and below (before the stats)
+  &__body .ability { margin: 2rem 0; padding: .95rem 1.05rem; gap: .9rem; }
+}
+// ‹ › browse arrows on the preview and the track map
+.nav-arrow {
+  position: absolute; top: 50%; z-index: 1; transform: translateY(-50%);
+  width: 2.6rem; height: 2.6rem; display: grid; place-items: center;
+  font-size: 1.05rem; color: var(--or-ink);
+  border: 0; cursor: pointer;
+  @include glass;
+  @include frame(var(--or-line-2));
+  transition: color .2s $ease, background .2s $ease;
+  &:hover { color: var(--or-accent-2); background: var(--or-surface-2); }
+  &:focus-visible { outline: 0; @include focus-frame; }
+  &--prev { left: .8rem; }
+  &--next { right: .8rem; }
+}
+// P1 / P2: whose fish is being chosen in a two-player race
+// right side of a screen's heading: the P1 / P2 switch and the fish's colour
+.screen__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .6rem; }
+// the fish's colour: natural, seven presets and any colour, as hex swatches like the steppers'; the chosen one is ringed
+.tint {
+  display: flex; align-items: center; gap: .8rem; padding: .45rem .55rem .45rem .9rem;
+  @include glass;
+  @include frame(var(--or-line-2));
+  &__lbl { display: flex; align-items: center; gap: .45rem; @include eyebrow(.5625rem); color: var(--or-ink-2); letter-spacing: .24em;
+    i { font-size: .9rem; color: var(--or-accent); letter-spacing: 0; } }
+  &__opts { display: flex; align-items: center; gap: .3rem; }
+  &__opt {
+    position: relative; width: 1.8rem; display: grid; place-items: center; margin: 0; cursor: pointer;
+    background: var(--c, var(--or-surface-2));
+    --al-border: 2px; --al-border-bg: rgba(255, 255, 255, .14);
+    transition: transform .2s $ease;
+    &:hover { transform: scale(1.1); }
+    i { font-size: .8rem; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+    &--pick { background: var(--c, conic-gradient(#ff4d4d, #ffd24d, #4dff88, #4dd2ff, #8b5cf6, #ff4dd8, #ff4d4d));
+      input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+      &.is-on { --al-border-bg: var(--or-ink); transform: scale(1.12); } }
+  }
+  .btn-check:checked + .tint__opt { --al-border-bg: var(--or-ink); transform: scale(1.12); }
+  .btn-check:focus-visible + .tint__opt, &__opt--pick:focus-within { --al-border-bg: var(--or-accent-2); }
+  // phones: the swatches only, with the palette icon as the label
+  @include down(sm) { gap: .5rem; padding: .4rem .45rem .4rem .6rem; &__lbl span { display: none; } &__opts { gap: .2rem; } &__opt { width: 1.55rem; } }
+}
+.seg--pick {
+  .seg__opt { min-height: 2.6rem; gap: .6rem; letter-spacing: .12em; b { font-weight: 600; } }
+  .seg__opt[for='pick-2'] b { color: #e0a800; }
+  .btn-check:checked + .seg__opt[for='pick-2'] b { color: inherit; }
+}
+
+// 03 · track map + facts
+.route {
+  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 1.75rem;
+  // its own height beside the track roster (which fills it and scrolls), like the fish preview
+  @include up(lg) { min-height: clamp(320px, 56vh, 560px); }
+  @include down(md) { grid-template-columns: 1fr; gap: 1rem; }
+  &__map {
+    position: relative; aspect-ratio: 4 / 3;
+    background: radial-gradient(70% 65% at 50% 50%, rgba(var(--or-accent-rgb), .08), transparent 72%);
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .nav-arrow--prev { left: 0; } .nav-arrow--next { right: 0; }
+  }
+}
+.facts {
+  display: grid; grid-template-columns: 1fr 1fr; margin: 0;
+  border-top: 1px solid var(--or-line);
+  > div { padding: .8rem .75rem .8rem 0; border-bottom: 1px solid var(--or-line); }
+  dt { @include eyebrow(.5rem); color: var(--or-ink-3); letter-spacing: .26em; margin-bottom: .3rem; }
+  dd { margin: 0; font-size: .875rem; line-height: 1.4; color: var(--or-ink); }
+}
+.pips { display: flex; gap: 3px; margin-top: .4rem;
+  i { width: 18px; height: 5px; background: rgba(var(--or-accent-rgb), .18); &.on { background: var(--or-accent); } } }
+
+// 02 · players: a card per name field (P2 only in a two-player race) with the names played before, and the log
+.who { display: grid; gap: 1rem; }
+.who__card {
+  padding: 1.15rem 1.2rem 1.2rem;
+  @include glass(var(--or-surface-2));
+  @include frame(var(--or-line-2));
+  &[hidden] { display: none; }
+  &:focus-within { @include frame(rgba(var(--or-accent-rgb), .55)); }
+}
+.who__field { display: block; margin: 0 0 .55rem;
+  > span { display: flex; align-items: center; gap: .55rem; @include eyebrow(.5625rem); color: var(--or-ink-2); letter-spacing: .24em; } }
+.who__tag { padding: .15rem .4rem; font-weight: 600; letter-spacing: .12em; color: #0b1620; background: var(--pc); }
+// the field's frame is an alfuix border on a wrapper (it follows the cut corners; a frame can't be drawn on an <input>)
+.who__box { display: block; background: var(--or-surface); @include frame(var(--or-line-2)); transition: background .2s $ease;
+  &:focus-within { background: var(--or-bg); @include frame(var(--or-accent)); } }
+.who__input {
+  display: block; width: 100%; height: 3.1rem; padding: 0 1rem;
+  @include display(1.25rem); color: var(--or-ink);
+  background: none; border: 0; outline: 0;
+  &::placeholder { color: var(--or-ink-3); opacity: .7; }
+}
+.who__known { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .75rem; &:empty { display: none; } }
+.who__lbl { width: 100%; margin-bottom: .1rem; @include eyebrow(.5rem); color: var(--or-ink-3); letter-spacing: .22em; }
+.who__chip {
+  display: inline-flex; align-items: center; gap: .4rem; max-width: 100%; padding: .38rem .7rem;
+  font-size: .78rem; color: var(--or-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--or-surface-hi); border: 0; cursor: pointer; transition: color .2s $ease, background .2s $ease;
+  &:hover { color: var(--or-ink); background: rgba(var(--or-accent-rgb), .16); }
+  &:focus-visible { outline: 1px solid var(--or-accent-2); outline-offset: 1px; }
+  &.is-on { color: var(--or-on-accent); background: var(--or-cta); }
+  b { font-size: .6rem; letter-spacing: .12em; color: var(--pc, inherit); }
+  &.is-on b { color: inherit; }
+}
+// the log: whose it is, their high score / wins / runs, best race times and the last results; or the hall of fame
+.log {
+  display: flex; flex-direction: column; gap: .2rem;
+  @include up(lg) { min-height: clamp(320px, 52vh, 520px); }
+  &__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .6rem; }
+  &__who { display: flex; gap: .35rem; &:empty { display: none; } }
+  &__name { @include display(1.9rem); margin: .2rem 0 .9rem; text-shadow: var(--or-text-glow); overflow-wrap: anywhere; }
+  &__h { @include eyebrow(.5625rem); margin: 1.1rem 0 .55rem; }
+  &__empty { margin: 0; font-size: .85rem; font-weight: 300; line-height: 1.6; color: var(--or-ink-3); }
+  &__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--or-line); border: 1px solid var(--or-line);
+    > div { display: flex; flex-direction: column; gap: .3rem; padding: .8rem .9rem; background: var(--or-surface); }
+    dt { @include eyebrow(.5rem); color: var(--or-ink-3); letter-spacing: .24em; }
+    dd { margin: 0; @include numeric(1.6rem); font-weight: 500; color: var(--or-ink); line-height: 1; small { font-size: .55em; color: var(--or-ink-3); } }
+    > div > small { font-size: .7rem; color: var(--or-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+  &__times { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1px; margin: 0; background: var(--or-line); border: 1px solid var(--or-line);
+    > div { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; padding: .55rem .8rem; background: var(--or-surface); }
+    dt { font-size: .75rem; font-weight: 400; color: var(--or-ink-2); }
+    dd { margin: 0; @include numeric(.95rem); color: var(--or-ink); } }
+  &__hist, &__fame { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; max-height: 17rem; overflow-y: auto; padding-right: .3rem;
+    scrollbar-width: thin; scrollbar-color: var(--or-line-2) transparent;
+    li { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr) auto; align-items: center; gap: .7rem; padding: .55rem .8rem; background: var(--or-surface); border-left: 2px solid var(--or-line-2); }
+    span { min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+    b { font-size: .85rem; font-weight: 500; color: var(--or-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    small { font-size: .7rem; color: var(--or-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+  &__row { > i { font-size: 1rem; color: var(--or-ink-3); text-align: center; }
+    &.is-win { border-left-color: #ffd23a; > i { color: #ffd23a; } }
+    time { font-size: .68rem; color: var(--or-ink-3); white-space: nowrap; } }
+  &__fame { li:first-child { border-left-color: #ffd23a; .log__rank { color: #ffd23a; } }
+    em { @include numeric(1rem); font-style: normal; color: var(--or-ink); } }
+  &__rank { @include numeric(1.05rem); text-align: center; color: var(--or-accent); i { font-size: .85rem; } }
+  @include down(sm) { &__tiles { grid-template-columns: 1fr 1fr; > div:last-child { grid-column: span 2; } } }
+}
+.seg--log { .seg__opt { min-height: 2.35rem; padding: 0 .85rem; letter-spacing: .16em; } @include down(sm) { .seg__opt span { display: none; } } }
+
+// 05 · rivals (Grand Race): the rival cards, then every fish to put in the one being changed
+.rivals { margin-bottom: clamp(1rem, 3vh, 1.75rem);
+  // phones: the rival cards become a one-row slider (the next one peeks in), so the fish to choose from stay close by
+  @include down(md) {
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: .4rem;
+    scrollbar-width: none; &::-webkit-scrollbar { display: none; }
+    > [class*='col'] { flex: 0 0 84%; max-width: 84%; scroll-snap-align: start; }
+  } }
+.rivals__hint { b { color: var(--or-ink); font-weight: 600; letter-spacing: .2em; } &[hidden] { display: none; } }
+.seg--riv { .seg__opt { min-height: 2.6rem; } @include down(sm) { .seg__opt span { display: none; } } }
+.seg--rivn { .seg__opt { min-height: 2.6rem; padding: 0 .9rem; letter-spacing: .16em; } @include down(sm) { width: 100%; .seg__opt { padding: 0 .45rem; letter-spacing: .08em; i { display: none; } } } }
+
+// 06 · live camera preview: an open frame over the stage, where main.js centres the chosen chase camera
+.camview {
+  position: relative; height: 100%; min-height: clamp(300px, 50vh, 540px);
+  @include frame(var(--or-line-2));
+  .showcase__badge b { margin-left: .3rem; color: var(--or-accent); font-weight: 600; }
+  &__hint { position: absolute; left: 1rem; bottom: .9rem; @include eyebrow(.5rem); color: var(--or-ink-3); letter-spacing: .22em; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+}
+// the Briefing step dims only the side with the choices, so the live camera shows through on the right
+body[data-step='5']:not(.in-game) .veil {
+  @include up(lg) {
+    background: linear-gradient(90deg, rgba(var(--or-bg-rgb), .9) 0%, rgba(var(--or-bg-rgb), .78) 36%, rgba(var(--or-bg-rgb), .1) 56%, rgba(var(--or-bg-rgb), .06) 100%),
+      linear-gradient(180deg, rgba(var(--or-bg-rgb), .55), transparent 16%, transparent 84%, rgba(var(--or-bg-rgb), .6));
+  }
+}
+.chip-btn--link { margin-top: 1.4rem; padding: .5rem .8rem; font-size: .625rem; background: var(--or-surface); @include frame(var(--or-line)); i { font-size: .85rem; color: var(--or-accent); } }
+
+// 01 · phones: the mode cards become a one-row slider; the next card peeks in by about 10%
+.modes {
+  @include down(md) {
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: .5rem;
+    scrollbar-width: none; &::-webkit-scrollbar { display: none; }
+    > [class*='col'] { flex: 0 0 86%; max-width: 86%; scroll-snap-align: start; }
+  }
+}
+
+// ---- bottom action bar ----
+.actionbar {
+  flex: none; padding: .7rem 0 calc(.7rem + env(safe-area-inset-bottom, 0px));
+  @include glass(var(--or-bar));
+  border-top: 1px solid var(--or-line);
+  &__in { display: flex; align-items: center; gap: 1rem; }
+  #back.is-hidden { visibility: hidden; }
+  .btn-cta { flex: none; margin-left: auto; min-height: 3.25rem; white-space: nowrap; }
+  #back { flex: none; }
+  kbd { margin-left: .2rem; font-size: .5625rem; letter-spacing: .08em; @include touch { display: none; } @include down(md) { display: none; } }
+  .btn-cta kbd { color: var(--or-on-accent); border-color: rgba(0, 0, 0, .28); }
+  @include down(sm) { #back span { display: none; } .btn-cta { padding: 0 1.1rem; letter-spacing: .18em; } }
+}
+// your choices so far; each one jumps back to its step
+.loadout {
+  flex: 1 1 auto; min-width: 0; display: flex; justify-content: center;
+  @include down(lg) { display: none; }
+  &__chip {
+    min-width: 0; display: flex; flex-direction: column; align-items: flex-start;
+    padding: .2rem 1.1rem; text-align: left;
+    color: var(--or-ink); background: none; border: 0; cursor: pointer;
+    &[hidden] { display: none; } // the Rivals chip outside Grand Race
+    &#ldRivChip { flex-shrink: 6; min-width: 5.5rem; } // the longest one gives way first
+    &--who { flex-shrink: 4; min-width: 5rem; @include down(xl) { display: none; } } // the players: wide screens only
+    & + & { border-left: 1px solid var(--or-line); }
+    span { @include eyebrow(.5rem); color: var(--or-ink-3); letter-spacing: .24em; }
+    b { max-width: min(15rem, 100%); margin-top: .25rem; font-size: .8125rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s $ease; }
+    &:hover b { color: var(--or-accent-2); }
+    &:focus-visible { outline: 1px solid var(--or-accent); outline-offset: 2px; }
+  }
+}
+
+// ---- a sideways phone (short screen): slimmer bars, so the screen between them gets the room. The stepper joins the
+// top row where it fits (numbers only), the brand shows its mark and the theme switch its icons ----
+@media (orientation: landscape) and (max-height: 540px) {
+  .lobby-bar { padding: .35rem 0; }
+  .brand__text { display: none; }
+  .seg--theme { .seg__opt { padding: 0 .7rem; } span { display: none; } }
+  .stepper { &__label { display: none; } &__item { gap: 0; } li + li::before { width: .6rem; margin: 0 .2rem; } }
+  .actionbar { padding: .4rem 0 calc(.4rem + env(safe-area-inset-bottom, 0px)); .btn-cta { min-height: 2.6rem; } }
+  .screen { padding: .8rem 0; }
+  .screen__head { margin-bottom: .75rem; }
+  @media (min-width: 700px) { .lobby-bar__in { flex-wrap: nowrap; } .stepper { order: 0; flex-basis: auto; } }
+}

@@ -1,0 +1,201 @@
+// ==========================================================================
+// Selection cards: mode cards, roster rows (fish, tracks) and difficulty
+// cards. Each is a <label> for a Bootstrap .btn-check radio, so arrow keys
+// and screen readers work natively. Chamfered corners + hairline frames
+// come from alfuix (.al-corner, .al-border).
+// ==========================================================================
+@use '../abstracts/mixins' as *;
+
+%card {
+  position: relative; height: 100%; margin: 0;
+  color: var(--or-ink);
+  cursor: pointer; user-select: none;
+  @include glass;
+  @include frame;
+  transition: background .35s $ease, transform .35s $ease;
+  &:hover { background: var(--or-surface-2); @include frame(var(--or-line-2)); }
+}
+%card-checked {
+  @include frame(var(--or-accent));
+  background: linear-gradient(160deg, rgba(var(--or-accent-rgb), .17), rgba(var(--or-accent-rgb), .03) 62%), var(--or-surface-2);
+}
+
+// ---- 01 mode: three big cards on the title screen ----
+.mode-card {
+  @extend %card;
+  display: flex; flex-direction: column; gap: .45rem;
+  min-height: clamp(15rem, 34vh, 20rem); padding: 1.5rem 1.5rem 1.4rem;
+  &:hover { transform: translateY(-3px); }
+  &__top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: auto; padding-bottom: 1.25rem; }
+  &__icon {
+    flex: none; width: 3.4rem; display: grid; place-items: center;
+    font-size: 1.35rem; color: var(--or-accent);
+    background: rgba(var(--or-accent-rgb), .12);
+    transition: background .35s $ease, color .35s $ease;
+  }
+  &__kicker { @include eyebrow(.5625rem); }
+  &__title { @include display(1.9rem); text-shadow: var(--or-text-glow); }
+  &__text { font-size: .875rem; font-weight: 300; line-height: 1.55; color: var(--or-ink-2); }
+  &__facts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: .6rem;
+    span { padding: .25rem .55rem; font-size: .625rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--or-ink-2); background: var(--or-surface-hi); } }
+  // the Two-player card on a touch-only device (body.touch-only, set in initUI): it needs a keyboard
+  &__warn { display: none; align-items: center; gap: .4rem; font-size: .75rem; line-height: 1.35; color: #ffcf4a;
+    i { font-size: .95rem; }
+    .touch-only & { display: flex; } }
+  &__check {
+    width: 1.6rem; height: 1.6rem; display: grid; place-items: center;
+    font-size: .8rem; color: transparent;
+    border: 1px solid var(--or-line-2); border-radius: 50%;
+    transition: all .3s $ease;
+  }
+  @include down(md) { min-height: 0; &__top { padding-bottom: .75rem; } }
+}
+.btn-check:checked + .mode-card {
+  @extend %card-checked;
+  .mode-card__icon { color: var(--or-on-accent); background: var(--or-accent); }
+  .mode-card__check { color: var(--or-on-accent); background: var(--or-accent); border-color: var(--or-accent); }
+  .mode-card__facts span { color: var(--or-ink); background: rgba(var(--or-accent-rgb), .16); }
+  [data-theme='cyber'] & { box-shadow: 0 0 34px rgba(255, 43, 214, .14); }
+}
+
+// ---- 02 / 03 roster: one compact row per fish or track ----
+.roster-col { @include up(lg) { position: relative; } } // holds a .roster--fill, which fills it and scrolls
+.roster {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; align-content: start;
+  // phones + tablets: a horizontal strip under the preview
+  @include down(lg) {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(11.5rem, 1fr); overflow-x: auto; padding-bottom: .5rem;
+    scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--or-line-2) transparent;
+    > label { scroll-snap-align: start; }
+  }
+  &__item {
+    @extend %card;
+    min-width: 0; display: flex; align-items: center; gap: .85rem; padding: .75rem .9rem;
+    &::after { transition: background .3s $ease; }
+  }
+  &__sw {
+    flex: none; width: 2.1rem; height: 2.1rem;
+    background: var(--sw);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+    [data-theme='cyber'] & { box-shadow: 0 0 14px var(--glow); }
+  }
+  &__txt { min-width: 0; display: flex; flex-direction: column;
+    b { @include display(1.1rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    small { margin-top: .25rem; @include eyebrow(.5rem); color: var(--or-ink-3); letter-spacing: .18em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+  &__tags { display: flex; gap: 4px; margin-left: auto; }
+  &__map { flex: none; width: 4.75rem; aspect-ratio: 4 / 3; background: radial-gradient(80% 70% at 50% 50%, rgba(var(--or-accent-rgb), .07), transparent 70%); }
+  &__item--track { padding: .6rem .9rem .6rem .6rem;
+    .roster__txt small:first-child { margin: 0 0 .2rem; color: var(--or-accent); } }
+  // beside a big block (fish preview, track map): exactly as tall as that block (out of the flow, so the block sets the
+  // height), scrolling inside it, with a fade at the foot while more is below (.is-end once the last row is in view)
+  &--fill {
+    @include up(lg) {
+      position: absolute; inset: 0 calc(var(--bs-gutter-x) * .5);
+      overflow-y: auto; overscroll-behavior: contain; padding-right: .4rem;
+      scrollbar-width: thin; scrollbar-color: var(--or-line-2) transparent;
+      &:not(.is-end) { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 2.5rem), transparent); }
+    }
+  }
+  // tracks: two across beside the big map, each map over its name and details (phones keep the strip of rows)
+  &--tracks { @include up(lg) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @include up(lg) { &--tracks &__item--track { flex-direction: column; align-items: stretch; gap: .6rem; padding: .85rem .95rem .9rem;
+    .roster__map { width: 100%; aspect-ratio: 5 / 2; }
+    .roster__txt small:last-child { white-space: normal; line-height: 1.5; } } }
+  // fish: a character-select grid, portrait over name (two across beside the preview; a sideways strip on phones)
+  &--fish {
+    @include up(lg) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @include down(lg) { grid-auto-columns: 7.4rem; }
+  }
+  &__item--fish {
+    flex-direction: column; align-items: stretch; gap: .4rem; padding: .6rem .6rem .65rem;
+    .roster__txt { align-items: center; text-align: center;
+      b { min-height: 2.3em; display: flex; align-items: center; justify-content: center; @include display(.74rem); line-height: 1.15; white-space: normal; } }
+    .roster__tags { position: absolute; top: .3rem; right: .3rem; z-index: 1; margin: 0; }
+  }
+  &__pic {
+    position: relative; display: block; aspect-ratio: 2 / 1; overflow: hidden;
+    background: radial-gradient(70% 85% at 50% 55%, color-mix(in srgb, var(--glow) 20%, transparent), transparent 72%);
+    [data-theme='classic'] & { background: radial-gradient(70% 85% at 50% 55%, rgba(143, 208, 216, .14), transparent 72%); }
+    img { display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(1.12); transition: opacity .35s $ease; &[src] { opacity: 1; } }
+  }
+  // fish with a special ability carry its icon on the portrait
+  &__ab { position: absolute; left: .2rem; top: .15rem; font-size: .7rem; color: var(--or-accent); text-shadow: 0 0 6px rgba(var(--or-accent-rgb), .6); }
+}
+
+// ---- 04 rivals (Grand Race): one card per AI rival (the one being changed is lit), the fish to choose from below ----
+.rival {
+  @extend %card;
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); grid-template-areas: 'no no' 'pic txt' 'pic ab' 'bars bars';
+  align-items: center; gap: .45rem 1rem; padding: .95rem 1.1rem 1.1rem;
+  &__no { grid-area: no; display: flex; align-items: center; gap: .55rem; @include eyebrow(.5625rem); color: var(--or-ink-2); letter-spacing: .26em;
+    > span { width: 1.7rem; display: grid; place-items: center; @include numeric(.75rem); color: var(--or-accent); background: var(--or-surface); --al-border: 1px; --al-border-bg: var(--or-line-2); letter-spacing: 0; }
+    em { margin-left: auto; font-style: normal; font-size: .5rem; letter-spacing: .2em; color: var(--or-ink-3); } }
+  &__pic { grid-area: pic; position: relative; display: grid; place-items: center; aspect-ratio: 2 / 1; overflow: hidden;
+    background: radial-gradient(70% 85% at 50% 55%, color-mix(in srgb, var(--glow) 22%, transparent), transparent 72%);
+    [data-theme='classic'] & { background: radial-gradient(70% 85% at 50% 55%, rgba(143, 208, 216, .14), transparent 72%); }
+    img { display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(1.12); transition: opacity .35s $ease; &[src] { opacity: 1; } }
+    &--rand { font-size: 2rem; color: var(--or-accent); background: rgba(var(--or-accent-rgb), .08); } }
+  &__txt { grid-area: txt; align-self: end; min-width: 0; display: flex; flex-direction: column; gap: .2rem;
+    b { @include display(1.15rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    small { font-size: .72rem; font-weight: 300; line-height: 1.35; color: var(--or-ink-3); } }
+  &__ab { grid-area: ab; align-self: start; display: flex; align-items: center; gap: .4rem; min-width: 0; @include eyebrow(.5rem); color: var(--or-accent); letter-spacing: .18em;
+    i { font-size: .8rem; } }
+  &__bars { grid-area: bars; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin-top: .35rem;
+    > span { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .35rem; }
+    em { font-style: normal; font-size: .5rem; letter-spacing: .14em; color: var(--or-ink-3); }
+    i { display: block; height: 3px; background: rgba(var(--or-accent-rgb), .15); }
+    u { display: block; height: 100%; background: var(--or-accent); }
+    b { @include numeric(.75rem); font-weight: 500; } }
+  &--rand { cursor: default; }
+  // a two-player race head to head: one wide card instead of the rival cards
+  &--h2h { cursor: default; grid-template-columns: 9rem minmax(0, 1fr); grid-template-areas: 'pic txt'; gap: 1.2rem; padding: 1.1rem 1.3rem;
+    .rival__txt { align-self: center; small { font-size: .85rem; } } }
+}
+.btn-check:checked + .rival { @extend %card-checked; .rival__no em { color: var(--or-accent-2); } }
+.btn-check:focus-visible + .rival { @include focus-frame; }
+.roster--rivals {
+  @include up(lg) { grid-template-columns: repeat(8, minmax(0, 1fr)); } // 15 fish: two rows (8 + 7)
+  &[hidden] { display: none; }
+}
+.roster__item--mini { padding: .5rem .5rem .55rem; .roster__txt b { min-height: 2.2em; font-size: calc(.68rem * var(--or-display-scale)); } }
+.roster__item.is-taken { cursor: not-allowed; opacity: .42; &:hover { background: var(--or-surface); } }
+.tag--riv:not(:empty) { display: inline-block; }
+.is-taken .tag--riv { color: var(--or-ink); background: var(--or-surface-hi); }
+
+// a fish's special ability: on the fish info panel and the Help fish cards
+.ability {
+  display: flex; align-items: flex-start; gap: .75rem; margin-top: 1rem; padding: .75rem .85rem;
+  background: linear-gradient(135deg, rgba(var(--or-accent-rgb), .12), rgba(var(--or-accent-rgb), .02) 70%);
+  @include frame(var(--or-line-2));
+  &[hidden] { display: none; }
+  &__icon { flex: none; width: 2.3rem; display: grid; place-items: center; font-size: 1rem; color: var(--or-on-accent); background: var(--or-accent); }
+  &__txt { display: flex; flex-direction: column; gap: .15rem; min-width: 0;
+    small { @include eyebrow(.5rem); color: var(--or-accent); letter-spacing: .24em; }
+    b { @include display(1rem); color: var(--or-ink); }
+    span { font-size: .78rem; font-weight: 300; line-height: 1.45; color: var(--or-ink-2); } }
+  &--card { margin: .3rem 0 .6rem; padding: .6rem .7rem; }
+}
+.btn-check:checked + .roster__item { @extend %card-checked; }
+// each player's pick in a two-player race
+.tag {
+  display: none; padding: .2rem .45rem; font-style: normal;
+  @include eyebrow(.5rem); letter-spacing: .14em; color: var(--or-on-accent); background: var(--or-accent);
+  &--p2 { color: #1a1300; background: #ffcf4a; }
+  .is-p1 > .roster__tags > &--p1, .is-p2 > .roster__tags > &--p2 { display: inline-block; }
+}
+
+// ---- 04 difficulty ----
+.diff-card {
+  @extend %card;
+  display: flex; flex-direction: column; gap: .3rem; padding: 1rem 1rem 1.1rem;
+  &__icon { font-size: 1.3rem; color: var(--or-accent); margin-bottom: .4rem; }
+  &__name { @include display(1.35rem); }
+  &__tag { font-size: .75rem; font-weight: 300; line-height: 1.45; color: var(--or-ink-2); }
+  @include down(sm) { padding: .85rem .7rem .9rem; &__tag { display: none; } }
+}
+.btn-check:checked + .diff-card { @extend %card-checked; .diff-card__icon { color: var(--or-accent-2); } }
+
+// keyboard focus on any selection card
+.btn-check:focus-visible + .mode-card,
+.btn-check:focus-visible + .roster__item,
+.btn-check:focus-visible + .diff-card { @include focus-frame; }

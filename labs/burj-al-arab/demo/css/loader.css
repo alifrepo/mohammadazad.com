@@ -1,0 +1,230 @@
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  background: radial-gradient(120% 90% at 50% 42%,#14294b 0,#0a1426 58%,#060b16 100%);
+  transition: opacity .6s ease,visibility .6s
+}
+#boot.ab-done {
+  opacity: 0;
+  visibility: hidden
+}
+.ab-burj-icon {
+  width: min(140px,34vw);
+  aspect-ratio: 250/360;
+  animation: bi-breathe 1.6s ease-in-out 2.1s infinite alternate
+}
+.ab-burj-icon svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible
+}
+.ab-burj-icon path {
+  fill: none;
+  stroke: #d9b25a;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+.ab-burj-icon .ab-fl {
+  stroke-width: 2.8
+}
+.ab-bi-ground,
+.ab-bi-rise,
+.ab-bi-rise-in,
+.ab-bi-scan {
+  position: absolute;
+  inset: 0
+}
+.ab-bi-ground {
+  transform: scaleX(0);
+  animation: bi-spread .45s cubic-bezier(.4,0,.2,1) forwards
+}
+.ab-bi-rise {
+  overflow: hidden;
+  transform: translateY(100%);
+  animation: bi-rise 1.3s cubic-bezier(.45,0,.3,1) .3s forwards
+}
+.ab-bi-rise-in {
+  transform: translateY(-100%);
+  animation: bi-rise 1.3s cubic-bezier(.45,0,.3,1) .3s forwards
+}
+.ab-bi-scan {
+  transform: translateY(100%);
+  animation: bi-rise 1.3s cubic-bezier(.45,0,.3,1) .3s forwards,bi-fade .25s ease-out 1.6s forwards
+}
+.ab-bi-scan i {
+  position: absolute;
+  top: -1px;
+  left: 22%;
+  width: 50%;
+  height: 2px;
+  border-radius: 1px;
+  background: #f6dc95;
+  box-shadow: 0 0 8px 1px rgba(246,220,149,.85)
+}
+#boot .ab-name {
+  margin: 4px 0 0;
+  padding-left: .42em;
+  font: 500 13px/1 var(--sans);
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: #ead9ae
+}
+#boot .ab-msg {
+  margin: 0;
+  white-space: nowrap;
+  font: 400 11px/1 var(--mono);
+  letter-spacing: .06em;
+  color: rgba(234,217,174,.62)
+}
+#boot .ab-msg b {
+  display: inline-block;
+  font-weight: inherit;
+  opacity: .15;
+  animation: bi-dot 1.2s ease-in-out infinite
+}
+#boot .ab-msg b:nth-child(2) {
+  animation-delay: .2s
+}
+#boot .ab-msg b:nth-child(3) {
+  animation-delay: .4s
+}
+@keyframes bi-spread {
+  to {
+    transform: scaleX(1)
+  }
+}
+@keyframes bi-rise {
+  to {
+    transform: translateY(0)
+  }
+}
+@keyframes bi-fade {
+  to {
+    opacity: 0
+  }
+}
+@keyframes bi-breathe {
+  to {
+    opacity: .7
+  }
+}
+@keyframes bi-dot {
+  50% {
+    opacity: 1
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #boot .ab-msg b,
+  .ab-bi-ground,
+  .ab-bi-rise,
+  .ab-bi-rise-in,
+  .ab-burj-icon {
+    animation: none;
+    transform: none;
+    opacity: 1
+  }
+  .ab-bi-scan {
+    display: none
+  }
+  #loader .ab-bar i,
+  #loader .ab-steps span {
+    animation: none;
+    transform: none;
+    opacity: 1
+  }
+}
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  place-content: center;
+  text-align: center;
+  gap: 22px;
+  background: #02050a;
+  color: #bff7ff;
+  font-family: "Share Tech Mono",monospace;
+  transition: opacity .6s ease,visibility .6s
+}
+#loader.ab-on,
+html.ab-cyber-boot #loader {
+  display: grid
+}
+html.ab-cyber-boot #boot {
+  display: none
+}
+#loader.ab-done {
+  opacity: 0;
+  visibility: hidden
+}
+#loader .ab-burj-icon {
+  width: min(120px,30vw);
+  margin: 0 auto 6px;
+  filter: drop-shadow(0 0 5px rgba(0, 229, 255, .65))
+}
+#loader .ab-burj-icon path {
+  stroke: #00e5ff
+}
+#loader .ab-bi-scan i {
+  background: #b5f8ff;
+  box-shadow: 0 0 8px 1px rgba(0,229,255,.9)
+}
+#loader h2 {
+  margin: 0;
+  font: 500 clamp(16px, 2vw, 22px)/1.2 Orbitron,sans-serif;
+  letter-spacing: .35em;
+  color: #00e5ff;
+  text-shadow: 0 0 14px rgba(0,229,255,.7)
+}
+#loader .ab-bar {
+  width: min(380px,80vw);
+  height: 2px;
+  background: rgba(0,229,255,.15);
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden
+}
+#loader .ab-bar i {
+  position: absolute;
+  inset: 0;
+  background: #00e5ff;
+  box-shadow: 0 0 10px #00e5ff;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: cy-fill 1.5s cubic-bezier(.35,0,.25,1) .2s forwards
+}
+#loader .ab-steps {
+  display: flex;
+  justify-content: space-between;
+  width: min(380px,80vw);
+  margin: 0 auto;
+  font-size: 11px;
+  color: #00e5ff
+}
+#loader .ab-steps span {
+  opacity: .35;
+  animation: cy-step .15s linear var(--d,0s) forwards
+}
+@keyframes cy-fill {
+  to {
+    transform: scaleX(1)
+  }
+}
+@keyframes cy-step {
+  to {
+    opacity: 1
+  }
+}
+@media (max-width:760px) {
+  #hudCtrl {
+    display: none!important
+  }
+}

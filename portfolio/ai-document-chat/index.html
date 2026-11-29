@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>AI Document Chat – Chat with Your Documents, UX Case Study | Mohammad Azad</title>
+    <meta name="description" content="AI Document Chat: a chat interface for talking to documents. Upload a PDF or file, ask in plain language, and get instant, context-aware answers with citations, in a clean, minimal design with light and dark themes. UX and UI design by Mohammad Azad.">
+    <meta name="keywords" content="AI document chat, chat with PDF, document Q&A, AI assistant UI, citations, RAG interface, chat UI design, UX case study, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/ai-document-chat/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/ai-document-chat/index.html.md" title="AI Document Chat (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="AI Document Chat – ask your files, get cited answers">
+    <meta property="og:description" content="Upload a document, ask in plain language, get answers with citations. Light and dark. UX and UI design.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/ai-document-chat/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/ai-document-chat/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/ai-document-chat/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AI Document Chat: the chat in light and dark, and the start screen, stacked">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/ai-document-chat/img/og.jpg">
+    <meta name="twitter:image:alt" content="AI Document Chat: the chat in light and dark, and the start screen, stacked">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "AI Document Chat",
+      "headline": "AI Document Chat – Chat with Your Documents, UX Case Study",
+      "description": "A chat interface for asking questions of documents, with context-aware, cited answers.",
+      "url": "https://mohammadazad.com/portfolio/ai-document-chat/",
+      "image": "https://mohammadazad.com/portfolio/ai-document-chat/img/cover.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammad Azad",
+        "url": "https://mohammadazad.com/",
+        "@id": "https://mohammadazad.com/#person"
+      },
+      "keywords": "UX design, UI design, AI, chat interface, documents"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (web format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioWeb.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="twitter:title" content="AI Document Chat – ask your files, get cited answers">
+    <meta name="twitter:description" content="Upload a document, ask in plain language, get answers with citations. Light and dark. UX and UI design.">
+    <meta name="ai-summary" content="AI Document Chat: a chat interface for talking to documents. Upload a PDF or file, ask in plain language, and get instant, context-aware answers with citations, in a clean, minimal design with light and dark themes. UX and UI design by Mohammad Azad. This page is a company and client case study in the Work section of the portfolio of Mohammad Azad, a Dubai-based Senior Product and UI/UX Designer and design team lead with 13+ years in B2B SaaS and enterprise dashboards.">
+    <meta name="ai-topic" content="AI document chat, chat with PDF, document Q&A, AI assistant UI, citations, RAG interface, chat UI design, UX case study, Mohammad Azad">
+    <meta name="ai-intent" content="reviewing a senior product designer's case studies, hiring, UX/UI consulting">
+    <meta name="ai-brand" content="Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/portfolio/ai-document-chat/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://mohammadazad.com/#pills-my-work"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "AI Document Chat",
+              "item": "https://mohammadazad.com/portfolio/ai-document-chat/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/portfolio/ai-document-chat/#webpage",
+          "url": "https://mohammadazad.com/portfolio/ai-document-chat/",
+          "name": "AI Document Chat – Chat with Your Documents, UX Case Study | Mohammad Azad",
+          "description": "AI Document Chat: a chat interface for talking to documents. Upload a PDF or file, ask in plain language, and get instant, context-aware answers with citations, in a clean, minimal design with light and dark themes. UX and UI design by Mohammad Azad.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "url": "https://mohammadazad.com/",
+            "name": "Mohammad Azad Portfolio"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/portfolio/ai-document-chat/#breadcrumb"
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://mohammadazad.com/#person",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com/"
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: the product's green (its rail, its responses) with the violet of its first status card, on
+     a near-black like its dark theme; --pf-tint is the light theme's grey. The screens are 1600 x 1200 -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #19c27b; --pf-accent-rgb: 25, 194, 123; --pf-accent-2: #8a6fe0; --pf-on-accent: #04170e; --pf-tint: #f6f6f6; --pf-screen-ratio: 1600 / 1200; --pf-screen-aspect: 1.333;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): a chat bubble with text, the conversation -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2.5a2 2 0 0 0-1.6.8L8 14.333 6.1 11.8a2 2 0 0 0-1.6-.8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5a1 1 0 0 1 .8.4l1.9 2.533a1 1 0 0 0 1.6 0l1.9-2.533a1 1 0 0 1 .8-.4H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" fill="#59ffc0"/>
+            <path d="M3 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3 6a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 6m0 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5" fill="#59ffc0"/>
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">ai document chat loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-chat-square-text text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">AI Document Chat</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#ask" data-pf-nav><i class="bi bi-chat-square-text" aria-hidden="true"></i>Ask</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#themes" data-pf-nav><i class="bi bi-circle-half" aria-hidden="true"></i>Themes</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- document pages drift; now and then one is read and a numbered citation rises into an answer (portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="cite" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>Product design &middot; AI web app</span>
+            <h1 class="pf-hero-title" data-pf-intro>AI Document Chat <em>ask your files, get cited answers</em></h1>
+            <p class="pf-lead" data-pf-intro>A chat interface for talking to documents. Upload a PDF or a file, ask in plain language, and get an instant, context-aware answer with citations to the passage it came from. Clean and minimal, built for clarity, speed and accessibility in research, support and everyday work.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#screens" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-layers"></i>Explore the screens</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#ask" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-chat-square-text"></i>Ask a document</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>UX &middot; UI</b><span>My role</span></li>
+              <li><b>2</b><span>Themes: light and dark</span></li>
+              <li><b>5</b><span>Screens</span></li>
+            </ul>
+          </div>
+
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack" data-pf-stack>
+              <div class="pf-stack-layer is-back">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/empty-dark.webp" width="1601" height="1200" alt="The start screen in the dark theme: four status cards and the upload field"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-mid">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/chat-dark.webp" width="1600" height="1200" alt="A conversation with a document in the dark theme"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-front">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-primary-25">
+                  <div class="pf-frame-bar">
+                    <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="pf-frame-url"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Resume.docx &middot; Ready</span>
+                  </div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot>
+                      <img class="pf-shot-img" src="img/chat-light.webp" width="1600" height="1201" fetchpriority="high" alt="A conversation with a document: history on the left, the chat, and the status of each topic on the right">
+                    </figure>
+                    <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-shop-mini">
+                  <span class="pf-jy-ico"><i class="bi bi-stars"></i></span>
+                  <span><small>Response</small><b>24 days a year <i class="pf-ask-cite">1</i></b><em>Cited from Employee-Handbook.pdf</em></span>
+                </div>
+              </div>
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-jy-ico is-alt"><i class="bi bi-shield-lock"></i></span>
+                <span class="pf-glass-num"><b>AES-256 encrypted</b><span>Runs locally on your machine</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">Stop reading to find, start asking</h2>
+        </div>
+
+        <div class="pf-bento">
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The shift</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-search"></i>Before &middot; Search and scroll</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-chat-square-text"></i>After &middot; Ask the document</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Reading a whole document to find one answer</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Ask in plain language and get the answer in seconds</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Keyword search that misses what&rsquo;s worded differently</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Answers that understand the question and its context</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>AI answers you can&rsquo;t check</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Every answer cites the passage it came from</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 3;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Sensitive files sent off to someone else&rsquo;s cloud</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>AES-256 encrypted, running locally on your machine</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>UX</b><small>Upload, ask and review: the paths and the empty states</small></li>
+              <li style="--i: 1;"><span>02</span><b>UI</b><small>The chat, responses with their actions, the status column</small></li>
+              <li style="--i: 2;"><span>03</span><b>Themes</b><small>Light and dark, from one set of components</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The layout</h3>
+            <div class="pf-stats">
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-panes" aria-hidden="true"><i></i><i class="is-on"></i><i></i></div>
+                <b data-pf-countup="3">3</b><span>Panes: history, the chat, the status of each topic</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-tiles" aria-hidden="true"><i style="--c: #8a6fe0;"></i><i style="--c: #39c9c0;"></i><i style="--c: #6c84e0;"></i><i style="--c: #5fbe5a;"></i></div>
+                <b data-pf-countup="4">4</b><span>Cards at a glance: documents, storage, encryption, last used</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-looks is-doc" aria-hidden="true"><span></span><span></span></div>
+                <b data-pf-countup="2">2</b><span>Themes, light and dark</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Principles</h3>
+            <ul class="pf-sites">
+              <li><i class="bi bi-eye"></i><span>Clarity: the answer first, the source beside it</span><b>01</b></li>
+              <li><i class="bi bi-lightning-charge"></i><span>Speed: drop a file, ask, done</span><b>02</b></li>
+              <li><i class="bi bi-person-check"></i><span>Accessible: contrast and type in both themes</span><b>03</b></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">What it does</h3>
+            <ul class="pf-features">
+              <li class="pf-role-start al-corner al-border al-corner-all-10 al-border-1" style="--k: 0;"><span class="pf-features-name"><i class="bi bi-cloud-arrow-up"></i>Upload</span><span class="pf-features-items"><span>Drop or browse</span><span>PDFs and files</span><span>Ready status</span></span></li>
+              <li class="pf-role-answer al-corner al-border al-corner-all-10 al-border-1" style="--k: 1;"><span class="pf-features-name"><i class="bi bi-chat-square-text"></i>Ask</span><span class="pf-features-items"><span>Plain language</span><span>Cited answers</span><span>Regenerate</span><span>Copy</span><span>Feedback</span></span></li>
+              <li class="pf-role-validate al-corner al-border al-corner-all-10 al-border-1" style="--k: 2;"><span class="pf-features-name"><i class="bi bi-list-check"></i>Review</span><span class="pf-features-items"><span>Status per topic</span><span>Covered</span><span>Needs attention</span></span></li>
+              <li class="pf-role-keeper al-corner al-border al-corner-all-10 al-border-1" style="--k: 3;"><span class="pf-features-name"><i class="bi bi-clock-history"></i>Keep</span><span class="pf-features-items"><span>History by day</span><span>Search</span><span>Storage</span><span>Encryption</span></span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start ask: chat with a sample handbook, citations and the topic checks (portfolio.js) -->
+    <section id="ask" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">The core</span>
+          <h2 class="pf-h2">Ask the document</h2>
+          <p class="pf-lead mb-0">A sample employee handbook is open. Pick a question: the answer streams in with numbered citations, and each one lights up its passage in the source. On the right, the handbook is checked topic by topic. Switch the theme to see the dark one. It plays on its own; click anything and it&rsquo;s yours.</p>
+        </div>
+
+        <div class="pf-ask al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-ask data-pf-rise>
+          <div class="pf-ask-bar">
+            <span class="pf-ask-file"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span><b>Employee-Handbook.pdf</b><small>Sample &middot; 6 passages</small></span></span>
+            <span class="pf-ask-ready"><i aria-hidden="true"></i>Ready</span>
+            <button type="button" class="pf-ask-theme" data-pf-ask-theme aria-pressed="false"><i class="bi bi-moon-stars" aria-hidden="true"></i><span>Dark theme</span></button>
+          </div>
+
+          <div class="pf-ask-grid">
+            <div class="pf-ask-chat">
+              <ol class="pf-ask-log" data-pf-ask-log aria-live="polite"></ol>
+              <div class="pf-ask-qs" role="group" aria-label="Questions to ask">
+                <button type="button" data-pf-ask-q aria-pressed="true">How much annual leave do I get?</button>
+                <button type="button" data-pf-ask-q aria-pressed="false">Can I work from home?</button>
+                <button type="button" data-pf-ask-q aria-pressed="false">How fast are expenses paid?</button>
+              </div>
+              <div class="pf-ask-input" aria-hidden="true"><i class="bi bi-stars"></i><span data-pf-ask-input>Ask me anything about this document&hellip;</span><i class="bi bi-arrow-right-circle"></i></div>
+            </div>
+
+            <div class="pf-ask-side">
+              <div class="pf-ask-panel">
+                <div class="pf-ask-head"><h3>Source</h3><small>Cited passages</small></div>
+                <div class="pf-ask-src" data-pf-ask-src tabindex="0" aria-label="The document&rsquo;s passages"></div>
+              </div>
+              <div class="pf-ask-panel">
+                <div class="pf-ask-head"><h3>Status</h3><b data-pf-ask-count>0/8</b></div>
+                <ul class="pf-ask-checks" data-pf-ask-checks aria-live="polite"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end ask -->
+
+    <!-- start themes: light over dark, wiped (portfolio.js) -->
+    <section id="themes" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Two themes</span>
+          <h2 class="pf-h2">Light for the day, dark for the night</h2>
+          <p class="pf-lead mb-0">Every screen comes in both. The green of the brand, the four status cards and the soft green of a response carry across, so nothing has to be learned twice. Drag across the screen to wipe between them.</p>
+        </div>
+
+        <div class="pf-wipe" data-pf-wipe data-pf-rise>
+          <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+            <div class="pf-frame-bar">
+              <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-wipe-title>AI Document Chat &middot; Chat</span></span>
+            </div>
+            <div class="pf-wipe-screen" data-pf-wipe-screen>
+              <img data-pf-wipe-a src="img/chat-light.webp" width="1600" height="1201" loading="lazy" alt="">
+              <img class="pf-wipe-b" data-pf-wipe-b src="img/chat-dark.webp" width="1600" height="1200" loading="lazy" alt="">
+              <span class="pf-wipe-tag is-a" data-pf-wipe-tag-a>Light</span>
+              <span class="pf-wipe-tag is-b" data-pf-wipe-tag-b>Dark</span>
+              <span class="pf-wipe-line" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></span>
+              <input type="range" class="pf-wipe-range" min="0" max="100" value="50" data-pf-wipe-range aria-label="Move between the light and dark themes">
+            </div>
+          </div>
+          <div class="pf-wipe-picks" style="--n: 2;" role="group" aria-label="Screens to compare">
+            <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/chat-light.webp" data-pf-b="img/chat-dark.webp" data-pf-a-label="Light" data-pf-b-label="Dark" data-pf-title="AI Document Chat &middot; Chat" data-pf-alt="A conversation with a document" aria-pressed="true">
+              <img src="img/chat-dark.webp" width="1600" height="1200" loading="lazy" alt=""><span><b>Chat</b><small>Light &middot; dark</small></span>
+            </button>
+            <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/empty-light.webp" data-pf-b="img/empty-dark.webp" data-pf-a-label="Light" data-pf-b-label="Dark" data-pf-title="AI Document Chat &middot; Start" data-pf-alt="The start screen" aria-pressed="false">
+              <img src="img/empty-dark.webp" width="1601" height="1200" loading="lazy" alt=""><span><b>Start</b><small>Light &middot; dark</small></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end themes -->
+
+    <!-- start screens: pinned by portfolio.js, one screen per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">5 key screens &middot; 2 parts</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-start al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="start"><span class="pf-tour-tab-name">Start</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-answer al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="answer"><span class="pf-tour-tab-name">Chat</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="start" data-pf-title="AI Document Chat · Start · Light"><h3>Upload to get started</h3><p>Four cards say where things stand: documents, storage, encryption and last used. Then one field: drop a file or browse.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="start" data-pf-title="AI Document Chat · Start · Dark"><h3>The same, at night</h3><p>The start screen in the dark theme.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="answer" data-pf-title="AI Document Chat · Chat · Light"><h3>Talking to a document</h3><p>Questions on the left, responses in soft green, each with regenerate, copy and save; the status of every topic on the right.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="answer" data-pf-title="AI Document Chat · Chat · Dark"><h3>The chat, at night</h3><p>The conversation in the dark theme.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="answer" data-pf-title="AI Document Chat · Chat · Both"><h3>One design, two themes</h3><p>Light and dark from the same components, side by side.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 5</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <div class="pf-tour-view">
+              <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                <div class="pf-frame-bar">
+                  <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-frame-title>AI Document Chat &middot; Start &middot; Light</span></span>
+                </div>
+                <div class="pf-screen" data-pf-zoom>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/empty-light.webp" width="1601" height="1201" alt="The start screen, light: status cards, history and the upload field">
+                    <button type="button" class="pf-spot" style="--x: 38.5%; --y: 12%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>At a glance</b>Documents, storage used, AES-256 encryption and when it was last used.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 59%; --y: 90.5%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Drop a file</b>Or browse; nothing else in the way.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 9%; --y: 9%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>History</b>Every document by day, with search.</span></button>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/empty-dark.webp" width="1601" height="1200" loading="lazy" alt="The start screen, dark">
+                  </figure>
+
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/chat-light.webp" width="1600" height="1201" loading="lazy" alt="A conversation with a document, light">
+                    <button type="button" class="pf-spot" style="--x: 61%; --y: 59.3%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Response actions</b>Regenerate, copy, save, and a thumbs up or down.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 50%; --y: 90.4%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Ask anything</b>About this document, in plain language.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 95%; --y: 4.3%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Status</b>Each topic checked: covered, needs attention, or not yet.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 53.6%; --y: 3.6%;"><span>4</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Ready</b>The file, its size and its state.</span></button>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/chat-dark.webp" width="1600" height="1200" loading="lazy" alt="A conversation with a document, dark">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/chat-split.webp" width="1601" height="1200" loading="lazy" alt="The chat split diagonally between the light and dark themes">
+                  </figure>
+
+                  <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                </div>
+              </div>
+
+              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="bubbles" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More company work</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../product/alif-islamic-dawah/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-moon-stars"></i>Alif</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; Product design</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#ask" data-pf-nav>
+          <i class="bi bi-chat-square-text al-fs-16" aria-hidden="true"></i>Ask
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#themes" data-pf-nav>
+          <i class="bi bi-circle-half al-fs-16" aria-hidden="true"></i>Themes
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

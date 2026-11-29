@@ -1,0 +1,65 @@
+// ==========================================================================
+// Buttons. Shapes come from alfuix in the markup (.al-clip / .al-corner +
+// .al-ts-* / .al-be-*); this file handles colour, type and states.
+// ==========================================================================
+@use '../abstracts/mixins' as *;
+
+// primary call to action: solid gold (Classic) / neon gradient (Cyber)
+.btn-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: .75rem;
+  min-height: 3.5rem; padding: 0 1.75rem;
+  font-family: var(--or-font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--or-on-accent);
+  background: var(--or-cta);
+  border: 0; cursor: pointer;
+  transition: transform .25s $ease, filter .25s $ease;
+  i { font-size: 1.05rem; transition: transform .3s $ease; }
+  &:hover { background: var(--or-cta-hover); i.bi-arrow-right { transform: translateX(4px); } }
+  &:active { transform: translateY(1px); }
+  &:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--or-bg), inset 0 0 0 3px var(--or-accent-2); }
+  &--sm { min-height: 2.75rem; padding: 0 1.1rem; font-size: .6875rem; letter-spacing: .2em; white-space: nowrap; }
+  // the alfuix glass-shine sweep, softened
+  &.al-hover-glass-shine::before { background-color: rgba(255, 255, 255, .45); }
+}
+
+// secondary: outlined with an alfuix frame
+.btn-lux {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.75rem; padding: 0 1.25rem;
+  font-family: var(--or-font-body); font-size: .6875rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--or-ink);
+  background: var(--or-surface);
+  border: 0; cursor: pointer;
+  @include frame(var(--or-line-2));
+  transition: background .25s $ease, color .25s $ease;
+  &:hover { color: var(--or-accent-2); background: var(--or-surface-hi); @include frame(var(--or-accent)); }
+  &:focus-visible { outline: 0; @include focus-frame; }
+}
+
+// square icon button (sound toggles, help)
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-width: 2.5rem; height: 2.5rem; padding: 0 .65rem;
+  font-size: 1rem; color: var(--or-ink);
+  border: 0; cursor: pointer;
+  @include glass;
+  @include frame(var(--or-line-2));
+  transition: color .2s $ease, background .2s $ease;
+  &:hover { color: var(--or-accent-2); background: var(--or-surface-2); }
+  &:focus-visible { outline: 0; @include focus-frame; }
+  &.is-off { color: var(--or-ink-3); i { opacity: .55; } }
+  &--label span { font-size: .6875rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
+  @include down(sm) { &--label span { display: none; } }
+}
+
+// small chips laid over the live preview
+.chip-btn {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .35rem .65rem;
+  font-size: .625rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--or-ink-2);
+  background: rgba(0, 0, 0, .35);
+  border: 0; cursor: pointer;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  &:hover { color: var(--or-ink); background: rgba(var(--or-accent-rgb), .2); }
+}

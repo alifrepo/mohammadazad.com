@@ -1,0 +1,2404 @@
+// ==========================================================================
+// Alfuix - open-source toolkit showcase page (alfuix.html)
+// Compiled to assets/dist/css/alfuix.css. This is the page's own CSS, not the toolkit:
+// the toolkit itself is assets/dist/css/alfuix/alfuix.min.css (from assets/scss/alfuix/)
+// Motion is driven by assets/dist/js/alfuix.js (GSAP + ScrollTrigger)
+// Custom classes use the ax- prefix; data-ax-* attributes are JS hooks only
+// Theme: Alfuix's own al-dark-blue palette (#109df4 blue, #fff707 volt, #070d27 ink)
+// ==========================================================================
+@use "sass:list";
+@use "sass:map";
+@use "sass:string";
+
+$ax-header-h: 85px; // header row: 50px button / 51.5px nav + py-3 + border
+$ax-header-h-sm: 73px; // below lg: 40px button + py-3 + border
+$ax-tabbar-h: 61px; // visible bar height (mobile only)
+$ax-tabbar-gap: 12px; // space under the bar
+$ax-tabbar-space: calc(#{$ax-tabbar-h} + #{$ax-tabbar-gap} + env(safe-area-inset-bottom));
+$ax-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+$ax-ease-cut: cubic-bezier(0.7, 0, 0.2, 1);
+$ax-problem: #ff6b81; // problem accents (coral red, readable on ink)
+$ax-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+$ax-hexagon: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+
+// --------------------------------------------------------------------------
+// The trick behind every morph on the page: Alfuix's clip polygon reads these
+// variables, so registering them lets the browser transition and animate them.
+// inherits: true keeps ::before/::after (border and inlay) reading the parent's value
+// --------------------------------------------------------------------------
+$ax-lengths: ts, te, be, bs, t, e, b, s, extend-t, extend-e, extend-b, extend-s, border, inlay;
+$ax-centres: center-t, center-e, center-b, center-s;
+
+@each $name in $ax-lengths {
+  @property --al-#{$name} {
+    syntax: "<length-percentage>";
+    inherits: true;
+    initial-value: 0px;
+  }
+}
+
+@each $name in $ax-centres {
+  @property --al-#{$name} {
+    syntax: "<length-percentage>";
+    inherits: true;
+    initial-value: 50%;
+  }
+}
+
+$ax-morph-props: ();
+@each $name in list.join($ax-lengths, $ax-centres) {
+  $ax-morph-props: list.append($ax-morph-props, --al-#{$name}, comma);
+}
+
+// every --al-* variable transitions together, so any preset change is one smooth morph
+@mixin ax-morph($duration: 0.9s, $easing: $ax-ease) {
+  $list: ();
+  @each $prop in $ax-morph-props {
+    $list: list.append($list, $prop $duration $easing, comma);
+  }
+  transition: $list;
+}
+
+// short keys (as used by alfuix.js) -> Alfuix variables
+$ax-vars: (
+  ts: --al-ts,
+  te: --al-te,
+  be: --al-be,
+  bs: --al-bs,
+  t: --al-t,
+  e: --al-e,
+  b: --al-b,
+  s: --al-s,
+  xt: --al-extend-t,
+  xe: --al-extend-e,
+  xb: --al-extend-b,
+  xs: --al-extend-s,
+  ct: --al-center-t,
+  ce: --al-center-e,
+  cb: --al-center-b,
+  cs: --al-center-s,
+);
+
+// writes all sixteen shape variables (missing keys rest on the edge: 0px, or 50% for centres)
+@mixin ax-shape($shape) {
+  @each $key, $prop in $ax-vars {
+    $default: if(string.index("#{$key}", "c") == 1, 50%, 0px);
+    $value: map.get($shape, $key);
+    #{$prop}: #{if($value == null, $default, $value)};
+  }
+}
+
+// hero forge presets: same classes as the readout in alfuix.js (FORGE)
+$ax-forge-shapes: (
+  1: (ts: 28px, te: 28px, be: 28px, bs: 28px),
+  2: (ts: 12px, te: 12px, be: 12px, bs: 12px, t: 24px, xt: 90px),
+  3: (ts: 32px, be: 32px, t: 16px, b: 16px, xt: 60px, xb: 60px),
+  4: (ts: 20px, te: 20px, be: 20px, bs: 20px, e: 14px, s: 14px, xe: 64px, xs: 64px),
+  5: (bs: 48px, t: 32px, xt: 70px, ct: 25%),
+  6: (ts: 16px, te: 16px, be: 16px, bs: 16px, t: 16px, e: 16px, b: 16px, s: 16px, xt: 50px, xe: 50px, xb: 50px, xs: 50px),
+);
+
+// ==========================================================================
+// Palette (Alfuix al-dark-blue) mapped onto Bootstrap's variables
+// ==========================================================================
+:root {
+  --ax-blue: #109df4;
+  --ax-blue-rgb: 16, 157, 244;
+  --ax-volt: #fff707;
+  --ax-volt-rgb: 255, 247, 7;
+  --ax-ice: #90d5ff;
+  --ax-ice-rgb: 144, 213, 255;
+  --ax-ink: #070d27;
+  --ax-ink-rgb: 7, 13, 39;
+  --ax-ink-2: #081333;
+  --bs-primary: var(--ax-blue);
+  --bs-primary-rgb: var(--ax-blue-rgb);
+  --bs-success: var(--ax-blue);
+  --bs-success-rgb: var(--ax-blue-rgb);
+  --bs-secondary: var(--ax-ink);
+  --bs-secondary-rgb: var(--ax-ink-rgb);
+  --bs-warning: var(--ax-volt);
+  --bs-warning-rgb: var(--ax-volt-rgb);
+  --bs-info: var(--ax-ice);
+  --bs-info-rgb: var(--ax-ice-rgb);
+  --bs-body-bg: var(--ax-ink);
+  --bs-body-bg-rgb: var(--ax-ink-rgb);
+  --bs-link-color: var(--ax-blue);
+  --bs-link-color-rgb: var(--ax-blue-rgb);
+  --bs-link-hover-color: var(--ax-volt);
+  --bs-link-hover-color-rgb: var(--ax-volt-rgb);
+}
+
+body {
+  background-color: var(--ax-ink);
+  background-image: radial-gradient(70rem 40rem at 70% -10rem, rgba(var(--ax-blue-rgb), 0.12), transparent 70%), linear-gradient(180deg, var(--ax-ink-2), var(--ax-ink) 60rem);
+  background-repeat: no-repeat;
+}
+
+// clips the full-bleed shard canvas so it can never widen the page on phones (clip, unlike hidden, keeps sticky working)
+main {
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgba(var(--ax-volt-rgb), 0.85);
+  color: var(--ax-ink);
+}
+
+.tooltip {
+  --bs-tooltip-bg: var(--ax-blue);
+  --bs-tooltip-color: var(--ax-ink);
+}
+
+// the loader's progress bar and text follow the page colour
+#fui-global-loader {
+  color: var(--ax-blue);
+}
+
+.form-check-input:checked {
+  background-color: var(--ax-blue);
+  border-color: var(--ax-blue);
+}
+
+.form-check-input:focus {
+  border-color: rgba(var(--ax-blue-rgb), 0.5);
+  box-shadow: 0 0 0 0.2rem rgba(var(--ax-blue-rgb), 0.25);
+}
+
+// hero stays hidden until GSAP has set its intro state (inline fallback removes the class after 3s)
+.ax-preload {
+  [data-ax-hero],
+  [data-ax-line],
+  [data-ax-forge],
+  .ax-chips {
+    visibility: hidden;
+  }
+}
+
+.ax {
+  // default morph for anything marked ax-morph (components below set their own duration)
+  &-morph {
+    @include ax-morph;
+  }
+
+  // ==========================================================================
+  // Layout & type
+  // ==========================================================================
+  &-section {
+    scroll-margin-top: $ax-header-h;
+
+    @media (max-width: 991.98px) {
+      scroll-margin-top: $ax-header-h-sm;
+    }
+
+    // every other section gets a faint blue wash, cut along its top edge like a panel (a shallow 8px notch)
+    &-alt {
+      background-color: rgba(var(--ax-blue-rgb), 0.03);
+      clip-path: polygon(0 0, 18% 0, calc(18% + 8px) 8px, calc(82% - 8px) 8px, 82% 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  &-py {
+    padding-block: clamp(4rem, 7vw, 6.5rem);
+  }
+
+  // spacers: on a Bootstrap .row (always with a g-* class here) they replace its negative gutter margin,
+  // so the columns' own gutter (--bs-gutter-y) would stack on top; subtracting it keeps the visible gap
+  // exactly the clamp value. Only on rows: elsewhere the variable is a unitless 0, which calc() rejects
+  &-mt-xl {
+    margin-top: clamp(2rem, 3.5vw, 3rem);
+
+    &.row {
+      margin-top: calc(clamp(2rem, 3.5vw, 3rem) - var(--bs-gutter-y));
+    }
+  }
+
+  &-mt-2xl {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+
+    &.row {
+      margin-top: calc(clamp(3rem, 6vw, 4.5rem) - var(--bs-gutter-y));
+    }
+  }
+
+  &-measure {
+    max-width: 34em;
+  }
+
+  &-track {
+    letter-spacing: 0.16em;
+  }
+
+  // eyebrow: a notched tick before the label
+  &-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    &::before {
+      content: "";
+      width: 34px;
+      height: 6px;
+      background: currentColor;
+      opacity: 0.7;
+      clip-path: polygon(0 0, 60% 0, 70% 100%, 100% 100%, 100% calc(100% - 1px), 72% calc(100% - 1px), 62% 1px, 0 1px);
+    }
+  }
+
+  &-display {
+    font-size: clamp(2.5rem, min(5vw, 6.5svh), 4.5rem); // also capped by height so the hero fits one screen
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  // mask for line-by-line headline reveal
+  &-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  &-heading {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  &-manifesto {
+    max-width: 22em;
+    font-size: clamp(1.6rem, 3.6vw, 3rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  // manifesto words: each one is wiped in by a laser line (JS scrubs --ax-cut from 100% to 0%;
+  // without it, e.g. reduced motion, every word shows)
+  &-word {
+    --ax-cut: 0%;
+    position: relative;
+    display: inline-block;
+    clip-path: inset(-0.2em var(--ax-cut) -0.2em -0.05em);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 8%;
+      bottom: 8%;
+      right: calc(var(--ax-cut) - 1px);
+      width: 2px;
+      background: var(--ax-volt);
+      box-shadow: 0 0 10px rgba(var(--ax-volt-rgb), 0.9);
+      opacity: var(--ax-laser, 0);
+    }
+  }
+
+  &-text-problem {
+    color: $ax-problem;
+  }
+
+  // ==========================================================================
+  // Header: scroll progress is a notched bar revealed with clip-path (JS sets --ax-p)
+  // ==========================================================================
+  &-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: linear-gradient(90deg, rgba(var(--ax-blue-rgb), 0.35), var(--ax-blue) 75%, var(--ax-volt));
+    filter: drop-shadow(0 0 6px rgba(var(--ax-blue-rgb), 0.7));
+    clip-path: polygon(0 0, var(--ax-p, 0%) 0, calc(var(--ax-p, 0%) + 3px) 100%, 0 100%);
+  }
+
+  // header CTA: the hero's clip button, about 50px tall beside the desktop nav; tighter (about 40px)
+  // while the tab bar is showing, so the header keeps its height
+  &-header-cta .btn {
+    @media (max-width: 991.98px) {
+      padding-top: 0.3rem !important;
+      padding-bottom: 0.3rem !important;
+    }
+  }
+
+  &-chrome .nav-pills {
+    --bs-nav-pills-link-active-bg: var(--ax-blue);
+    --bs-nav-pills-link-active-color: var(--ax-ink);
+    --bs-nav-link-hover-color: var(--ax-volt);
+  }
+
+  // ==========================================================================
+  // Mobile tab bar (the header nav is hidden below lg)
+  // ==========================================================================
+  &-tabbar {
+    padding-bottom: calc(#{$ax-tabbar-gap} + env(safe-area-inset-bottom));
+
+    > .nav {
+      max-width: 30rem;
+      box-shadow: 0 -8px 32px rgba(var(--bs-black-rgb), 0.45);
+    }
+  }
+
+  &-has-tabbar {
+    @media (max-width: 991.98px) {
+      padding-bottom: $ax-tabbar-space;
+    }
+  }
+
+  &-to-top {
+    bottom: 1.5rem;
+
+    @media (max-width: 991.98px) {
+      bottom: calc(#{$ax-tabbar-space} + 1rem);
+    }
+  }
+
+  // ==========================================================================
+  // Hero
+  // ==========================================================================
+  &-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - #{$ax-header-h});
+    padding-block: clamp(1.5rem, 4svh, 3.5rem) clamp(1rem, 3svh, 2rem);
+
+    @media (min-width: 992px) and (max-height: 800px) {
+      .ax-hero-badge {
+        margin-bottom: 0 !important;
+      }
+
+      .ax-hero-cta {
+        margin-top: 1.5rem !important;
+      }
+    }
+
+    @media (min-width: 992px) and (max-height: 760px) {
+      .ax-hero-badge {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      min-height: calc(100svh - #{$ax-header-h-sm} - #{$ax-tabbar-space});
+    }
+
+    &-glow {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: -1;
+      width: min(70vw, 720px);
+      aspect-ratio: 1;
+      background: radial-gradient(circle, rgba(var(--ax-blue-rgb), 0.16) 0%, rgba(var(--ax-volt-rgb), 0.03) 42%, transparent 68%);
+      filter: blur(20px);
+      pointer-events: none;
+    }
+  }
+
+  // shard field: full-bleed canvas behind the hero, fading out into the next section
+  &-shards {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    height: 100%;
+    margin-left: -50vw;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+    mask-image: linear-gradient(180deg, #000 70%, transparent);
+  }
+
+  &-app-icon {
+    box-shadow: 0 0 0 1px rgba(var(--ax-blue-rgb), 0.25), 0 8px 32px rgba(var(--ax-blue-rgb), 0.25);
+  }
+
+  // own stacking context: chips lift above the forge, never above the sticky header
+  &-stage {
+    position: relative;
+    isolation: isolate;
+    padding: 1.5rem;
+  }
+
+  // the forge: one al-clip-both panel; data-shape picks a preset and every --al-* variable transitions
+  &-forge {
+    position: relative;
+    max-width: 600px;
+    aspect-ratio: 5 / 4;
+    margin-inline: auto;
+
+    @media (min-width: 992px) {
+      max-width: clamp(320px, calc((100svh - #{$ax-header-h} - 24rem) * 5 / 4), 600px); // leaves room for the dock below
+    }
+
+    :is(.ax-forge-shape, .ax-xray-grid) {
+      @include ax-shape(map.get($ax-forge-shapes, 1));
+      @include ax-morph(1.1s);
+    }
+
+    @each $index, $shape in $ax-forge-shapes {
+      &[data-shape="#{$index}"] :is(.ax-forge-shape, .ax-xray-grid) {
+        @include ax-shape($shape);
+      }
+    }
+
+    &-shape {
+      position: absolute;
+      inset: 0;
+      --al-border: 2px;
+      --al-inlay: 10px;
+      background: linear-gradient(155deg, rgba(var(--ax-blue-rgb), 0.2), rgba(var(--ax-blue-rgb), 0.04) 55%, rgba(var(--ax-volt-rgb), 0.05)), rgba(var(--ax-ink-rgb), 0.95); // opaque, so the shard field never shows through
+      box-shadow: 0 30px 80px rgba(var(--bs-black-rgb), 0.5);
+    }
+
+    &-inner {
+      position: relative;
+      padding: clamp(1.75rem, 4vw, 3rem);
+    }
+
+    &-name {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1.1;
+    }
+
+    &-meter {
+      height: 54px;
+
+      span {
+        width: 6px;
+        height: 100%;
+        transform-origin: bottom;
+      }
+    }
+
+    // the console docked under the panel, exactly as wide
+    &-dock {
+      max-width: 600px;
+      margin: 0.85rem auto 0;
+      background: rgba(3, 6, 20, 0.82);
+
+      @media (min-width: 992px) {
+        max-width: clamp(320px, calc((100svh - #{$ax-header-h} - 24rem) * 5 / 4), 600px);
+      }
+    }
+  }
+
+  // dock head: label tag, the class string (always two lines tall, so nothing below ever moves), copy
+  &-dock {
+    &-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem 0.6rem 1rem;
+      border-bottom: 1px solid rgba(var(--bs-white-rgb), 0.07);
+
+      .ax-code-line {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    &-label {
+      flex-shrink: 0;
+      padding: 2px 9px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ax-ink);
+      background: var(--ax-blue);
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    &-copy {
+      position: static;
+      flex-shrink: 0;
+    }
+
+    // six presets, each a tiny live shape over its number
+    &-picks {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.4rem;
+      padding: 0.55rem 0.75rem 0.7rem;
+    }
+
+    // fills along the bottom edge while the presets auto-play
+    &-fuse {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(var(--ax-blue-rgb), 0.4), var(--ax-volt));
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
+    }
+  }
+
+  &-pick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0 0.35rem;
+    border: 0;
+    color: rgba(var(--bs-white-rgb), 0.5);
+    background: rgba(var(--bs-white-rgb), 0.04);
+    transition: background-color 0.25s ease, color 0.25s ease;
+
+    &-shape {
+      display: block;
+      width: 34px;
+      height: 22px;
+      background: rgba(var(--ax-blue-rgb), 0.55);
+      transition: background-color 0.25s ease, transform 0.35s $ax-ease;
+    }
+
+    &-num {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    &:hover {
+      color: #fff;
+      background: rgba(var(--ax-blue-rgb), 0.14);
+
+      .ax-pick-shape {
+        transform: scale(1.1);
+      }
+    }
+
+    &[aria-pressed="true"] {
+      color: var(--ax-volt);
+      background: rgba(var(--ax-volt-rgb), 0.08);
+      box-shadow: inset 0 -2px 0 var(--ax-volt);
+
+      .ax-pick-shape {
+        background: var(--ax-volt);
+      }
+    }
+
+    &:focus-visible {
+      outline: 0;
+      box-shadow: inset 0 0 0 2px var(--ax-volt);
+    }
+  }
+
+  // x-ray: a blueprint of the same polygon inside a circular lens (JS moves --ax-lx / --ax-ly)
+  &-xray {
+    --ax-lx: 50%;
+    --ax-ly: 50%;
+    --ax-lr: 0px;
+    position: absolute;
+    inset: -16px; // room for the vertex dots on the edges
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle var(--ax-lr) at var(--ax-lx) var(--ax-ly), #000 calc(100% - 1px), transparent 100%);
+    mask-image: radial-gradient(circle var(--ax-lr) at var(--ax-lx) var(--ax-ly), #000 calc(100% - 1px), transparent 100%);
+
+    &-grid {
+      position: absolute;
+      inset: 16px;
+      background-color: rgba(3, 6, 20, 0.94);
+    }
+
+    &-tag {
+      position: absolute;
+      left: var(--ax-lx);
+      top: var(--ax-ly);
+      transform: translate(-50%, calc(-1 * var(--ax-lr) + 10px));
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--ax-ink);
+      background: var(--ax-volt);
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+  }
+
+  // vertex overlay shared by the x-ray, the anatomy stage and the playground (drawn by alfuix.js)
+  &-points {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+
+    .ax-pt-line {
+      fill: none;
+      stroke: var(--ax-volt);
+      stroke-width: 1;
+      stroke-dasharray: 4 4;
+      opacity: 0.8;
+    }
+
+    .ax-pt {
+      fill: var(--ax-ink);
+      stroke: var(--ax-volt);
+      stroke-width: 1.25;
+      transition: fill 0.3s ease;
+
+      &.is-hot {
+        fill: var(--ax-volt);
+      }
+    }
+
+    .ax-pt-num {
+      fill: rgba(var(--ax-volt-rgb), 0.75);
+      font: 700 9px/1 "Jura", sans-serif;
+    }
+
+    .ax-lens-ring {
+      fill: none;
+      stroke: rgba(var(--ax-volt-rgb), 0.85);
+      stroke-width: 1.5;
+    }
+
+    .ax-lens-cross {
+      stroke: rgba(var(--ax-volt-rgb), 0.5);
+      stroke-width: 1;
+    }
+  }
+
+  &-points-lg .ax-pt-num {
+    font-size: 10px;
+  }
+
+  // floating chips, each an Alfuix clip-border shape
+  &-chips {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    @media (max-width: 575.98px) {
+      display: none;
+    }
+  }
+
+  &-chip {
+    position: absolute;
+    box-shadow: 0 12px 30px rgba(var(--bs-black-rgb), 0.4);
+
+    &-1 {
+      top: 7%;
+      left: -1%;
+    }
+
+    &-2 {
+      top: 24%;
+      right: -2%;
+    }
+
+    &-3 {
+      bottom: 30%;
+      left: -3%;
+    }
+
+    &-4 {
+      bottom: 34%; // beside the panel, clear of the class readout
+      right: -2%;
+    }
+  }
+
+  &-fact {
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 1px solid rgba(var(--ax-blue-rgb), 0.3);
+
+    &:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    @media (max-width: 575.98px) {
+      &:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
+      }
+    }
+  }
+
+  // key facts + highlights marquee in one strip; side by side from lg, stacked below
+  &-band {
+    margin-top: 3rem;
+    background: rgba(var(--ax-ink-rgb), 0.85);
+
+    @media (min-width: 992px) {
+      display: flex;
+      align-items: stretch;
+      margin-top: clamp(1.5rem, 4svh, 3rem);
+    }
+
+    &-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+
+      @media (min-width: 576px) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      @media (min-width: 992px) {
+        flex: none;
+        grid-template-columns: repeat(4, auto);
+        column-gap: 1.75rem;
+        padding-right: 1.75rem;
+      }
+    }
+
+    &-marquee {
+      position: relative;
+      isolation: isolate;
+      border-top: 1px solid rgba(var(--bs-white-rgb), 0.1);
+
+      // a volt scan line sweeps across the marquee
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(100deg, transparent 40%, rgba(var(--ax-blue-rgb), 0.22) 49%, rgba(var(--ax-volt-rgb), 0.35) 50%, transparent 51%);
+        background-size: 250% 100%;
+        pointer-events: none;
+        animation: ax-sweep 5s linear infinite;
+      }
+
+      @media (min-width: 992px) {
+        flex: 1 1 0;
+        min-width: 0;
+        border-top: 0;
+        border-left: 1px solid rgba(var(--bs-white-rgb), 0.1);
+      }
+    }
+  }
+
+  &-marquee-track {
+    gap: 2rem;
+  }
+
+  // ==========================================================================
+  // 01 Toolkit
+  // ==========================================================================
+  &-promise {
+    box-shadow: 0 16px 40px rgba(var(--bs-black-rgb), 0.45);
+  }
+
+  // corners lean towards the pointer: JS writes the four corner variables inline
+  &-react {
+    --al-ts: 16px;
+    --al-te: 4px;
+    --al-be: 16px;
+    --al-bs: 4px;
+    background: linear-gradient(160deg, rgba(var(--ax-blue-rgb), 0.08), rgba(var(--ax-blue-rgb), 0.02));
+    @include ax-morph(0.45s);
+  }
+
+  // problems: two clipped copies of the headache over the fix; the laser draws, then the halves fall away
+  &-slice {
+    position: relative;
+    display: block;
+    min-height: 200px;
+    isolation: isolate;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--ax-volt);
+      outline-offset: 4px;
+    }
+
+    &-fix {
+      position: relative;
+      min-height: 200px;
+      transform: scale(0.94);
+      opacity: 0.25;
+      transition: transform 0.7s $ax-ease 0.35s, opacity 0.7s ease 0.35s;
+    }
+
+    &-half {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transition: transform 0.9s $ax-ease-cut 0.3s, opacity 0.6s ease 0.55s;
+    }
+
+    &-a {
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+
+    &-b {
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+
+    &-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      height: 100%;
+      padding: 1.5rem;
+      font-size: 1.0625rem;
+      background: linear-gradient(rgba($ax-problem, 0.09), rgba($ax-problem, 0.09)), var(--ax-ink);
+      // the "before": an ordinary outline under a plain clip-path, so every cut corner loses its border
+      box-shadow: inset 0 0 0 1px rgba($ax-problem, 0.35);
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+      transition: box-shadow 0.3s ease;
+    }
+
+    // hover lesson: a ring on each cut corner (centred on the middle of its 12px cut) and a tag on the top edge
+    &-marks {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+
+      > i {
+        position: absolute;
+        width: 26px;
+        height: 26px;
+        border: 1.5px dashed $ax-problem;
+        border-radius: 50%;
+        opacity: 0;
+        transform: scale(0.3);
+        transition: opacity 0.3s ease, transform 0.45s $ax-ease, border-color 0.3s ease;
+
+        &:nth-child(1) {
+          top: -7px;
+          left: -7px;
+        }
+
+        &:nth-child(2) {
+          top: -7px;
+          right: -7px;
+          transition-delay: 0.05s;
+        }
+
+        &:nth-child(3) {
+          right: -7px;
+          bottom: -7px;
+          transition-delay: 0.1s;
+        }
+
+        &:nth-child(4) {
+          bottom: -7px;
+          left: -7px;
+          transition-delay: 0.15s;
+        }
+      }
+    }
+
+    &-tag {
+      position: absolute;
+      top: -10px;
+      right: 22px;
+      padding: 2px 9px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--ax-ink);
+      background: $ax-problem;
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+
+      &::before {
+        content: "Plain clip-path \00B7  border cut off";
+      }
+    }
+
+    // click hint on the bottom edge: what a click will switch to (the hand nudges like a tap)
+    &-hint {
+      position: absolute;
+      bottom: -11px;
+      left: 50%;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 3px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #fff;
+      background: var(--ax-ink);
+      box-shadow: inset 0 0 0 1px rgba(var(--bs-white-rgb), 0.35);
+      clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%);
+      opacity: 0;
+      transform: translate(-50%, -4px);
+      transition: opacity 0.3s ease 0.15s, transform 0.3s ease 0.15s;
+
+      .bi {
+        font-size: 12px;
+        color: var(--ax-volt);
+        animation: ax-tap 1.4s ease-in-out infinite;
+      }
+
+      &-text::before {
+        content: "Click \2192  cut it the Alfuix way";
+      }
+    }
+
+    &:hover,
+    &:focus-visible {
+      .ax-slice-marks > i {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .ax-slice-tag {
+        opacity: 1;
+        transform: none;
+      }
+
+      .ax-slice-hint {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      .ax-slice-card {
+        box-shadow: inset 0 0 0 2px rgba($ax-problem, 0.95);
+      }
+    }
+
+    // the "after": al-clip-both's border runs on through every ring
+    &.is-cut {
+      .ax-slice-marks > i {
+        border: 1.5px solid var(--ax-volt);
+        box-shadow: 0 0 10px rgba(var(--ax-volt-rgb), 0.5);
+      }
+
+      .ax-slice-tag {
+        background: var(--ax-volt);
+
+        &::before {
+          content: "al-clip-both \00B7  border follows the cut";
+        }
+      }
+
+      .ax-slice-hint-text::before {
+        content: "Click \2192  back to plain clip-path";
+      }
+    }
+
+    &.is-cut:hover .ax-slice-fix,
+    &.is-cut:focus-visible .ax-slice-fix {
+      --al-border-bg: var(--ax-volt) !important;
+    }
+
+    // the laser is drawn by growing a clip-path inset from its top-end corner along the diagonal
+    &-laser {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      clip-path: inset(0 0 100% 100%);
+      transition: clip-path 0.35s ease-in, opacity 0.4s ease 0.75s;
+
+      line {
+        stroke: var(--ax-volt);
+        stroke-width: 2;
+        vector-effect: non-scaling-stroke;
+      }
+    }
+
+    &.is-cut {
+      .ax-slice-laser {
+        clip-path: inset(0);
+        opacity: 0;
+      }
+
+      .ax-slice-a {
+        transform: translate(-14%, -16%) rotate(-5deg);
+        opacity: 0;
+      }
+
+      .ax-slice-b {
+        transform: translate(14%, 16%) rotate(5deg);
+        opacity: 0;
+      }
+
+      .ax-slice-fix {
+        transform: none;
+        opacity: 1;
+      }
+    }
+  }
+
+  &-slice-note {
+    min-height: 200px;
+    background-color: rgba(var(--ax-volt-rgb), 0.02);
+  }
+
+  // ==========================================================================
+  // Code
+  // ==========================================================================
+  &-code-inline {
+    padding: 0.1em 0.4em;
+    white-space: nowrap; // a clipped chip broken across two lines loses its corners
+    font-family: $ax-mono;
+    font-size: 0.85em;
+    color: var(--ax-ice);
+    background: rgba(var(--ax-blue-rgb), 0.12);
+    clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+  }
+
+  &-code-chip {
+    display: inline-block;
+    max-width: 100%;
+    padding: 0.35rem 0.65rem;
+    font-family: $ax-mono;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--ax-ice);
+    word-break: break-word;
+    background: rgba(var(--ax-blue-rgb), 0.1);
+    box-shadow: inset 2px 0 0 var(--ax-blue);
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+  }
+
+  // hero readout: always two lines tall, so a long class string never moves the picker below it
+  &-code-line {
+    display: block;
+    min-height: 3.2em;
+    max-width: 100%;
+    font-family: $ax-mono;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--ax-volt);
+  }
+
+  // one class from a class string (see wholeClasses in alfuix.js)
+  &-cls {
+    white-space: nowrap;
+  }
+
+  &-code {
+    background: rgba(3, 6, 20, 0.72);
+
+    &-head {
+      border-bottom: 1px solid rgba(var(--bs-white-rgb), 0.08);
+    }
+  }
+
+  &-pre {
+    padding: 1rem 1.25rem 1.75rem;
+    font-family: $ax-mono;
+    font-size: 0.8125rem;
+    line-height: 1.75;
+    color: #d6e6ff;
+    white-space: pre-wrap;
+    word-break: break-word;
+
+    .tk-c {
+      color: rgba(var(--bs-white-rgb), 0.4);
+    }
+
+    .tk-k {
+      color: var(--ax-blue);
+    }
+
+    .tk-p {
+      color: var(--ax-ice);
+    }
+
+    .tk-s {
+      color: var(--ax-volt);
+    }
+  }
+
+  &-term {
+    position: relative;
+
+    .ax-pre {
+      padding-right: 3.75rem;
+    }
+
+    .ax-copy {
+      top: 0.75rem;
+      right: 0.75rem;
+    }
+  }
+
+  // ==========================================================================
+  // 02 Anatomy
+  // ==========================================================================
+  &-step {
+    padding-block: 1.5rem;
+
+    // desktop: short steps read top-down beside the sticky shape; each one takes over as its top crosses
+    // 60% of the screen. The last is a little taller, so the finished panel stays pinned before the section ends
+    @media (min-width: 992px) {
+      min-height: 44vh;
+      padding-block: 2.25rem;
+      border-top: 1px solid rgba(var(--bs-white-rgb), 0.06);
+      opacity: 0.3;
+      transition: opacity 0.5s ease;
+
+      &.is-active {
+        opacity: 1;
+      }
+
+      &:last-child {
+        min-height: 56vh;
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      & + & {
+        border-top: 1px solid rgba(var(--bs-white-rgb), 0.08);
+      }
+    }
+
+    &-demo {
+      height: 170px;
+      padding: 0.5rem;
+    }
+  }
+
+  &-anatomy {
+    &-intro {
+      padding-bottom: 2rem;
+    }
+
+    // pinned from the section's first line to the end of the last step (the column is as tall as the steps)
+    &-sticky {
+      position: sticky;
+      top: calc(#{$ax-header-h} + 1.5rem);
+    }
+
+    // stage + variables always fit one screen: the stage shrinks with the height, keeping 4:3
+    &-stage {
+      position: relative;
+      width: min(100%, calc((100vh - #{$ax-header-h} - 11rem) * 4 / 3));
+      aspect-ratio: 4 / 3;
+      margin-inline: auto;
+      box-shadow: inset 0 0 0 1px rgba(var(--bs-white-rgb), 0.06);
+    }
+
+    &-shape {
+      position: absolute;
+      inset: 2.75rem;
+      @include ax-shape(());
+      @include ax-morph(0.9s);
+      --al-border: 0px;
+      --al-inlay: 0px;
+      --al-border-bg: rgba(var(--ax-volt-rgb), 0.8);
+      --al-inlay-bg: rgba(var(--ax-blue-rgb), 0.14);
+      background: linear-gradient(155deg, rgba(var(--ax-blue-rgb), 0.28), rgba(var(--ax-blue-rgb), 0.08));
+    }
+  }
+
+  // live variable readout under the anatomy stage
+  &-vars {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    font-family: $ax-mono;
+
+    span {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.5rem 0.65rem;
+      color: rgba(var(--bs-white-rgb), 0.5);
+      background: rgba(var(--bs-white-rgb), 0.03);
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+      transition: background-color 0.3s ease, color 0.3s ease;
+
+      &.is-hot {
+        color: var(--ax-ice);
+        background: rgba(var(--ax-blue-rgb), 0.14);
+      }
+    }
+
+    b {
+      font-weight: 600;
+      color: var(--ax-volt);
+    }
+  }
+
+  // ==========================================================================
+  // 03 Shape library
+  // ==========================================================================
+  // buttons that share one look: filters, presets, chips, links (all al-clip shapes, so focus shows inset)
+  &-filter,
+  &-preset,
+  &-chipbtn,
+  &-link-chip,
+  &-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 0;
+    color: rgba(var(--bs-white-rgb), 0.75);
+    background: rgba(var(--bs-white-rgb), 0.06);
+    transition: background-color 0.25s ease, color 0.25s ease;
+
+    &:hover {
+      color: #fff;
+      background: rgba(var(--ax-blue-rgb), 0.22);
+    }
+
+    &[aria-pressed="true"],
+    &[aria-checked="true"],
+    &[aria-selected="true"] {
+      color: var(--ax-ink);
+      background: var(--ax-blue);
+    }
+
+    &:focus-visible {
+      outline: 0;
+      box-shadow: inset 0 0 0 2px var(--ax-volt);
+    }
+  }
+
+  &-chipbtn {
+    padding: 0.4rem 0.8rem;
+    font-family: $ax-mono;
+  }
+
+  &-preset-dice {
+    color: var(--ax-volt);
+    background: rgba(var(--ax-volt-rgb), 0.08);
+
+    &:hover {
+      color: var(--ax-ink);
+      background: var(--ax-volt);
+    }
+  }
+
+  &-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(var(--bs-white-rgb), 0.015);
+    transition: background-color 0.35s ease;
+
+    &:hover {
+      --al-border-bg: rgba(var(--ax-blue-rgb), 0.55) !important;
+      background: rgba(var(--ax-blue-rgb), 0.05);
+
+      .ax-tile-stage > * {
+        transform: scale(1.07) rotate(-2deg);
+      }
+    }
+
+    &-stage {
+      display: grid;
+      place-items: center;
+      height: 170px;
+      border-bottom: 1px solid rgba(var(--bs-white-rgb), 0.06);
+
+      > * {
+        transition: transform 0.6s $ax-ease;
+      }
+    }
+
+    &-body {
+      position: relative;
+      flex: 1;
+      padding: 1rem 3.75rem 1.25rem 1.25rem;
+    }
+  }
+
+  &-specimen {
+    width: 130px;
+    height: 92px;
+
+    &-square {
+      width: 104px;
+      height: 90px;
+    }
+
+    // al-all-clip notches are 100px long (2 x 50px), so this one needs a taller box
+    &-lg {
+      width: 170px;
+      height: 140px;
+    }
+  }
+
+  // copy: a small hexagon button
+  &-copy {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    aspect-ratio: 1.1547 / 1;
+    padding: 0;
+    border: 0;
+    font-size: 0.875rem;
+    color: var(--ax-blue);
+    background: rgba(var(--ax-blue-rgb), 0.14);
+    clip-path: $ax-hexagon;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s $ax-ease;
+
+    &:hover {
+      color: var(--ax-ink);
+      background: var(--ax-blue);
+      transform: scale(1.08);
+    }
+
+    &:focus-visible {
+      outline: 0;
+      color: var(--ax-ink);
+      background: var(--ax-volt);
+    }
+
+    &.is-done {
+      color: var(--ax-ink);
+      background: var(--ax-volt);
+    }
+  }
+
+  // honeycomb of pattern swatches: every other hexagon drops half a step
+  &-honeycomb {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    padding-bottom: 3rem !important;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (min-width: 1200px) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    li {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+
+      &:nth-child(even) {
+        transform: translateY(42%);
+      }
+    }
+
+    code {
+      font-family: $ax-mono;
+      font-size: 0.6875rem;
+      color: rgba(var(--bs-white-rgb), 0.55);
+      text-align: center;
+    }
+  }
+
+  &-hex {
+    display: block;
+    width: min(100%, 132px);
+    background-color: rgba(var(--ax-blue-rgb), 0.06);
+    transition: transform 0.5s $ax-ease, filter 0.5s ease;
+
+    &:hover {
+      transform: scale(1.1) rotate(30deg);
+      filter: brightness(1.6);
+    }
+  }
+
+  // ==========================================================================
+  // 04 Playground
+  // ==========================================================================
+  &-fieldset {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: 0;
+  }
+
+  &-legend {
+    float: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ax-blue);
+
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(var(--ax-blue-rgb), 0.2);
+    }
+  }
+
+  // sliders: a filled track and a hexagonal thumb (JS writes --ax-fill)
+  &-range {
+    display: grid;
+    grid-template-columns: 6.25rem minmax(0, 1fr) 3.25rem;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+
+    & + & {
+      margin-top: 0.35rem;
+    }
+
+    label {
+      color: rgba(var(--bs-white-rgb), 0.7);
+    }
+
+    output {
+      font-family: $ax-mono;
+      font-size: 0.75rem;
+      text-align: right;
+      color: var(--ax-volt);
+    }
+
+    .form-range {
+      --ax-fill: 0%;
+      height: 1.25rem;
+      background: transparent;
+
+      &::-webkit-slider-runnable-track {
+        height: 4px;
+        border-radius: 0;
+        background: linear-gradient(90deg, var(--ax-blue) var(--ax-fill), rgba(var(--bs-white-rgb), 0.12) var(--ax-fill));
+      }
+
+      &::-webkit-slider-thumb {
+        width: 18px;
+        height: 16px;
+        margin-top: -6px;
+        border: 0;
+        border-radius: 0;
+        background: var(--ax-blue);
+        clip-path: $ax-hexagon;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      &::-moz-range-track {
+        height: 4px;
+        border-radius: 0;
+        background: rgba(var(--bs-white-rgb), 0.12);
+      }
+
+      &::-moz-range-progress {
+        height: 4px;
+        background: var(--ax-blue);
+      }
+
+      &::-moz-range-thumb {
+        width: 18px;
+        height: 16px;
+        border: 0;
+        border-radius: 0;
+        background: var(--ax-blue);
+        clip-path: $ax-hexagon;
+      }
+
+      &:hover::-webkit-slider-thumb,
+      &:focus-visible::-webkit-slider-thumb {
+        background: var(--ax-volt);
+        transform: scale(1.15);
+      }
+
+      &:focus-visible::-moz-range-thumb {
+        background: var(--ax-volt);
+      }
+
+      &:focus {
+        box-shadow: none;
+      }
+    }
+  }
+
+  &-swatch {
+    border: 0;
+    padding: 0;
+    opacity: 0.45;
+    transition: opacity 0.25s ease, transform 0.25s $ax-ease;
+
+    &:hover,
+    &[aria-checked="true"] {
+      opacity: 1;
+    }
+
+    &[aria-checked="true"] {
+      transform: scale(1.2);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ax-volt);
+      outline-offset: 3px;
+    }
+  }
+
+  &-pg {
+    &-stage {
+      position: relative;
+      height: clamp(300px, 40vw, 440px);
+      box-shadow: inset 0 0 0 1px rgba(var(--bs-white-rgb), 0.06);
+    }
+
+    &-shape {
+      --ax-tint-rgb: var(--ax-blue-rgb);
+      position: absolute;
+      inset: clamp(1.25rem, 4vw, 2.75rem);
+      @include ax-shape(());
+      @include ax-morph(0.45s);
+      --al-border-bg: rgba(var(--ax-tint-rgb), 0.75);
+      --al-inlay-bg: rgba(var(--ax-tint-rgb), 0.1);
+      color: rgb(var(--ax-tint-rgb));
+      background: linear-gradient(155deg, rgba(var(--ax-tint-rgb), 0.24), rgba(var(--ax-tint-rgb), 0.05));
+    }
+  }
+
+  // ==========================================================================
+  // 05 Motion lab
+  // ==========================================================================
+  &-lab {
+    display: flex;
+    flex-direction: column;
+    background: rgba(var(--bs-white-rgb), 0.015);
+
+    &-stage {
+      display: grid;
+      place-items: center;
+      height: 170px;
+      padding: 1rem;
+    }
+
+    &-cap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 1rem 1.25rem 1.25rem;
+      border-top: 1px solid rgba(var(--bs-white-rgb), 0.06);
+
+      strong {
+        font-size: 0.9375rem;
+      }
+
+      code {
+        font-family: $ax-mono;
+        font-size: 0.75rem;
+        color: var(--ax-ice);
+      }
+    }
+
+    &-bars {
+      height: 56px;
+
+      span {
+        width: 6px;
+        height: 100%;
+      }
+    }
+
+    &-tank {
+      background-color: rgba(var(--ax-blue-rgb), 0.12);
+      box-shadow: none !important;
+    }
+
+    &-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 22px);
+      gap: 4px;
+
+      span {
+        width: 22px;
+      }
+
+      span:nth-child(6),
+      span:nth-child(8) {
+        animation-delay: -0.8s;
+      }
+
+      span:nth-child(7) {
+        animation-delay: -1s;
+      }
+
+      span:nth-child(9) {
+        animation-delay: -0.2s;
+      }
+    }
+
+    &-type {
+      font-size: 3.25rem;
+      line-height: 1;
+      letter-spacing: 0.06em;
+    }
+
+    &-spin {
+      transition: transform 0.6s $ax-ease;
+    }
+  }
+
+  // pure CSS: registered --al-* variables in a keyframe animation
+  &-keyframe-morph {
+    width: 150px;
+    height: 100px;
+    --al-border: 2px;
+    --al-inlay: 6px;
+    background: rgba(var(--ax-volt-rgb), 0.08);
+    animation: ax-cut 3.4s ease-in-out infinite alternate;
+  }
+
+  // ==========================================================================
+  // 06 Install
+  // ==========================================================================
+  &-cta {
+    box-shadow: 0 40px 100px rgba(var(--bs-black-rgb), 0.35);
+  }
+
+  &-link-chip {
+    color: rgba(var(--bs-white-rgb), 0.85);
+  }
+
+  // desktop: the console grows (flex) so the left column ends level with the builds and checklist
+  &-install-console {
+    @media (min-width: 992px) {
+      min-height: 200px;
+    }
+  }
+
+  // ==========================================================================
+  // 07 Maker: four corners, four roles
+  // ==========================================================================
+  &-maker-photo {
+    display: inline-block;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // spec readout: four notched cells
+  &-specs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+
+    > div {
+      padding: 0.65rem 0.75rem;
+      background: rgba(var(--ax-blue-rgb), 0.08);
+      box-shadow: inset 2px 0 0 var(--ax-blue);
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    }
+
+    dt {
+      font-family: "Jura", sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(var(--bs-white-rgb), 0.5);
+    }
+
+    dd {
+      margin: 0.2rem 0 0;
+      font-size: 1.375rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+  }
+
+  // the stage shows a volt hatch only where the card is cut away
+  &-maker {
+    --ax-cut-big: 210px;
+    position: relative;
+    isolation: isolate;
+    background: repeating-linear-gradient(45deg, rgba(var(--ax-volt-rgb), 0.16) 0 1px, transparent 1px 9px), rgba(var(--ax-volt-rgb), 0.04);
+
+    // card: every corner rests at 14px; JS writes the active one (and the notch positions) inline
+    &-card {
+      --al-ts: 14px;
+      --al-te: 14px;
+      --al-be: 14px;
+      --al-bs: 14px;
+      --al-t: 10px;
+      --al-b: 10px;
+      --al-extend-t: 56px;
+      --al-extend-b: 56px;
+      --al-center-t: 50%;
+      --al-center-b: 50%;
+      --al-border: 2px;
+      --al-inlay: 10px;
+      display: flex;
+      align-items: center;
+      min-height: 440px;
+      padding: 4.5rem 2.75rem;
+      background: linear-gradient(155deg, rgba(var(--ax-blue-rgb), 0.18), rgba(var(--ax-blue-rgb), 0.04) 60%), rgba(var(--ax-ink-rgb), 0.96);
+      @include ax-morph(0.85s);
+
+      @media (max-width: 767.98px) {
+        min-height: 0;
+        padding: 6.5rem 1.5rem; // room for a 96px cut at either end
+      }
+    }
+
+    // role panels share one grid cell (the card keeps the tallest height); from md they take 62% of
+    // the card and slide to the side away from the active corner
+    &-panels {
+      display: grid;
+      width: 100%;
+
+      @media (min-width: 768px) {
+        width: 62%;
+        transition: transform 0.85s $ax-ease;
+      }
+    }
+
+    &[data-corner="ts"],
+    &[data-corner="bs"] {
+      @media (min-width: 768px) {
+        .ax-maker-panels {
+          transform: translateX(61.29%); // (100% - 62%) / 62%: flush with the end side
+        }
+      }
+    }
+
+    &-panel {
+      grid-area: 1 / 1;
+
+      &[aria-hidden="true"] {
+        visibility: hidden;
+      }
+    }
+
+    &-title {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+    }
+
+    // a dimension label riding the active cut, like a blueprint
+    &-measure {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+      color: var(--ax-ink);
+      background: var(--ax-volt);
+      pointer-events: none;
+      transition: transform 0.85s $ax-ease, opacity 0.3s ease;
+
+      @media (max-width: 575.98px) {
+        display: none;
+      }
+    }
+  }
+
+  // corner tabs: a hexagon (with a volt progress ring while auto-rotating) and the role
+  &-corner {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+    border: 0;
+    color: rgba(var(--bs-white-rgb), 0.6);
+    background: none;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+
+    &-ts {
+      top: 12px;
+      left: 12px;
+    }
+
+    &-te {
+      top: 12px;
+      right: 12px;
+      flex-direction: row-reverse;
+    }
+
+    &-be {
+      right: 12px;
+      bottom: 12px;
+      flex-direction: row-reverse;
+    }
+
+    &-bs {
+      bottom: 12px;
+      left: 12px;
+    }
+
+    &-ring {
+      --ax-p: 0;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      aspect-ratio: 1.1547 / 1;
+      clip-path: $ax-hexagon;
+      background: rgba(var(--ax-blue-rgb), 0.3);
+      transition: transform 0.4s $ax-ease;
+    }
+
+    &-hex {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      color: var(--ax-blue);
+      background: var(--ax-ink);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    &-label {
+      padding: 2px 8px;
+      white-space: nowrap;
+      background: rgba(var(--ax-ink-rgb), 0.8);
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+      transition: background-color 0.3s ease, color 0.3s ease;
+
+      @media (max-width: 575.98px) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+    }
+
+    &:hover {
+      color: #fff;
+
+      .ax-corner-ring {
+        transform: scale(1.08);
+      }
+    }
+
+    &[aria-selected="true"] {
+      color: var(--ax-ink);
+
+      .ax-corner-ring {
+        background: conic-gradient(var(--ax-volt) calc(var(--ax-p) * 100%), rgba(var(--ax-volt-rgb), 0.25) 0);
+      }
+
+      .ax-corner-hex {
+        color: var(--ax-ink);
+        background: var(--ax-volt);
+      }
+
+      .ax-corner-label {
+        background: var(--ax-volt);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ax-volt);
+      outline-offset: 3px;
+    }
+  }
+
+  // ==========================================================================
+  // 07 Maker: the story as four blades (desktop: a row, the open one widest; phones: a stack)
+  // ==========================================================================
+  &-blades {
+    --ax-strip: 76px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      height: 340px;
+      container-type: inline-size;
+    }
+  }
+
+  &-blade {
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(var(--ax-blue-rgb), 0.03);
+    transition: background-color 0.4s ease;
+
+    // closed blades are just their strip (grow ~0), the open one takes all the free space (grow 1). One grows
+    // as the other shrinks, so the total stays the same through the transition and nothing breathes
+    @media (min-width: 768px) {
+      flex: 0.001 1 var(--ax-strip);
+      min-width: var(--ax-strip);
+      transition: flex-grow 0.8s $ax-ease, background-color 0.4s ease;
+
+      &:not(.is-open):hover {
+        flex-grow: 0.06;
+      }
+    }
+
+    &.is-open {
+      --al-border-bg: rgba(var(--ax-volt-rgb), 0.5) !important;
+      background-color: rgba(var(--ax-blue-rgb), 0.08);
+
+      @media (min-width: 768px) {
+        flex-grow: 1;
+      }
+    }
+
+    // strip: number, the name and an icon (vertical from md)
+    &-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 1.1rem 1.25rem;
+      border: 0;
+      color: rgba(var(--bs-white-rgb), 0.65);
+      background: none;
+      text-align: start;
+      transition: color 0.3s ease;
+
+      @media (min-width: 768px) {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        flex-direction: column;
+        justify-content: space-between;
+        width: var(--ax-strip);
+        padding: 1.75rem 0 1.5rem;
+      }
+
+      &:hover,
+      &[aria-selected="true"] {
+        color: #fff;
+      }
+
+      &:focus-visible {
+        outline: 0;
+        box-shadow: inset 0 0 0 2px var(--ax-volt);
+      }
+    }
+
+    &-num {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ax-blue);
+
+      .is-open & {
+        color: var(--ax-volt);
+      }
+    }
+
+    &-name {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+
+      @media (min-width: 768px) {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+      }
+    }
+
+    &-icon {
+      margin-left: auto;
+      color: var(--ax-blue);
+
+      @media (min-width: 768px) {
+        margin-left: 0;
+      }
+    }
+
+    // panel: laid out at its final width from the start, so the growing blade reveals it instead of reflowing it
+    &-panel {
+      display: none;
+      gap: 1.5rem;
+      padding: 0 1.25rem 1.5rem;
+
+      .is-open & {
+        display: grid;
+      }
+
+      @media (min-width: 768px) {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--ax-strip);
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 2rem;
+        width: calc(100cqw - 4 * var(--ax-strip) - 3 * 0.75rem);
+        padding: 2rem 2.5rem 2rem 1.5rem;
+        border-left: 1px solid rgba(var(--ax-blue-rgb), 0.15);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+
+        .is-open & {
+          opacity: 1;
+          transition-delay: 0.25s;
+        }
+      }
+
+      @media (min-width: 768px) and (max-width: 1199.98px) {
+        grid-template-columns: minmax(0, 1fr);
+
+        .ax-blade-art {
+          display: none;
+        }
+      }
+    }
+
+    // progress under the open blade while the story plays
+    &-fuse {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--ax-blue), var(--ax-volt));
+      clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 100%, 0 100%);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+  }
+
+  // blade art: a small picture per chapter
+  &-art {
+    // 01: the same rounded card, three times
+    &-mold {
+      position: relative;
+      height: 190px;
+    }
+
+    &-card {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 62%;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(var(--bs-white-rgb), 0.06);
+      box-shadow: 0 10px 30px rgba(var(--bs-black-rgb), 0.35);
+
+      i {
+        display: block;
+        height: 8px;
+        border-radius: 4px;
+        background: rgba(var(--bs-white-rgb), 0.14);
+
+        &:first-child {
+          width: 40%;
+        }
+
+        &:last-child {
+          width: 70%;
+        }
+      }
+
+      &:nth-child(1) {
+        top: 0;
+        left: 0;
+      }
+
+      &:nth-child(2) {
+        top: 30%;
+        left: 19%;
+      }
+
+      &:nth-child(3) {
+        top: 60%;
+        left: 38%;
+      }
+    }
+
+    // 02: hand-written polygons
+    &-gap {
+      position: relative;
+    }
+
+    &-code {
+      margin: 0;
+      padding: 1rem 1.1rem;
+      font-family: $ax-mono;
+      font-size: 0.6875rem;
+      line-height: 1.8;
+      color: rgba(var(--bs-white-rgb), 0.55);
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: rgba(3, 6, 20, 0.7);
+      box-shadow: inset 2px 0 0 $ax-problem;
+
+      span {
+        color: var(--ax-ice);
+      }
+    }
+
+    &-tag {
+      position: absolute;
+      top: -0.6rem;
+      right: 0.75rem;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ax-ink);
+      background: $ax-problem;
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    // 03: the Figma shape and the class, side by side
+    &-match {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+
+      figure {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      figcaption {
+        font-size: 0.75rem;
+        color: rgba(var(--bs-white-rgb), 0.6);
+
+        code {
+          font-family: $ax-mono;
+          color: var(--ax-ice);
+        }
+      }
+    }
+
+    &-shape {
+      display: block;
+      width: 120px;
+      height: 96px;
+      background-color: rgba(var(--bs-white-rgb), 0.06);
+    }
+
+    &-eq {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ax-volt);
+    }
+
+    // 04: one command, three badges
+    &-term {
+      display: block;
+      padding: 0.85rem 1rem;
+      font-family: $ax-mono;
+      font-size: 0.875rem;
+      color: #d6e6ff;
+      background: rgba(3, 6, 20, 0.7);
+      box-shadow: inset 2px 0 0 var(--ax-volt);
+    }
+
+    &-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Jura", sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: #fff;
+    }
+  }
+
+  // names / roles type in and out (JS); hidden copies reserve the widest word so the line never jumps
+  &-typer {
+    display: inline-grid;
+    text-align: start;
+
+    > [aria-hidden] {
+      grid-area: 1 / 1;
+      white-space: nowrap;
+    }
+
+    &-size {
+      visibility: hidden;
+      padding-right: 3px;
+    }
+
+    &-text::after {
+      content: "";
+      display: inline-block;
+      width: 1px;
+      height: 1em;
+      margin-left: 2px;
+      vertical-align: -0.12em;
+      background: var(--ax-blue);
+      animation: ax-caret 1s steps(1) infinite;
+    }
+  }
+
+  // ==========================================================================
+  // Copy toast
+  // ==========================================================================
+  &-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 1080;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+    clip-path: polygon(0 50%, 0 50%, 100% 50%, 100% 50%);
+    transform: translateX(-50%);
+    transition: clip-path 0.35s $ax-ease-cut;
+
+    &.is-on {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    @media (max-width: 991.98px) {
+      bottom: calc(#{$ax-tabbar-space} + 1rem);
+    }
+  }
+
+  // ==========================================================================
+  // Cursor (added by JS on fine pointers; the native cursor stays visible):
+  // a polygon that morphs between shapes and wraps whatever it is locked onto
+  // ==========================================================================
+  &-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1090;
+    pointer-events: none;
+    overflow: visible;
+
+    polygon {
+      fill: rgba(var(--ax-blue-rgb), 0.08);
+      stroke: var(--ax-blue);
+      stroke-width: 1.5;
+      transition: fill 0.3s ease, stroke 0.3s ease;
+    }
+
+    &.is-locked polygon {
+      fill: rgba(var(--ax-volt-rgb), 0.06);
+      stroke: var(--ax-volt);
+    }
+
+    &-tag {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1090;
+      padding: 2px 8px;
+      font-family: "Jura", sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--ax-ink);
+      background: var(--ax-volt);
+      pointer-events: none;
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+
+      &.is-on {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+// ==========================================================================
+// Keyframes
+// ==========================================================================
+@keyframes ax-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+// the click hint's hand taps
+@keyframes ax-tap {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+
+  30% {
+    transform: translateY(2px) scale(0.85);
+  }
+}
+
+@keyframes ax-sweep {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes ax-cut {
+  0% {
+    @include ax-shape(());
+  }
+
+  50% {
+    @include ax-shape((ts: 24px, be: 24px, t: 10px, xt: 34px));
+  }
+
+  100% {
+    @include ax-shape((ts: 10px, te: 10px, be: 10px, bs: 10px, e: 10px, s: 10px, xe: 22px, xs: 22px, b: 12px, xb: 40px, cb: 70%));
+  }
+}
+
+// ==========================================================================
+// Reduced motion: shapes snap, loops stop, everything is shown as it ends
+// ==========================================================================
+@media (prefers-reduced-motion: reduce) {
+  .ax-morph,
+  .ax-react,
+  .ax-anatomy-shape,
+  .ax-pg-shape,
+  .ax-forge :is(.ax-forge-shape, .ax-xray-grid) {
+    transition: none !important;
+  }
+
+  .ax-marquee-track,
+  .ax-band-marquee::before,
+  .ax-keyframe-morph,
+  .ax-slice-hint .bi,
+  .ax-typer-text::after,
+  .al-animate-sound-wave {
+    animation: none !important;
+  }
+
+  .ax-slice-half,
+  .ax-slice-fix,
+  .ax-slice-laser,
+  .ax-maker-card,
+  .ax-maker-panels,
+  .ax-maker-measure,
+  .ax-blade,
+  .ax-blade-panel {
+    transition: none !important;
+  }
+}

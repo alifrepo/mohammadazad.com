@@ -1,0 +1,58 @@
+// ==========================================================================
+// Base: page canvas, 3D stage, legibility veil, shared typography.
+// ==========================================================================
+@use '../abstracts/mixins' as *;
+
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--or-bg); }
+body {
+  color: var(--or-ink);
+  font-family: var(--or-font-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+canvas.stage { position: fixed; inset: 0; z-index: 0; display: block; }
+
+// gradient over the 3D tour so the lobby text stays readable; fades out in play
+.veil {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: var(--or-veil);
+  transition: opacity .6s $ease;
+  // the Track step lets more of the live tour through
+  body[data-step='3']:not(.in-game) & { opacity: .72; }
+  body.in-game & { opacity: 0; }
+  @include down(lg) { background: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, .5)), var(--or-veil); }
+}
+
+.eyebrow { @include eyebrow; }
+
+kbd {
+  padding: .12em .5em;
+  font-family: var(--or-font-body);
+  font-size: .75em;
+  color: var(--or-accent-2);
+  background: transparent;
+  border: 1px solid var(--or-line-2);
+  border-radius: 2px;
+}
+
+::selection { background: rgba(var(--or-accent-rgb), .35); color: #fff; }
+:focus-visible { outline: 1px solid var(--or-accent); outline-offset: 3px; }
+.btn-check:focus-visible + * { outline: 0; }
+
+// runtime errors surface on screen (useful on phones without dev tools)
+.err-toast {
+  position: fixed; left: 8px; bottom: 8px; z-index: 99; max-width: 90vw; padding: 6px 8px;
+  font: 11px/1.4 ui-monospace, monospace; color: #fff; background: #5a0d12;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+@keyframes seg-in { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

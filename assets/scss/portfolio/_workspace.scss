@@ -1,0 +1,1591 @@
+// ==========================================================================
+// Workspaces (first used by Bayt, an organisation's central system and social network): the poll and app cards
+// on the hero, the app grid and the ecosystem map in the overview, and the space themes (the real My Space
+// screen with its profile banner swapped for each theme). portfolio.js drives the themes
+// ==========================================================================
+
+@use 'base';
+
+// u(): a size on the 1920 screen, scaled to the builder page the way the screen is (its banner is 1616 wide).
+// --u is set on the banner and the widget grid and resolves against .pf-wb-page (the size container)
+@function u($n) {
+  @return calc(#{$n} * var(--u));
+}
+
+// -------------------------
+// Hero glass: a live poll from a team space, and the apps behind one sign-in
+// -------------------------
+.pf-poll {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  min-width: 190px;
+
+  span {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 9px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    @include base.pf-cut(5px);
+
+    // the share of the vote, filled in as the hero comes in
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--v, 0%);
+      background: linear-gradient(90deg, rgba(var(--pf-accent-rgb), 0.55), rgba(var(--pf-accent-rgb), 0.15));
+      animation: pf-poll-fill 1.6s base.$pf-ease 0.9s both;
+    }
+
+    b,
+    i {
+      position: relative;
+      font-style: normal;
+    }
+
+    b {
+      font-weight: 600;
+    }
+  }
+}
+
+@keyframes pf-poll-fill {
+  from {
+    width: 0;
+  }
+}
+
+// the apps behind one sign-in: small tiles in their family colours
+.pf-appdots {
+  display: grid;
+  grid-template-columns: repeat(6, 12px);
+  gap: 4px;
+
+  i {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px; // app tiles are rounded, as in the product
+    background: rgb(var(--c));
+    opacity: 0.85;
+    animation: pf-appdot 3.2s ease-in-out infinite;
+    animation-delay: calc(var(--k, 0) * 0.12s);
+  }
+}
+
+@keyframes pf-appdot {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+// the areas of the product, each with what it holds (the same list as the social partial, for the web format)
+.pf-features {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 14px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    transition: background-color 0.3s, transform 0.45s base.$pf-ease calc(var(--k, 0) * 0.08s), opacity 0.45s calc(var(--k, 0) * 0.08s);
+    @include base.pf-cut(8px);
+
+    &:hover {
+      background: rgba(var(--pf-role-rgb), 0.1);
+    }
+
+    @media (max-width: 575.98px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.pf-features-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(var(--pf-role-rgb));
+
+  i {
+    font-size: 18px;
+  }
+}
+
+.pf-features-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  span {
+    padding: 5px 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.86);
+    background: rgba(var(--pf-role-rgb), 0.12);
+    @include base.pf-cut(5px);
+  }
+}
+
+// -------------------------
+// Overview: 20+ apps as a grid of tiles, coloured by family
+// -------------------------
+.pf-viz-apps {
+  display: grid;
+  grid-template-columns: repeat(8, 14px);
+  gap: 5px;
+
+  i {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: rgba(var(--c), 0.85);
+    transition: transform 0.45s base.$pf-ease calc(var(--k, 0) * 0.04s), opacity 0.45s calc(var(--k, 0) * 0.04s);
+  }
+
+  // Bayt itself, in the middle of its apps
+  i.is-core {
+    background: linear-gradient(135deg, var(--pf-accent), var(--pf-accent-2));
+    box-shadow: 0 0 10px rgba(var(--pf-accent-rgb), 0.8);
+  }
+
+  .pf-stat:hover & i {
+    transform: translateY(-2px);
+  }
+}
+
+// light and dark: the same screen cut on the diagonal
+.pf-viz-modes {
+  position: relative;
+  width: 112px;
+  aspect-ratio: 1920 / 1082;
+  overflow: hidden;
+  @include base.pf-cut(6px);
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+
+    & + img {
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+  }
+}
+
+// -------------------------
+// The ecosystem: Bayt in the middle, the company's apps in families around it
+// -------------------------
+.pf-eco {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.1fr);
+  gap: clamp(18px, 3vw, 36px);
+  align-items: center;
+  margin-top: 22px;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// the core: Bayt's own spaces, on a glowing plate. alfuix cuts the corners and draws the border along the cut
+.pf-eco-core {
+  --al-border-bg: rgba(var(--pf-accent-rgb), 0.55);
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(var(--pf-accent-rgb), 0.22), transparent 60%),
+    rgba(var(--pf-accent-rgb), 0.07);
+
+  > b {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+
+    i {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px; // the product's own logo tile
+      font-size: 18px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--pf-accent-2), var(--pf-accent));
+      box-shadow: 0 6px 20px rgba(var(--pf-accent-rgb), 0.45);
+    }
+  }
+
+  > p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: base.$pf-muted;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: #fff;
+    background: rgba(var(--pf-accent-rgb), 0.18);
+    @include base.pf-cut(5px);
+
+    i {
+      color: var(--pf-accent);
+    }
+  }
+}
+
+// the families: each a column of the apps that sign in through Bayt
+.pf-eco-families {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    --al-border-bg: rgba(var(--pf-role-rgb), 0.28);
+    padding: 16px 14px 14px;
+    background: rgba(var(--pf-role-rgb), 0.06);
+    transition: transform 0.45s base.$pf-ease calc(var(--k, 0) * 0.08s), opacity 0.45s calc(var(--k, 0) * 0.08s), background-color 0.3s;
+
+    // the family's colour along the top, held inside the cut corners (::after is alfuix's border)
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10px;
+      right: 10px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(var(--pf-role-rgb), 0.95), rgba(var(--pf-role-rgb), 0.25));
+      pointer-events: none;
+    }
+
+    &:hover {
+      --al-border-bg: rgba(var(--pf-role-rgb), 0.5);
+      background: rgba(var(--pf-role-rgb), 0.12);
+    }
+  }
+
+  b {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgb(var(--pf-role-rgb));
+  }
+
+  // an app: its name and what it does; one with its own case study here is a link
+  .pf-eco-app {
+    display: grid;
+    gap: 2px;
+    padding: 8px 10px;
+    --al-border-bg: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.03);
+
+    strong {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+
+      i {
+        font-size: 11px;
+        color: rgb(var(--pf-role-rgb));
+      }
+    }
+
+    small {
+      font-size: 12px;
+      line-height: 1.4;
+      color: base.$pf-muted;
+    }
+  }
+
+  a.pf-eco-app {
+    --al-border-bg: rgba(var(--pf-role-rgb), 0.45);
+    transition: background-color 0.25s;
+
+    &:hover,
+    &:focus-visible {
+      --al-border-bg: rgb(var(--pf-role-rgb));
+      background: rgba(var(--pf-role-rgb), 0.14);
+      outline: none;
+    }
+  }
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-eco-more {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: base.$pf-muted;
+
+  b {
+    color: var(--pf-accent);
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) {
+  .pf-viz-apps i,
+  .pf-features > li,
+  .pf-eco-families > li {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+// a swatch: the theme's decoration on a tile, its name under it
+.pf-swatch {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 6px;
+  font-size: 11px;
+  color: base.$pf-muted;
+  --al-border-bg: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.03);
+  border: 0;
+  transition: background-color 0.25s, color 0.25s;
+
+  img {
+    width: 100%;
+    max-width: 64px;
+    height: auto;
+    transition: transform 0.4s base.$pf-ease;
+  }
+
+  &:hover img {
+    transform: scale(1.08) rotate(-4deg);
+  }
+
+  &:hover {
+    --al-border-bg: rgba(255, 255, 255, 0.22);
+  }
+
+  &[aria-pressed='true'] {
+    --al-border-bg: rgba(var(--pf-accent-rgb), 0.75);
+    color: #fff;
+    background: rgba(var(--pf-accent-rgb), 0.16);
+  }
+}
+
+// -------------------------
+// Widget builder: the panel of widgets on the left, the employee's space on the right (a working copy of the
+// drag-and-drop builder, in the product's own light UI). portfolio.js adds, moves and removes the widgets
+// -------------------------
+.pf-wb {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: clamp(18px, 2.5vw, 32px);
+  margin-top: 48px;
+  padding: clamp(16px, 2.5vw, 32px);
+  background: base.$pf-card;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// the panel: widgets in groups, each a tile you click or drag
+.pf-wb-panel {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+
+  h3 {
+    margin: 0;
+  }
+
+  > p {
+    margin: -8px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: base.$pf-muted;
+  }
+
+}
+
+.pf-wb-group {
+  display: grid;
+  gap: 8px;
+
+  > small {
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: base.$pf-muted;
+  }
+
+  > div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+
+    @media (max-width: 991.98px) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    @media (max-width: 575.98px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &.is-apps > small {
+    color: var(--pf-accent-2);
+  }
+}
+
+.pf-wb-tool {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 10px 4px 8px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.04);
+  border: 0;
+  cursor: grab;
+  transition: background-color 0.25s, color 0.25s, transform 0.25s;
+  @include base.pf-cut(6px);
+
+  i {
+    font-size: 17px;
+    color: var(--pf-accent);
+  }
+
+  .is-apps & i {
+    color: var(--pf-accent-2);
+  }
+
+  &:hover {
+    color: #fff;
+    background: rgba(var(--pf-accent-rgb), 0.16);
+    transform: translateY(-2px);
+  }
+
+  &:active,
+  &.is-pressed {
+    transform: scale(0.94);
+    background: rgba(var(--pf-accent-rgb), 0.3);
+  }
+
+  // already on the page: a small dot
+  &.is-used::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgb(47, 227, 140);
+  }
+}
+
+// themes in the panel: the eight decorations, four to a row; the pick dresses the page's banner (portfolio.js)
+.pf-wb-group.is-themes > small b {
+  margin-left: 4px;
+  color: var(--pf-theme, var(--pf-accent));
+  transition: color 0.4s;
+}
+
+.pf-wb-themes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 576px) and (max-width: 991.98px) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .pf-swatch {
+    gap: 3px;
+    padding: 6px 2px 5px;
+    font-size: 10px;
+
+    img {
+      max-width: 40px;
+    }
+  }
+}
+
+// the theme on show, in the builder's toolbar
+.pf-wb-theme {
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: color-mix(in srgb, var(--pf-theme, var(--pf-accent)) 35%, transparent);
+  @include base.pf-cut(4px);
+  transition: background-color 0.4s;
+}
+
+// the frame around the page, and the builder's own toolbar under its address bar
+// the page fills the frame down to the foot of the panel
+.pf-wb-frame {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pf-wb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  background: #12122a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  > span {
+    margin-right: auto;
+
+    b {
+      color: var(--pf-accent);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+.pf-wb-seg {
+  display: inline-flex;
+  padding: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  @include base.pf-cut(5px);
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    background: none;
+    border: 0;
+    @include base.pf-cut(4px);
+
+    &[aria-pressed='true'] {
+      color: #fff;
+      background: var(--pf-accent);
+    }
+  }
+}
+
+// the page: Bayt's pale canvas, the banner on top, the widgets in a grid; it scrolls inside the frame
+.pf-wb-page {
+  container-type: inline-size;
+  flex: 1 1 0;
+  min-height: clamp(440px, 66vh, 660px);
+  padding: 14px;
+  overflow-y: auto;
+  color: #1d2433;
+  background: #f5f6fb;
+  scrollbar-width: thin;
+}
+
+.pf-wb-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: u(24);
+}
+
+// the scale: 1 screen px = 1616th of the page (min 0.72px so a phone's single column stays readable)
+.pf-wb-banner,
+.pf-wb-grid {
+  --u: clamp(0.72px, calc(100cqi / 1616), 1px);
+}
+
+.pf-wb-grid {
+  --cols: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  align-items: start;
+  gap: u(24);
+  min-height: 160px;
+  border-radius: 10px;
+  transition: background-color 0.25s, box-shadow 0.25s;
+
+  &[data-cols='1'] {
+    --cols: 1;
+  }
+
+  &[data-cols='2'] {
+    --cols: 2;
+  }
+
+  // dragging a widget over the page: the page shows where it can go
+  .is-dropping & {
+    background: rgba(139, 92, 246, 0.06);
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.4);
+  }
+
+  @container (max-width: 520px) {
+    --cols: 1 !important;
+  }
+
+  @media (max-width: 575.98px) {
+    --cols: 1 !important;
+  }
+}
+
+.pf-wb-empty {
+  display: none;
+  grid-column: 1 / -1;
+  place-items: center;
+  gap: 6px;
+  min-height: 160px;
+  font-size: 13px;
+  color: #6b7280;
+  border: 2px dashed #d5d8e8;
+  border-radius: 10px;
+
+  i {
+    font-size: 22px;
+    color: #8b5cf6;
+  }
+
+  .is-empty & {
+    display: grid;
+  }
+}
+
+// where a dragged widget will land
+.pf-wb-mark {
+  min-height: 60px;
+  border: 2px dashed #8b5cf6;
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.08);
+}
+
+// a widget on the page: the product's white card, exactly as on My Space. In edit mode a hover shows the
+// builder's outline and its handle tab on the top edge (always shown on touch screens); preview hides both
+.pf-wb-item {
+  position: relative;
+  padding: u(20);
+  font-size: u(13);
+  line-height: 1.45;
+  color: #0f172a;
+  background: #fff;
+  border-radius: u(16); // the product's own cards are round
+  box-shadow: 0 0 0 1px #eef0f6, 0 1px 2px rgba(15, 23, 42, 0.03);
+  cursor: grab;
+  transition: box-shadow 0.25s, opacity 0.25s, transform 0.25s;
+
+  &:hover,
+  &:focus-within {
+    box-shadow: 0 0 0 2px #8b5cf6, 0 14px 30px -18px rgba(139, 92, 246, 0.7);
+  }
+
+  &.is-dragging {
+    opacity: 0.4;
+  }
+
+  &.is-new {
+    animation: pf-wb-in 0.6s base.$pf-ease, pf-wb-flash 1.4s ease-out;
+  }
+
+  &.is-leaving {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  .is-preview & {
+    cursor: default;
+    box-shadow: 0 0 0 1px #eef0f6, 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+}
+
+@keyframes pf-wb-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+
+@keyframes pf-wb-flash {
+  0%,
+  30% {
+    box-shadow: 0 0 0 3px #8b5cf6, 0 12px 30px -10px rgba(139, 92, 246, 0.7);
+  }
+}
+
+// the builder's handle: a tab on the card's top edge (grip, name, remove), out of the widget's own layout
+.pf-wb-bar {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 3px 0 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  background: #8b5cf6;
+  border-radius: 6px;
+  box-shadow: 0 6px 14px -6px rgba(109, 40, 217, 0.7);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+
+  .pf-wb-item:hover &,
+  .pf-wb-item:focus-within &,
+  .pf-wb-item.is-new & {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+  }
+
+  @media (hover: none) {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+  }
+
+  .is-preview & {
+    display: none;
+  }
+}
+
+.pf-wb-x {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  font-size: 14px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 0;
+  border-radius: 4px;
+
+  &:hover,
+  &:focus-visible {
+    background: #ef4444;
+  }
+}
+
+// -- the widgets themselves, in the product's look (sizes are the 1920 screen's, in u())
+.pf-w-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: u(8);
+  margin-bottom: u(14);
+
+  b {
+    font-size: u(17);
+    font-weight: 700;
+  }
+
+  .pf-w-link {
+    font-size: u(13);
+    font-weight: 600;
+    color: #4f5bd5;
+  }
+}
+
+.pf-w-chip {
+  padding: u(3) u(9);
+  font-size: u(12);
+  font-weight: 600;
+  color: #7e22ce;
+  background: #f3e8ff;
+  border-radius: u(8);
+
+  &.is-blue {
+    color: #2563eb;
+    background: #e8efff;
+  }
+
+  &.is-caps {
+    display: inline-block;
+    font-size: u(10);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+.pf-w-rows {
+  display: grid;
+  gap: u(10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: u(14);
+  }
+}
+
+// a list with lines between its rows (the team, tasks)
+.pf-w-list {
+  gap: 0;
+  border-top: 1px solid #f0f1f5;
+
+  li {
+    padding: u(12) 0;
+    border-bottom: 1px solid #f0f1f5;
+  }
+}
+
+.pf-w-av {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: u(40);
+  height: u(40);
+  border-radius: 50%; // a person
+  font-size: u(13);
+  font-weight: 600;
+  color: var(--c, #6d28d9);
+  background: color-mix(in srgb, var(--c, #6d28d9) 9%, #fff);
+}
+
+.pf-w-who {
+  flex: 1;
+  min-width: 0;
+
+  b,
+  small {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  b {
+    font-size: u(14);
+    font-weight: 600;
+  }
+
+  small {
+    margin-top: u(2);
+    font-size: u(12);
+    color: #6b7280;
+  }
+
+  &.is-wrap b,
+  &.is-wrap small {
+    white-space: normal;
+  }
+}
+
+.pf-w-dot {
+  flex: none;
+  width: u(7);
+  height: u(7);
+  border-radius: 50%;
+  background: #6ab04c;
+}
+
+.pf-w-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: u(14);
+  font-size: u(13);
+  font-weight: 600;
+  color: #2563eb;
+}
+
+// a post: its author, the audience and the menu, then the cover, title, excerpt and reactions
+.pf-w-author {
+  display: flex;
+  align-items: center;
+  gap: u(10);
+
+  .pf-w-av {
+    width: u(36);
+    height: u(36);
+    font-size: u(12);
+  }
+}
+
+.pf-w-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: u(5);
+  padding: u(4) u(10);
+  font-size: u(11);
+  color: #475569;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+}
+
+.pf-w-kebab {
+  font-size: u(15);
+  color: #64748b;
+}
+
+.pf-w-img {
+  display: block;
+  aspect-ratio: 16 / 8.5;
+  margin: u(14) 0;
+  border-radius: u(14);
+  background-color: #e7e9f3;
+  background-size: cover;
+  background-position: center;
+}
+
+.pf-w-title {
+  display: block;
+  font-size: u(16);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.pf-w-muted {
+  margin: u(6) 0 0;
+  font-size: u(13);
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+.pf-w-clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.pf-w-acts {
+  display: flex;
+  align-items: center;
+  gap: u(20);
+  margin-top: u(14);
+  padding-top: u(14);
+  font-size: u(13);
+  color: #475569;
+  border-top: 1px solid #f0f1f5;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: u(6);
+  }
+
+  > i {
+    margin-left: auto;
+  }
+}
+
+// poll: each option filled to its share of the vote; the leader in the product's violet, with its trophy
+.pf-w-q {
+  display: block;
+  margin: u(12) 0 u(14);
+  font-size: u(16);
+  font-weight: 700;
+}
+
+.pf-w-poll {
+  display: grid;
+  gap: u(10);
+
+  span {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: u(44);
+    padding: 0 u(16);
+    overflow: hidden;
+    background: #f8faff;
+    border-radius: u(8);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--v);
+      background: #dbe7ff;
+    }
+
+    &:nth-child(3)::before {
+      background: #ece6ff;
+    }
+
+    &:nth-child(4)::before {
+      background: #fbefe2;
+    }
+
+    &:first-child {
+      background: #faf5ff;
+      box-shadow: inset 0 0 0 1px #7c3aed;
+
+      &::before {
+        background: linear-gradient(90deg, #7e22ce, #5b21b6);
+      }
+
+      b {
+        color: #fff;
+      }
+
+      em {
+        color: #7c3aed;
+      }
+    }
+  }
+
+  b,
+  em {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: u(8);
+    font-size: u(13);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  em {
+    font-size: u(15);
+    font-weight: 700;
+    color: #4b5563;
+  }
+}
+
+.pf-w-foot {
+  display: flex;
+  align-items: center;
+  gap: u(10);
+  margin-top: u(16);
+  padding-top: u(14);
+  border-top: 1px solid #f0f1f5;
+
+  small {
+    flex: 1;
+    font-size: u(12);
+    color: #6b7280;
+  }
+}
+
+.pf-w-faces {
+  display: flex;
+
+  i {
+    display: grid;
+    place-items: center;
+    width: u(26);
+    height: u(26);
+    margin-left: u(-8);
+    border-radius: 50%;
+    font-size: u(9);
+    font-style: normal;
+    font-weight: 700;
+    color: #fff;
+    background: var(--c);
+    box-shadow: 0 0 0 2px #fff;
+
+    &:first-child {
+      margin-left: 0;
+    }
+  }
+}
+
+.pf-w-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: u(6);
+  padding: u(6) u(12);
+  font-size: u(12);
+  font-weight: 600;
+  color: #334155;
+  background: #f1f5f9;
+  border-radius: u(8);
+}
+
+// announcements and events: each in its own box with a date tile, the boxes joined by a line
+.pf-w-boxes {
+  gap: u(18);
+
+  li {
+    position: relative;
+    align-items: flex-start;
+    gap: u(12);
+    padding: u(12);
+    border: 1px solid #eef0f6;
+    border-radius: u(10);
+
+    & + li::before {
+      content: '';
+      position: absolute;
+      left: u(31);
+      top: u(-19);
+      height: u(18);
+      border-left: 1px solid #e5e7eb;
+    }
+  }
+}
+
+.pf-w-date {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: u(40);
+  padding: u(6) 0;
+  font-size: u(14);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #7c3aed;
+  background: #f5f3ff;
+  border-radius: u(8);
+
+  small {
+    font-size: u(9);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+}
+
+.pf-w-faq {
+  gap: 0;
+
+  li {
+    gap: u(12);
+    padding: u(14) 0;
+    font-size: u(13);
+    color: #475569;
+    border-top: 1px solid #f0f1f5;
+  }
+
+  i {
+    font-size: u(11);
+    color: #64748b;
+  }
+}
+
+.pf-w-h {
+  display: block;
+  font-size: u(22);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pf-w-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: u(8);
+
+  i {
+    aspect-ratio: 4 / 3;
+    border-radius: u(10);
+    background-color: #e7e9f3;
+    background-size: 200% auto;
+  }
+}
+
+.pf-w-video {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 8.5;
+  margin-bottom: u(12);
+  border-radius: u(14);
+  background: linear-gradient(135deg, #1e1b4b, #4c1d95 60%, #1d4ed8);
+
+  i {
+    display: grid;
+    place-items: center;
+    width: u(44);
+    height: u(44);
+    border-radius: 50%;
+    font-size: u(20);
+    color: #6d28d9;
+    background: #fff;
+  }
+}
+
+.pf-w-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: u(8);
+  margin-top: u(14);
+  padding: u(10) u(16);
+  font-size: u(13);
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, #7e22ce, #5b21b6);
+  border-radius: u(8);
+}
+
+// from the apps: tasks with their priority and progress, and the time tracker
+.pf-w-task {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: u(8) u(10) !important;
+
+  > span {
+    overflow: hidden;
+    font-size: u(13);
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  em {
+    padding: u(2) u(8);
+    font-size: u(11);
+    font-style: normal;
+    font-weight: 600;
+    color: #dc2626;
+    background: #fee2e2;
+    border-radius: u(6);
+
+    &.is-low {
+      color: #16a34a;
+      background: #dcfce7;
+    }
+  }
+
+  > i {
+    grid-column: 1 / -1;
+    height: u(5);
+    border-radius: u(5);
+    background: linear-gradient(90deg, #7c3aed var(--v), #ede9fe var(--v));
+  }
+}
+
+.pf-w-timer {
+  display: grid;
+  justify-items: center;
+  gap: u(10);
+  padding: u(8) 0 u(4);
+
+  small {
+    font-size: u(11);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #16a34a;
+  }
+
+  b {
+    font-size: u(34);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  span {
+    display: flex;
+    gap: u(8);
+
+    i {
+      padding: u(6) u(14);
+      font-size: u(12);
+      font-style: normal;
+      font-weight: 600;
+      color: #fff;
+      background: #7c3aed;
+      border-radius: u(8);
+
+      & + i {
+        color: #dc2626;
+        background: #fee2e2;
+      }
+    }
+  }
+}
+
+// the page builder, step by step (the role switcher's layout, numbered)
+.pf-steps-view .pf-roleview-btn small {
+  min-width: 22px;
+  font-family: var(--bs-font-monospace);
+  font-size: 11px;
+  color: var(--pf-accent);
+}
+
+// -------------------------
+// Widgets and builder: one card, two tabs. The widget builder and the page-builder steps share the same
+// left column (250px) and the same frame, so switching feels like one tool changing mode
+// -------------------------
+.pf-wbx {
+  margin-top: 48px;
+  scroll-margin-top: 96px; // clear of the sticky header when "Next" brings it into view
+  padding: clamp(16px, 2.5vw, 32px);
+  @include base.pf-cut-bg(16px, base.$pf-card); // the live content repaints often: the fill holds its own cut
+
+  // the inner tools lose their own card: the shell is the card
+  .pf-wb,
+  .pf-roleview {
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .pf-roleview {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: clamp(18px, 2.5vw, 32px);
+
+    @media (max-width: 991.98px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.pf-wbx-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+  padding-bottom: clamp(16px, 2vw, 22px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pf-wbx-tab {
+  --al-corner-bg: rgba(255, 255, 255, 0.03);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 250px;
+  padding: 12px 18px 12px 14px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.72);
+  text-align: start;
+  transition: background 0.25s ease, color 0.25s ease;
+
+  > i {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    background: rgba(var(--pf-accent-rgb), 0.14);
+    color: var(--pf-accent);
+    font-size: 16px;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  // the active tab's underline, clipped like the rest of the page
+  &::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 0;
+    height: 3px;
+    clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 100%, 0 100%);
+    background: linear-gradient(90deg, var(--pf-accent), var(--pf-accent-2));
+    transform: scaleX(0);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+  }
+
+  &[aria-selected="true"] {
+    background: linear-gradient(120deg, rgba(var(--pf-accent-rgb), 0.28), rgba(var(--pf-accent-rgb), 0.06));
+    color: #fff;
+
+    > i {
+      background: var(--pf-accent);
+      color: var(--pf-on-accent);
+    }
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-accent);
+    outline-offset: 2px;
+  }
+
+  // phones: the two tabs side by side, title only
+  @media (max-width: 575.98px) {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 8px;
+    padding: 10px;
+
+    > i {
+      width: 30px;
+      height: 30px;
+      font-size: 14px;
+    }
+
+    .pf-wbx-num,
+    small {
+      display: none;
+    }
+
+    b {
+      font-size: 14px;
+    }
+  }
+}
+
+.pf-wbx-num {
+  font-family: var(--bs-font-monospace);
+  font-size: 11px;
+  color: var(--pf-accent);
+}
+
+.pf-wbx-txt {
+  display: grid;
+  gap: 2px;
+  line-height: 1.2;
+
+  b {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  small {
+    font-size: 12px;
+    color: base.$pf-muted;
+  }
+}
+
+.pf-wbx-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+  font-family: var(--bs-font-monospace);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: base.$pf-muted;
+
+  i {
+    color: var(--pf-accent);
+  }
+
+  @media (max-width: 1199.98px) {
+    display: none;
+  }
+}
+
+.pf-wbx-pane {
+  &[hidden] {
+    display: none;
+  }
+
+  &.is-in {
+    animation: pf-wbx-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@keyframes pf-wbx-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+// the hand-off from the widgets to the steps, at the foot of the widget panel
+.pf-wbx-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 11px 14px;
+  border: 1px dashed rgba(var(--pf-accent-rgb), 0.45);
+  background: rgba(var(--pf-accent-rgb), 0.06);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: background 0.25s ease;
+
+  i {
+    color: var(--pf-accent);
+    transition: transform 0.25s ease;
+  }
+
+  &:hover {
+    background: rgba(var(--pf-accent-rgb), 0.16);
+
+    i {
+      transform: translateX(4px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-wbx-pane.is-in {
+    animation: none;
+  }
+}

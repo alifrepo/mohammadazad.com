@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>Livery – Delivery Riders App, Mobile UX Case Study | Mohammad Azad</title>
+    <meta name="description" content="Livery: a mobile app for parcel delivery riders. Take several orders at once, ride one route for all of them, prove each drop and track earnings shift by shift. UX research and UI design by Mohammad Azad.">
+    <meta name="keywords" content="Livery, delivery riders app, delivery boy app, parcel delivery app, courier app, route planning, multiple orders, mobile UX case study, UX research, personas, Figma, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/delivery-riders/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/delivery-riders/index.html.md" title="Livery (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="Livery – a delivery app for parcel riders">
+    <meta property="og:description" content="Several orders at once, one route for all of them, proof at every drop and earnings shift by shift. UX research and UI design.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/delivery-riders/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/delivery-riders/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/delivery-riders/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Livery: three phones with the rider's dashboard, new orders and the route">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/delivery-riders/img/og.jpg">
+    <meta name="twitter:image:alt" content="Livery: three phones with the rider's dashboard, new orders and the route">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Livery",
+      "headline": "Livery – Delivery Riders App, Mobile UX Case Study",
+      "description": "A mobile app for parcel delivery riders: several orders at once, one route for all of them, proof at every drop and earnings shift by shift.",
+      "url": "https://mohammadazad.com/portfolio/delivery-riders/",
+      "image": "https://mohammadazad.com/portfolio/delivery-riders/img/cover.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammad Azad",
+        "url": "https://mohammadazad.com/",
+        "@id": "https://mohammadazad.com/#person"
+      },
+      "keywords": "UX research, UX design, UI design, mobile app, Figma, delivery, couriers, route planning"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (mobile format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioMobile.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="twitter:title" content="Livery – a delivery app for parcel riders">
+    <meta name="twitter:description" content="Several orders at once, one route for all of them, proof at every drop and earnings shift by shift. UX research and UI design.">
+    <meta name="ai-summary" content="Livery: a mobile app for parcel delivery riders. Take several orders at once, ride one route for all of them, prove each drop and track earnings shift by shift. UX research and UI design by Mohammad Azad. This page is a company and client case study in the Work section of the portfolio of Mohammad Azad, a Dubai-based Senior Product and UI/UX Designer and design team lead with 13+ years in B2B SaaS and enterprise dashboards.">
+    <meta name="ai-topic" content="Livery, delivery riders app, delivery boy app, parcel delivery app, courier app, route planning, multiple orders, mobile UX case study, UX research, personas, Figma, Mohammad Azad">
+    <meta name="ai-intent" content="reviewing a senior product designer's case studies, hiring, UX/UI consulting">
+    <meta name="ai-brand" content="Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/portfolio/delivery-riders/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://mohammadazad.com/#pills-my-work"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Livery",
+              "item": "https://mohammadazad.com/portfolio/delivery-riders/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/portfolio/delivery-riders/#webpage",
+          "url": "https://mohammadazad.com/portfolio/delivery-riders/",
+          "name": "Livery – Delivery Riders App, Mobile UX Case Study | Mohammad Azad",
+          "description": "Livery: a mobile app for parcel delivery riders. Take several orders at once, ride one route for all of them, prove each drop and track earnings shift by shift. UX research and UI design by Mohammad Azad.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "url": "https://mohammadazad.com/",
+            "name": "Mohammad Azad Portfolio"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/portfolio/delivery-riders/#breadcrumb"
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://mohammadazad.com/#person",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com/"
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: the app's own yellow (#FBD54F) to a hot route orange, with its navy (#2B3044) on the yellow;
+     --pf-tint is the app's pale blue canvas.
+     pf-phones-classic: the screens were designed at 360 x 640, so the phones have a forehead and a home button -->
+<body class="pf-page pf-has-tabbar pf-phones-classic overflow-x-hidden" style="--pf-accent: #fbd54f; --pf-accent-rgb: 251, 213, 79; --pf-accent-2: #ff8a3d; --pf-on-accent: #2b3044; --pf-tint: #f2f6ff;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center Livery mark (Pulsing Core): the rider's delivery scooter, its parcel box on the back -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(0.4) translate(-50, -50)">
+            <!-- parcel box -->
+            <rect x="14" y="26" width="26" height="22" rx="3" fill="#59ffc0" fill-opacity="0.4" stroke="#59ffc0" stroke-width="4" />
+            <path d="M27 26 V35" stroke="#59ffc0" stroke-width="4" stroke-linecap="round" />
+            <!-- body, seat and front fork -->
+            <path d="M18 66 C 18 56, 26 52, 36 52 H 58 L 66 34 H 74" fill="none" stroke="#59ffc0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M40 52 L 46 66 H 62 L 70 48" fill="none" stroke="#59ffc0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M68 34 L 80 66" fill="none" stroke="#59ffc0" stroke-width="5" stroke-linecap="round" />
+            <path d="M70 30 H 80" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+            <!-- wheels -->
+            <circle cx="24" cy="70" r="9" fill="none" stroke="#59ffc0" stroke-width="5" />
+            <circle cx="80" cy="70" r="9" fill="none" stroke="#59ffc0" stroke-width="5" />
+            <circle cx="24" cy="70" r="2.5" fill="#fff" />
+            <circle cx="80" cy="70" r="2.5" fill="#fff" />
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text" aria-label="Livery loading"><span class="pf-de" aria-hidden="true">De</span>Livery loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-bicycle text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold" aria-label="Livery"><span class="pf-de" aria-hidden="true">De</span>Livery</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#research" data-pf-nav><i class="bi bi-search" aria-hidden="true"></i>Research</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#route" data-pf-nav><i class="bi bi-signpost-2" aria-hidden="true"></i>One route</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#themes" data-pf-nav><i class="bi bi-circle-half" aria-hidden="true"></i>Themes</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <!-- back to the rest of the work -->
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- a night map of the city: riders on the streets, parcels at their drops; the pointer is you, a click takes
+           the nearest orders and rides them on one route (portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="routes" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>UX case study &middot; Mobile app</span>
+            <!-- "DeLivery": the "De" steps back, as on the app's cover, so the eye lands on the name -->
+            <h1 class="pf-hero-title" data-pf-intro aria-label="Livery for riders"><span class="pf-de" aria-hidden="true">De</span>Livery<br><em>for riders</em></h1>
+            <p class="pf-lead" data-pf-intro>A delivery app for parcel riders. Take several orders at once, ride one route for all of them, and see what you earned, shift by shift.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#screens" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-layers"></i>Explore the screens</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#route" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-signpost-2"></i>Plan a route</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>UX &middot; UI</b><span>My role</span></li>
+              <li><b>27</b><span>Screens</span></li>
+              <li><b>5</b><span>Users tested</span></li>
+            </ul>
+          </div>
+
+          <!-- three real screens on phones in 3D: they turn toward the pointer, spread on hover and as you scroll -->
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack pf-phones" data-pf-stack data-pf-tilt="4,-8">
+              <div class="pf-phone is-left">
+                <div class="pf-phone-body">
+                  <span class="pf-phone-island"></span>
+                  <div class="pf-screen" data-pf-zoom>
+                    <img class="pf-shot-img" data-pf-shot src="img/new-order.png" width="360" height="640" alt="New orders, each with its pickup, drop, distance, fare and accept">
+                  </div>
+                </div>
+              </div>
+              <div class="pf-phone is-right">
+                <div class="pf-phone-body">
+                  <span class="pf-phone-island"></span>
+                  <div class="pf-screen" data-pf-zoom>
+                    <img class="pf-shot-img" data-pf-shot src="img/route.png" width="360" height="640" alt="Route: three drops on one route, each with time and distance">
+                  </div>
+                </div>
+              </div>
+              <div class="pf-phone is-front">
+                <div class="pf-phone-body">
+                  <span class="pf-phone-island"></span>
+                  <div class="pf-screen" data-pf-zoom>
+                    <img class="pf-shot-img" data-pf-shot src="img/dashboard.png" width="360" height="640" fetchpriority="high"
+                      alt="Dashboard: claim today's new orders, the shift switch, orders by status and today's earnings">
+                  </div>
+                </div>
+              </div>
+
+              <!-- a new order, from pickup to drop -->
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-glass-head"><span>#86797 &middot; 5 min ago</span><span class="pf-status">New</span></div>
+                <div class="pf-price"><b>$10.12</b><span>/ cash</span></div>
+                <div class="pf-hop"><b>Al Nahda-2</b><i></i><b>Al Qusais</b></div>
+              </div>
+
+              <!-- the day so far -->
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-rider-ico"><i class="bi bi-bicycle"></i></span>
+                <span class="pf-glass-num"><b>$700.04</b><span>Today &middot; 35 orders</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview: the shift, my role, numbers, features and tools -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">Less riding, more delivering</h2>
+        </div>
+
+        <div class="pf-bento">
+          <!-- before / after, side by side: each row plays in turn as the card comes into view (--i staggers it) -->
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The shift</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-exclamation-triangle"></i>Before &middot; Other rider apps</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-bicycle"></i>After &middot; Livery</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>One order at a time</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Several orders at once</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>A separate route for every parcel</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>One route for every drop</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Unclear delivery status</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>New, on the way and delivered, at a glance</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 3;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>No way to reach the customer</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Call them from the order, ask for a landmark</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 4;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Always on, or not at all</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Start or stop your shift in one tap</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>Research</b><small>Market, competitors, interviews, 3 personas</small></li>
+              <li style="--i: 1;"><span>02</span><b>UX</b><small>Architecture, user flow and wireframes</small></li>
+              <li style="--i: 2;"><span>03</span><b>UI design</b><small>Design system and 27 screens in Figma</small></li>
+              <li style="--i: 3;"><span>04</span><b>Testing</b><small>A prototype, tested with 5 riders</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">In numbers</h3>
+            <div class="pf-stats">
+              <!-- 27 screens, one tile each, coloured by chapter (dark versions included) -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-waffle is-small" style="--cols: 9;" aria-hidden="true"><span class="pf-role-start" style="--k: 0;"></span><span class="pf-role-start" style="--k: 1;"></span><span class="pf-role-start" style="--k: 2;"></span><span class="pf-role-start" style="--k: 3;"></span><span class="pf-role-start" style="--k: 4;"></span><span class="pf-role-orders" style="--k: 5;"></span><span class="pf-role-orders" style="--k: 6;"></span><span class="pf-role-orders" style="--k: 7;"></span><span class="pf-role-orders" style="--k: 8;"></span><span class="pf-role-orders" style="--k: 9;"></span><span class="pf-role-route" style="--k: 10;"></span><span class="pf-role-route" style="--k: 11;"></span><span class="pf-role-route" style="--k: 12;"></span><span class="pf-role-proof" style="--k: 13;"></span><span class="pf-role-proof" style="--k: 14;"></span><span class="pf-role-proof" style="--k: 15;"></span><span class="pf-role-proof" style="--k: 16;"></span><span class="pf-role-proof" style="--k: 17;"></span><span class="pf-role-earn" style="--k: 18;"></span><span class="pf-role-earn" style="--k: 19;"></span><span class="pf-role-earn" style="--k: 20;"></span><span class="pf-role-rider" style="--k: 21;"></span><span class="pf-role-rider" style="--k: 22;"></span><span class="pf-role-rider" style="--k: 23;"></span><span class="pf-role-rider" style="--k: 24;"></span><span class="pf-role-rider" style="--k: 25;"></span><span class="pf-role-rider" style="--k: 26;"></span></div>
+                <b data-pf-countup="27">27</b><span>Screens, light and dark</span>
+              </div>
+              <!-- English, Arabic, Urdu and German -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-scripts" aria-hidden="true">
+                  <span style="--k: 0;">EN</span>
+                  <span lang="ar" dir="rtl" style="--k: 1;">العربية</span>
+                  <span lang="ur" dir="rtl" style="--k: 2;">اردو</span>
+                  <span lang="de" style="--k: 3;">DE</span>
+                </div>
+                <b data-pf-countup="4">4</b><span>Languages</span>
+              </div>
+              <!-- five riders tried the prototype -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-people" aria-hidden="true">
+                  <i class="bi bi-person-fill" style="--k: 0;"></i><i class="bi bi-person-fill" style="--k: 1;"></i><i class="bi bi-person-fill" style="--k: 2;"></i><i class="bi bi-person-fill" style="--k: 3;"></i><i class="bi bi-person-fill" style="--k: 4;"></i>
+                </div>
+                <b data-pf-countup="5">5</b><span>Riders tested the prototype</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- the parts of the app -->
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Everything on one shift</h3>
+            <ul class="pf-features">
+              <li class="pf-role-orders" style="--k: 0;"><span class="pf-features-name"><i class="bi bi-box-seam"></i>Orders</span><span class="pf-features-items"><span>New</span><span>On the way</span><span>Delivered</span><span>Several at once</span></span></li>
+              <li class="pf-role-route" style="--k: 1;"><span class="pf-features-name"><i class="bi bi-signpost-2"></i>Route</span><span class="pf-features-items"><span>One route, many drops</span><span>Navigation</span><span>Call the customer</span></span></li>
+              <li class="pf-role-proof" style="--k: 2;"><span class="pf-features-name"><i class="bi bi-camera"></i>Proof</span><span class="pf-features-items"><span>Where it was left</span><span>Photo</span><span>Signature</span><span>Notes</span></span></li>
+              <li class="pf-role-earn" style="--k: 3;"><span class="pf-features-name"><i class="bi bi-wallet2"></i>Earnings</span><span class="pf-features-items"><span>Wallet</span><span>Withdraw</span><span>Reports</span></span></li>
+              <li class="pf-role-rider" style="--k: 4;"><span class="pf-features-name"><i class="bi bi-person-badge"></i>Shift</span><span class="pf-features-items"><span>Start / stop shift</span><span>Delivery area</span><span>Dark mode</span><span>Languages</span><span>Support</span></span></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">Tools &amp; methods</h3>
+            <ul class="pf-tools is-pair">
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/figma-logo.png" width="220" height="90" alt="Figma" title="Figma"></li>
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/ui-ux-logo.png" width="220" height="90" alt="UI/UX design" title="UI/UX design"></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start research: the process as a pipeline, the riders as ID cards (each pain point answered by a feature)
+         and the test as a debrief. Shapes are alfuix clips: borders and plates follow every cut -->
+    <section id="research" class="pf-section pt-0">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-rs-head" data-pf-rise>
+          <div>
+            <span class="pf-eyebrow">Research</span>
+            <h2 class="pf-h2 mb-0">Designed with riders, tested by riders</h2>
+          </div>
+          <!-- the research at a glance, on hexagon badges -->
+          <ul class="pf-rs-facts" aria-label="Research at a glance">
+            <li><span class="d-inline-flex al-flex-center al-w-40 al-hexa-alt al-hexa-alt-inlay al-inlay-3 al-inlay-bg-primary al-hexa-alt-border al-border-2 al-border-primary">5</span><small>Phases</small></li>
+            <li><span class="d-inline-flex al-flex-center al-w-40 al-hexa-alt al-hexa-alt-inlay al-inlay-3 al-inlay-bg-primary al-hexa-alt-border al-border-2 al-border-primary">3</span><small>Personas</small></li>
+            <li><span class="d-inline-flex al-flex-center al-w-40 al-hexa-alt al-hexa-alt-inlay al-inlay-3 al-inlay-bg-primary al-hexa-alt-border al-border-2 al-border-primary">5</span><small>Riders tested</small></li>
+          </ul>
+        </div>
+
+        <!-- 01 · the process: five phases in a pipeline; testing loops back into ideas -->
+        <div class="pf-rs-block al-clip-both al-corner-all-16 al-t-16 al-extend-t-90 al-center-t-25 al-border-1 al-border-primary-25 al-inlay-1 al-inlay-bg-white-5" data-pf-inview data-pf-rise>
+          <div class="pf-rs-label"><span>01</span>Design thinking, step by step</div>
+          <ol class="pf-flow">
+            <li style="--k: 0;">
+              <div class="pf-flow-card al-clip-both al-corner-all-12 al-b-6 al-extend-b-35 al-border-1 al-border-white-25 al-inlay-1 al-inlay-bg-white-5">
+                <span class="pf-flow-badge d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-3 al-inlay-bg-primary-10 al-hexa-border al-border-2 al-border-primary-75"><i class="bi bi-search"></i></span>
+                <small>Phase 01</small><b>Discover</b>
+                <p>Market research, competitor analysis and rider interviews.</p>
+                <em>Learn about riders</em>
+              </div>
+            </li>
+            <li style="--k: 1;">
+              <div class="pf-flow-card al-clip-both al-corner-all-12 al-b-6 al-extend-b-35 al-border-1 al-border-white-25 al-inlay-1 al-inlay-bg-white-5">
+                <span class="pf-flow-badge d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-3 al-inlay-bg-primary-10 al-hexa-border al-border-2 al-border-primary-75"><i class="bi bi-bullseye"></i></span>
+                <small>Phase 02</small><b>Define</b>
+                <p>Rider groups, personas and the value each feature brings.</p>
+                <em>Decide the features</em>
+              </div>
+            </li>
+            <li style="--k: 2;" class="is-loop-to">
+              <div class="pf-flow-card al-clip-both al-corner-all-12 al-b-6 al-extend-b-35 al-border-1 al-border-white-25 al-inlay-1 al-inlay-bg-white-5">
+                <span class="pf-flow-badge d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-3 al-inlay-bg-primary-10 al-hexa-border al-border-2 al-border-primary-75"><i class="bi bi-diagram-3"></i></span>
+                <small>Phase 03</small><b>Ideate</b>
+                <p>What sets it apart, task flows and the app's architecture.</p>
+                <em>Brainstorm solutions</em>
+              </div>
+            </li>
+            <li style="--k: 3;">
+              <div class="pf-flow-card al-clip-both al-corner-all-12 al-b-6 al-extend-b-35 al-border-1 al-border-white-25 al-inlay-1 al-inlay-bg-white-5">
+                <span class="pf-flow-badge d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-3 al-inlay-bg-primary-10 al-hexa-border al-border-2 al-border-primary-75"><i class="bi bi-phone"></i></span>
+                <small>Phase 04</small><b>Prototype</b>
+                <p>Style guide, low and high fidelity wireframes, a clickable prototype.</p>
+                <em>Simulate the experience</em>
+              </div>
+            </li>
+            <li style="--k: 4;" class="is-loop-from">
+              <div class="pf-flow-card al-clip-both al-corner-all-12 al-b-6 al-extend-b-35 al-border-1 al-border-primary-50 al-inlay-1 al-inlay-bg-primary-5">
+                <span class="pf-flow-badge d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-3 al-inlay-bg-primary al-hexa-border al-border-2 al-border-primary text-dark"><i class="bi bi-ui-checks"></i></span>
+                <small>Phase 05</small><b>Test</b>
+                <p>Usability and A/B testing, then the feedback built in.</p>
+                <em>Validate with riders</em>
+              </div>
+            </li>
+          </ol>
+          <!-- design thinking isn't a straight line: what testing finds goes back into ideas -->
+          <div class="pf-flow-loop" aria-hidden="true"><span><i class="bi bi-arrow-repeat"></i>Iterate: test findings go back into ideas</span></div>
+        </div>
+
+        <!-- 02 · the riders: an ID card each; every pain point is answered by a Livery feature -->
+        <div class="pf-rs-block al-clip-both al-corner-all-16 al-t-16 al-extend-t-90 al-center-t-25 al-border-1 al-border-primary-25 al-inlay-1 al-inlay-bg-white-5" data-pf-inview data-pf-rise>
+          <div class="pf-rs-label"><span>02</span>Who it's for</div>
+          <ul class="pf-ids">
+            <li style="--k: 0;">
+              <article class="pf-id al-clip-both al-corner-all-16 al-x-12 al-extend-x-25 al-border-1 al-border-white-25 al-inlay-1 al-inlay-bg-white-5">
+                <div class="pf-id-head">
+                  <span class="pf-id-face d-inline-flex al-flex-center al-w-50 al-hexa al-hexa-inlay al-inlay-3 al-hexa-border al-border-2" style="--c: 125, 211, 252;">BA</span>
+                  <div><b>Bilal Azad</b><small>17 &middot; Student</small></div>
+                  <code>RIDER LV-017</code>
+                </div>
+                <div class="pf-id-rule"><span>Pain points</span></div>
+                <ul class="pf-id-pains">
+                  <li>Can't tell where an order is</li>
+                  <li>Can't take more than one delivery at a time</li>
+                  <li>Can't plan routes for several drops</li>
+                </ul>
+                <div class="pf-id-fix"><span>Livery answers</span><i>Order status</i><i>Several orders</i><i>One route</i></div>
+              </article>
+            </li>
+            <li style="--k: 1;">
+              <article class="pf-id is-key al-clip-both al-corner-all-16 al-x-12 al-extend-x-25 al-border-1 al-border-primary-75 al-inlay-1 al-inlay-bg-primary-5">
+                <span class="pf-id-tag">Primary persona</span>
+                <div class="pf-id-head">
+                  <span class="pf-id-face d-inline-flex al-flex-center al-w-50 al-hexa al-hexa-inlay al-inlay-3 al-hexa-border al-border-2" style="--c: 251, 213, 79;">AB</span>
+                  <div><b>Abdullah</b><small>29 &middot; Cab driver</small></div>
+                  <code>RIDER LV-029</code>
+                </div>
+                <div class="pf-id-rule"><span>Pain points</span></div>
+                <ul class="pf-id-pains">
+                  <li>Only one order at a time</li>
+                  <li>No way to contact the customer</li>
+                  <li>No clear location on the order</li>
+                </ul>
+                <div class="pf-id-fix"><span>Livery answers</span><i>Several orders</i><i>Call the customer</i><i>Map on every order</i></div>
+              </article>
+            </li>
+            <li style="--k: 2;">
+              <article class="pf-id al-clip-both al-corner-all-16 al-x-12 al-extend-x-25 al-border-1 al-border-white-25 al-inlay-1 al-inlay-bg-white-5">
+                <div class="pf-id-head">
+                  <span class="pf-id-face d-inline-flex al-flex-center al-w-50 al-hexa al-hexa-inlay al-inlay-3 al-hexa-border al-border-2" style="--c: 255, 138, 61;">MO</span>
+                  <div><b>Mohammad</b><small>29 &middot; Freelancer</small></div>
+                  <code>RIDER LV-031</code>
+                </div>
+                <div class="pf-id-rule"><span>Pain points</span></div>
+                <ul class="pf-id-pains">
+                  <li>Earnings don't grow, each parcel takes too long</li>
+                  <li>Wants several parcels on the same route</li>
+                </ul>
+                <div class="pf-id-fix"><span>Livery answers</span><i>One route</i><i>Wallet &amp; reports</i></div>
+              </article>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 03 · the test: who took part, what worked and what goes on the roadmap -->
+        <div class="pf-rs-block al-clip-both al-corner-all-16 al-t-16 al-extend-t-90 al-center-t-25 al-border-1 al-border-primary-25 al-inlay-1 al-inlay-bg-white-5" data-pf-inview data-pf-rise>
+          <div class="pf-rs-label"><span>03</span>What testers said</div>
+          <div class="pf-debrief">
+            <div class="pf-debrief-who">
+              <div class="pf-debrief-faces" aria-hidden="true">
+                <span class="d-inline-flex al-flex-center al-w-36 al-hexa al-hexa-inlay al-inlay-3 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-75" style="--k: 0;"><i class="bi bi-person-fill"></i></span>
+                <span class="d-inline-flex al-flex-center al-w-36 al-hexa al-hexa-inlay al-inlay-3 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-75" style="--k: 1;"><i class="bi bi-person-fill"></i></span>
+                <span class="d-inline-flex al-flex-center al-w-36 al-hexa al-hexa-inlay al-inlay-3 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-75" style="--k: 2;"><i class="bi bi-person-fill"></i></span>
+                <span class="d-inline-flex al-flex-center al-w-36 al-hexa al-hexa-inlay al-inlay-3 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-75" style="--k: 3;"><i class="bi bi-person-fill"></i></span>
+                <span class="d-inline-flex al-flex-center al-w-36 al-hexa al-hexa-inlay al-inlay-3 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-75" style="--k: 4;"><i class="bi bi-person-fill"></i></span>
+              </div>
+              <b class="pf-debrief-num">5 riders</b>
+              <p>used a clickable prototype from the target audience. They found their way through the app and liked the design, and their ideas sharpened the next version.</p>
+            </div>
+
+            <div class="pf-debrief-col is-good">
+              <h4><i class="bi bi-hand-thumbs-up"></i>What worked</h4>
+              <ul>
+                <li class="al-clip-both al-corner-all-8 al-border-1 al-border-success-50 al-inlay-1 al-inlay-bg-success-10" style="--k: 0;"><i class="bi bi-check2"></i>Taking several orders at the same time</li>
+                <li class="al-clip-both al-corner-all-8 al-border-1 al-border-success-50 al-inlay-1 al-inlay-bg-success-10" style="--k: 1;"><i class="bi bi-check2"></i>The route adjusting for several orders</li>
+                <li class="al-clip-both al-corner-all-8 al-border-1 al-border-success-50 al-inlay-1 al-inlay-bg-success-10" style="--k: 2;"><i class="bi bi-check2"></i>The design overall</li>
+              </ul>
+            </div>
+
+            <div class="pf-debrief-col is-next">
+              <h4><i class="bi bi-signpost-split"></i>On the roadmap</h4>
+              <ul>
+                <li class="al-clip-both al-corner-all-8 al-border-1 al-border-primary-50 al-inlay-1 al-inlay-bg-primary-10" style="--k: 3;"><i class="bi bi-plus-lg"></i>Refer a friend from the app</li>
+                <li class="al-clip-both al-corner-all-8 al-border-1 al-border-primary-50 al-inlay-1 al-inlay-bg-primary-10" style="--k: 4;"><i class="bi bi-plus-lg"></i>One account for more than one rider</li>
+                <li class="al-clip-both al-corner-all-8 al-border-1 al-border-primary-50 al-inlay-1 al-inlay-bg-primary-10" style="--k: 5;"><i class="bi bi-plus-lg"></i>More than one vehicle per account</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end research -->
+
+    <!-- start screens: pinned by portfolio.js, one phone per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <!-- chapters (ticks are added by JS) and captions -->
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">23 screens &middot; 6 chapters</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-start al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="start"><span class="pf-tour-tab-name">Start</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-orders al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="orders"><span class="pf-tour-tab-name">Orders</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-route al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="route"><span class="pf-tour-tab-name">Route</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-proof al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="proof"><span class="pf-tour-tab-name">Proof</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-earn al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="earn"><span class="pf-tour-tab-name">Earnings</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-rider al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="rider"><span class="pf-tour-tab-name">You</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <!-- data-pf-role picks the chapter -->
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="start"><h3>Welcome to Livery</h3><p>Manage your deliveries at your fingertips.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="start"><h3>Deliver on your terms</h3><p>Make money anytime and anyhow.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="start"><h3>Door to door</h3><p>Reliable delivery, right to the customer.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="start"><h3>Welcome back</h3><p>Sign in with your username and password.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="start"><h3>Join as a rider</h3><p>Your name, driving licence and vehicle: bike, car or truck.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="orders"><h3>Dashboard</h3><p>New orders to claim, your shift switch and today's earnings.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="orders"><h3>New orders</h3><p>Pickup, drop, distance and fare. Accept one, or several.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="orders"><h3>Out for delivery</h3><p>Every order you're carrying, then plan the route.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="route"><h3>Order details</h3><p>Shipping and pickup address, with a call button for each.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="route"><h3>One route</h3><p>Every drop in order, with the time and distance to each.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="proof"><h3>Where you left it</h3><p>With the customer, at the front door or with a neighbour.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="proof"><h3>A photo</h3><p>The parcel where you left it.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="proof"><h3>A signature</h3><p>The signer's name and their signature.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="proof"><h3>A note</h3><p>Anything the next rider, or support, should know.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="proof"><h3>Delivered</h3><p>Thank you, and the address of your next drop.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="earn"><h3>Completed orders</h3><p>Today's orders and what they earned.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="earn"><h3>My wallet</h3><p>Your balance, every payment in and out, and withdraw.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="earn"><h3>Reports</h3><p>Orders and earnings, day by day, for any dates.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="rider"><h3>My account</h3><p>Shift, dark mode and location switches, and your settings.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="rider"><h3>Delivery area</h3><p>Set how far from you to take orders.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="rider"><h3>Language</h3><p>English, Arabic, Urdu or German.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="rider"><h3>Support</h3><p>Help articles, live chat and WhatsApp.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="rider"><h3>Change password</h3><p>Current, new and confirm, then update.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 23</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <!-- phones, in caption order -->
+            <div class="pf-tour-view">
+              <div class="pf-rail" data-pf-rail data-pf-zoom>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/onboarding-1.png" width="360" height="640" alt="Onboarding 1: Welcome to Livery, a rider on a scooter"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/onboarding-2.png" width="360" height="640" loading="lazy" alt="Onboarding 2: Deliver with Livery, make money anytime and anyhow"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/onboarding-3.png" width="360" height="640" loading="lazy" alt="Onboarding 3: reliable door to door delivery"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/login.png" width="360" height="640" loading="lazy" alt="Log in with username and password"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/register.png" width="360" height="640" loading="lazy" alt="Register: name, driving licence, vehicle type and number"></div></div></figure>
+
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/dashboard.png" width="360" height="640" loading="lazy" alt="Dashboard: claim new orders, stop shift, orders by status, today's and this week's earnings"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/new-order.png" width="360" height="640" loading="lazy" alt="New orders with pickup, drop, distance, payment and accept"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/out-for-delivery.png" width="360" height="640" loading="lazy" alt="Out for delivery: the orders being carried, finish route planning, view route"></div></div></figure>
+
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/order-details.png" width="360" height="640" loading="lazy" alt="Order details: map, delivery info, shipping and pickup address with call buttons"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/route.png" width="360" height="640" loading="lazy" alt="Route: drops A, B and C on one route with time and distance, start navigation"></div></div></figure>
+
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/proof-where.png" width="360" height="640" loading="lazy" alt="Where did you leave the order: customer, front door, neighbour or other"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/proof-photo.png" width="360" height="640" loading="lazy" alt="Delivery proof: a photo of the parcels at the door"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/proof-signature.png" width="360" height="640" loading="lazy" alt="Delivery proof: the signer's name and signature"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/proof-notes.png" width="360" height="640" loading="lazy" alt="Delivery proof: notes"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/thank-you.png" width="360" height="640" loading="lazy" alt="Thank you, with the next delivery address and view deliveries"></div></div></figure>
+
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/delivered.png" width="360" height="640" loading="lazy" alt="Completed orders: today's count and earnings, then each order"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/wallet.png" width="360" height="640" loading="lazy" alt="My wallet: balance, withdraw and transactions"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/reports.png" width="360" height="640" loading="lazy" alt="Reports: total orders and earnings for a date range, day by day"></div></div></figure>
+
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/account.png" width="360" height="640" loading="lazy" alt="My account: stop shift, dark mode, set location, reports, password, languages and support"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/delivery-area.png" width="360" height="640" loading="lazy" alt="Location: set the delivery area coverage on the map"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/languages.png" width="360" height="640" loading="lazy" alt="Language: English, Arabic, Urdu or German"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/support.png" width="360" height="640" loading="lazy" alt="Support: payments and charges, help articles, live chat and WhatsApp"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/change-password.png" width="360" height="640" loading="lazy" alt="Change password: current, new and confirm"></div></div></figure>
+              </div>
+
+              <div class="pf-rail-bar">
+                <span class="pf-rail-hint">Click the phone for full size</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start route planner: take orders, the phone plans one route through them (portfolio.js) -->
+    <section id="route" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Design challenge</span>
+          <h2 class="pf-h2">Many orders, one route</h2>
+          <p class="pf-lead mb-0">Riders told us they could only carry one order at a time. Now they take several, and the app plans one route through every drop. Try it.</p>
+        </div>
+
+        <div class="pf-builder al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-route data-pf-rise>
+          <div class="pf-builder-copy">
+            <h3 class="pf-card-title">Take your orders</h3>
+            <p class="pf-builder-count" aria-live="polite"><b data-pf-rt-count>3</b> orders on one route</p>
+            <!-- each order: where it drops on the map (x, y in map units) and what it pays -->
+            <ul class="pf-builder-list">
+              <li><label class="pf-switch pf-builder-row"><i class="bi bi-box-seam" aria-hidden="true"></i><span class="pf-builder-name"><b>#86797 &middot; Al Nahda-2</b><small class="pf-order-meta">346 Al Nahda-2 &middot; $10.12</small></span><input type="checkbox" data-pf-order="a" data-pf-x="90" data-pf-y="130" data-pf-fare="10.12" data-pf-addr="346 Al Nahda-2, Dubai" checked><span class="pf-switch-track"></span></label></li>
+              <li><label class="pf-switch pf-builder-row"><i class="bi bi-box-seam" aria-hidden="true"></i><span class="pf-builder-name"><b>#75754 &middot; Al Qusais</b><small class="pf-order-meta">643 Al Qusais-1 &middot; $12.10</small></span><input type="checkbox" data-pf-order="b" data-pf-x="210" data-pf-y="180" data-pf-fare="12.10" data-pf-addr="643 Al Qusais-1, Dubai" checked><span class="pf-switch-track"></span></label></li>
+              <li><label class="pf-switch pf-builder-row"><i class="bi bi-box-seam" aria-hidden="true"></i><span class="pf-builder-name"><b>#76668 &middot; Al Nahda-1</b><small class="pf-order-meta">865 Al Nahda-1 &middot; $8.40</small></span><input type="checkbox" data-pf-order="c" data-pf-x="150" data-pf-y="30" data-pf-fare="8.40" data-pf-addr="865 Al Nahda-1, Dubai" checked><span class="pf-switch-track"></span></label></li>
+              <li><label class="pf-switch pf-builder-row"><i class="bi bi-box-seam" aria-hidden="true"></i><span class="pf-builder-name"><b>#76670 &middot; Al Twar</b><small class="pf-order-meta">523 Al Twar-3 &middot; $15.25</small></span><input type="checkbox" data-pf-order="d" data-pf-x="270" data-pf-y="80" data-pf-fare="15.25" data-pf-addr="523 Al Twar-3, Dubai" data-pf-demo><span class="pf-switch-track"></span></label></li>
+            </ul>
+
+            <!-- one order per trip (back to the pickup after each) against one route, on the same scale -->
+            <div class="pf-save" aria-live="polite">
+              <div class="pf-save-row"><span>One per trip</span><i data-pf-rt-trip-bar></i><b data-pf-rt-trip-km>0 km</b></div>
+              <div class="pf-save-row is-one"><span>One route</span><i data-pf-rt-one-bar></i><b data-pf-rt-one-km>0 km</b></div>
+              <p class="pf-save-total">You ride <b data-pf-rt-saved>0 km</b> less, about <span data-pf-rt-saved-min>0</span> minutes back on the shift.</p>
+            </div>
+          </div>
+
+          <div class="pf-builder-stage">
+            <div class="pf-phone pf-builder-phone">
+              <div class="pf-phone-body">
+                <span class="pf-phone-island"></span>
+                <div class="pf-screen pf-rt" role="img" aria-label="The app's route screen: the orders taken, in the order to ride them, on one route">
+                  <div class="pf-rt-bar" aria-hidden="true"><i class="bi bi-chevron-left"></i><b>Route</b><span><i class="bi bi-bell-fill"></i></span><span><i class="bi bi-person-fill"></i></span></div>
+
+                  <!-- the map: streets on a grid (x 30-270, y 30-180), a creek and a park; you start at the pickup -->
+                  <div class="pf-rt-map" data-pf-rt-map data-pf-me-x="30" data-pf-me-y="180" data-pf-km="0.02" aria-hidden="true">
+                    <svg viewBox="0 0 300 200">
+                      <path class="pf-rt-water" d="M190 0 C 205 18, 236 22, 252 0 Z M300 120 C 282 128, 278 150, 300 158 Z" />
+                      <rect class="pf-rt-park" x="97" y="88" width="46" height="34" rx="4" />
+                      <g>
+                        <path class="pf-rt-street" d="M0 30 H300 M0 80 H300 M0 180 H300 M30 0 V200 M90 0 V200 M210 0 V200 M270 0 V200" />
+                        <path class="pf-rt-street is-main" d="M0 130 H300 M150 0 V200" />
+                      </g>
+                      <path class="pf-rt-line is-glow" data-pf-rt-line d="" />
+                      <path class="pf-rt-line is-dash" data-pf-rt-line d="" />
+                      <g class="pf-rt-pin" data-pf-pin="a"><circle cx="90" cy="130" r="8" /><text x="90" y="130"></text></g>
+                      <g class="pf-rt-pin" data-pf-pin="b"><circle cx="210" cy="180" r="8" /><text x="210" y="180"></text></g>
+                      <g class="pf-rt-pin" data-pf-pin="c"><circle cx="150" cy="30" r="8" /><text x="150" y="30"></text></g>
+                      <g class="pf-rt-pin" data-pf-pin="d"><circle cx="270" cy="80" r="8" /><text x="270" y="80"></text></g>
+                      <g class="pf-rt-me"><circle class="pf-rt-ring" cx="30" cy="180" r="9" /><circle cx="30" cy="180" r="7" /><path d="M26 181 h8 M27 178 l3 3 l3 -3" stroke="#fbd54f" stroke-width="1.6" fill="none" stroke-linecap="round" /></g>
+                    </svg>
+                  </div>
+
+                  <ol class="pf-rt-list" data-pf-rt-list aria-hidden="true"></ol>
+
+                  <div class="pf-rt-foot" aria-hidden="true">
+                    <div class="pf-rt-sum"><span><b data-pf-rt-km>0</b> km &middot; <b data-pf-rt-min>0</b> min</span><b data-pf-rt-fare>$0.00</b></div>
+                    <div class="pf-rt-go"><span>Start Navigation</span><i class="bi bi-cursor-fill"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end route planner -->
+
+    <!-- start themes: the same screen in dark (for night shifts) and light; drag to compare, point to inspect (portfolio.js) -->
+    <section id="themes" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Design challenge</span>
+          <h2 class="pf-h2">Day shift, night shift</h2>
+          <p class="pf-lead mb-0">Riders work after dark too, so the key screens have a dark design. Drag across the phone to compare, point at it to inspect.</p>
+        </div>
+
+        <div class="pf-duo al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-rise>
+          <div class="pf-duo-copy">
+            <h3 class="pf-card-title">Same shapes, both themes</h3>
+            <p>Surfaces and cards flip from white to near black, easy on the eyes at night. The brand yellow and every key action hold, so the next tap is just as easy to find.</p>
+          </div>
+
+          <!-- the inspector: the same spot on both designs, magnified, with its colour. It tours the colour roles
+               below on its own and follows the pointer on the phone (portfolio.js) -->
+          <div class="pf-inspect al-corner al-border al-corner-all-12 al-border-1 al-border-white-10" data-pf-inspect>
+            <div class="pf-inspect-head">
+              <span><i class="pf-live" aria-hidden="true"></i>Inspector</span>
+              <code data-pf-inspect-xy>x 180 · y 374</code>
+            </div>
+            <div class="pf-inspect-loupes" aria-hidden="true">
+              <figure class="pf-loupe">
+                <span class="pf-loupe-view" data-pf-loupe="dark"></span>
+                <figcaption><i data-pf-chip="dark"></i>Dark <code data-pf-hex="dark">#262626</code></figcaption>
+              </figure>
+              <span class="pf-verdict" data-pf-verdict="flipped"><b data-pf-verdict-text>Flipped</b></span>
+              <figure class="pf-loupe">
+                <span class="pf-loupe-view" data-pf-loupe="light"></span>
+                <figcaption><i data-pf-chip="light"></i>Light <code data-pf-hex="light">#F2F6FF</code></figcaption>
+              </figure>
+            </div>
+            <ul class="pf-tokens" aria-label="Colour roles">
+              <li><button type="button" class="pf-token" data-pf-token><i></i><b>Background</b><small>Flipped</small></button></li>
+              <li><button type="button" class="pf-token" data-pf-token><i></i><b>Cards</b><small>Flipped</small></button></li>
+              <li><button type="button" class="pf-token" data-pf-token><i></i><b>Brand yellow</b><small>Same</small></button></li>
+              <li><button type="button" class="pf-token" data-pf-token><i></i><b>Key actions</b><small>Same</small></button></li>
+            </ul>
+          </div>
+
+          <!-- the light design over the dark one, cut where you drag -->
+          <div class="pf-compare" data-pf-compare>
+            <div class="pf-phone">
+              <div class="pf-phone-body">
+                <span class="pf-phone-island"></span>
+                <div class="pf-screen" data-pf-cursor="Drag">
+                  <img class="pf-shot-img" data-pf-compare-dark src="img/dashboard-dark.png" width="360" height="640" loading="lazy" alt="Dashboard, dark theme">
+                  <img class="pf-shot-img pf-compare-light" data-pf-compare-light src="img/dashboard.png" width="360" height="640" loading="lazy" alt="Dashboard, light theme">
+                  <span class="pf-crosshair" aria-hidden="true"></span>
+                  <span class="pf-reticle" aria-hidden="true"></span>
+                  <span class="pf-compare-handle" aria-hidden="true"><span><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span></span>
+                  <span class="pf-compare-tag is-dark" aria-hidden="true">Dark</span>
+                  <span class="pf-compare-tag is-light" aria-hidden="true">Light</span>
+                </div>
+              </div>
+            </div>
+            <input type="range" class="pf-compare-range" min="0" max="100" value="50" data-pf-compare-range aria-label="Move between the dark and the light design">
+          </div>
+
+          <!-- the screen to compare; data-pf-spots places the four colour roles on it (x,y in % of the screen) -->
+          <div class="pf-duo-rail" role="group" aria-label="Screen to compare">
+            <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/dashboard-dark.png" data-pf-light-src="img/dashboard.png" data-pf-alt="Dashboard" data-pf-spots="50,58.5;25,45;50,9.5;30,80" aria-pressed="true">
+              <span class="pf-duo-thumb-screen"><img src="img/dashboard-dark.png" width="360" height="640" loading="lazy" alt=""><img src="img/dashboard.png" width="360" height="640" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-label"><small>01</small>Dashboard</span>
+            </button>
+            <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/new-order-dark.png" data-pf-light-src="img/new-order.png" data-pf-alt="New orders" data-pf-spots="50,47;50,28;92.5,3;80,41" aria-pressed="false">
+              <span class="pf-duo-thumb-screen"><img src="img/new-order-dark.png" width="360" height="640" loading="lazy" alt=""><img src="img/new-order.png" width="360" height="640" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-label"><small>02</small>New orders</span>
+            </button>
+            <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/order-details-dark.png" data-pf-light-src="img/order-details.png" data-pf-alt="Order details" data-pf-spots="50,55;50,63.5;78,3.5;64,95" aria-pressed="false">
+              <span class="pf-duo-thumb-screen"><img src="img/order-details-dark.png" width="360" height="640" loading="lazy" alt=""><img src="img/order-details.png" width="360" height="640" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-label"><small>03</small>Order details</span>
+            </button>
+            <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/account-dark.png" data-pf-light-src="img/account.png" data-pf-alt="My account" data-pf-spots="50,51;50,58;20,8;86.5,39.5" aria-pressed="false">
+              <span class="pf-duo-thumb-screen"><img src="img/account-dark.png" width="360" height="640" loading="lazy" alt=""><img src="img/account.png" width="360" height="640" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-label"><small>04</small>Account</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end themes -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section pt-0">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="parcel" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More case studies</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+              <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+              <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+              <a href="../social-media-for-farmers/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-flower1"></i>Mahavedh</span>
+              </a>
+              <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+              <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+              <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+            </div>
+            <div class="position-relative d-inline-flex">
+              <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+              <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+              <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+              </a>
+              <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+              <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+              <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; UX research &amp; design</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#research" data-pf-nav>
+          <i class="bi bi-search al-fs-16" aria-hidden="true"></i>Research
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#route" data-pf-nav>
+          <i class="bi bi-signpost-2 al-fs-16" aria-hidden="true"></i>One route
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#themes" data-pf-nav>
+          <i class="bi bi-circle-half al-fs-16" aria-hidden="true"></i>Themes
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

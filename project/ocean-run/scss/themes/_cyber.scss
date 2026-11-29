@@ -1,0 +1,56 @@
+// ==========================================================================
+// Theme · Cyber: the original neon tunnel. Same layout as Classic, with
+// electric cyan + magenta accents and Orbitron for display text.
+// ==========================================================================
+[data-theme='cyber'] {
+  --or-bg: #02060c;
+  --or-bg-rgb: 2, 6, 12;
+  --or-bg-2: #041019;
+  --or-surface: rgba(0, 16, 26, .7);
+  --or-surface-2: rgba(0, 20, 30, .9);
+  --or-surface-hi: rgba(0, 240, 255, .08);
+  --or-bar: rgba(2, 6, 12, .78);
+  --or-ink: #e3fdff;
+  --or-ink-2: rgba(227, 253, 255, .74);
+  --or-ink-3: rgba(227, 253, 255, .5);
+  --or-accent: #00f0ff;
+  --or-accent-2: #8af8ff;
+  --or-accent-3: #0096a8;
+  --or-accent-rgb: 0, 240, 255;
+  --or-alt: #ff2bd6;
+  --or-nitro: #ff4fe0;            // Grand Race nitro: magenta, like the nitro hoops
+  --or-nitro-rgb: 255, 79, 224;
+  --or-line: rgba(0, 240, 255, .24);
+  --or-line-2: rgba(0, 240, 255, .58);
+  --or-on-accent: #02060c;
+  --or-cta: linear-gradient(135deg, #ff4fe0 0%, #a95bff 50%, #00e6ff 100%);
+  --or-cta-hover: linear-gradient(135deg, #ff7aea 0%, #bd7dff 50%, #5ff2ff 100%);
+  --or-stage: radial-gradient(90% 80% at 50% 30%, rgba(0, 240, 255, .16), transparent 65%), linear-gradient(180deg, #021019 0%, #02060c 100%);
+  --or-text-glow: 0 0 18px rgba(0, 240, 255, .55);
+  --or-font-display: 'Orbitron', ui-monospace, monospace;
+  --or-font-num: 'Orbitron', ui-monospace, monospace;
+  --or-font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --or-display-weight: 800;
+  --or-display-tracking: .1em;
+  --or-display-scale: .72;
+  --or-num-scale: .82;
+  // lobby vignette: the 3D tour shows through the middle, the edges stay calm behind the bars
+  --or-veil: radial-gradient(120% 95% at 50% 48%, rgba(2, 6, 12, .5) 0%, rgba(2, 6, 12, .72) 58%, rgba(2, 6, 12, .92) 100%);
+
+  --bs-body-bg: #02060c;
+  --bs-body-color: #e3fdff;
+  --bs-body-font-family: var(--or-font-body);
+  --bs-emphasis-color: #fff;
+  --bs-secondary-color: rgba(227, 253, 255, .74);
+  --bs-tertiary-bg: #041019;
+  --bs-border-color: rgba(0, 240, 255, .24);
+  --bs-primary: #00f0ff;
+  --bs-primary-rgb: 0, 240, 255;
+  --bs-secondary: #ff2bd6;
+  --bs-secondary-rgb: 255, 43, 214;
+  --bs-link-color: #8af8ff;
+  --bs-link-color-rgb: 138, 248, 255;
+  --bs-link-hover-color: #ffffff;
+  --bs-link-hover-color-rgb: 255, 255, 255;
+  color-scheme: dark;
+}

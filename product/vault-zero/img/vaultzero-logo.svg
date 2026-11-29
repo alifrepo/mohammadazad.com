@@ -1,0 +1,16 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_32_369)">
+<path d="M512 0H0V512H512V0Z" fill="url(#paint0_linear_32_369)"/>
+<path d="M256 131.199C198.4 143.999 160 169.599 160 236.799C160 313.599 214.4 358.399 256 380.799C297.6 358.399 352 313.599 352 236.799C352 169.599 313.6 143.999 256 131.199Z" stroke-width="23.04" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_32_369" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00F0A0"/>
+<stop offset="0.45" stop-color="#00D28D"/>
+<stop offset="1" stop-color="#00A873"/>
+</linearGradient>
+<clipPath id="clip0_32_369">
+<rect width="512" height="512" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>Assets Management System – UX, UI & Front-end Case Study | Mohammad Azad</title>
+    <meta name="description" content="Assets Management System: a role-based web app to request, approve and track company assets. UX, UI design and UI development by Mohammad Azad.">
+    <meta name="keywords" content="assets management system, asset tracking web app, inventory management UI, role-based dashboard, enterprise UX case study, CSS shapes, responsive UI, Figma, React, Bootstrap, Chart.js, SCSS, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/assets-management-system/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/assets-management-system/index.html.md" title="Assets Management System (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="Assets Management System – request, approve and track every asset">
+    <meta property="og:description" content="A role-based web app for company assets. UX, UI design and UI development.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/assets-management-system/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/assets-management-system/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/assets-management-system/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Assets Management System: the iRecord admin dashboard in a stack of browser windows">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/assets-management-system/img/og.jpg">
+    <meta name="twitter:image:alt" content="Assets Management System: the iRecord admin dashboard in a stack of browser windows">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Assets Management System",
+      "headline": "Assets Management System – UX, UI & Front-end Case Study",
+      "description": "A role-based web app to request, approve and track company assets.",
+      "url": "https://mohammadazad.com/portfolio/assets-management-system/",
+      "image": "https://mohammadazad.com/portfolio/assets-management-system/img/cover.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammad Azad",
+        "url": "https://mohammadazad.com/",
+        "@id": "https://mohammadazad.com/#person"
+      },
+      "keywords": "UX design, UI design, UI development, Figma, HTML, CSS, SCSS, JavaScript, React, Bootstrap, Chart.js, asset management"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (web format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioWeb.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="twitter:title" content="Assets Management System – request, approve and track every asset">
+    <meta name="twitter:description" content="A role-based web app for company assets. UX, UI design and UI development.">
+    <meta name="ai-summary" content="Assets Management System: a role-based web app to request, approve and track company assets. UX, UI design and UI development by Mohammad Azad. This page is a company and client case study in the Work section of the portfolio of Mohammad Azad, a Dubai-based Senior Product and UI/UX Designer and design team lead with 13+ years in B2B SaaS and enterprise dashboards.">
+    <meta name="ai-topic" content="assets management system, asset tracking web app, inventory management UI, role-based dashboard, enterprise UX case study, CSS shapes, responsive UI, Figma, React, Bootstrap, Chart.js, SCSS, Mohammad Azad">
+    <meta name="ai-intent" content="reviewing a senior product designer's case studies, hiring, UX/UI consulting">
+    <meta name="ai-brand" content="Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/portfolio/assets-management-system/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://mohammadazad.com/#pills-my-work"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Assets Management System",
+              "item": "https://mohammadazad.com/portfolio/assets-management-system/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/portfolio/assets-management-system/#webpage",
+          "url": "https://mohammadazad.com/portfolio/assets-management-system/",
+          "name": "Assets Management System – UX, UI & Front-end Case Study | Mohammad Azad",
+          "description": "Assets Management System: a role-based web app to request, approve and track company assets. UX, UI design and UI development by Mohammad Azad.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "url": "https://mohammadazad.com/",
+            "name": "Mohammad Azad Portfolio"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/portfolio/assets-management-system/#breadcrumb"
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://mohammadazad.com/#person",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com/"
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: iRecord blue to violet on the portfolio's navy; --pf-tint is the product's own canvas -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #3d8bff; --pf-accent-rgb: 61, 139, 255; --pf-accent-2: #9d8cff; --pf-on-accent: #021431; --pf-tint: #c9d4f3;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): the inventory box, as in the header -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2zm3.564 1.426L5.596 5 8 5.961 14.154 3.5zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464z" fill="#59ffc0"/>
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">assets loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-box-seam text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">Assets Management</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#challenge" data-pf-nav><i class="bi bi-bezier2" aria-hidden="true"></i>Challenge</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <!-- the full shot set lives on Dribbble -->
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="https://dribbble.com/shots/24929835-iRecord-Asset-management-System" target="_blank" rel="noopener" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-box-arrow-up-right"></i> <span class="d-none d-sm-inline">View on Dribbble</span> <span class="d-sm-none">Dribbble</span></span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- asset field: inventory boxes the cursor scans (drawn by portfolio.js) -->
+      <canvas class="pf-field" data-pf-field data-pf-field-labels="In store|In use|Damaged|Expired" data-pf-field-prefix="AS-" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>Company project &middot; Web app</span>
+            <h1 class="pf-hero-title" data-pf-intro>Assets Management <em>System</em></h1>
+            <p class="pf-lead" data-pf-intro>Request, approve and track every company asset in one place.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#screens" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-layers"></i>Explore the screens</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#challenge" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-bezier2"></i>The CSS challenge</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>UX &middot; UI &middot; Dev</b><span>My role</span></li>
+              <li><b>4</b><span>User roles</span></li>
+              <li><b>16</b><span>Key screens</span></li>
+            </ul>
+          </div>
+
+          <!-- three real screens stacked in 3D: they turn toward the pointer, fan out on hover and as you scroll -->
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack" data-pf-stack>
+              <div class="pf-stack-layer is-back">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/requests.png" width="1920" height="920" alt="Request queue"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-mid">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/products.png" width="1920" height="920" alt="Products with live status"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-front">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-primary-25">
+                  <div class="pf-frame-bar">
+                    <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i>iRecord &middot; Admin dashboard</span>
+                  </div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot>
+                      <img class="pf-shot-img" src="img/dashboard.png" width="1920" height="920" fetchpriority="high"
+                        alt="Admin dashboard with asset requests, criticality, inventory, availability, health, vendors and contracts">
+                    </figure>
+                    <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- a request on its way through the roles -->
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-glass-head"><span>#468468</span><span class="pf-status">Approved</span></div>
+                <ol class="pf-mini-steps">
+                  <li class="is-done">New</li>
+                  <li class="is-done">Approved</li>
+                  <li>Assigned</li>
+                </ol>
+              </div>
+
+              <!-- the inventory donut from the dashboard -->
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-donut"></span>
+                <span class="pf-glass-num"><b data-pf-countup="9789">9,789</b><span>Assets tracked</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview: the shift, my role, numbers and tools -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">From manual to tracked</h2>
+        </div>
+
+        <div class="pf-bento">
+          <!-- before / after, side by side: each row plays in turn as the card comes into view (--i staggers it) -->
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The shift</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-file-earmark-text"></i>Before &middot; Manual</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-box-seam"></i>After &middot; iRecord</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Requests raised by hand</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Requests raised online</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Stock checked on the shelf</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Live stock and item health</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>No record of approvals</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Every decision logged</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>UX</b><small>Flows for four roles</small></li>
+              <li style="--i: 1;"><span>02</span><b>UI design</b><small>Dashboards, forms, pop-ups</small></li>
+              <li style="--i: 2;"><span>03</span><b>UI development</b><small>Responsive front end</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">In numbers</h3>
+            <div class="pf-stats">
+              <!-- 4 roles along the request path -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-roles" aria-hidden="true">
+                  <span class="pf-role-requester" style="--k: 0;"><i class="bi bi-person"></i></span><i style="--k: 0;"></i>
+                  <span class="pf-role-approver" style="--k: 1;"><i class="bi bi-check2-circle"></i></span><i style="--k: 1;"></i>
+                  <span class="pf-role-keeper" style="--k: 2;"><i class="bi bi-box-seam"></i></span><i style="--k: 2;"></i>
+                  <span class="pf-role-admin" style="--k: 3;"><i class="bi bi-shield-check"></i></span>
+                </div>
+                <b data-pf-countup="4">4</b><span>User roles</span>
+              </div>
+              <!-- 16 screens, one tile each, coloured by role -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-waffle" aria-hidden="true"><span class="pf-role-requester" style="--k: 0;"></span><span class="pf-role-requester" style="--k: 1;"></span><span class="pf-role-requester" style="--k: 2;"></span><span class="pf-role-requester" style="--k: 3;"></span><span class="pf-role-approver" style="--k: 4;"></span><span class="pf-role-approver" style="--k: 5;"></span><span class="pf-role-approver" style="--k: 6;"></span><span class="pf-role-keeper" style="--k: 7;"></span><span class="pf-role-keeper" style="--k: 8;"></span><span class="pf-role-keeper" style="--k: 9;"></span><span class="pf-role-keeper" style="--k: 10;"></span><span class="pf-role-keeper" style="--k: 11;"></span><span class="pf-role-admin" style="--k: 12;"></span><span class="pf-role-admin" style="--k: 13;"></span><span class="pf-role-admin" style="--k: 14;"></span><span class="pf-role-admin" style="--k: 15;"></span></div>
+                <b data-pf-countup="16">16</b><span>Key screens</span>
+              </div>
+              <!-- 3 outcomes forking from one decision -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-fork" aria-hidden="true">
+                  <svg viewBox="0 0 54 78"><path d="M4 39 C 30 39, 28 11, 54 11"/><path d="M4 39 H 54"/><path d="M4 39 C 30 39, 28 67, 54 67"/><circle cx="4" cy="39" r="4"/></svg>
+                  <ul>
+                    <li style="--c: #0a6cf0; --k: 0;">Approve</li>
+                    <li style="--c: #ffb300; --k: 1;">Return</li>
+                    <li style="--c: #ff5a1f; --k: 2;">Reject</li>
+                  </ul>
+                </div>
+                <b data-pf-countup="3">3</b><span>Approval outcomes</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">Tools &amp; technology</h3>
+            <ul class="pf-tools">
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/figma-logo.png" width="220" height="90" alt="Figma" title="Figma"></li>
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/html-logo.png" width="220" height="90" alt="HTML" title="HTML"></li>
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/css-logo.png" width="220" height="90" alt="CSS" title="CSS"></li>
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/sass-logo.png" width="220" height="90" alt="SCSS" title="SCSS"></li>
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/js-logo.png" width="220" height="90" alt="JavaScript" title="JavaScript"></li>
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/react-logo.svg" width="220" height="90" alt="React" title="React"></li>
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/bootstrap-logo.png" width="220" height="90" alt="Bootstrap" title="Bootstrap"></li>
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/chartjs-logo.svg" width="220" height="90" alt="Chart.js" title="Chart.js"></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start screens: pinned by portfolio.js, one screen per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <!-- chapters (one per role; ticks are added by JS) and captions -->
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">16 screens &middot; 4 roles</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-requester al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="requester"><span class="pf-tour-tab-name">Requester</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-approver al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="approver"><span class="pf-tour-tab-name">Approver</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-keeper al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="keeper"><span class="pf-tour-tab-name">Store Keeper</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-admin al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="admin"><span class="pf-tour-tab-name">Admin</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <!-- data-pf-role picks the chapter, data-pf-title fills the frame's address bar -->
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="requester" data-pf-title="iRecord · Requester dashboard"><h3>Requester dashboard</h3><p>Their requests, assets and renewals.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="requester" data-pf-title="iRecord · Products"><h3>Browse products</h3><p>See what exists before asking.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="requester" data-pf-title="iRecord · New request"><h3>New request</h3><p>Items, locations and files in one pop-up.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="requester" data-pf-title="iRecord · My requests"><h3>My requests</h3><p>New, approved or rejected at a glance.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="approver" data-pf-title="iRecord · Requests"><h3>Request queue</h3><p>Everything waiting for a decision.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="approver" data-pf-title="iRecord · Request details"><h3>Request details</h3><p>Approve, return or reject in one click.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="approver" data-pf-title="iRecord · Add comment"><h3>Add a reason</h3><p>A comment goes with every decision.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="iRecord · Store dashboard"><h3>Store dashboard</h3><p>Requests, stock and SLA at a glance.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="iRecord · Requests"><h3>Store requests</h3><p>Requests waiting for the store.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="iRecord · Request details"><h3>Complete or return</h3><p>Check the items, then close the request.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="iRecord · Products"><h3>Stock</h3><p>In use, in store, damaged or expired.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="iRecord · Product details"><h3>Item health</h3><p>Status, condition and life span per unit.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="admin" data-pf-title="iRecord · Admin dashboard"><h3>Admin dashboard</h3><p>The whole operation on one screen.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="admin" data-pf-title="iRecord · Products"><h3>Inventory</h3><p>Every product with its live status.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="admin" data-pf-title="iRecord · Add product"><h3>Add product</h3><p>Hardware, software or contract, unit by unit.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="admin" data-pf-title="iRecord · Product details"><h3>Product record</h3><p>Full detail, with edit and delete.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 16</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <!-- screens, in caption order; pop-ups sit over the screen they open from. Spots: --x/--y in % of the image -->
+            <div class="pf-tour-view">
+              <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                <div class="pf-frame-bar">
+                  <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-frame-title>iRecord &middot; Requester dashboard</span></span>
+                </div>
+                <div class="pf-screen" data-pf-zoom>
+                  <!-- requester -->
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/requester-dashboard.png" width="1920" height="920" alt="Requester dashboard">
+                    <button type="button" class="pf-spot" style="--x: 46.9%; --y: 15.2%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Their numbers only</b>Requests, assets and renewals.</span></button>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/requester-products.png" width="1920" height="920" loading="lazy" alt="Product cards with status filters">
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot>
+                    <img class="pf-shot-backdrop" src="img/requester-requests.png" width="1920" height="920" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/add-request.png" width="1374" height="848" loading="lazy" alt="New request pop-up">
+                      <button type="button" class="pf-spot" style="--x: 63.5%; --y: 24.8%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>From &rarr; To</b>Where the items move.</span></button>
+                      <button type="button" class="pf-spot" style="--x: 61.9%; --y: 70.8%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Asset list</b>Tag, serial and condition.</span></button>
+                    </div>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/requester-requests.png" width="1920" height="920" loading="lazy" alt="Request cards marked new, approved or rejected">
+                  </figure>
+
+                  <!-- approver -->
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/requests.png" width="1920" height="920" loading="lazy" alt="Request queue">
+                    <button type="button" class="pf-spot" style="--x: 45.3%; --y: 9.2%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Live counts</b>Filter by status in one click.</span></button>
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot>
+                    <img class="pf-shot-backdrop" src="img/requests.png" width="1920" height="920" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/request-details.png" width="1374" height="848" loading="lazy" alt="Request details with reject, return and approve">
+                      <button type="button" class="pf-spot" style="--x: 15%; --y: 93.4%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Three outcomes</b>Reject, return, approve.</span></button>
+                      <button type="button" class="pf-spot" style="--x: 63.3%; --y: 75.5%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Transaction log</b>Who did what, and when.</span></button>
+                    </div>
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot>
+                    <img class="pf-shot-backdrop" src="img/requests.png" width="1920" height="920" loading="lazy" alt="">
+                    <div class="pf-shot-pop" style="--pf-pop-w: 41.2%;">
+                      <img src="img/add-comments.png" width="791" height="564" loading="lazy" alt="Add comments pop-up">
+                      <button type="button" class="pf-spot" style="--x: 19.2%; --y: 90.2%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Cut-out tab</b>The shape is pure CSS.</span></button>
+                    </div>
+                  </figure>
+
+                  <!-- store keeper -->
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/store-keeper-dashboard.png" width="1920" height="920" loading="lazy" alt="Store keeper dashboard">
+                    <button type="button" class="pf-spot" style="--x: 84.4%; --y: 81.5%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>SLA</b>Within or crossed, at a glance.</span></button>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/store-keeper-requests.png" width="1920" height="920" loading="lazy" alt="Requests for the store">
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot>
+                    <img class="pf-shot-backdrop" src="img/store-keeper-requests.png" width="1920" height="920" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/store-keeper-request-details.png" width="1374" height="848" loading="lazy" alt="Request details with return and complete">
+                      <button type="button" class="pf-spot" style="--x: 15%; --y: 93.4%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Close the loop</b>Return or complete.</span></button>
+                    </div>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/store-keeper-products.png" width="1920" height="920" loading="lazy" alt="Stock filtered by status">
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot>
+                    <img class="pf-shot-backdrop" src="img/store-keeper-products.png" width="1920" height="920" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/store-keeper-product-details.png" width="1374" height="848" loading="lazy" alt="Read-only product details">
+                      <button type="button" class="pf-spot" style="--x: 63.3%; --y: 59%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Read-only</b>Health without edit rights.</span></button>
+                    </div>
+                  </figure>
+
+                  <!-- admin -->
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/dashboard.png" width="1920" height="920" loading="lazy" alt="Admin dashboard">
+                    <button type="button" class="pf-spot" style="--x: 31.8%; --y: 16.3%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Criticality</b>Risk as bars, read in a second.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 28.5%; --y: 78%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Health</b>Stock condition as one reading.</span></button>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/products.png" width="1920" height="920" loading="lazy" alt="All products with status">
+                    <button type="button" class="pf-spot" style="--x: 21.2%; --y: 22.6%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Status chips</b>In store, in use, damaged, expired.</span></button>
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot>
+                    <img class="pf-shot-backdrop" src="img/products.png" width="1920" height="920" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/add-product.png" width="1374" height="848" loading="lazy" alt="Add product pop-up">
+                      <button type="button" class="pf-spot" style="--x: 16.5%; --y: 17.9%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Type switch</b>Hardware, software, contract.</span></button>
+                      <button type="button" class="pf-spot" style="--x: 62.6%; --y: 51.9%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Unit rows</b>One row per serial number.</span></button>
+                    </div>
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot>
+                    <img class="pf-shot-backdrop" src="img/products.png" width="1920" height="920" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/product-details.png" width="1374" height="848" loading="lazy" alt="Product details with edit and delete">
+                      <button type="button" class="pf-spot" style="--x: 63.3%; --y: 59%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Unit health</b>Status, condition, life span.</span></button>
+                      <button type="button" class="pf-spot" style="--x: 21.8%; --y: 93.4%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Admin only</b>Edit and delete.</span></button>
+                    </div>
+                  </figure>
+
+                  <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                </div>
+              </div>
+
+              <!-- filmstrip: thumbnails are built by portfolio.js -->
+              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start challenge -->
+    <section id="challenge" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">UI challenge</span>
+          <h2 class="pf-h2">Shapes made in pure CSS</h2>
+          <p class="pf-lead mb-0">No images, and they never break at any width. Drag to try it.</p>
+        </div>
+
+        <!-- the comment pop-up rebuilt in pure CSS; the slider resizes it, x-ray colours the pieces -->
+        <div class="pf-lab al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-lab data-pf-rise>
+          <div class="pf-lab-controls">
+            <label class="pf-lab-range">
+              <span>Width</span>
+              <input type="range" min="30" max="100" value="100" data-pf-lab-range aria-label="Width of the pop-up">
+              <output data-pf-lab-out>100%</output>
+            </label>
+            <label class="pf-switch">
+              <input type="checkbox" data-pf-lab-xray>
+              <span class="pf-switch-track"></span>
+              X-ray
+            </label>
+          </div>
+
+          <div class="pf-lab-stage" data-pf-lab-stage>
+            <div class="pf-notch" role="img" aria-label="The comment pop-up rebuilt in CSS: a panel with a close tab cut into its top-right corner and a submit tab cut into its bottom-left corner">
+              <div class="pf-notch-panel" aria-hidden="true">
+                <div class="pf-notch-head"><b>Add</b> comments</div>
+                <div class="pf-notch-grid">
+                  <div class="pf-notch-field"><span><i class="bi bi-geo-alt"></i>From</span>Head office, floor 2</div>
+                  <div class="pf-notch-field"><span><i class="bi bi-geo-alt"></i>To</span>Main store, room 103</div>
+                </div>
+                <div class="pf-notch-input">Type your comments…</div>
+                <div class="pf-notch-cut pf-notch-cut-tr"><span class="pf-notch-tab pf-notch-close"><i class="bi bi-x-lg"></i></span></div>
+                <div class="pf-notch-cut pf-notch-cut-bl"><span class="pf-notch-tab pf-notch-submit">Submit</span></div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="pf-lab-legend" aria-hidden="true">
+            <li><i style="background: rgba(255, 92, 138, 0.75);"></i>Cut-out</li>
+            <li><i style="background: #ffb347;"></i>Inverted corners</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- end challenge -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section pt-0">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="boxes" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More company work</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+              <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+              <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+              <a href="../attendance-management-system/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-calendar-check"></i>Attendance Management</span>
+              </a>
+              <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+              <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+              <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+            </div>
+            <div class="position-relative d-inline-flex">
+              <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+              <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+              <a href="https://dribbble.com/shots/24929835-iRecord-Asset-management-System" target="_blank" rel="noopener" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-box-arrow-up-right"></i>View on Dribbble</span>
+              </a>
+              <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+              <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+              <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+            </div>
+            <div class="position-relative d-inline-flex">
+              <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+              <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+              <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+              </a>
+              <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+              <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+              <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; Company project</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#challenge" data-pf-nav>
+          <i class="bi bi-bezier2 al-fs-16" aria-hidden="true"></i>Challenge
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

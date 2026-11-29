@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>Travel Engine – Travel Booking System HTML Template, UI/UX Case Study | Mohammad Azad</title>
+    <meta name="description" content="Travel Engine: a travel booking HTML template for flights, hotels, holidays, buses and cars. Smart search and filters, maps, galleries and calendars, seat selection, an agent view with every fare broken down, and traveller, agent and super agent accounts. Designed and built by Mohammad Azad; live preview available.">
+    <meta name="keywords" content="travel booking template, flight booking UI, hotel booking, bus booking, car rental, holiday packages, HTML template, agent view, UI UX case study, Travel Engine, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/travel-booking-system/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/travel-booking-system/index.html.md" title="Travel Engine (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad">
+    <meta property="og:title" content="Travel Engine – every trip, one booking system">
+    <meta property="og:description" content="Flights, hotels, holidays, buses and cars in one booking template, with an agent view. Designed and built; live preview.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/travel-booking-system/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/travel-booking-system/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/travel-booking-system/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Travel Engine: home, flight details and a hotel, stacked">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/travel-booking-system/img/og.jpg">
+    <meta name="twitter:image:alt" content="Travel Engine: home, flight details and a hotel, stacked">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Travel Engine",
+      "headline": "Travel Engine – Travel Booking System HTML Template, UI/UX Case Study",
+      "description": "A travel booking HTML template for flights, hotels, holidays, buses and cars, with agent and super agent accounts.",
+      "url": "https://mohammadazad.com/portfolio/travel-booking-system/",
+      "image": "https://mohammadazad.com/portfolio/travel-booking-system/img/cover.webp",
+      "author": { "@type": "Person", "name": "Mohammad Azad", "url": "https://mohammadazad.com/" },
+      "keywords": "UI design, UX design, HTML template, travel booking"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (web format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioWeb.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: Travel Engine's red (its search button, its logo) with a lighter take on its navy, on a deep
+     night blue; --pf-tint is the template's navy. The pages are 1920 wide and pan in the frame -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #ec2a34; --pf-accent-rgb: 236, 42, 52; --pf-accent-2: #6f93ff; --pf-on-accent: #ffffff; --pf-tint: #003580; --pf-screen-ratio: 1920 / 1080; --pf-screen-aspect: 1.778;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): a globe, every trip -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0M2.04 4.326c.325 1.329 2.532 2.54 3.717 3.19.48.263.793.434.743.484q-.121.12-.242.234c-.416.396-.787.749-.758 1.266.035.634.618.824 1.214 1.017.577.188 1.168.38 1.286.983.082.417-.075.988-.22 1.52-.215.782-.406 1.48.22 1.48 1.5-.5 3.798-3.186 4-5 .138-1.243-2-2-3.5-2.5-.478-.16-.755.081-.99.284-.172.15-.322.279-.51.216-.445-.148-2.5-2-1.5-2.5.78-.39.952-.171 1.227.182.078.099.163.208.273.318.609.304.662-.132.723-.633.039-.322.081-.671.277-.867.434-.434 1.265-.791 2.028-1.12.712-.306 1.365-.587 1.579-.88A7 7 0 1 1 2.04 4.327Z" fill="#59ffc0"/>
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">travel engine loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-globe text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">Travel Engine</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#search" data-pf-nav><i class="bi bi-search" aria-hidden="true"></i>Search</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#live" data-pf-nav><i class="bi bi-play-circle" aria-hidden="true"></i>Live</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- cities joined by routes; planes fly them and a fare rises where they land (portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="routes" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>HTML template &middot; Travel booking</span>
+            <h1 class="pf-hero-title" data-pf-intro>Travel Engine <em>every trip, one booking system</em></h1>
+            <p class="pf-lead" data-pf-intro>A travel booking template for flights, hotels, holidays, buses and cars. Search with smart filters, compare prices, pick a seat, book, and manage it all from an account, as a traveller or as an agent with every fare broken down. Designed and built by me, and live to try.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="https://travel-engine.mohammadazad.com/" target="_blank" rel="noopener" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-box-arrow-up-right"></i>Live preview</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#search" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-search"></i>Try the search</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>Design &middot; Build</b><span>My role</span></li>
+              <li><b>5</b><span>Ways to travel</span></li>
+              <li><b>29</b><span>Pages</span></li>
+            </ul>
+          </div>
+
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack" data-pf-stack>
+              <div class="pf-stack-layer is-back">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/hotel-details.webp" width="1920" height="2865" alt="A hotel: photos, overview, rooms and the map"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-mid">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/flight-listing-details.webp" width="1920" height="2331" alt="Flight results with a flight&rsquo;s details open"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-front">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-primary-25">
+                  <div class="pf-frame-bar">
+                    <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i>travel-engine.mohammadazad.com</span>
+                  </div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot>
+                      <img class="pf-shot-img" src="img/home-02.webp" width="1905" height="3822" fetchpriority="high" alt="Travel Engine home: one search for flights, hotels, buses, cars and holidays, then offers and tour packages">
+                    </figure>
+                    <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-shop-mini">
+                  <span class="pf-jy-ico"><i class="bi bi-globe"></i></span>
+                  <span><small>Delhi &rarr; Dublin</small><b>Rs 44,427</b><em>Qatar Airways &middot; 1 stop</em></span>
+                </div>
+              </div>
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-jy-ico is-alt"><i class="bi bi-eye"></i></span>
+                <span class="pf-glass-num"><b>Agent view</b><span>Base fare, taxes, invoice, quote</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">Planning a trip should feel like the trip</h2>
+        </div>
+
+        <div class="pf-bento">
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The shift</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-files"></i>Before &middot; Tab after tab</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-compass"></i>After &middot; Travel Engine</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>A different site for flights, hotels, buses and cars</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>One search bar for all five, holidays included</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Long lists with no way to narrow them</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Filters for price, stops, times, operators and amenities</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Agents doing the fare sums by hand</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>An agent view: base fare, taxes, invoice and the quote on every result</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 3;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Booking that only works on a desktop</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Fully responsive, from search to checkout</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>UX</b><small>Search, results, details and checkout for five kinds of trip</small></li>
+              <li style="--i: 1;"><span>02</span><b>UI</b><small>A navy and red look, maps, galleries and calendars</small></li>
+              <li style="--i: 2;"><span>03</span><b>Build</b><small>The responsive HTML template, live online</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">In numbers</h3>
+            <div class="pf-stats">
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-modes" aria-hidden="true"><i class="bi bi-globe"></i><i class="bi bi-building"></i><i class="bi bi-briefcase"></i><i class="bi bi-truck"></i><i class="bi bi-signpost-2"></i></div>
+                <b data-pf-countup="5">5</b><span>Ways to travel: flights, hotels, holidays, buses, cars</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-tiers" aria-hidden="true"><i style="--k: 0;"></i><i style="--k: 1;"></i><i style="--k: 2;"></i></div>
+                <b data-pf-countup="3">3</b><span>Accounts: traveller, agent and super agent</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-fare" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <b data-pf-countup="4">4</b><span>Lines on every agent fare</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Key features</h3>
+            <ul class="pf-sites">
+              <li><i class="bi bi-sliders"></i><span>Smart search and filters</span><b>01</b></li>
+              <li><i class="bi bi-map"></i><span>Maps, galleries, calendars</span><b>02</b></li>
+              <li><i class="bi bi-phone"></i><span>Responsive on every device</span><b>03</b></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">What&rsquo;s in it</h3>
+            <ul class="pf-features">
+              <li class="pf-role-flight al-corner al-border al-corner-all-10 al-border-1" style="--k: 0;"><span class="pf-features-name"><i class="bi bi-globe"></i>Flights</span><span class="pf-features-items"><span>One way &amp; return</span><span>Stops &amp; times</span><span>Baggage</span><span>Refund details</span><span>Checkout</span></span></li>
+              <li class="pf-role-hotel al-corner al-border al-corner-all-10 al-border-1" style="--k: 1;"><span class="pf-features-name"><i class="bi bi-building"></i>Hotels</span><span class="pf-features-items"><span>Rooms &amp; guests</span><span>Star rating</span><span>Gallery &amp; map</span><span>Choose a room</span></span></li>
+              <li class="pf-role-holiday al-corner al-border al-corner-all-10 al-border-1" style="--k: 2;"><span class="pf-features-name"><i class="bi bi-briefcase"></i>Holidays</span><span class="pf-features-items"><span>Packages</span><span>Duration &amp; themes</span><span>What&rsquo;s included</span></span></li>
+              <li class="pf-role-bus al-corner al-border al-corner-all-10 al-border-1" style="--k: 3;"><span class="pf-features-name"><i class="bi bi-truck"></i>Buses</span><span class="pf-features-items"><span>Operators &amp; types</span><span>Seat map</span><span>Pick-ups &amp; drops</span><span>Policies</span></span></li>
+              <li class="pf-role-car al-corner al-border al-corner-all-10 al-border-1" style="--k: 4;"><span class="pf-features-name"><i class="bi bi-signpost-2"></i>Cars</span><span class="pf-features-items"><span>One way &amp; round trip</span><span>Car types</span><span>Inclusions &amp; exclusions</span></span></li>
+              <li class="pf-role-account al-corner al-border al-corner-all-10 al-border-1" style="--k: 5;"><span class="pf-features-name"><i class="bi bi-person-badge"></i>Accounts</span><span class="pf-features-items"><span>Traveller</span><span>Agent</span><span>Super agent</span><span>Bookings</span><span>Payments &amp; wallet</span></span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start search: one search, five kinds of trip, the agent's fare breakdown (portfolio.js) -->
+    <section id="search" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">The core</span>
+          <h2 class="pf-h2">Search, filter, and see it as an agent</h2>
+          <p class="pf-lead mb-0">Pick a kind of trip and the search bar changes with it. Slide the price to filter the results, and press the eye for the agent view: base fare, taxes, invoice price and total fare quote on every result. It plays on its own; click anything and it&rsquo;s yours.</p>
+        </div>
+
+        <div class="pf-trip al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-trip data-pf-rise>
+          <div class="pf-trip-tabs" role="tablist" aria-label="Kind of trip">
+            <button type="button" role="tab" data-pf-trip-tab aria-selected="true" class="al-corner al-border al-corner-all-6 al-border-1"><i class="bi bi-globe" aria-hidden="true"></i>Flights</button>
+            <button type="button" role="tab" data-pf-trip-tab aria-selected="false" class="al-corner al-border al-corner-all-6 al-border-1"><i class="bi bi-building" aria-hidden="true"></i>Hotels</button>
+            <button type="button" role="tab" data-pf-trip-tab aria-selected="false" class="al-corner al-border al-corner-all-6 al-border-1"><i class="bi bi-briefcase" aria-hidden="true"></i>Holidays</button>
+            <button type="button" role="tab" data-pf-trip-tab aria-selected="false" class="al-corner al-border al-corner-all-6 al-border-1"><i class="bi bi-truck" aria-hidden="true"></i>Bus</button>
+            <button type="button" role="tab" data-pf-trip-tab aria-selected="false" class="al-corner al-border al-corner-all-6 al-border-1"><i class="bi bi-signpost-2" aria-hidden="true"></i>Car</button>
+          </div>
+          <div class="pf-trip-search al-corner al-border al-corner-all-12 al-border-1">
+            <div class="pf-trip-fields" data-pf-trip-fields></div>
+            <span class="pf-trip-go al-corner al-corner-all-6" aria-hidden="true"><i class="bi bi-search"></i>Search</span>
+          </div>
+          <div class="pf-trip-body">
+            <aside class="pf-trip-filter al-corner al-border al-corner-all-12 al-border-1">
+              <b data-pf-trip-count>3 of 3 results</b>
+              <label for="pf-trip-range">Price up to <output data-pf-trip-max>Rs 60,000</output></label>
+              <input type="range" id="pf-trip-range" min="0" max="60000" step="100" value="60000" data-pf-trip-range>
+              <button type="button" class="pf-trip-eye al-corner al-border al-corner-all-6 al-border-1" data-pf-trip-eye aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i><span>Agent view</span></button>
+              <small>Prices from the template&rsquo;s screens; extra results added for the demo.</small>
+            </aside>
+            <ol class="pf-trip-list" data-pf-trip-list aria-live="polite"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end search -->
+
+    <!-- start live: the template itself -->
+    <section id="live" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Live preview</span>
+          <h2 class="pf-h2">Try the template</h2>
+          <p class="pf-lead mb-0">Travel Engine is online. Load it here and size it as a desktop, a tablet or a phone, or open it in its own tab.</p>
+        </div>
+        <div class="pf-preview al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-live="https://travel-engine.mohammadazad.com/" data-pf-live-title="Travel Engine, live" data-dev="1440" data-pf-rise>
+          <div class="pf-preview-bar">
+            <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pf-preview-url"><i class="bi bi-lock-fill" aria-hidden="true"></i>travel-engine.mohammadazad.com</span>
+            <div class="pf-preview-devs" role="group" aria-label="Preview size">
+              <button type="button" data-pf-live-dev="1440" aria-pressed="true" title="Desktop"><i class="bi bi-display" aria-hidden="true"></i><span>Desktop</span></button>
+              <button type="button" data-pf-live-dev="820" aria-pressed="false" title="Tablet"><i class="bi bi-tablet" aria-hidden="true"></i><span>Tablet</span></button>
+              <button type="button" data-pf-live-dev="390" aria-pressed="false" title="Phone"><i class="bi bi-phone" aria-hidden="true"></i><span>Phone</span></button>
+            </div>
+            <a class="pf-preview-open" href="https://travel-engine.mohammadazad.com/" target="_blank" rel="noopener"><span>Open in a new tab</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="pf-preview-stage" data-pf-live-stage>
+            <img class="pf-preview-poster" src="img/home-02.webp" width="1905" height="3822" loading="lazy" alt="Travel Engine: its home page">
+            <div class="pf-preview-cta">
+              <button type="button" class="pf-sbtn is-main al-corner al-border al-corner-all-6 al-border-1" data-pf-live-load><i class="bi bi-play-fill" aria-hidden="true"></i>Load the live template</button>
+              <small>It loads from travel-engine.mohammadazad.com</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end live -->
+
+    <!-- start screens: pinned by portfolio.js, one screen per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">29 pages &middot; 7 parts</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-account al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="account"><span class="pf-tour-tab-name">Start</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-flight al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="flight"><span class="pf-tour-tab-name">Flights</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-hotel al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="hotel"><span class="pf-tour-tab-name">Hotels</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-holiday al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="holiday"><span class="pf-tour-tab-name">Holidays</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-bus al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="bus"><span class="pf-tour-tab-name">Bus</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-car al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="car"><span class="pf-tour-tab-name">Car</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-keeper al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="keeper"><span class="pf-tour-tab-name">Accounts</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="account" data-pf-title="Travel Engine · Home"><h3>Home: one search for everything</h3><p>Flights, hotels, buses, cars and holidays from one search, then the best offers and tour packages.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="account" data-pf-title="Travel Engine · Home · 2"><h3>Home, another way</h3><p>The same search over a sunset hero.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="account" data-pf-title="Travel Engine · Home · 3"><h3>Home, a third way</h3><p>Search beside the offers, in a collage.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="account" data-pf-title="Travel Engine · About"><h3>About</h3><p>Who is behind it, what they offer and why people choose them.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="account" data-pf-title="Travel Engine · Login"><h3>Log in</h3><p>Email and password, or Facebook and Google.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="flight" data-pf-title="Travel Engine · Flights"><h3>Flight search</h3><p>Results with filters for price, stops and times, each flight&rsquo;s details a click away.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="flight" data-pf-title="Travel Engine · Flight details"><h3>A flight, opened</h3><p>Each leg with its times and airports, the connection, baggage and amenities.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="flight" data-pf-title="Travel Engine · Refund details"><h3>Refund rules</h3><p>Fare rules and refund charges, before you book.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="flight" data-pf-title="Travel Engine · Agent view"><h3>Flights, as an agent</h3><p>Base fare, taxes, invoice price and total fare quote on every result.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="flight" data-pf-title="Travel Engine · Flight checkout"><h3>Flight checkout</h3><p>Travellers, contact, deals and the fare details, then pay.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hotel" data-pf-title="Travel Engine · Hotels"><h3>Hotel search</h3><p>Hotels with rating, location and what&rsquo;s free, filtered by price, city, rating and facilities.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hotel" data-pf-title="Travel Engine · Hotel details"><h3>A hotel</h3><p>Gallery, overview, rooms to choose from and the map.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hotel" data-pf-title="Travel Engine · Agent view"><h3>Hotels, as an agent</h3><p>The fare breakdown above every hotel.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="hotel" data-pf-title="Travel Engine · Hotel checkout"><h3>Hotel checkout</h3><p>Guests, contact and deals, then pay.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="holiday" data-pf-title="Travel Engine · Holidays"><h3>Holiday packages</h3><p>Packages with nights, places and what&rsquo;s included, filtered by duration and theme.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="holiday" data-pf-title="Travel Engine · Agent view"><h3>Holidays, as an agent</h3><p>The fare breakdown above every package.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="holiday" data-pf-title="Travel Engine · Holiday checkout"><h3>Holiday checkout</h3><p>Travellers, contact and deals for the package.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="bus" data-pf-title="Travel Engine · Buses"><h3>Bus search</h3><p>Operators with times, stops, seats left and amenities, filtered by bus type, operator and pick-up.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="bus" data-pf-title="Travel Engine · Bus details"><h3>A bus, opened</h3><p>Pick-up and drop points, policies and cancellation charges.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="bus" data-pf-title="Travel Engine · Seats"><h3>Pick a seat</h3><p>The bus&rsquo;s seat map, lower and upper deck, then boarding and dropping points.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="bus" data-pf-title="Travel Engine · Agent view"><h3>Buses, as an agent</h3><p>The fare breakdown above every bus.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="bus" data-pf-title="Travel Engine · Bus checkout"><h3>Bus checkout</h3><p>Passengers, contact and deals, then pay.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="car" data-pf-title="Travel Engine · Cars"><h3>Car search</h3><p>Cars by type with seats, bags and AC, priced with GST.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="car" data-pf-title="Travel Engine · Car details"><h3>A car, opened</h3><p>Inclusions and exclusions, before you book.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="car" data-pf-title="Travel Engine · Agent view"><h3>Cars, as an agent</h3><p>The fare breakdown above every car.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="car" data-pf-title="Travel Engine · Car checkout"><h3>Car checkout</h3><p>Trip details, travellers and deals, then pay.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="Travel Engine · Traveller"><h3>The traveller&rsquo;s account</h3><p>Bookings, payments and wallet, personal info, login and security.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="Travel Engine · Agent"><h3>The agent&rsquo;s account</h3><p>The agent&rsquo;s bookings, wallet and settings.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="Travel Engine · Super agent"><h3>The super agent&rsquo;s account</h3><p>Agents and their bookings, from one account.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 29</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <div class="pf-tour-view">
+              <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                <div class="pf-frame-bar">
+                  <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-frame-title>Travel Engine &middot; Home</span></span>
+                </div>
+                <div class="pf-screen" data-pf-zoom>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -78.1%; --d: 14.6s;">
+                    <img class="pf-shot-img" src="img/home-01.webp" width="1905" height="4900" alt="Home page, first layout">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -72.0%; --d: 11.4s;">
+                    <img class="pf-shot-img" src="img/home-02.webp" width="1905" height="3822" loading="lazy" alt="Home page, second layout">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -72.5%; --d: 11.6s;">
+                    <img class="pf-shot-img" src="img/home-03.webp" width="1905" height="3898" loading="lazy" alt="Home page, third layout">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -81.9%; --d: 17.7s;">
+                    <img class="pf-shot-img" src="img/about.webp" width="1920" height="5960" loading="lazy" alt="About page">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -37.4%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/login.webp" width="1920" height="1726" loading="lazy" alt="Login page">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -42.2%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/flight-searching.webp" width="1905" height="1855" loading="lazy" alt="Flight search results">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -53.7%; --d: 6.9s;">
+                    <img class="pf-shot-img" src="img/flight-listing-details.webp" width="1920" height="2331" loading="lazy" alt="Flight details opened in the results">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -50.8%; --d: 6.5s;">
+                    <img class="pf-shot-img" src="img/flight-listing-refund-details.webp" width="1920" height="2195" loading="lazy" alt="Flight refund details">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -49.5%; --d: 6.3s;">
+                    <img class="pf-shot-img" src="img/flight-listing-agent-view.webp" width="1920" height="2138" loading="lazy" alt="Flight results in the agent view">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -55.7%; --d: 7.2s;">
+                    <img class="pf-shot-img" src="img/flight-checkout.webp" width="1920" height="2438" loading="lazy" alt="Flight checkout">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -27.1%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/hotel-searching.webp" width="1905" height="1470" loading="lazy" alt="Hotel search results">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -62.3%; --d: 8.5s;">
+                    <img class="pf-shot-img" src="img/hotel-details.webp" width="1920" height="2865" loading="lazy" alt="Hotel details">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -46.5%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/hotel-listing-agent-view.webp" width="1920" height="2020" loading="lazy" alt="Hotel results in the agent view">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -54.6%; --d: 7.1s;">
+                    <img class="pf-shot-img" src="img/hotel-checkout.webp" width="1920" height="2380" loading="lazy" alt="Hotel checkout">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -48.1%; --d: 6.2s;">
+                    <img class="pf-shot-img" src="img/holidays.webp" width="1920" height="2080" loading="lazy" alt="Holiday packages">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -48.1%; --d: 6.2s;">
+                    <img class="pf-shot-img" src="img/holidays-agent-view.webp" width="1920" height="2080" loading="lazy" alt="Holiday packages in the agent view">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -53.3%; --d: 6.9s;">
+                    <img class="pf-shot-img" src="img/holidays-checkout.webp" width="1920" height="2312" loading="lazy" alt="Holiday checkout">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -57.2%; --d: 7.5s;">
+                    <img class="pf-shot-img" src="img/bus.webp" width="1920" height="2523" loading="lazy" alt="Bus search results">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -69.4%; --d: 10.4s;">
+                    <img class="pf-shot-img" src="img/bus-listing-details.webp" width="1920" height="3524" loading="lazy" alt="Bus details">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -63.9%; --d: 8.9s;">
+                    <img class="pf-shot-img" src="img/flight-seat-checking.webp" width="1905" height="2966" loading="lazy" alt="Bus seat selection">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -62.1%; --d: 8.4s;">
+                    <img class="pf-shot-img" src="img/bus-agent-view.webp" width="1920" height="2846" loading="lazy" alt="Bus results in the agent view">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -54.0%; --d: 7.0s;">
+                    <img class="pf-shot-img" src="img/bus-checkout.webp" width="1920" height="2346" loading="lazy" alt="Bus checkout">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -36.4%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/car-searching.webp" width="1905" height="1684" loading="lazy" alt="Car search results">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -56.4%; --d: 7.3s;">
+                    <img class="pf-shot-img" src="img/car-listing-details.webp" width="1920" height="2478" loading="lazy" alt="Car details">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -54.8%; --d: 7.1s;">
+                    <img class="pf-shot-img" src="img/car-agent-view.webp" width="1920" height="2392" loading="lazy" alt="Car results in the agent view">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -53.6%; --d: 6.9s;">
+                    <img class="pf-shot-img" src="img/car-checkout.webp" width="1920" height="2330" loading="lazy" alt="Car checkout">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -24.6%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/customer-account.webp" width="1905" height="1421" loading="lazy" alt="Customer account">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -22.1%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/agent-account.webp" width="1905" height="1375" loading="lazy" alt="Agent account">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -19.4%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/super-agent-account.webp" width="1905" height="1330" loading="lazy" alt="Super agent account">
+                  </figure>
+
+                  <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                </div>
+              </div>
+
+              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="planes" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More company work</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../aconic-admin/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid-1x2"></i>aConic Admin</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; HTML template</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#search" data-pf-nav>
+          <i class="bi bi-search al-fs-16" aria-hidden="true"></i>Search
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#live" data-pf-nav>
+          <i class="bi bi-play-circle al-fs-16" aria-hidden="true"></i>Live
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

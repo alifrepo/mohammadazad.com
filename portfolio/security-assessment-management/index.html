@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>Security Maturity Assessment – Enterprise UX & UI Case Study | Mohammad Azad</title>
+    <meta name="description" content="Security Maturity Assessment: an enterprise web app that replaced email and Excel to assess, score and approve the security maturity of 100+ government departments. UX/UI design lead: Mohammad Azad.">
+    <meta name="keywords" content="security maturity assessment, compliance platform UX, enterprise web app, GRC dashboard, audit workflow, weighted scoring, role-based dashboards, Arabic RTL, UX case study, Figma, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/security-assessment-management/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/security-assessment-management/index.html.md" title="Security Maturity Assessment (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="Security Maturity Assessment – one platform, one score, every department">
+    <meta property="og:description" content="An enterprise web app that replaced email and Excel for security assessments across 100+ departments. UX/UI design lead.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/security-assessment-management/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/security-assessment-management/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/security-assessment-management/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Security Maturity Assessment: the auditor dashboard in a stack of browser windows">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/security-assessment-management/img/og.jpg">
+    <meta name="twitter:image:alt" content="Security Maturity Assessment: the auditor dashboard in a stack of browser windows">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Security Maturity Assessment",
+      "headline": "Security Maturity Assessment – Enterprise UX & UI Case Study",
+      "description": "An enterprise web app to assess, score and approve the security maturity of 100+ government departments.",
+      "url": "https://mohammadazad.com/portfolio/security-assessment-management/",
+      "image": "https://mohammadazad.com/portfolio/security-assessment-management/img/cover.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammad Azad",
+        "url": "https://mohammadazad.com/",
+        "@id": "https://mohammadazad.com/#person"
+      },
+      "keywords": "UX design, UI design, design lead, enterprise web app, compliance, security assessment, weighted scoring, Arabic RTL, Figma"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (web format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioWeb.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="twitter:title" content="Security Maturity Assessment – one platform, one score, every department">
+    <meta name="twitter:description" content="An enterprise web app that replaced email and Excel for security assessments across 100+ departments. UX/UI design lead.">
+    <meta name="ai-summary" content="Security Maturity Assessment: an enterprise web app that replaced email and Excel to assess, score and approve the security maturity of 100+ government departments. UX/UI design lead: Mohammad Azad. This page is a company and client case study in the Work section of the portfolio of Mohammad Azad, a Dubai-based Senior Product and UI/UX Designer and design team lead with 13+ years in B2B SaaS and enterprise dashboards.">
+    <meta name="ai-topic" content="security maturity assessment, compliance platform UX, enterprise web app, GRC dashboard, audit workflow, weighted scoring, role-based dashboards, Arabic RTL, UX case study, Figma, Mohammad Azad">
+    <meta name="ai-intent" content="reviewing a senior product designer's case studies, hiring, UX/UI consulting">
+    <meta name="ai-brand" content="Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/portfolio/security-assessment-management/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://mohammadazad.com/#pills-my-work"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Security Maturity Assessment",
+              "item": "https://mohammadazad.com/portfolio/security-assessment-management/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/portfolio/security-assessment-management/#webpage",
+          "url": "https://mohammadazad.com/portfolio/security-assessment-management/",
+          "name": "Security Maturity Assessment – Enterprise UX & UI Case Study | Mohammad Azad",
+          "description": "Security Maturity Assessment: an enterprise web app that replaced email and Excel to assess, score and approve the security maturity of 100+ government departments. UX/UI design lead: Mohammad Azad.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "url": "https://mohammadazad.com/",
+            "name": "Mohammad Azad Portfolio"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/portfolio/security-assessment-management/#breadcrumb"
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://mohammadazad.com/#person",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com/"
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: shield sky blue to indigo on the portfolio's navy; --pf-tint is the product's own canvas -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #38bdf8; --pf-accent-rgb: 56, 189, 248; --pf-accent-2: #818cf8; --pf-on-accent: #03202e; --pf-tint: #eef0fb; --pf-screen-ratio: 1920 / 969; --pf-screen-aspect: 1.981;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): the checked shield, as in the header -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56" fill="#59ffc0"/>
+            <path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0" fill="#59ffc0"/>
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">security loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-shield-check text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">Security Assessment</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#flow" data-pf-nav><i class="bi bi-diagram-3" aria-hidden="true"></i>Flow</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#scoring" data-pf-nav><i class="bi bi-speedometer2" aria-hidden="true"></i>Scoring</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- control heatmap: every hexagon is a control, scored 0 to 5; the pointer is the auditor's lens (portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="controls" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>Company project &middot; Enterprise web app</span>
+            <h1 class="pf-hero-title" data-pf-intro>Security Maturity <em>Assessment</em></h1>
+            <p class="pf-lead" data-pf-intro>One platform to assess, score and approve the security of 100+ departments, instead of email and Excel.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#screens" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-layers"></i>Explore the screens</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#scoring" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-speedometer2"></i>The scoring engine</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>UX/UI Lead</b><span>My role</span></li>
+              <li><b>8</b><span>User roles</span></li>
+              <li><b>49</b><span>Screens</span></li>
+            </ul>
+          </div>
+
+          <!-- three real screens stacked in 3D: they turn toward the pointer, fan out on hover and as you scroll -->
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack" data-pf-stack>
+              <div class="pf-stack-layer is-back">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/validation-queue/queue.png" width="1920" height="969" alt="Validation queue"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-mid">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/campaign/detail.png" width="1920" height="969" alt="Campaign detail"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-front">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-primary-25">
+                  <div class="pf-frame-bar">
+                    <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i>SMA &middot; Auditor dashboard</span>
+                  </div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot>
+                      <img class="pf-shot-img" src="img/dashboard/auditor.png" width="1920" height="969" fetchpriority="high"
+                        alt="Auditor dashboard with pending validations, active campaigns, validations over time and the scoring distribution">
+                    </figure>
+                    <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- a control on its way through the chain -->
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-glass-head"><span>ITS-1.1.2</span><span class="pf-status">Validated</span></div>
+                <ol class="pf-mini-steps">
+                  <li class="is-done">Answer</li>
+                  <li class="is-done">Validate</li>
+                  <li>Approve</li>
+                </ol>
+              </div>
+
+              <!-- the maturity gauge from the design system -->
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-gauge-mini" style="--v: 0.684;"></span>
+                <span class="pf-glass-num"><b>3.42</b><span>Maturity, out of 5</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview: the shift, my role, numbers, domains and language -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">From email chains to one source of truth</h2>
+        </div>
+
+        <div class="pf-bento">
+          <!-- before / after, side by side: each row plays in turn as the card comes into view (--i staggers it) -->
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The shift</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-envelope"></i>Before &middot; Email &amp; Excel</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-shield-check"></i>After &middot; One platform</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Files lost in email chains</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>One source of truth</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Scores worked out by hand</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>One scoring engine, used everywhere</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>No one knew who was late</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>A deadline on every step</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 3;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Whole reports sent back</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Only flagged items reopen</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role &middot; UX/UI design lead</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>Research</b><small>Stakeholders, personas, structure</small></li>
+              <li style="--i: 1;"><span>02</span><b>UX</b><small>The 9-step flow, the 6-step wizard</small></li>
+              <li style="--i: 2;"><span>03</span><b>UI design</b><small>Design system and 49 screens in Figma</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">In numbers</h3>
+            <div class="pf-stats">
+              <!-- 8 roles: four on the security team, three in the department, one viewer across both -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-sides" aria-hidden="true">
+                  <span class="pf-viz-side"><small>Security</small><i style="--k: 0;"></i><i style="--k: 1;"></i><i style="--k: 2;"></i><i style="--k: 3;"></i></span>
+                  <span class="pf-viz-side is-entity"><small>Dept.</small><i style="--k: 4;"></i><i style="--k: 5;"></i><i style="--k: 6;"></i></span>
+                  <span class="pf-viz-side is-viewer"><small>Viewer</small><i style="--k: 7;"></i></span>
+                </div>
+                <b data-pf-countup="8">8</b><span>User roles</span>
+              </div>
+              <!-- 9 steps that cross between the two sides, with the returns dashed -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-chain" aria-hidden="true">
+                  <svg viewBox="0 0 184 64">
+                    <path class="pf-viz-chain-line" d="M8 12 L28 52 L48 12 L68 12 L88 12 L108 12 L128 52 L148 52 L172 32"/>
+                    <path class="pf-viz-chain-back" d="M48 12 C 46 34, 34 50, 28 52 M88 12 C 82 -2, 54 -2, 48 12"/>
+                    <circle cx="8" cy="12" r="4"/><circle cx="28" cy="52" r="4" class="is-entity"/><circle cx="48" cy="12" r="4"/><circle cx="68" cy="12" r="4"/><circle cx="88" cy="12" r="4"/><circle cx="108" cy="12" r="4"/><circle cx="128" cy="52" r="4" class="is-entity"/><circle cx="148" cy="52" r="4" class="is-entity"/><circle cx="172" cy="32" r="5" class="is-end"/>
+                  </svg>
+                </div>
+                <b data-pf-countup="9">9</b><span>Workflow steps</span>
+              </div>
+              <!-- 49 screens, one tile each, coloured by area -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-waffle is-small" style="--cols: 7;" aria-hidden="true"><span class="pf-role-dash" style="--k: 0;"></span><span class="pf-role-dash" style="--k: 1;"></span><span class="pf-role-dash" style="--k: 2;"></span><span class="pf-role-dash" style="--k: 3;"></span><span class="pf-role-dash" style="--k: 4;"></span><span class="pf-role-dash" style="--k: 5;"></span><span class="pf-role-dash" style="--k: 6;"></span><span class="pf-role-dash" style="--k: 7;"></span><span class="pf-role-framework" style="--k: 8;"></span><span class="pf-role-framework" style="--k: 9;"></span><span class="pf-role-framework" style="--k: 10;"></span><span class="pf-role-framework" style="--k: 11;"></span><span class="pf-role-framework" style="--k: 12;"></span><span class="pf-role-campaign" style="--k: 13;"></span><span class="pf-role-campaign" style="--k: 14;"></span><span class="pf-role-campaign" style="--k: 15;"></span><span class="pf-role-campaign" style="--k: 16;"></span><span class="pf-role-campaign" style="--k: 17;"></span><span class="pf-role-campaign" style="--k: 18;"></span><span class="pf-role-campaign" style="--k: 19;"></span><span class="pf-role-campaign" style="--k: 20;"></span><span class="pf-role-campaign" style="--k: 21;"></span><span class="pf-role-campaign" style="--k: 22;"></span><span class="pf-role-campaign" style="--k: 23;"></span><span class="pf-role-campaign" style="--k: 24;"></span><span class="pf-role-campaign" style="--k: 25;"></span><span class="pf-role-campaign" style="--k: 26;"></span><span class="pf-role-campaign" style="--k: 27;"></span><span class="pf-role-answer" style="--k: 28;"></span><span class="pf-role-answer" style="--k: 29;"></span><span class="pf-role-answer" style="--k: 30;"></span><span class="pf-role-answer" style="--k: 31;"></span><span class="pf-role-answer" style="--k: 32;"></span><span class="pf-role-answer" style="--k: 33;"></span><span class="pf-role-validate" style="--k: 34;"></span><span class="pf-role-validate" style="--k: 35;"></span><span class="pf-role-validate" style="--k: 36;"></span><span class="pf-role-validate" style="--k: 37;"></span><span class="pf-role-validate" style="--k: 38;"></span><span class="pf-role-report" style="--k: 39;"></span><span class="pf-role-report" style="--k: 40;"></span><span class="pf-role-report" style="--k: 41;"></span><span class="pf-role-report" style="--k: 42;"></span><span class="pf-role-report" style="--k: 43;"></span><span class="pf-role-report" style="--k: 44;"></span><span class="pf-role-report" style="--k: 45;"></span><span class="pf-role-report" style="--k: 46;"></span><span class="pf-role-report" style="--k: 47;"></span><span class="pf-role-report" style="--k: 48;"></span></div>
+                <b data-pf-countup="49">49</b><span>Screens</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- four domains, one score: the path a score rolls up, and the four toolkits -->
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Four domains, one score</h3>
+            <ol class="pf-rollup" aria-label="How a score rolls up">
+              <li style="--k: 0;">Control</li>
+              <li style="--k: 1;">Function</li>
+              <li style="--k: 2;">Domain</li>
+              <li style="--k: 3;">Department</li>
+              <li style="--k: 4;">Organisation</li>
+            </ol>
+            <ul class="pf-domains">
+              <li style="--k: 0;"><i class="bi bi-display"></i><b>IT Security</b><small>Own team and toolkit</small></li>
+              <li style="--k: 1;"><i class="bi bi-cpu"></i><b>OT Security</b><small>Own team and toolkit</small></li>
+              <li style="--k: 2;"><i class="bi bi-exclamation-diamond"></i><b>Fraud &amp; Corruption</b><small>No "not applicable"</small></li>
+              <li style="--k: 3;"><i class="bi bi-door-closed"></i><b>Physical Security</b><small>Own team and toolkit</small></li>
+            </ul>
+            <p class="pf-card-note">50 to 60 controls per assessment, each scored 0 to 5 with its own weight.</p>
+          </article>
+
+          <!-- Arabic first -->
+          <article class="pf-card pf-lang is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Arabic first</h3>
+            <div class="pf-lang-pair" aria-hidden="true">
+              <span class="pf-lang-ar" lang="ar" dir="rtl">عربي</span>
+              <span class="pf-lang-arrow"><i class="bi bi-arrow-left-right"></i></span>
+              <span class="pf-lang-en">EN</span>
+            </div>
+            <p>Right to left by default, English second. Every screen, report, alert and empty state exists in both.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start lifecycle: the 9 steps across the two sides, played by portfolio.js; returns are drawn for the step on show -->
+    <section id="flow" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">The workflow</span>
+          <h2 class="pf-h2">Nine steps, two sides</h2>
+          <p class="pf-lead mb-0">An assessment moves between the security team and the department. Tap a step to see who acts.</p>
+        </div>
+
+        <div class="pf-life al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-life data-pf-rise>
+          <div class="pf-life-scroll" data-pf-life-scroll>
+            <div class="pf-life-track">
+              <span class="pf-life-lane is-top" aria-hidden="true"><i class="bi bi-shield-check"></i>Security team</span>
+              <span class="pf-life-lane is-bottom" aria-hidden="true"><i class="bi bi-building"></i>Department</span>
+              <svg class="pf-life-svg" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
+                <path class="pf-life-base" data-pf-life-base></path>
+                <path class="pf-life-done" data-pf-life-done></path>
+                <path class="pf-life-back" data-pf-life-back></path>
+              </svg>
+              <span class="pf-life-token" data-pf-life-token aria-hidden="true"></span>
+
+              <!-- --x / --y place the step on the track (% of its width / height); data-pf-back is the step a return goes to -->
+              <button type="button" class="pf-life-node" data-pf-life-step style="--x: 15; --y: 28;" data-pf-who="Auditor" data-pf-text="Builds the framework, sets up the campaign and publishes it."><i class="bi bi-ui-checks-grid"></i><small>01</small><b>Prepare</b></button>
+              <button type="button" class="pf-life-node is-bottom" data-pf-life-step style="--x: 25; --y: 72;" data-pf-who="Department SPOC" data-pf-text="Answers the self-assessment, attaches evidence and submits one function at a time."><i class="bi bi-pencil-square"></i><small>02</small><b>Answer</b></button>
+              <button type="button" class="pf-life-node" data-pf-life-step style="--x: 35; --y: 28;" data-pf-who="Auditor" data-pf-text="Checks the evidence and scores each control 0 to 5." data-pf-back="1" data-pf-back-text="Sends back to the SPOC: only the flagged controls"><i class="bi bi-clipboard-check"></i><small>03</small><b>Validate</b></button>
+              <button type="button" class="pf-life-node" data-pf-life-step style="--x: 45; --y: 28;" data-pf-who="Auditor" data-pf-text="Scores lock and the platform drafts the report."><i class="bi bi-file-earmark-bar-graph"></i><small>04</small><b>Report</b></button>
+              <button type="button" class="pf-life-node" data-pf-life-step style="--x: 55; --y: 28;" data-pf-who="Team Leader" data-pf-text="Approves the report, or asks for changes on specific items." data-pf-back="2" data-pf-back-text="Modifications required: flagged items go back to the auditor"><i class="bi bi-person-check"></i><small>05</small><b>Review</b></button>
+              <button type="button" class="pf-life-node" data-pf-life-step style="--x: 65; --y: 28;" data-pf-who="SMD Director" data-pf-text="Gives the final approval on the security side." data-pf-back="2" data-pf-back-text="Modifications required: unchanged items stay frozen"><i class="bi bi-patch-check"></i><small>06</small><b>Approve</b></button>
+              <button type="button" class="pf-life-node is-bottom" data-pf-life-step style="--x: 75; --y: 72;" data-pf-who="Department Director" data-pf-text="Acknowledges the findings for the department." data-pf-back="2" data-pf-back-text="Returns items with comments, through the auditor, never to the SPOC"><i class="bi bi-hand-thumbs-up"></i><small>07</small><b>Acknowledge</b></button>
+              <button type="button" class="pf-life-node is-bottom" data-pf-life-step style="--x: 85; --y: 72;" data-pf-who="CEO" data-pf-text="Signs off the whole assessment for the organisation."><i class="bi bi-vector-pen"></i><small>08</small><b>Sign off</b></button>
+              <button type="button" class="pf-life-node is-end" data-pf-life-step style="--x: 95; --y: 50;" data-pf-who="Platform" data-pf-text="Dashboards update, reports go out and the campaign is archived."><i class="bi bi-broadcast"></i><small>09</small><b>Publish</b></button>
+            </div>
+          </div>
+
+          <div class="pf-life-detail" aria-live="polite">
+            <span class="pf-life-num" data-pf-life-num>01</span>
+            <div class="pf-life-copy">
+              <h3 data-pf-life-title>Prepare</h3>
+              <p data-pf-life-text>Builds the framework, sets up the campaign and publishes it.</p>
+            </div>
+            <div class="pf-life-tags">
+              <span class="pf-role" data-pf-life-who>Auditor</span>
+              <span class="pf-life-ret" data-pf-life-ret hidden><i class="bi bi-arrow-return-left"></i><span></span></span>
+            </div>
+          </div>
+
+          <ul class="pf-life-rules">
+            <li><i class="bi bi-unlock"></i><div><b>Every return is partial</b><span>Only flagged items unlock. Everything else stays frozen.</span></div></li>
+            <li><i class="bi bi-shield-lock"></i><div><b>Two-hop rule</b><span>Approvers never reach the SPOC directly. Returns go through the auditor.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- end lifecycle -->
+
+    <!-- start screens: pinned by portfolio.js, one screen per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <!-- chapters (one per stage of the work; ticks are added by JS) and captions -->
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">20 key screens &middot; 6 stages</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-framework al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="framework"><span class="pf-tour-tab-name">Frameworks</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-setup al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="setup"><span class="pf-tour-tab-name">Set up</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-campaign al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="campaign"><span class="pf-tour-tab-name">Campaigns</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-answer al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="answer"><span class="pf-tour-tab-name">Answer</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-validate al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="validate"><span class="pf-tour-tab-name">Validate</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-report al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="report"><span class="pf-tour-tab-name">Score &amp; report</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <!-- data-pf-role picks the chapter, data-pf-title fills the frame's address bar -->
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="framework" data-pf-title="SMA · Framework library"><h3>Framework library</h3><p>Every toolkit, its version and where it's used.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="framework" data-pf-title="SMA · Framework detail"><h3>Framework detail</h3><p>Functions and controls, each with its weight.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="framework" data-pf-title="SMA · Compare versions"><h3>Compare versions</h3><p>What changed between two versions, row by row.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="setup" data-pf-title="SMA · New campaign · 1 of 6"><h3>1 &middot; Framework</h3><p>Pick the framework. Its version locks at publish.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="setup" data-pf-title="SMA · New campaign · 2 of 6"><h3>2 &middot; Targeting</h3><p>Choose the agencies and departments.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="setup" data-pf-title="SMA · New campaign · 3 of 6"><h3>3 &middot; Scope</h3><p>Switch controls off for one department only.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="setup" data-pf-title="SMA · New campaign · 4 of 6"><h3>4 &middot; Schedule &amp; SLA</h3><p>A deadline for every step, per department.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="setup" data-pf-title="SMA · New campaign · 5 of 6"><h3>5 &middot; Assignment</h3><p>A lead auditor for each department.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="setup" data-pf-title="SMA · New campaign · 6 of 6"><h3>6 &middot; Review &amp; publish</h3><p>Check everything once, then publish.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="campaign" data-pf-title="SMA · Campaigns"><h3>Campaigns</h3><p>Every campaign with its progress and status.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="campaign" data-pf-title="SMA · Campaign detail"><h3>Campaign detail</h3><p>Each department's step, deadline and progress.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="campaign" data-pf-title="SMA · SLA tracking"><h3>SLA tracking</h3><p>On track, near the deadline or overdue.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="answer" data-pf-title="SMA · Self-assessment"><h3>Self-assessment</h3><p>The SPOC answers one function at a time.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="answer" data-pf-title="SMA · Answer a control"><h3>Answer a control</h3><p>A score, the evidence and the thread, in one place.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="answer" data-pf-title="SMA · Evidence"><h3>Evidence</h3><p>Every file, linked to its control.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="validate" data-pf-title="SMA · Validation queue"><h3>Validation queue</h3><p>Submissions waiting for the auditor.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="validate" data-pf-title="SMA · Validation"><h3>Validate</h3><p>Check the evidence, score it, or send it back.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="report" data-pf-title="SMA · Scoring"><h3>Scoring</h3><p>One score, from each control up to the campaign.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="report" data-pf-title="SMA · Reports"><h3>Reports</h3><p>Four templates, built in the background.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="report" data-pf-title="SMA · Generate report"><h3>Generate a report</h3><p>Template, settings, review: three steps.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 20</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <!-- screens, in caption order; pop-ups sit over the screen they open from. Spots: --x/--y in % of the image -->
+            <div class="pf-tour-view">
+              <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                <div class="pf-frame-bar">
+                  <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-frame-title>SMA &middot; Framework library</span></span>
+                </div>
+                <div class="pf-screen" data-pf-zoom>
+                  <!-- frameworks -->
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/framework/library-cards.png" width="1920" height="969" alt="Framework library as cards">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/framework/detail.png" width="1920" height="969" loading="lazy" alt="Framework detail with functions, controls and version history">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/framework/compare-versions.png" width="1920" height="969" loading="lazy" alt="Two framework versions compared">
+                    <button type="button" class="pf-spot" style="--x: 13%; --y: 28%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>What changed</b>Added, removed, modified, reweighted.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 50%; --y: 59%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Row by row</b>Old and new value side by side.</span></button>
+                  </figure>
+
+                  <!-- campaign set-up wizard -->
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/campaign/wizard-1-framework.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 1: framework selection">
+                    <button type="button" class="pf-spot" style="--x: 30%; --y: 16%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Six steps</b>Saved as a draft as you go.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 89%; --y: 14%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Preview</b>The framework's functions before you pick.</span></button>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/campaign/wizard-2-targeting.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 2: targeting">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/campaign/wizard-3-scope.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 3: scope per department">
+                    <button type="button" class="pf-spot" style="--x: 86%; --y: 66%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Per-department scope</b>A control can be off for one department only.</span></button>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/campaign/wizard-4-schedule.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 4: schedule and SLA">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/campaign/wizard-5-assignment.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 5: assignment">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/campaign/wizard-6-review.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 6: review and publish">
+                  </figure>
+
+                  <!-- campaigns -->
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/campaign/listing-cards.png" width="1920" height="969" loading="lazy" alt="Campaigns as cards">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/campaign/detail.png" width="1920" height="969" loading="lazy" alt="Campaign detail with each department's phase">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/campaign/detail-sla.png" width="1920" height="969" loading="lazy" alt="SLA tracking with a timeline per department">
+                    <button type="button" class="pf-spot" style="--x: 27%; --y: 73%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>SLA timeline</b>Today's line against every deadline.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 88%; --y: 50%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Where everyone is</b>Departments at each of the nine steps.</span></button>
+                  </figure>
+
+                  <!-- answer -->
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/spoc/self-assessment.png" width="1920" height="969" loading="lazy" alt="Self-assessment by function">
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot>
+                    <img class="pf-shot-backdrop" src="img/spoc/self-assessment.png" width="1920" height="969" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/spoc/add-response.png" width="1140" height="801" loading="lazy" alt="Answer a control: score, evidence and audit log">
+                      <button type="button" class="pf-spot" style="--x: 46%; --y: 64%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>0 to 5</b>Or N/A, where the domain allows it.</span></button>
+                      <button type="button" class="pf-spot" style="--x: 72%; --y: 10%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>The thread</b>Every message, kept with the control.</span></button>
+                    </div>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/spoc/evidence.png" width="1920" height="969" loading="lazy" alt="Evidence files linked to controls">
+                  </figure>
+
+                  <!-- validate -->
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/validation-queue/queue.png" width="1920" height="969" loading="lazy" alt="Validation queue">
+                    <button type="button" class="pf-spot" style="--x: 27%; --y: 28%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Status first</b>Pending, validated or returned.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 88%; --y: 41%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>The auditor's day</b>Validated today, average time, send-back rate.</span></button>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/validation-queue/details.png" width="1920" height="969" loading="lazy" alt="Validation detail for one submission">
+                  </figure>
+
+                  <!-- score and report -->
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/scoring/by-campaign.png" width="1920" height="969" loading="lazy" alt="Scoring overview by campaign">
+                    <button type="button" class="pf-spot" style="--x: 64%; --y: 52%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Validated, disputed, pending</b>Per campaign, from one calculation.</span></button>
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/reports/center.png" width="1920" height="969" loading="lazy" alt="Reports center with four templates">
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot>
+                    <img class="pf-shot-backdrop" src="img/reports/center.png" width="1920" height="969" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/reports/generate-1.png" width="1140" height="801" loading="lazy" alt="Generate a report, step 1 of 3: pick a template">
+                    </div>
+                  </figure>
+
+                  <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                </div>
+              </div>
+
+              <!-- filmstrip: thumbnails are built by portfolio.js -->
+              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start roles: one dashboard per role (portfolio.js cycles them while in view; a pick holds it) -->
+    <section id="roles" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Eight roles</span>
+          <h2 class="pf-h2">One platform, eight views</h2>
+          <p class="pf-lead mb-0">Each role opens on its own dashboard and sees only its own scope, by role, domain, department and status.</p>
+        </div>
+
+        <div class="pf-roleview al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-roleview="SMA" data-pf-rise>
+          <div class="pf-roleview-list" role="group" aria-label="Role">
+            <span class="pf-roleview-group">Security team</span>
+            <button type="button" class="pf-roleview-btn" data-pf-role-pick data-pf-src="img/dashboard/admin.png" data-pf-scope="The whole platform: users, teams, frameworks and set-up." aria-pressed="true"><i class="bi bi-gear"></i><b>Admin</b></button>
+            <button type="button" class="pf-roleview-btn" data-pf-role-pick data-pf-src="img/dashboard/auditor.png" data-pf-scope="The departments of their own domain team." aria-pressed="false"><i class="bi bi-clipboard-check"></i><b>Auditor</b></button>
+            <button type="button" class="pf-roleview-btn" data-pf-role-pick data-pf-src="img/dashboard/team-leader.png" data-pf-scope="Reports awaiting sign-off and how the team is doing." aria-pressed="false"><i class="bi bi-people"></i><b>Team Leader</b></button>
+            <button type="button" class="pf-roleview-btn" data-pf-role-pick data-pf-src="img/dashboard/smd-director.png" data-pf-scope="Final approvals and everything published this quarter." aria-pressed="false"><i class="bi bi-patch-check"></i><b>SMD Director</b></button>
+
+            <span class="pf-roleview-group">Department</span>
+            <button type="button" class="pf-roleview-btn" data-pf-role-pick data-pf-src="img/spoc/self-assessment.png" data-pf-scope="Their own department's assessment. Scores stay hidden until publication." aria-pressed="false"><i class="bi bi-pencil-square"></i><b>SPOC</b></button>
+            <button type="button" class="pf-roleview-btn" data-pf-role-pick data-pf-src="img/dashboard/department-director.png" data-pf-scope="Findings to acknowledge and the department's score." aria-pressed="false"><i class="bi bi-hand-thumbs-up"></i><b>Department Director</b></button>
+            <button type="button" class="pf-roleview-btn" data-pf-role-pick data-pf-src="img/dashboard/ceo.png" data-pf-scope="The organisation's score, its trend and what's left to sign." aria-pressed="false"><i class="bi bi-vector-pen"></i><b>CEO</b></button>
+
+            <span class="pf-roleview-group">Across both</span>
+            <button type="button" class="pf-roleview-btn" data-pf-role-pick data-pf-src="img/dashboard/viewer.png" data-pf-scope="Read-only, limited to their departments and domains." aria-pressed="false"><i class="bi bi-eye"></i><b>Viewer</b></button>
+          </div>
+
+          <div class="pf-roleview-view">
+            <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+              <div class="pf-frame-bar">
+                <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-roleview-title>SMA &middot; Admin</span></span>
+              </div>
+              <div class="pf-screen" data-pf-zoom>
+                <img class="pf-shot-img" data-pf-shot data-pf-roleview-img src="img/dashboard/admin.png" width="1920" height="969" loading="lazy" alt="Admin dashboard">
+                <span class="pf-roleview-scan" aria-hidden="true"></span>
+              </div>
+            </div>
+            <p class="pf-roleview-scope"><i class="bi bi-eye"></i><span><b>Sees</b> <span data-pf-roleview-scope>The whole platform: users, teams, frameworks and set-up.</span></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end roles -->
+
+    <!-- start scoring challenge: the weighted score worked out live, and the partial return -->
+    <section id="scoring" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Design challenge</span>
+          <h2 class="pf-h2">One calculation, everywhere</h2>
+          <p class="pf-lead mb-0">An earlier attempt failed because screens showed different numbers. So there is one scoring engine, and every screen reads from it. Try it.</p>
+        </div>
+
+        <div class="pf-challenge">
+          <!-- the engine: change a score, and the dashboard, the approval and the report all move together -->
+          <div class="pf-engine al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-engine data-pf-rise>
+            <div class="pf-engine-controls">
+              <h3 class="pf-card-title">Score the controls</h3>
+              <ul class="pf-engine-rows">
+                <li class="pf-engine-row" data-pf-engine-row data-pf-w="2" data-pf-s="3">
+                  <div class="pf-engine-id"><code>ITS-1.1.1</code><span>Access provisioning documented</span></div>
+                  <span class="pf-engine-w">w 2.0</span>
+                  <div class="pf-engine-score" role="radiogroup" aria-label="Score for ITS-1.1.1"></div>
+                </li>
+                <li class="pf-engine-row" data-pf-engine-row data-pf-w="3" data-pf-s="4">
+                  <div class="pf-engine-id"><code>ITS-1.1.2</code><span>MFA for privileged and remote access</span></div>
+                  <span class="pf-engine-w">w 3.0</span>
+                  <div class="pf-engine-score" role="radiogroup" aria-label="Score for ITS-1.1.2"></div>
+                </li>
+                <li class="pf-engine-row" data-pf-engine-row data-pf-w="1.5" data-pf-s="2">
+                  <div class="pf-engine-id"><code>ITS-2.1.1</code><span>Firewall configuration policy</span></div>
+                  <span class="pf-engine-w">w 1.5</span>
+                  <div class="pf-engine-score" role="radiogroup" aria-label="Score for ITS-2.1.1"></div>
+                </li>
+                <li class="pf-engine-row" data-pf-engine-row data-pf-w="2.5" data-pf-s="5">
+                  <div class="pf-engine-id"><code>ITS-3.1.4</code><span>Backups tested regularly</span></div>
+                  <span class="pf-engine-w">w 2.5</span>
+                  <div class="pf-engine-score" role="radiogroup" aria-label="Score for ITS-3.1.4"></div>
+                </li>
+              </ul>
+              <p class="pf-engine-formula"><span>Σ(w × s) / Σw</span><code data-pf-engine-formula>(6 + 12 + 3 + 12.5) / 9</code></p>
+            </div>
+
+            <div class="pf-engine-out">
+              <div class="pf-gauge" data-pf-gauge style="--v: 0.744;">
+                <svg viewBox="0 0 200 116" aria-hidden="true">
+                  <path class="pf-gauge-track" d="M14 104 A 86 86 0 0 1 186 104"/>
+                  <path class="pf-gauge-fill" d="M14 104 A 86 86 0 0 1 186 104" pathLength="100"/>
+                </svg>
+                <div class="pf-gauge-num"><b data-pf-engine-score>3.72</b><span>out of 5</span></div>
+                <div class="pf-gauge-scale" aria-hidden="true"><span>0 Initial</span><span>3 Defined</span><span>5 Optimized</span></div>
+              </div>
+              <p class="pf-engine-precise">Full precision <code data-pf-engine-precise>3.7222…</code>, rounded once, on screen.</p>
+
+              <!-- the same number on three screens -->
+              <ul class="pf-engine-mirrors" aria-label="The same score on every screen">
+                <li><i class="bi bi-grid-1x2"></i><span>Dashboard</span><b data-pf-engine-mirror>3.72</b></li>
+                <li><i class="bi bi-patch-check"></i><span>Approval</span><b data-pf-engine-mirror>3.72</b></li>
+                <li><i class="bi bi-file-earmark-pdf"></i><span>Report</span><b data-pf-engine-mirror>3.72</b></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- partial return: flag items, and only those reopen -->
+          <div class="pf-reopen al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-reopen data-pf-rise>
+            <h3 class="pf-card-title">Partial, not binary</h3>
+            <p>Flag the items to fix. Only those reopen. The rest stay frozen, so nobody redoes forty items to fix three.</p>
+            <ul class="pf-reopen-list">
+              <li><button type="button" class="pf-reopen-row" data-pf-reopen-row aria-pressed="false"><code>ITS-1.1.1</code><span>Access provisioning</span><em></em></button></li>
+              <li><button type="button" class="pf-reopen-row" data-pf-reopen-row aria-pressed="false"><code>ITS-1.1.2</code><span>MFA for admins</span><em></em></button></li>
+              <li><button type="button" class="pf-reopen-row" data-pf-reopen-row aria-pressed="false"><code>ITS-1.1.3</code><span>Admin rights review</span><em></em></button></li>
+              <li><button type="button" class="pf-reopen-row" data-pf-reopen-row aria-pressed="false"><code>ITS-2.1.1</code><span>Firewall policy</span><em></em></button></li>
+              <li><button type="button" class="pf-reopen-row" data-pf-reopen-row aria-pressed="false"><code>ITS-2.1.2</code><span>Intrusion detection</span><em></em></button></li>
+              <li><button type="button" class="pf-reopen-row" data-pf-reopen-row aria-pressed="false"><code>ITS-3.1.4</code><span>Backup testing</span><em></em></button></li>
+            </ul>
+            <p class="pf-reopen-sum" data-pf-reopen-sum>Nothing flagged. Everything stays frozen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end scoring challenge -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section pt-0">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="hex" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More company work</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+              <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+              <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+              <a href="../social-media-for-farmers/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-flower1"></i>Mahavedh</span>
+              </a>
+              <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+              <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+              <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+            </div>
+            <div class="position-relative d-inline-flex">
+              <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+              <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+              <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+              </a>
+              <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+              <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+              <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; Company project</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#flow" data-pf-nav>
+          <i class="bi bi-diagram-3 al-fs-16" aria-hidden="true"></i>Flow
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#scoring" data-pf-nav>
+          <i class="bi bi-speedometer2 al-fs-16" aria-hidden="true"></i>Scoring
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

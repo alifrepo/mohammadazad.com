@@ -1,0 +1,129 @@
+// ==========================================================================
+// Portfolio case studies - WEB format (desktop screens in a browser frame)
+// Compiled to assets/dist/css/portfolioWeb.css; shared parts live in portfolio/_base.scss
+// Motion is driven by assets/dist/js/portfolio.js (GSAP + ScrollTrigger)
+// ==========================================================================
+
+@use 'portfolio/base';
+@use 'portfolio/workflow';
+@use 'portfolio/workspace';
+@use 'portfolio/cases';
+@use 'portfolio/access';
+@use 'portfolio/command';
+@use 'portfolio/suite';
+@use 'portfolio/store';
+@use 'portfolio/quad';
+@use 'portfolio/quint';
+@use 'portfolio/ask';
+@use 'portfolio/duo';
+
+$pf-frame-bar-h: 36px;
+$pf-strip-h: 46px; // filmstrip under the tour frame, gap included
+
+// -------------------------
+// Browser frame: corner-cut with alfuix (al-corner + al-border in the HTML); the glow sits behind it
+// -------------------------
+.pf-frame-web {
+  overflow: hidden;
+  background: #0b1a33;
+
+  .pf-screen {
+    aspect-ratio: var(--pf-screen-ratio, 1920 / 920);
+  }
+}
+
+.pf-frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: $pf-frame-bar-h;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+
+  @media (max-width: 575.98px) {
+    height: 26px;
+    padding: 0 10px;
+  }
+}
+
+// window controls as small diamonds, in keeping with the cut corners
+.pf-frame-dots {
+  display: flex;
+  flex: none;
+  gap: 8px;
+
+  i {
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+
+    &:nth-child(1) {
+      background: #ff5f57;
+    }
+
+    &:nth-child(2) {
+      background: #febc2e;
+    }
+
+    &:nth-child(3) {
+      background: #28c840;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    gap: 6px;
+
+    i {
+      width: 6px;
+      height: 6px;
+    }
+  }
+}
+
+.pf-frame-url {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 360px;
+  height: 22px;
+  margin-inline: auto;
+  overflow: hidden;
+  font-family: var(--bs-font-monospace);
+  font-size: 11px;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+
+  i {
+    font-size: 9px;
+  }
+
+  @media (max-width: 575.98px) {
+    height: 16px;
+    font-size: 9px;
+  }
+}
+
+// the frame and its filmstrip stay inside the pinned stage on short screens
+// (--pf-screen-aspect: the screens' width / height, set with --pf-screen-ratio when they aren't 1920 x 920)
+.pf-tour-ready .pf-tour-view {
+  width: min(100%, calc((var(--pf-stage-h) - 48px - #{$pf-frame-bar-h} - #{$pf-strip-h}) * var(--pf-screen-aspect, 2.087)));
+  margin-inline: auto;
+
+  @media (max-width: 991.98px) {
+    width: 100%;
+  }
+}
+
+// no JS: screens stack inside one tall frame
+.pf-tour:not(.pf-tour-ready) .pf-frame-web .pf-screen {
+  aspect-ratio: auto;
+}
+
+.pf-tour:not(.pf-tour-ready) .pf-shot-modal {
+  aspect-ratio: var(--pf-screen-ratio, 1920 / 920);
+}

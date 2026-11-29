@@ -1,0 +1,30 @@
+// ==========================================================================
+// Segmented control: Bootstrap .btn-check radios + labels in an alfuix frame.
+// Used for theme, difficulty and camera.
+// ==========================================================================
+@use '../abstracts/mixins' as *;
+
+.seg {
+  display: inline-flex; gap: 4px; padding: 4px;
+  @include glass;
+  @include frame(var(--or-line-2));
+
+  &__opt {
+    flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 2.5rem; padding: 0 1rem; margin: 0;
+    font-size: .6875rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; white-space: nowrap;
+    color: var(--or-ink-2);
+    cursor: pointer; user-select: none;
+    transition: color .25s $ease, background .25s $ease;
+    i { font-size: .95rem; }
+    &:hover { color: var(--or-ink); background: var(--or-surface-hi); }
+  }
+  // the frame's corners are cut 12px and padded 4px, so in the markup the first option is cut al-ts-10 and the
+  // last al-be-10 (8px elsewhere): their corners stay parallel to the frame (alfuix sets cuts with !important)
+  .btn-check:checked + &__opt { color: var(--or-on-accent); background: var(--or-cta); }
+  .btn-check:focus-visible + &__opt { box-shadow: inset 0 0 0 1px var(--or-accent-2); color: var(--or-ink); }
+  .btn-check:checked:focus-visible + &__opt { box-shadow: inset 0 0 0 2px var(--or-bg); }
+
+  &--theme { .seg__opt { min-height: 2.25rem; padding: 0 .9rem; } }
+  @include down(md) { &--theme { width: 100%; } }
+}

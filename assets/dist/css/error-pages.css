@@ -1,0 +1,181 @@
+/*!
+ * error-pages.css — shared layout + flair for the 404 / 500 pages.
+ * The three.js particle code (404/500) fills the stage; the message and actions sit over a soft
+ * radial scrim for legibility. --err-accent lets 500 run warm (amber) while 404 stays brand green.
+ */
+:root { --err-accent: var(--bs-primary-rgb, 89, 255, 192); }
+
+.err-page {
+  min-height: 100svh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+.err-500 { --err-accent: 255, 176, 32; }
+
+/* stage holds the particle canvas + the overlaid content */
+.err-stage {
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  min-height: 60svh;
+  overflow: hidden;
+}
+canvas.err-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+/* hide the canvas and show the static number when WebGL/motion is unavailable */
+.err-no3d canvas.err-fx { display: none; }
+
+.err-content {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 640px);
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+/* soft radial scrim so the copy stays readable over the particles */
+.err-content::before {
+  content: "";
+  position: absolute;
+  inset: -12% -20%;
+  z-index: -1;
+  background: radial-gradient(60% 70% at 50% 55%, rgba(3, 13, 31, 0.78), rgba(3, 13, 31, 0.28) 60%, transparent 78%);
+  pointer-events: none;
+}
+:root[data-theme="light"] .err-content::before {
+  background: radial-gradient(60% 70% at 50% 55%, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.3) 60%, transparent 78%);
+}
+
+.err-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgb(var(--err-accent));
+  margin-bottom: 1rem;
+}
+.err-eyebrow .err-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgb(var(--err-accent));
+  box-shadow: 0 0 0 0 rgba(var(--err-accent), 0.6);
+  animation: err-pulse 1.8s ease-out infinite;
+}
+@keyframes err-pulse { to { box-shadow: 0 0 0 12px rgba(var(--err-accent), 0); } }
+
+.err-title {
+  font-weight: 800;
+  font-size: clamp(1.9rem, 1.2rem + 3.4vw, 3.1rem);
+  line-height: 1.04;
+  margin: 0 0 0.9rem;
+}
+.err-title .err-accent { color: rgb(var(--err-accent)); }
+.err-text {
+  font-size: clamp(0.98rem, 0.92rem + 0.4vw, 1.12rem);
+  opacity: 0.72;
+  margin: 0 auto 1.8rem;
+  max-width: 48ch;
+}
+
+.err-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+.err-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.err-btn-primary {
+  color: #04120a;
+  background: rgb(var(--err-accent));
+  box-shadow: 0 10px 30px -10px rgba(var(--err-accent), 0.6);
+}
+.err-500 .err-btn-primary { color: #1a1206; }
+.err-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -12px rgba(var(--err-accent), 0.8); }
+/* ghost + primary use the Alfuix border ring (--al-border-bg) so the stroke follows the clipped
+   corners instead of a plain CSS border cutting across them */
+.err-btn-ghost {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  --al-border-bg: rgba(var(--err-accent), 0.45);
+}
+:root[data-theme="light"] .err-btn-ghost { color: var(--bs-body-color); background: rgba(0, 0, 0, 0.04); }
+.err-btn-ghost:hover { transform: translateY(-2px); background: rgba(var(--err-accent), 0.14); --al-border-bg: rgba(var(--err-accent), 0.9); }
+.err-btn-primary { --al-border-bg: rgba(var(--err-accent), 0.9); }
+
+.err-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+.err-links a {
+  color: inherit;
+  opacity: 0.6;
+  text-decoration: none;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+.err-links a:hover { opacity: 1; color: rgb(var(--err-accent)); }
+
+/* static fallback number (shown only when the particle canvas can't run) */
+.err-code-fallback {
+  display: none;
+  font-family: "Jura", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(6rem, 22vw, 15rem);
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  margin: 0 0 1rem;
+  color: transparent;
+  background: linear-gradient(180deg, rgb(var(--err-accent)), rgba(var(--err-accent), 0.35));
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 60px rgba(var(--err-accent), 0.25);
+}
+.err-no3d .err-code-fallback { display: block; animation: err-flicker 4s steps(1) infinite; }
+@keyframes err-flicker {
+  0%, 93%, 100% { opacity: 1; }
+  94% { opacity: 0.4; }
+  95% { opacity: 1; }
+  96% { opacity: 0.6; }
+}
+
+/* faint moving scanline across the stage for a signal-interference feel */
+.err-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(rgba(var(--err-accent), 0) 0, rgba(var(--err-accent), 0.05) 50%, rgba(var(--err-accent), 0) 100%);
+  background-size: 100% 8px;
+  mix-blend-mode: screen;
+  opacity: 0.5;
+  animation: err-scan 7s linear infinite;
+}
+@keyframes err-scan { from { background-position: 0 -100vh; } to { background-position: 0 100vh; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .err-eyebrow .err-dot, .err-code-fallback, .err-stage::after { animation: none; }
+}

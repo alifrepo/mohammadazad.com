@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" fill="none">
+  <defs>
+    <radialGradient id="mz-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(900 280) scale(520)">
+      <stop offset="0" stop-color="#a855f7" stop-opacity=".34" />
+      <stop offset=".45" stop-color="#7e22ce" stop-opacity=".1" />
+      <stop offset="1" stop-color="#7e22ce" stop-opacity="0" />
+    </radialGradient>
+    <!-- the app icon's wallet (from mizan-icon.svg, drawn in its 100-unit box) -->
+    <linearGradient id="mz-w0" x1="11.523" y1="33.84" x2="68.8313" y2="55.7152" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B1D78" />
+      <stop offset="1" stop-color="#6D4BB3" />
+    </linearGradient>
+    <linearGradient id="mz-w1" x1="13.3493" y1="54.2289" x2="85.4979" y2="65.4463" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A855F7" />
+      <stop offset="0.52" stop-color="#7C3AED" />
+      <stop offset="1" stop-color="#5B21B6" />
+    </linearGradient>
+    <linearGradient id="mz-w2" x1="63.7805" y1="54.7351" x2="70.2937" y2="61.2483" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" />
+      <stop offset="1" stop-color="#DDD6FE" />
+    </linearGradient>
+    <linearGradient id="mz-word" x1="80" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c084fc" />
+      <stop offset=".55" stop-color="#a855f7" />
+      <stop offset="1" stop-color="#d4b872" />
+    </linearGradient>
+    <linearGradient id="mz-beam" x1="700" y1="0" x2="1100" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c084fc" />
+      <stop offset=".5" stop-color="#a855f7" />
+      <stop offset="1" stop-color="#c084fc" />
+    </linearGradient>
+    <linearGradient id="mz-dish" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c084fc" stop-opacity=".55" />
+      <stop offset="1" stop-color="#7e22ce" stop-opacity=".3" />
+    </linearGradient>
+    <radialGradient id="mz-knob" cx=".35" cy=".35" r=".75">
+      <stop offset="0" stop-color="#f8e7bc" />
+      <stop offset=".55" stop-color="#d4b872" />
+      <stop offset="1" stop-color="#8a7136" />
+    </radialGradient>
+    <pattern id="mz-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" stroke="#fff" stroke-opacity=".04" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="600" fill="#000e23" />
+  <rect width="1200" height="600" fill="url(#mz-grid)" />
+  <rect width="1200" height="600" fill="url(#mz-glow)" />
+
+  <!-- currency glyphs drifting in the background -->
+  <g font-family="Segoe UI, system-ui, sans-serif" font-weight="600">
+    <text x="610" y="110" font-size="30" fill="#c084fc" fill-opacity=".22">$</text>
+    <text x="1120" y="140" font-size="24" fill="#d4b872" fill-opacity=".2">€</text>
+    <text x="660" y="520" font-size="26" fill="#c084fc" fill-opacity=".16">£</text>
+    <text x="1130" y="470" font-size="28" fill="#c084fc" fill-opacity=".2">₹</text>
+    <text x="560" y="300" font-size="22" fill="#d4b872" fill-opacity=".14">৳</text>
+    <text x="1040" y="560" font-size="20" fill="#c084fc" fill-opacity=".16">¥</text>
+    <circle cx="760" cy="90" r="9" stroke="#d4b872" stroke-opacity=".25" stroke-width="1.5" />
+    <circle cx="1150" cy="300" r="7" stroke="#c084fc" stroke-opacity=".25" stroke-width="1.5" />
+  </g>
+
+  <!-- wordmark -->
+  <g transform="translate(80 110) scale(0.96)">
+    <rect width="100" height="100" rx="25" fill="#F2ECFF" />
+    <path d="M68.9453 29.7931C67.3027 25.1485 63.1172 21.4513 58.3516 20.8399C55 20.422 50.4258 20.0802 44.1719 20.1641C37.918 20.2481 33.3359 20.7306 29.9746 21.2384C24.4199 22.1134 19.459 26.9981 18.5059 32.5919C18.5059 32.5919 17.0352 40.4845 16.748 51.1134H70.5879C70.5879 51.1134 70.5879 37.0372 68.9453 29.7931Z" fill="url(#mz-w0)" />
+    <path d="M82.6934 43.0822C82.0606 38.1369 77.6563 33.9533 72.502 33.2697C63.42 32.3693 50.004 32.2931 50.0001 32.3263C44.1973 32.2658 30.6114 32.8205 27.5001 33.2697C24.3477 33.676 21.5001 35.4181 19.5938 37.8049C18.3625 39.3196 17.5719 41.1441 17.3087 43.0783C16.9395 46.0666 16.6466 50.1486 16.795 55.7346C16.9434 61.3205 17.4669 65.4142 17.9903 68.4123C18.8927 73.3752 23.3575 77.7346 28.3263 78.5685C31.336 79.1428 44.4161 79.9357 50.0059 79.8381C55.5919 79.9396 68.672 79.1428 71.6856 78.5685C76.6544 77.7346 81.1192 73.3752 82.0216 68.4123C82.545 65.4142 83.0587 61.3224 83.2169 55.7346C83.3751 50.1467 83.0626 46.0705 82.6934 43.0822Z" fill="url(#mz-w1)" />
+    <path d="M71.6445 60.6895C70.7335 60.6898 69.8428 60.42 69.0851 59.9141C68.3275 59.4082 67.7369 58.6889 67.3881 57.8473C67.0392 57.0057 66.9479 56.0795 67.1255 55.186C67.3031 54.2924 67.7418 53.4716 68.386 52.8274C69.0302 52.1832 69.851 51.7446 70.7446 51.5669C71.6381 51.3893 72.5643 51.4806 73.4059 51.8295C74.2475 52.1783 74.9668 52.7689 75.4727 53.5265C75.9786 54.2842 76.2484 55.1749 76.2481 56.0859C76.2481 57.3069 75.763 58.4778 74.8997 59.3411C74.0364 60.2044 72.8655 60.6895 71.6445 60.6895Z" fill="url(#mz-w2)" />
+  </g>
+
+  <text x="80" y="318" font-family="Segoe UI, system-ui, sans-serif" font-size="104" font-weight="800" fill="#fff" letter-spacing="-3">Mizan</text>
+  <text x="402" y="318" font-family="Amiri, Segoe UI, serif" font-size="70" font-weight="700" fill="#c084fc">ميزان</text>
+  <text x="84" y="356" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="600" fill="#fff" fill-opacity=".45" letter-spacing="5">PERSONAL ACCOUNTANT</text>
+
+  <text x="80" y="432" font-family="Segoe UI, system-ui, sans-serif" font-size="40" font-weight="700" fill="#fff">Your Money. Your Privacy.</text>
+  <text x="80" y="482" font-family="Segoe UI, system-ui, sans-serif" font-size="40" font-weight="700" fill="url(#mz-word)">Finally in Balance.</text>
+
+  <g font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="600">
+    <circle cx="88" cy="532" r="5" fill="#c084fc" />
+    <text x="102" y="538" fill="#c084fc">100% Offline &amp; Private</text>
+    <text x="302" y="538" fill="#fff" fill-opacity=".6">No Account Needed</text>
+    <text x="474" y="538" fill="#fff" fill-opacity=".6">Zakat &amp; Nisab built in</text>
+  </g>
+
+  <!-- the balance: beam level, money and privacy on its pans -->
+  <path d="M900 196v300M846 496h108" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round" />
+  <rect x="700" y="180" width="400" height="6" rx="3" fill="url(#mz-beam)" />
+  <circle cx="703" cy="183" r="8" fill="#000e23" stroke="#c084fc" stroke-width="3" />
+  <circle cx="1097" cy="183" r="8" fill="#000e23" stroke="#c084fc" stroke-width="3" />
+  <circle cx="900" cy="170" r="14" fill="url(#mz-knob)" />
+
+  <g stroke="#c084fc" stroke-opacity=".5" stroke-width="1.5">
+    <path d="M703 183 628 372M703 183l75 189" />
+    <path d="M1097 183 1022 372M1097 183l75 189" />
+  </g>
+  <path d="M620 372h166q-83 26-166 0Z" fill="url(#mz-dish)" stroke="#c084fc" stroke-width="2.5" />
+  <path d="M1014 372h166q-83 26-166 0Z" fill="url(#mz-dish)" stroke="#c084fc" stroke-width="2.5" />
+
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <rect x="626" y="296" width="154" height="66" rx="14" fill="#000e23" fill-opacity=".85" stroke="#c084fc" stroke-opacity=".35" />
+    <text x="646" y="322" font-size="12" font-weight="700" fill="#fff" fill-opacity=".5" letter-spacing="1.5">YOUR MONEY</text>
+    <text x="646" y="348" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#c084fc">$12,840.50</text>
+
+    <rect x="1020" y="296" width="154" height="66" rx="14" fill="#000e23" fill-opacity=".85" stroke="#c084fc" stroke-opacity=".35" />
+    <text x="1040" y="322" font-size="12" font-weight="700" fill="#fff" fill-opacity=".5" letter-spacing="1.5">YOUR PRIVACY</text>
+    <text x="1040" y="348" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#c084fc">0 data shared</text>
+  </g>
+</svg>

@@ -1,0 +1,998 @@
+// ==========================================================================
+// Food (first used by Food on Wheel: food trucks and fruit and vegetable karts near you): the hero's vendor card,
+// the overview's vendor kinds, and "raise your hand": the customer's side, the map and the vendor's phone.
+// portfolio.js drives the simulator (data-pf-hand) and the hero field (data-pf-field="wheels")
+// ==========================================================================
+
+@use 'base';
+
+// the product's yellow (255, 199, 0) and green (63, 178, 72), written out where they're used
+
+// -------------------------
+// Hero glass: a vendor near you, and a hand going up
+// -------------------------
+.pf-vendor-mini {
+  display: grid;
+  gap: 10px;
+  min-width: 210px;
+
+  .pf-vendor-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    b {
+      display: block;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    small {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+  }
+
+  .pf-vendor-hand {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin-inline-start: auto;
+    font-size: 15px;
+    color: #2a1d00;
+    background: rgb(255, 199, 0);
+    border-radius: 50%; // the product's round hand button
+    animation: pf-hand-wave 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes pf-hand-wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+
+  70% {
+    transform: rotate(-14deg);
+  }
+
+  80% {
+    transform: rotate(10deg);
+  }
+
+  90% {
+    transform: rotate(-6deg);
+  }
+}
+
+// -------------------------
+// Overview: the kinds of vendor, as little vans
+// -------------------------
+.pf-viz-vans {
+  display: flex;
+  gap: 8px;
+
+  > span {
+    --al-border-bg: rgba(var(--c), 0.55);
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    width: 52px;
+    padding: 7px 0 6px;
+    font-family: var(--bs-font-monospace);
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(var(--c));
+    background: rgba(var(--c), 0.1);
+    transition: transform 0.45s base.$pf-ease calc(var(--k, 0) * 0.1s), opacity 0.45s calc(var(--k, 0) * 0.1s);
+
+    i {
+      font-size: 17px;
+    }
+  }
+
+  .pf-stat:hover & > span {
+    transform: translateY(-3px);
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) .pf-viz-vans > span {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+// -------------------------
+// Raise your hand: the customer (left), the street map (middle), the vendor's phone (right)
+// -------------------------
+.pf-hand {
+  margin-top: 48px;
+  padding: clamp(14px, 2.4vw, 30px);
+  @include base.pf-cut-bg(16px, base.$pf-card); // the live content repaints often: the fill holds its own cut
+}
+
+.pf-hand-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: clamp(12px, 1.6vw, 20px);
+  align-items: stretch;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+
+    > .pf-hand-vendor {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-hand-panel {
+  --al-border-bg: rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(12px, 1.4vw, 18px);
+  background: rgba(20, 12, 22, 0.55);
+}
+
+.pf-hand-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+// categories
+.pf-hand-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  button {
+    --al-border-bg: rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.04);
+    border: 0;
+    transition: color 0.25s, background-color 0.25s;
+
+    &:hover {
+      color: #fff;
+    }
+
+    &[aria-pressed='true'] {
+      --al-border-bg: var(--pf-accent);
+      color: #fff;
+      background: rgba(var(--pf-accent-rgb), 0.2);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pf-accent);
+      outline-offset: 2px;
+    }
+  }
+}
+
+// near you: one row per vendor, closest first
+.pf-hand-list {
+  display: grid;
+  gap: 5px;
+}
+
+.pf-hand-row {
+  --al-border-bg: rgba(255, 255, 255, 0.08);
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  text-align: start;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+  border: 0;
+  animation: pf-hand-in 0.35s base.$pf-ease both;
+  transition: background-color 0.25s;
+
+  b {
+    display: block;
+    overflow: hidden;
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  small {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  em {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-family: var(--bs-font-monospace);
+    font-size: 10.5px;
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  &.is-on {
+    --al-border-bg: var(--pf-accent);
+    background: rgba(var(--pf-accent-rgb), 0.14);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-accent);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes pf-hand-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.pf-hand-av {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #fff;
+  background: rgb(var(--c));
+  border-radius: 50%; // a vendor's photo is round in the product
+  box-shadow: 0 0 0 2px rgba(var(--c), 0.3);
+}
+
+.pf-hand-stars {
+  letter-spacing: 1px;
+  color: rgb(255, 199, 0);
+
+  i {
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+// the vendor's page
+.pf-hand-detail {
+  --al-border-bg: rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 300px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.pf-hand-empty {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  margin: auto;
+  font-size: 13px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+
+  svg {
+    font-size: 28px;
+    color: rgb(255, 199, 0);
+  }
+}
+
+.pf-hand-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .pf-hand-av {
+    width: 40px;
+    height: 40px;
+    font-size: 13px;
+  }
+
+  b {
+    display: block;
+    font-size: 15px;
+    color: #fff;
+  }
+
+  small {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  em {
+    margin-inline-start: auto;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 99px; // the product's status pill
+
+    &.is-moving {
+      color: rgb(63, 178, 72);
+      background: rgba(63, 178, 72, 0.14);
+    }
+  }
+}
+
+// the product's tabs: items list, schedule, review
+.pf-hand-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 99px;
+
+  button {
+    padding: 6px 4px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    background: none;
+    border: 0;
+    border-radius: 99px;
+    transition: color 0.25s, background-color 0.25s;
+
+    &[aria-pressed='true'] {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pf-accent);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.pf-hand-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.pf-hand-items,
+.pf-hand-sched,
+.pf-hand-rev {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-hand-items button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 18px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 13px;
+  text-align: start;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.03);
+  border: 0;
+  border-radius: 8px; // the product's rounded rows
+  transition: background-color 0.2s;
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  // the product's tick in a circle
+  i {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.25);
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  &[aria-pressed='true'] {
+    color: #fff;
+    background: rgba(63, 178, 72, 0.1);
+
+    i {
+      background: rgb(63, 178, 72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center / 12px no-repeat;
+      box-shadow: none;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-accent);
+    outline-offset: 1px;
+  }
+}
+
+.pf-hand-sched li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+
+  i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+  }
+
+  b {
+    margin-inline-start: auto;
+    font-family: var(--bs-font-monospace);
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  &.is-now i {
+    background: rgb(63, 178, 72);
+    box-shadow: 0 0 0 3px rgba(63, 178, 72, 0.25);
+  }
+}
+
+.pf-hand-rev li {
+  display: grid;
+  gap: 3px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+
+  b {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #fff;
+  }
+
+  span {
+    font-size: 12px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.62);
+  }
+}
+
+// the hand: red until it's up, then the product's yellow, waving
+.pf-hand-raise {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--pf-accent);
+  border: 0;
+  transition: background-color 0.25s, color 0.25s;
+
+  svg {
+    font-size: 18px;
+  }
+
+  small {
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 500;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 99px;
+  }
+
+  &:hover:not(:disabled) {
+    background: #ff5468;
+  }
+
+  &.is-up {
+    color: #2a1d00;
+    background: rgb(255, 199, 0);
+
+    svg {
+      animation: pf-hand-wave 1.6s ease-in-out infinite;
+    }
+  }
+
+  &.is-here {
+    color: #fff;
+    background: rgb(63, 178, 72);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+// the street map: a light neighbourhood, like the product's map; the ring is 300 m
+.pf-hand-map {
+  --al-border-bg: rgba(255, 255, 255, 0.15);
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  overflow: hidden;
+  background:
+    // a park and the creek
+    radial-gradient(18% 14% at 22% 76%, #cfe9c8 98%, transparent 100%),
+    radial-gradient(12% 10% at 82% 22%, #cfe9c8 98%, transparent 100%),
+    linear-gradient(118deg, transparent 72%, #bfe0f5 72% 78%, transparent 78%),
+    // main roads, then streets
+    linear-gradient(90deg, transparent 31%, #fff 31% 33.5%, transparent 33.5%),
+    linear-gradient(transparent 61%, #fff 61% 63.5%, transparent 63.5%),
+    linear-gradient(28deg, transparent 49%, #fde9a8 49% 51%, transparent 51%),
+    linear-gradient(90deg, transparent 94%, rgba(255, 255, 255, 0.85) 94%) 0 0 / 54px 100%,
+    linear-gradient(transparent 94%, rgba(255, 255, 255, 0.85) 94%) 0 0 / 100% 46px,
+    #e9edf1;
+
+  > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+    line {
+      stroke: var(--pf-accent);
+      stroke-width: 2.5px;
+      stroke-dasharray: 5 5;
+      vector-effect: non-scaling-stroke;
+      opacity: 0.6;
+    }
+
+    .is-go {
+      opacity: 1;
+      animation: pf-hand-dash 0.8s linear infinite;
+    }
+  }
+
+  // your ring
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 54%;
+    width: 72%;
+    aspect-ratio: 1;
+    border: 1.5px dashed rgba(var(--pf-accent-rgb), 0.55);
+    border-radius: 50%;
+    background: rgba(var(--pf-accent-rgb), 0.06);
+    transform: translate(-50%, -50%) scaleY(0.8);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '300 m';
+    position: absolute;
+    left: 50%;
+    top: calc(54% - 29%);
+    padding: 1px 6px;
+    font-family: var(--bs-font-monospace);
+    font-size: 9.5px;
+    color: var(--pf-accent);
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 4px;
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pf-hand-dash {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+.pf-hand-pin {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: left 2.4s cubic-bezier(0.5, 0, 0.3, 1), top 2.4s cubic-bezier(0.5, 0, 0.3, 1), opacity 0.3s;
+
+  // a vendor: photo and a tag with its rating and distance, like the product's map
+  &.is-vendor {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px 3px 3px;
+    cursor: pointer;
+    color: #1d2433;
+    background: #fff;
+    border-radius: 99px;
+    box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.35);
+    transform: translate(-16px, -50%);
+
+    .pf-hand-av {
+      width: 24px;
+      height: 24px;
+      font-size: 8.5px;
+      box-shadow: none;
+    }
+
+    b {
+      display: block;
+      font-size: 10.5px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    small {
+      font-size: 9px;
+      white-space: nowrap;
+      color: #6b7280;
+    }
+
+    &:hover,
+    &.is-on {
+      z-index: 2;
+      box-shadow: 0 0 0 2px var(--pf-accent), 0 8px 18px -6px rgba(var(--pf-accent-rgb), 0.6);
+    }
+
+    &.is-dim {
+      opacity: 0.35;
+    }
+  }
+
+  // you: the red pin and, when it's up, the yellow hand
+  &.is-me {
+    z-index: 3;
+    font-size: 30px;
+    line-height: 1;
+    color: var(--pf-accent);
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+    transform: translate(-50%, -90%);
+    transition: none;
+  }
+}
+
+.pf-hand-hand {
+  position: absolute;
+  left: 60%;
+  bottom: 80%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 17px;
+  color: #2a1d00;
+  background: rgb(255, 199, 0);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.4) translateY(10px);
+  transition: opacity 0.3s, transform 0.4s base.$pf-ease;
+
+  .is-up & {
+    opacity: 1;
+    transform: none;
+    animation: pf-hand-wave 1.6s ease-in-out infinite;
+  }
+}
+
+// the vendor's phone
+.pf-hand-vendor .pf-hand-app {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  flex: 1;
+  padding: 12px;
+  color: #1d2433;
+  background: #f4f6f9;
+}
+
+.pf-hand-me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  b {
+    display: block;
+    font-size: 14px;
+  }
+
+  small {
+    font-size: 11px;
+    color: #6b7280;
+  }
+}
+
+.pf-hand-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  justify-self: start;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #4b5563;
+  background: #fff;
+  border-radius: 99px;
+
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgb(63, 178, 72);
+  }
+
+  &[data-state='raised']::before {
+    background: rgb(255, 199, 0);
+    animation: pf-hand-blink 1.4s infinite;
+  }
+
+  &[data-state='coming']::before {
+    background: var(--pf-accent);
+  }
+}
+
+// the notification: a hand, with who, how far and what they want
+.pf-hand-note {
+  display: grid;
+  gap: 8px;
+  --al-border-bg: rgba(255, 199, 0, 0.9);
+  padding: 10px;
+  background: #fff;
+  animation: pf-hand-pop 0.45s base.$pf-ease both;
+
+  &[hidden] {
+    display: none;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #374151;
+  }
+}
+
+@keyframes pf-hand-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+}
+
+.pf-hand-noti {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  b {
+    display: block;
+    font-size: 13px;
+  }
+
+  small {
+    font-size: 11px;
+    color: #6b7280;
+  }
+}
+
+.pf-hand-acts {
+  display: flex;
+  gap: 6px;
+
+  button {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #374151;
+    background: #eef0f4;
+    border: 0;
+
+    &[data-accept] {
+      color: #fff;
+      background: var(--pf-accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #1d2433;
+      outline-offset: 2px;
+    }
+  }
+}
+
+// today's hands
+.pf-hand-log {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &:empty::before {
+    content: 'No hands yet today.';
+    font-size: 12px;
+    color: #6b7280;
+  }
+}
+
+.pf-hand-entry {
+  display: flex;
+  gap: 9px;
+  padding: 7px 9px;
+  background: #fff;
+  @include base.pf-cut(6px);
+  animation: pf-hand-in 0.35s base.$pf-ease both;
+
+  > i {
+    font-size: 15px;
+    color: #6b7280;
+  }
+
+  b {
+    display: block;
+    font-size: 12px;
+  }
+
+  span {
+    font-size: 11px;
+    color: #6b7280;
+  }
+
+  &.is-up > i {
+    color: #c79a00;
+  }
+
+  &.is-go > i {
+    color: var(--pf-accent);
+  }
+
+  &.is-here > i {
+    color: rgb(63, 178, 72);
+  }
+
+  &.is-no > i {
+    color: #9ca3af;
+  }
+
+  &:nth-child(n + 4) {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-hand-pin,
+  .pf-hand-row,
+  .pf-hand-entry,
+  .pf-hand-note,
+  .pf-hand-hand,
+  .pf-hand-raise svg,
+  .pf-vendor-hand,
+  .pf-hand-map > svg .is-go {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes pf-hand-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+// vendors outside the category step back, still there
+.pf-hand-row.is-dim {
+  opacity: 0.45;
+}
+
+// the map gives the vendor's page room, so the middle column is no taller than the others
+.pf-hand-map {
+  flex: none;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+}
+
+.pf-hand-detail {
+  min-height: 0;
+}
+
+// the vendor's page scrolls its tab when it's long, the hand stays in view
+.pf-hand-body {
+  max-height: 232px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 767.98px) {
+  .pf-hand-map {
+    aspect-ratio: 4 / 3.4;
+  }
+
+  .pf-hand-pin.is-vendor .pf-hand-tag small {
+    display: none;
+  }
+}
+
+
+// -------------------------
+// Steady: the vendor's page is one height whatever its tab or state (tall enough for its longest tab, so nothing
+// inside it scrolls), and the vendor's phone keeps only its latest hands, so the card holds still while the demo
+// plays. No inner scrollers on purpose: Chrome drops the card's cut corners when a clipped card holds one
+// -------------------------
+.pf-hand-detail {
+  flex: none;
+  height: 408px;
+  min-height: 0;
+
+  @media (max-width: 767.98px) {
+    height: 412px;
+  }
+}
+
+.pf-hand-body {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+  overflow: visible;
+}
+
+.pf-hand-vendor .pf-hand-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  // stacked below the others: its own fixed height
+  @media (max-width: 1199.98px) {
+    flex: none;
+    height: 360px;
+  }
+}
+
+.pf-hand-logwrap {
+  flex: 1;
+  min-height: 0;
+}

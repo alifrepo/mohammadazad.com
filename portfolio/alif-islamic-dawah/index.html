@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>Alif – Islamic Website, UI/UX Case Study | Mohammad Azad</title>
+    <meta name="description" content="Alif: the Islamic website of Alif Islamic Dawah. Prayer times, the Qur&rsquo;an to read or download, du&rsquo;as by moment and by feeling, the Islamic calendar, an Umrah guide and a quiz, in a calm, respectful design. From the first concept to the live site. UI/UX design led by Mohammad Azad.">
+    <meta name="keywords" content="Islamic website, prayer times, Quran, dua, Islamic calendar, Umrah guide, Islamic quiz, UI UX case study, redesign, Alif, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/alif-islamic-dawah/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/alif-islamic-dawah/index.html.md" title="Alif (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad">
+    <meta property="og:title" content="Alif – a quiet place to learn and pray">
+    <meta property="og:description" content="Prayer times, the Qur&rsquo;an, du&rsquo;as, the calendar and more, from concept to the live site. UI/UX design.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/alif-islamic-dawah/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/alif-islamic-dawah/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/alif-islamic-dawah/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Alif: the live home page, the Qur&rsquo;an and the first concept, stacked">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/alif-islamic-dawah/img/og.jpg">
+    <meta name="twitter:image:alt" content="Alif: the live home page, the Qur&rsquo;an and the first concept, stacked">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Alif",
+      "headline": "Alif – Islamic Website, UI/UX Case Study",
+      "description": "An Islamic website with prayer times, the Qur&rsquo;an, du&rsquo;as, the Islamic calendar, an Umrah guide and a quiz.",
+      "url": "https://mohammadazad.com/portfolio/alif-islamic-dawah/",
+      "image": "https://mohammadazad.com/portfolio/alif-islamic-dawah/img/cover.webp",
+      "author": { "@type": "Person", "name": "Mohammad Azad", "url": "https://mohammadazad.com/" },
+      "keywords": "UI design, UX design, Islamic website, redesign"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (web format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioWeb.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: Alif's cyan (its menu, its highlights) with the gold of its accents, on its own night blue;
+     --pf-tint is the live site's navy. The screens are 1920 x 989; the concept's are set on the same canvas -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #2aa8f0; --pf-accent-rgb: 42, 168, 240; --pf-accent-2: #f5d20a; --pf-on-accent: #04122b; --pf-tint: #0b1532; --pf-screen-ratio: 1920 / 989; --pf-screen-aspect: 1.941;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): a crescent with stars, for Alif -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286" fill="#59ffc0"/>
+            <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z" fill="#59ffc0"/>
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">alif loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-moon-stars text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">Alif</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#redesign" data-pf-nav><i class="bi bi-layout-split" aria-hidden="true"></i>Redesign</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- a lattice of eight-pointed stars; a light sweeps it and now and then a star lights gold (portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="girih" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>Our product &middot; Islamic website</span>
+            <h1 class="pf-hero-title" data-pf-intro>Alif <em>a quiet place to learn and pray</em></h1>
+            <p class="pf-lead" data-pf-intro>The website of Alif Islamic Dawah: prayer times, the Qur&rsquo;an to read or download, du&rsquo;as for every moment and feeling, the Islamic calendar, an Umrah guide and a quiz. Designed to feel calm and respectful, with clean type, gentle colour and navigation anyone can follow.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#screens" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-layers"></i>Explore the screens</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#redesign" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-layout-split"></i>Concept to live</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>UI &middot; UX lead</b><span>My role</span></li>
+              <li><b>2</b><span>Designs: concept and live</span></li>
+              <li><b>22</b><span>Screens</span></li>
+            </ul>
+          </div>
+
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack" data-pf-stack>
+              <div class="pf-stack-layer is-back">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/concept-home.webp" width="1920" height="989" alt="The first concept: home, light and glassy, with the features in a dock"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-mid">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/live-quran.webp" width="1920" height="989" alt="Read or download the Holy Qur&rsquo;an in four scripts"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-front">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-primary-25">
+                  <div class="pf-frame-bar">
+                    <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i>alif-islamic.app</span>
+                  </div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot>
+                      <img class="pf-shot-img" src="img/live-home.webp" width="1920" height="989" fetchpriority="high" alt="Alif home: the next prayer, the ayah of the day and the main features">
+                    </figure>
+                    <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-shop-mini">
+                  <span class="pf-jy-ico"><i class="bi bi-clock"></i></span>
+                  <span><small>Next prayer</small><b>Asr &middot; 3:19 PM</b><em>0h 52m remaining</em></span>
+                </div>
+              </div>
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-donut" style="background: conic-gradient(var(--pf-accent-2) 0 100%);"></span>
+                <span class="pf-glass-num"><b>Free, and free from ads</b><span>For everyone</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">Room to read, room to reflect</h2>
+        </div>
+
+        <div class="pf-bento">
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The shift</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-files"></i>Before &middot; Scattered</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-moon-stars"></i>After &middot; Alif</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Prayer times on one site, the Qur&rsquo;an on another, du&rsquo;as on a third</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Prayer, Qur&rsquo;an, du&rsquo;as, calendar, Umrah guide and quiz in one place</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Busy pages, with ads between the verses</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Calm, ad-free pages that show one thing at a time</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Arabic set small, as an afterthought</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Arabic given room: large, generous lines, the meaning and its source beneath</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 3;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>A du&rsquo;a hard to find when it&rsquo;s needed</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Du&rsquo;as by moment and by feeling: before sleep, travelling, anxious, grateful</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>UX</b><small>Structure, navigation and a reading scale for Arabic</small></li>
+              <li style="--i: 1;"><span>02</span><b>UI</b><small>Two directions: the light concept, then the live night-blue design</small></li>
+              <li style="--i: 2;"><span>03</span><b>Lead</b><small>Led the design for a small team, through to release</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">In numbers</h3>
+            <div class="pf-stats">
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-salah" aria-hidden="true"><i style="--k: 0;"></i><i style="--k: 1;"></i><i style="--k: 2;"></i><i class="is-on" style="--k: 3;"></i><i style="--k: 4;"></i></div>
+                <b data-pf-countup="5">5</b><span>Daily prayers, the next one counted down</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-mushaf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <b data-pf-countup="4">4</b><span>Mushaf scripts to read or download</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-looks is-alif" aria-hidden="true"><span></span><span></span></div>
+                <b data-pf-countup="2">2</b><span>Designs: the concept and the live site</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Principles</h3>
+            <ul class="pf-sites">
+              <li><i class="bi bi-brightness-high"></i><span>Simple: one thing at a time</span><b>01</b></li>
+              <li><i class="bi bi-eye"></i><span>Accessible: large type, clear contrast</span><b>02</b></li>
+              <li><i class="bi bi-heart"></i><span>Respectful of faith and culture</span><b>03</b></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">What&rsquo;s in it</h3>
+            <ul class="pf-features">
+              <li class="pf-role-live al-corner al-border al-corner-all-10 al-border-1" style="--k: 0;"><span class="pf-features-name"><i class="bi bi-clock"></i>Pray</span><span class="pf-features-items"><span>Prayer times</span><span>Monthly timetable</span><span>Prayer du&rsquo;as</span></span></li>
+              <li class="pf-role-concept al-corner al-border al-corner-all-10 al-border-1" style="--k: 1;"><span class="pf-features-name"><i class="bi bi-book"></i>Read</span><span class="pf-features-items"><span>The Qur&rsquo;an</span><span>Ayah of the day</span><span>99 Names of Allah</span></span></li>
+              <li class="pf-role-live al-corner al-border al-corner-all-10 al-border-1" style="--k: 2;"><span class="pf-features-name"><i class="bi bi-heart"></i>Remember</span><span class="pf-features-items"><span>Du&rsquo;a &amp; dhikr</span><span>I am feeling&hellip;</span></span></li>
+              <li class="pf-role-concept al-corner al-border al-corner-all-10 al-border-1" style="--k: 3;"><span class="pf-features-name"><i class="bi bi-compass"></i>Learn</span><span class="pf-features-items"><span>Islamic calendar</span><span>Umrah guide</span><span>Islamic quiz</span><span>Zakat calculator</span></span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start redesign: concept and live, wiped one over the other, with what changed (portfolio.js) -->
+    <section id="redesign" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">The core</span>
+          <h2 class="pf-h2">From concept to the live site</h2>
+          <p class="pf-lead mb-0">The first concept was light and glassy, with every feature in a dock along the bottom. The live site moved to a deep night blue: a side menu, cyan and gold accents, and the app always at hand. Pick a screen and drag across it to compare.</p>
+        </div>
+
+        <div class="pf-wipe pf-redesign" data-pf-wipe data-pf-rise>
+          <div class="pf-redesign-main">
+            <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+              <div class="pf-frame-bar">
+                <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-wipe-title>alif-islamic.app</span></span>
+              </div>
+              <div class="pf-wipe-screen" data-pf-wipe-screen>
+                <img data-pf-wipe-a src="img/concept-home.webp" width="1920" height="989" loading="lazy" alt="">
+                <img class="pf-wipe-b" data-pf-wipe-b src="img/live-home.webp" width="1920" height="989" loading="lazy" alt="">
+                <span class="pf-wipe-tag is-a" data-pf-wipe-tag-a>Concept</span>
+                <span class="pf-wipe-tag is-b" data-pf-wipe-tag-b>Live</span>
+                <span class="pf-wipe-line" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></span>
+                <input type="range" class="pf-wipe-range" min="0" max="100" value="50" data-pf-wipe-range aria-label="Move between the concept and the live design">
+              </div>
+            </div>
+            <div class="pf-wipe-picks is-six" role="group" aria-label="Screens to compare">
+              <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/concept-home.webp" data-pf-b="img/live-home.webp" data-pf-a-label="Concept" data-pf-b-label="Live" data-pf-title="alif-islamic.app &middot; Home" data-pf-alt="Alif Home" data-pf-notes-title="Home" data-pf-notes="The ayah of the day now leads, with its meaning and its reference|The next prayer and the Hijri date moved to the top bar|Cards below open dhikr &amp; du&rsquo;as, I am feeling and the Names of Allah|A side menu replaced the dock; the app sits on the right" aria-pressed="true">
+                <img src="img/live-home.webp" width="1920" height="989" loading="lazy" alt=""><span><b>Home</b><small>Concept &middot; live</small></span>
+              </button>
+              <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/concept-prayer-times.webp" data-pf-b="img/live-prayer-times.webp" data-pf-a-label="Concept" data-pf-b-label="Live" data-pf-title="alif-islamic.app &middot; Prayer times" data-pf-alt="Alif Prayer times" data-pf-notes-title="Prayer times" data-pf-notes="Five prayer cards became one list for today, with sunrise added|The next prayer is highlighted in place, its time left to the second|The month&rsquo;s timetable follows, Gregorian and Hijri side by side" aria-pressed="false">
+                <img src="img/live-prayer-times.webp" width="1920" height="989" loading="lazy" alt=""><span><b>Prayer</b><small>Concept &middot; live</small></span>
+              </button>
+              <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/concept-islamic-calendar.webp" data-pf-b="img/live-calendar.webp" data-pf-a-label="Concept" data-pf-b-label="Live" data-pf-title="alif-islamic.app &middot; Calendar" data-pf-alt="Alif Calendar" data-pf-notes-title="Calendar" data-pf-notes="Upcoming events moved from the side panel into the page, first|Each event carries both dates: Ramadan, Eid al-Fitr, Hajj, Eid al-Adha|The month switches between Gregorian and Hijri" aria-pressed="false">
+                <img src="img/live-calendar.webp" width="1920" height="989" loading="lazy" alt=""><span><b>Calendar</b><small>Concept &middot; live</small></span>
+              </button>
+              <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/concept-i-am-feeling-duas.webp" data-pf-b="img/live-feeling.webp" data-pf-a-label="Concept" data-pf-b-label="Live" data-pf-title="alif-islamic.app &middot; I am feeling" data-pf-alt="Alif I am feeling" data-pf-notes-title="I am feeling" data-pf-notes="Line icons became larger tiles, three to a row, easier to tap|Each feeling has its own colour|The same feelings, from angry to happy" aria-pressed="false">
+                <img src="img/live-feeling.webp" width="1920" height="989" loading="lazy" alt=""><span><b>Feeling</b><small>Concept &middot; live</small></span>
+              </button>
+              <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/concept-dua-and-dhikr.webp" data-pf-b="img/live-dua-dhikr.webp" data-pf-a-label="Concept" data-pf-b-label="Live" data-pf-title="alif-islamic.app &middot; Du&rsquo;a &amp; dhikr" data-pf-alt="Alif Du&rsquo;a &amp; dhikr" data-pf-notes-title="Du&rsquo;a &amp; dhikr" data-pf-notes="From times of day to moments of daily life: home, mosque, travel, food|Photographs and illustrations, together in larger tiles|Ablution, prayer and the garment, each with its own du&rsquo;as" aria-pressed="false">
+                <img src="img/live-dua-dhikr.webp" width="1920" height="989" loading="lazy" alt=""><span><b>Du&rsquo;as</b><small>Concept &middot; live</small></span>
+              </button>
+              <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/concept-islamic-quiz.webp" data-pf-b="img/live-quiz.webp" data-pf-a-label="Concept" data-pf-b-label="Live" data-pf-title="alif-islamic.app &middot; Quiz" data-pf-alt="Alif Quiz" data-pf-notes-title="Quiz" data-pf-notes="From a list of topics to one question at a time|Four answers, with back and next|Topics moved into the side menu: Qur&rsquo;an, Names of Allah, the Prophet, history" aria-pressed="false">
+                <img src="img/live-quiz.webp" width="1920" height="989" loading="lazy" alt=""><span><b>Quiz</b><small>Concept &middot; live</small></span>
+              </button>
+            </div>
+          </div>
+          <aside class="pf-redesign-notes al-corner al-border al-corner-all-12 al-border-1" aria-live="polite">
+            <span class="pf-redesign-eyebrow">What changed</span>
+            <h3 data-pf-wipe-notes-title>Home</h3>
+            <ol data-pf-wipe-notes></ol>
+            <div class="pf-redesign-key" aria-hidden="true">
+              <span class="is-a"><i></i>Concept</span>
+              <span class="is-b"><i></i>Live</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <!-- end redesign -->
+
+    <!-- start screens: pinned by portfolio.js, one screen per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">22 key screens &middot; 2 parts</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-live al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="live"><span class="pf-tour-tab-name">Live site</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-concept al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="concept"><span class="pf-tour-tab-name">Concept</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="live" data-pf-title="Alif · Home"><h3>Home</h3><p>The next prayer and the Hijri date up top, the ayah of the day with its meaning, and the main features below.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="live" data-pf-title="Alif · Prayer times"><h3>Prayer times</h3><p>Today&rsquo;s prayers with the next one highlighted and counted down, then the month&rsquo;s timetable.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="live" data-pf-title="Alif · Prayer du&rsquo;as"><h3>Du&rsquo;as of the prayer</h3><p>Each du&rsquo;a of the prayer in Arabic, when to say it and how many times.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="live" data-pf-title="Alif · Qur&rsquo;an"><h3>Read or download the Qur&rsquo;an</h3><p>Four mushaf scripts, Indopak and Usmani, plain or with tajweed.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="live" data-pf-title="Alif · Du&rsquo;as"><h3>Du&rsquo;a &amp; dhikr</h3><p>Du&rsquo;as for the moments of the day: sleeping, ablution, the mosque, travel, food.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="live" data-pf-title="Alif · I am feeling"><h3>I am feeling&hellip;</h3><p>Pick how you feel for a du&rsquo;a that speaks to it.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="live" data-pf-title="Alif · Calendar"><h3>Islamic calendar</h3><p>The year&rsquo;s events with both dates, and a month in Gregorian or Hijri.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="live" data-pf-title="Alif · Umrah"><h3>Umrah guide</h3><p>Umrah the Sunnah way, step by step, with the verses and hadith behind each.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="live" data-pf-title="Alif · Quiz"><h3>Islamic quiz</h3><p>One question at a time, four answers.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="live" data-pf-title="Alif · Menu"><h3>The quiz menu</h3><p>Each section opens in the side menu: the quiz by Qur&rsquo;an, Names of Allah, the Prophet and history.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="live" data-pf-title="Alif · About"><h3>About Alif</h3><p>Who is behind it and why, at the foot of every page.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="concept" data-pf-title="Alif · Concept · Home"><h3>Concept: home</h3><p>The first direction: light glass, the prayer countdown, the verse, du&rsquo;a and hadith of the day, and a dock of every feature.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="concept" data-pf-title="Alif · Concept · Prayer"><h3>Concept: prayer times</h3><p>Five prayer cards, the next one raised with its countdown, and the timetable.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="concept" data-pf-title="Alif · Concept · Names"><h3>Concept: 99 Names of Allah</h3><p>Each name in calligraphy with its transliteration.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="concept" data-pf-title="Alif · Concept · Du&rsquo;as"><h3>Concept: du&rsquo;a &amp; dhikr</h3><p>Du&rsquo;as by time of day, each a photograph.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="concept" data-pf-title="Alif · Concept · Feeling"><h3>Concept: I am feeling</h3><p>Twenty feelings as line icons.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="concept" data-pf-title="Alif · Concept · Calendar"><h3>Concept: calendar</h3><p>Gregorian and Hijri in one month grid.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="concept" data-pf-title="Alif · Concept · Zakat"><h3>Concept: zakat calculator</h3><p>Gold and silver, cash and property, debts, then the summary.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="concept" data-pf-title="Alif · Concept · Quiz"><h3>Concept: quiz</h3><p>Topics with a score each, and badges on the profile.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="concept" data-pf-title="Alif · Concept · Log in"><h3>Concept: log in</h3><p>Username or Google and Facebook, over a quiet image: let&rsquo;s together explore Islam.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="concept" data-pf-title="Alif · Concept · Sign up"><h3>Concept: sign up</h3><p>Name, email, username and password, terms and the newsletter.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="concept" data-pf-title="Alif · Concept · Password"><h3>Concept: forgot password</h3><p>A link to log back in, sent by email.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 22</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <div class="pf-tour-view">
+              <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                <div class="pf-frame-bar">
+                  <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-frame-title>Alif &middot; Home</span></span>
+                </div>
+                <div class="pf-screen" data-pf-zoom>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/live-home.webp" width="1920" height="989" alt="Alif home, live design">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/live-prayer-times.webp" width="1920" height="989" loading="lazy" alt="Prayer times, live design">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/live-prayer-duas.webp" width="1920" height="989" loading="lazy" alt="Prayer du&rsquo;as, live design">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/live-quran.webp" width="1920" height="989" loading="lazy" alt="The Qur&rsquo;an in four scripts, live design">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/live-dua-dhikr.webp" width="1920" height="989" loading="lazy" alt="Du&rsquo;a and dhikr by moment, live design">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/live-feeling.webp" width="1920" height="989" loading="lazy" alt="I am feeling, live design">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/live-calendar.webp" width="1920" height="989" loading="lazy" alt="Islamic calendar, live design">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/live-umrah.webp" width="1920" height="989" loading="lazy" alt="Umrah guide, live design">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/live-quiz.webp" width="1920" height="989" loading="lazy" alt="Islamic quiz, live design">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/live-menu.webp" width="1920" height="989" loading="lazy" alt="The side menu open on the quiz">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/live-about.webp" width="1920" height="989" loading="lazy" alt="About Alif Islamic Dawah">
+                  </figure>
+
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/concept-home.webp" width="1920" height="989" loading="lazy" alt="Concept home">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/concept-prayer-times.webp" width="1920" height="989" loading="lazy" alt="Concept prayer times">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/concept-allah-names.webp" width="1920" height="989" loading="lazy" alt="Concept 99 Names of Allah">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/concept-dua-and-dhikr.webp" width="1920" height="989" loading="lazy" alt="Concept du&rsquo;a and dhikr">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/concept-i-am-feeling-duas.webp" width="1920" height="989" loading="lazy" alt="Concept I am feeling">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/concept-islamic-calendar.webp" width="1920" height="989" loading="lazy" alt="Concept Islamic calendar">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/concept-zakat-calculator-01.webp" width="1920" height="989" loading="lazy" alt="Concept zakat calculator">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/concept-islamic-quiz.webp" width="1920" height="989" loading="lazy" alt="Concept Islamic quiz">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/concept-login.webp" width="1920" height="989" loading="lazy" alt="Concept log in">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/concept-sign-up.webp" width="1920" height="989" loading="lazy" alt="Concept sign up">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/concept-forgot-password.webp" width="1920" height="989" loading="lazy" alt="Concept forgot password">
+                  </figure>
+
+                  <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                </div>
+              </div>
+
+              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="stars" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More company work</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../home-food-delivery/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-house-door"></i>Jaye</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; Our product</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#redesign" data-pf-nav>
+          <i class="bi bi-layout-split al-fs-16" aria-hidden="true"></i>Redesign
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

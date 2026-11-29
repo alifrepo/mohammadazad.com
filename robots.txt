@@ -1,0 +1,16 @@
+# robots.txt for https://mohammadazad.com
+# Everything public is open to search engines and AI crawlers (Googlebot, Bingbot, GPTBot, ClaudeBot,
+# PerplexityBot, Google-Extended and others all follow the "*" group below).
+
+User-agent: *
+Allow: /
+
+# Working drafts and copies, not meant for search results
+Disallow: /web/
+Disallow: /vaultZero%20-%20Copy.html
+
+# Error pages — not meant for search results (also marked noindex in their <head>)
+Disallow: /404.html
+Disallow: /500.html
+
+Sitemap: https://mohammadazad.com/sitemap.xml

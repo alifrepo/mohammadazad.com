@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>Indija – Furniture E-commerce Store, UX Case Study | Mohammad Azad</title>
+    <meta name="description" content="Indija: a B2C furniture store for India, built on research with 15 shoppers. Rooms and collections to browse, product pages that answer every question, a short way through the cart and checkout, and every order tracked to the door. UX research, UI design and front-end by Mohammad Azad.">
+    <meta name="keywords" content="furniture e-commerce, online store, UX case study, user research, persona, information architecture, user flow, product page, checkout, order tracking, Indija, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/furniture-ecommerce-store/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/furniture-ecommerce-store/index.html.md" title="Indija (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="Indija – furniture, made easy to buy">
+    <meta property="og:description" content="Research with 15 shoppers, then a store that answers every question and tracks every order. UX research, UI design and front-end.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/furniture-ecommerce-store/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/furniture-ecommerce-store/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/furniture-ecommerce-store/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Indija: the home page, a product and the shop, stacked">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/furniture-ecommerce-store/img/og.jpg">
+    <meta name="twitter:image:alt" content="Indija: the home page, a product and the shop, stacked">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Indija",
+      "headline": "Indija – Furniture E-commerce Store, UX Case Study",
+      "description": "A furniture e-commerce store for India: research, information architecture, user flow, UI design and front-end build.",
+      "url": "https://mohammadazad.com/portfolio/furniture-ecommerce-store/",
+      "image": "https://mohammadazad.com/portfolio/furniture-ecommerce-store/img/cover.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammad Azad",
+        "url": "https://mohammadazad.com/",
+        "@id": "https://mohammadazad.com/#person"
+      },
+      "keywords": "UX design, UI design, e-commerce, user research, furniture store"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (web format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioWeb.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="twitter:title" content="Indija – furniture, made easy to buy">
+    <meta name="twitter:description" content="Research with 15 shoppers, then a store that answers every question and tracks every order. UX research, UI design and front-end.">
+    <meta name="ai-summary" content="Indija: a B2C furniture store for India, built on research with 15 shoppers. Rooms and collections to browse, product pages that answer every question, a short way through the cart and checkout, and every order tracked to the door. UX research, UI design and front-end by Mohammad Azad. This page is a company and client case study in the Work section of the portfolio of Mohammad Azad, a Dubai-based Senior Product and UI/UX Designer and design team lead with 13+ years in B2B SaaS and enterprise dashboards.">
+    <meta name="ai-topic" content="furniture e-commerce, online store, UX case study, user research, persona, information architecture, user flow, product page, checkout, order tracking, Indija, Mohammad Azad">
+    <meta name="ai-intent" content="reviewing a senior product designer's case studies, hiring, UX/UI consulting">
+    <meta name="ai-brand" content="Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/portfolio/furniture-ecommerce-store/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://mohammadazad.com/#pills-my-work"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Indija",
+              "item": "https://mohammadazad.com/portfolio/furniture-ecommerce-store/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/portfolio/furniture-ecommerce-store/#webpage",
+          "url": "https://mohammadazad.com/portfolio/furniture-ecommerce-store/",
+          "name": "Indija – Furniture E-commerce Store, UX Case Study | Mohammad Azad",
+          "description": "Indija: a B2C furniture store for India, built on research with 15 shoppers. Rooms and collections to browse, product pages that answer every question, a short way through the cart and checkout, and every order tracked to the door. UX research, UI design and front-end by Mohammad Azad.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "url": "https://mohammadazad.com/",
+            "name": "Mohammad Azad Portfolio"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/portfolio/furniture-ecommerce-store/#breadcrumb"
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://mohammadazad.com/#person",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com/"
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: the warm oak of Indija's furniture with the teal of its showroom walls, on a near-black ink,
+     as the store is black and white. --pf-tint is the store's own white. The screens are 1200 wide -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #e0a96d; --pf-accent-rgb: 224, 169, 109; --pf-accent-2: #3e8fb0; --pf-on-accent: #1d1206; --pf-tint: #f4f4f4; --pf-screen-ratio: 1200 / 675; --pf-screen-aspect: 1.778;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): a lamp, from the store's own showroom -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="M5.04.303A.5.5 0 0 1 5.5 0h5c.2 0 .38.12.46.303l3 7a.5.5 0 0 1-.363.687h-.002q-.225.044-.45.081a33 33 0 0 1-4.645.425V13.5a.5.5 0 1 1-1 0V8.495a33 33 0 0 1-4.645-.425q-.225-.036-.45-.08h-.003a.5.5 0 0 1-.362-.688l3-7ZM3.21 7.116A31 31 0 0 0 8 7.5a31 31 0 0 0 4.791-.384L10.171 1H5.83z" fill="#59ffc0"/>
+            <path d="M6.493 12.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.3 1.3 0 0 0-.37.265.3.3 0 0 0-.052.075l-.001.004-.004.01V14l.002.008.016.033a.6.6 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.6.6 0 0 0 .146-.15l.015-.033L12 14v-.004a.3.3 0 0 0-.057-.09 1.3 1.3 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.68.413-1.116.558-.878.293-2.059.465-3.34.465s-2.462-.172-3.34-.465c-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411" fill="#59ffc0"/>
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">indija loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-lamp text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">Indija</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#research" data-pf-nav><i class="bi bi-person-badge" aria-hidden="true"></i>Research</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#shop" data-pf-nav><i class="bi bi-bag" aria-hidden="true"></i>Shop</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- a room sketched behind the screens: pieces of furniture are drawn line by line, priced, and now and then one
+           goes into the cart. The pointer reads a piece; a click puts it in the cart (portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="sketch" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>Client project &middot; Furniture e-commerce</span>
+            <h1 class="pf-hero-title" data-pf-intro>Indija <em>furniture, made easy to buy</em></h1>
+            <p class="pf-lead" data-pf-intro>A B2C furniture store for India: easy, convenient and wise shopping for affordable, well-made pieces. Rooms and collections to browse, product pages that answer every question, a short way through the cart and checkout, and every order tracked to the door.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#screens" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-layers"></i>Explore the screens</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#shop" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-bag"></i>Shop the store</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>UX &middot; UI</b><span>Research to UI</span></li>
+              <li><b>15</b><span>Shoppers interviewed</span></li>
+              <li><b>17</b><span>Screens</span></li>
+            </ul>
+          </div>
+
+          <!-- three real screens stacked in 3D: they turn toward the pointer, fan out on hover and as you scroll -->
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack" data-pf-stack>
+              <div class="pf-stack-layer is-back">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/product-listing.webp" width="1200" height="2071" alt="The shop: chairs in a grid, with filters by price, category, colour, size and rating"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-mid">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/product-details.webp" width="1200" height="3147" alt="A product: the study chair with its size, material, colour and quantity"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-front">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-primary-25">
+                  <div class="pf-frame-bar">
+                    <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i>indija.in</span>
+                  </div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot>
+                      <img class="pf-shot-img" src="img/home.webp" width="1200" height="5381" fetchpriority="high"
+                        alt="The home page: premium furniture, offers, new collections by room and trending products">
+                    </figure>
+                    <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- just added -->
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-shop-mini">
+                  <img src="img/shop-6.webp" width="400" height="400" alt="">
+                  <span><small>Added to cart</small><b>Oak study chair</b><em>$99 &middot; M &middot; Cotton</em></span>
+                </div>
+              </div>
+
+              <!-- the cart -->
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-donut" style="background: conic-gradient(#e0a96d 0 68%, #3e8fb0 0 92%, rgba(255, 255, 255, 0.15) 0 100%);"></span>
+                <span class="pf-glass-num"><b>$292 &middot; 2 items</b><span>Coupon saved $10 &middot; free shipping</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview: the shift, my role, numbers, what it covers -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">From a crowded showroom to a store you can find your way in</h2>
+        </div>
+
+        <div class="pf-bento">
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The shift</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-shop"></i>Before &middot; In store</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-bag-check"></i>After &middot; Indija online</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Busy, uninterested floor staff and little help</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Product pages that answer it all: size, material, colour, reviews and shipping</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Messy stores with layouts that are hard to follow</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Shop by room from a mega menu; filter by price, colour, size and rating</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>No view of stock, slow delivery, long waits</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Every order tracked step by step, with the date it will arrive</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 3;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Expensive delivery and awkward returns</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Free shipping, flat rate or pickup, and cancellation in two fields</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>Research</b><small>Interviews, persona, empathy map, user journey</small></li>
+              <li style="--i: 1;"><span>02</span><b>UX</b><small>Information architecture, user flow, brainstorming</small></li>
+              <li style="--i: 2;"><span>03</span><b>UI &amp; build</b><small>The brand&rsquo;s first store, designed and built in HTML, Sass and Bootstrap</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">In numbers</h3>
+            <div class="pf-stats">
+              <!-- the shoppers we talked to -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-crowd" aria-hidden="true"><i style="--k: 0;"></i><i style="--k: 1;"></i><i style="--k: 2;"></i><i style="--k: 3;"></i><i style="--k: 4;"></i><i style="--k: 5;"></i><i style="--k: 6;"></i><i style="--k: 7;"></i><i style="--k: 8;"></i><i style="--k: 9;"></i><i style="--k: 10;"></i><i style="--k: 11;"></i><i style="--k: 12;"></i><i style="--k: 13;"></i><i style="--k: 14;"></i></div>
+                <b data-pf-countup="15">15</b><span>Department-store shoppers interviewed</span>
+              </div>
+              <!-- the rooms -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-rooms" aria-hidden="true"><span style="--k: 0;"><i class="bi bi-egg-fried"></i></span><span style="--k: 1;"><i class="bi bi-lamp"></i></span><span style="--k: 2;"><i class="bi bi-briefcase"></i></span><span class="is-on" style="--k: 3;"><i class="bi bi-moon-stars"></i></span><span style="--k: 4;"><i class="bi bi-bookmark"></i></span><span style="--k: 5;"><i class="bi bi-house"></i></span><span style="--k: 6;"><i class="bi bi-tree"></i></span></div>
+                <b data-pf-countup="7">7</b><span>Categories, by room</span>
+              </div>
+              <!-- the screens, by part -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-waffle is-small" style="--cols: 5;" aria-hidden="true"><span class="pf-role-approver" style="--k: 0;"></span><span class="pf-role-approver" style="--k: 1;"></span><span class="pf-role-approver" style="--k: 2;"></span><span class="pf-role-approver" style="--k: 3;"></span><span class="pf-role-approver" style="--k: 4;"></span><span class="pf-role-requester" style="--k: 5;"></span><span class="pf-role-requester" style="--k: 6;"></span><span class="pf-role-requester" style="--k: 7;"></span><span class="pf-role-keeper" style="--k: 8;"></span><span class="pf-role-keeper" style="--k: 9;"></span><span class="pf-role-keeper" style="--k: 10;"></span><span class="pf-role-keeper" style="--k: 11;"></span><span class="pf-role-keeper" style="--k: 12;"></span><span class="pf-role-keeper" style="--k: 13;"></span><span class="pf-role-keeper" style="--k: 14;"></span><span class="pf-role-keeper" style="--k: 15;"></span><span class="pf-role-keeper" style="--k: 16;"></span></div>
+                <b data-pf-countup="17">17</b><span>Screens</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- the brief, in three words -->
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">In three words</h3>
+            <ul class="pf-words">
+              <li class="al-corner al-border al-corner-all-8 al-border-1" style="--k: 0;"><b>Easy</b><span>Find the right piece, fast</span></li>
+              <li class="al-corner al-border al-corner-all-8 al-border-1" style="--k: 1;"><b>Convenient</b><span>Buy from the sofa, tracked to the door</span></li>
+              <li class="al-corner al-border al-corner-all-8 al-border-1" style="--k: 2;"><b>Wise</b><span>Fair prices, deals and coupons</span></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">What it covers</h3>
+            <ul class="pf-features">
+              <li class="pf-role-approver al-corner al-border al-corner-all-10 al-border-1" style="--k: 0;"><span class="pf-features-name"><i class="bi bi-compass"></i>Discover</span><span class="pf-features-items"><span>Collections by room</span><span>Mega menu</span><span>Deal countdown</span><span>Trending</span><span>Blog</span></span></li>
+              <li class="pf-role-requester al-corner al-border al-corner-all-10 al-border-1" style="--k: 1;"><span class="pf-features-name"><i class="bi bi-search"></i>Choose</span><span class="pf-features-items"><span>Filters</span><span>Size, material, colour</span><span>Reviews</span><span>Related &amp; recently viewed</span></span></li>
+              <li class="pf-role-access al-corner al-border al-corner-all-10 al-border-1" style="--k: 2;"><span class="pf-features-name"><i class="bi bi-bag"></i>Buy</span><span class="pf-features-items"><span>Cart</span><span>Coupons</span><span>Shipping options</span><span>Checkout</span><span>Bank, cheque or cash</span></span></li>
+              <li class="pf-role-keeper al-corner al-border al-corner-all-10 al-border-1" style="--k: 3;"><span class="pf-features-name"><i class="bi bi-person"></i>Account</span><span class="pf-features-items"><span>Orders</span><span>Delivery status</span><span>Addresses</span><span>Ratings</span><span>Cancellation</span></span></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">Tools &amp; methods</h3>
+            <ul class="pf-chips-tools">
+              <li><i class="bi bi-vector-pen"></i>Adobe XD</li>
+              <li><i class="bi bi-image"></i>Photoshop</li>
+              <li><i class="bi bi-code-slash"></i>HTML</li>
+              <li><i class="bi bi-brush"></i>Sass</li>
+              <li><i class="bi bi-bootstrap"></i>Bootstrap</li>
+              <li><i class="bi bi-box-seam"></i>npm</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start research: the brief, the people, the structure, the lessons -->
+    <section id="research" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Research</span>
+          <h2 class="pf-h2">Before the first screen</h2>
+          <p class="pf-lead mb-0">Indija was opening its first store in India and wanted its online store to carry the brand everywhere else. With no customers yet, we talked to 15 department-store shoppers about their needs, motivations and frustrations, and built from what they said.</p>
+        </div>
+
+        <div class="pf-bento mt-5">
+          <!-- the brief and its goals -->
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The brief</h3>
+            <p class="pf-brief">Launch and grow the brand&rsquo;s omni-channel experience, with the website as the customer&rsquo;s main way in: one place to explore, buy and keep track, from desktop or phone.</p>
+            <ol class="pf-goals">
+              <li style="--k: 0;">Become an established brand in India</li>
+              <li style="--k: 1;">Create a loyal customer base</li>
+              <li style="--k: 2;">Earn trust through excellent service</li>
+              <li style="--k: 3;">Use technology to complement the store</li>
+              <li style="--k: 4;">Stand out through innovation</li>
+            </ol>
+          </article>
+
+          <!-- how we found out -->
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">How we found out</h3>
+            <ol class="pf-methods">
+              <li style="--k: 0;"><i class="bi bi-people"></i>Customer interviews</li>
+              <li style="--k: 1;"><i class="bi bi-file-earmark-bar-graph"></i>Market research</li>
+              <li style="--k: 2;"><i class="bi bi-person-badge"></i>Persona &amp; empathy map</li>
+              <li style="--k: 3;"><i class="bi bi-signpost-split"></i>Customer journey</li>
+              <li style="--k: 4;"><i class="bi bi-diagram-3"></i>Information architecture</li>
+              <li style="--k: 5;"><i class="bi bi-display"></i>Prototype testing</li>
+            </ol>
+          </article>
+
+          <!-- the persona -->
+          <article class="pf-card is-full pf-persona al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Who we designed for</h3>
+            <div class="pf-persona-grid">
+              <div class="pf-persona-who">
+                <span class="pf-persona-avatar" aria-hidden="true">AB</span>
+                <div>
+                  <b>Abu Bilal</b>
+                  <small>29 &middot; Web developer &middot; New Delhi &middot; Married</small>
+                </div>
+                <p>A busy professional who wants to dress his drawing room and bedroom in the latest trends, still price-conscious and fond of a good sale. He finds ideas on social media on the go, and buys online.</p>
+                <div class="pf-persona-tags"><span>Decoration</span><span>Convenience</span><span>Price</span><span>Offers</span><span>Trust</span><span>Quality</span></div>
+              </div>
+              <div class="pf-persona-list is-pain al-corner al-border al-corner-all-10 al-border-1">
+                <h4><i class="bi bi-emoji-frown"></i>Frustrations</h4>
+                <ul>
+                  <li>Untrained staff, little help on the floor</li>
+                  <li>Messy stores and confusing layouts</li>
+                  <li>Can&rsquo;t find what fits his style and space</li>
+                  <li>No view of what&rsquo;s in stock</li>
+                  <li>Slow, costly delivery and returns</li>
+                  <li>Poor installation service</li>
+                </ul>
+              </div>
+              <div class="pf-persona-list is-gain al-corner al-border al-corner-all-10 al-border-1">
+                <h4><i class="bi bi-bullseye"></i>Goals</h4>
+                <ul>
+                  <li>The right piece at the right time</li>
+                  <li>Inspired and up to date with trends</li>
+                  <li>Save time and money</li>
+                  <li>Help when he needs it</li>
+                  <li>His information kept safe</li>
+                  <li>In control: order tracking, fair returns</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- the structure -->
+          <article class="pf-card is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Information architecture</h3>
+            <div class="pf-ia" role="tree" aria-label="Site structure">
+              <span class="pf-ia-root" role="treeitem">Home page</span>
+              <ul class="pf-ia-branches" role="group">
+                <li style="--k: 0;"><b>Products</b><span>Dining &amp; kitchen</span><span>Sofa sets</span><span>Office</span><span>Bedroom</span><span>Chairs</span><span>Indoor</span><span>Outdoor</span></li>
+                <li style="--k: 1;"><b>Designer</b></li>
+                <li style="--k: 2;"><b>Favourites</b></li>
+                <li style="--k: 3;"><b>Cart</b><span>Checkout</span><span>Payment</span></li>
+                <li style="--k: 4;"><b>My account</b><span>Dashboard</span><span>Orders</span><span>Address</span><span>Wishlist</span><span>Coupons</span><span>Gift cards</span><span>Settings</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- the way through -->
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">User flow</h3>
+            <div class="pf-flowimg" data-pf-zoom>
+              <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/original-b383387e261472ca6179134549395e25.webp" width="1200" height="675" loading="lazy" alt="User flow: from the home page, search or browse, refine with filters, open a product, read and look, add to cart, and on to checkout"></figure>
+              <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+            </div>
+          </article>
+
+          <!-- what we learned -->
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">What I learned</h3>
+            <dl class="pf-learn">
+              <dt>Keep the customer in the room</dt>
+              <dd>Deadlines pull a client toward the next feature. Small workshops on what customers want would have brought the research back in.</dd>
+              <dt>A design system needs a keeper</dt>
+              <dd>It only lasts with constant reference and someone who champions it, above all when teams change.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end research -->
+
+    <!-- start shop: browse, choose, cart, checkout and tracking, working (portfolio.js) -->
+    <section id="shop" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">The core</span>
+          <h2 class="pf-h2">Shop the store</h2>
+          <p class="pf-lead mb-0">The path the research asked for, from browsing to the door. Filter the chairs, pick one, choose its size, material and colour, add it to the cart, apply a coupon, pick how it ships, place the order and follow it home. It shops on its own; click anything and the cart is yours.</p>
+        </div>
+
+        <div class="pf-shop al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-shop data-pf-rise>
+          <ol class="pf-shop-steps" data-pf-shop-steps aria-label="Where you are">
+            <li><button type="button" data-step="0"><i class="bi bi-grid" aria-hidden="true"></i>Browse</button></li>
+            <li><button type="button" data-step="1"><i class="bi bi-sliders" aria-hidden="true"></i>Choose</button></li>
+            <li><button type="button" data-step="2"><i class="bi bi-bag" aria-hidden="true"></i>Cart</button></li>
+            <li><button type="button" data-step="3"><i class="bi bi-truck" aria-hidden="true"></i>Track</button></li>
+          </ol>
+
+          <div class="pf-shop-grid">
+            <!-- the catalogue -->
+            <div class="pf-shop-panel al-corner al-border al-corner-all-12 al-border-1">
+              <div class="pf-shop-head"><h3>Chairs</h3><small data-pf-shop-count>9 products</small></div>
+              <div class="pf-shop-filters" role="group" aria-label="Filter">
+                <button type="button" data-f="all" aria-pressed="true">All</button>
+                <button type="button" data-f="lounge" aria-pressed="false">Lounge</button>
+                <button type="button" data-f="dining" aria-pressed="false">Dining</button>
+                <button type="button" data-f="classic" aria-pressed="false">Classic</button>
+              </div>
+              <div class="pf-shop-grid-items" data-pf-shop-items role="group" aria-label="Products"></div>
+            </div>
+
+            <!-- the product -->
+            <div class="pf-shop-panel pf-shop-product al-corner al-border al-corner-all-12 al-border-1" data-pf-shop-product>
+              <div class="pf-shop-photo"><img data-pf-shop-img src="img/shop-6.webp" width="400" height="400" alt=""></div>
+              <div class="pf-shop-info">
+                <div class="pf-shop-title"><b data-pf-shop-name>Oak study chair</b><span class="pf-shop-stars" data-pf-shop-stars></span></div>
+                <div class="pf-shop-price"><b data-pf-shop-price>$99</b><s data-pf-shop-was>$199</s></div>
+                <div class="pf-shop-opt"><span>Size</span><div role="group" aria-label="Size" data-pf-shop-opt="size"><button type="button">S</button><button type="button">M</button><button type="button">L</button></div></div>
+                <div class="pf-shop-opt"><span>Material</span><div role="group" aria-label="Material" data-pf-shop-opt="mat"><button type="button">Cotton</button><button type="button">Velvet</button><button type="button">Leather</button></div></div>
+                <div class="pf-shop-opt"><span>Colour</span><div role="group" aria-label="Colour" data-pf-shop-opt="col" class="is-swatches"><button type="button" style="--c: #26262b;" aria-label="Charcoal"></button><button type="button" style="--c: #c8342e;" aria-label="Red"></button><button type="button" style="--c: #2aa7b8;" aria-label="Teal"></button></div></div>
+                <div class="pf-shop-buy">
+                  <div class="pf-shop-qty" role="group" aria-label="Quantity"><button type="button" data-q="-1" aria-label="One less">&minus;</button><b data-pf-shop-qty>1</b><button type="button" data-q="1" aria-label="One more">+</button></div>
+                  <button type="button" class="pf-sbtn is-main al-corner al-border al-corner-all-6 al-border-1" data-pf-shop-add><i class="bi bi-bag-plus" aria-hidden="true"></i>Add to cart</button>
+                  <button type="button" class="pf-shop-wish" data-pf-shop-wish aria-pressed="false" aria-label="Add to wishlist"><i class="bi bi-heart" aria-hidden="true"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- the cart, then the order on its way -->
+            <div class="pf-shop-panel al-corner al-border al-corner-all-12 al-border-1">
+              <div class="pf-shop-cart" data-pf-shop-cart>
+                <div class="pf-shop-head"><h3>Your cart</h3><small data-pf-shop-items-n>0 items</small></div>
+                <ul class="pf-shop-lines" data-pf-shop-lines></ul>
+                <div class="pf-shop-coupon"><span data-pf-shop-code>INDIJA10</span><button type="button" data-pf-shop-coupon aria-pressed="false">Apply</button></div>
+                <div class="pf-shop-ship" role="group" aria-label="Shipping" data-pf-shop-ship>
+                  <button type="button" data-s="0" aria-pressed="true">Free</button><button type="button" data-s="1" aria-pressed="false">Flat $4</button><button type="button" data-s="2" aria-pressed="false">Pickup</button>
+                </div>
+                <dl class="pf-shop-sum">
+                  <div><dt>Subtotal</dt><dd data-pf-shop-sub>$0</dd></div>
+                  <div><dt>Discount</dt><dd data-pf-shop-off>&minus;$0</dd></div>
+                  <div class="is-total"><dt>Total</dt><dd data-pf-shop-total>$0</dd></div>
+                </dl>
+                <button type="button" class="pf-sbtn is-main al-corner al-border al-corner-all-6 al-border-1" data-pf-shop-order><i class="bi bi-lock" aria-hidden="true"></i>Place order</button>
+              </div>
+              <div class="pf-shop-track" data-pf-shop-track hidden>
+                <div class="pf-shop-head"><h3>Order <span data-pf-shop-no>#676878</span></h3><small data-pf-shop-eta>Arrives Mon, Jan 17</small></div>
+                <ol class="pf-shop-timeline" data-pf-shop-timeline></ol>
+                <div class="pf-shop-rate" data-pf-shop-rate>
+                  <span>Rate &amp; review</span>
+                  <div role="group" aria-label="Rate it" data-pf-shop-rate-stars><button type="button" aria-label="1 star"><i class="bi bi-star-fill"></i></button><button type="button" aria-label="2 stars"><i class="bi bi-star-fill"></i></button><button type="button" aria-label="3 stars"><i class="bi bi-star-fill"></i></button><button type="button" aria-label="4 stars"><i class="bi bi-star-fill"></i></button><button type="button" aria-label="5 stars"><i class="bi bi-star-fill"></i></button></div>
+                </div>
+                <button type="button" class="pf-sbtn is-step al-corner al-border al-corner-all-6 al-border-1" data-pf-shop-again><i class="bi bi-arrow-repeat" aria-hidden="true"></i>Shop again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end shop -->
+
+    <!-- start screens: pinned by portfolio.js, one screen per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">17 key screens &middot; 3 parts</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-approver al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="approver"><span class="pf-tour-tab-name">Shop</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-requester al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="requester"><span class="pf-tour-tab-name">Buy</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-keeper al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="keeper"><span class="pf-tour-tab-name">Account</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="approver" data-pf-title="Indija · Home"><h3>The home page</h3><p>Premium furniture up front, offers, new collections by room, trending products, a deal with a countdown and the blog.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="approver" data-pf-title="Indija · Menu"><h3>Shop by room</h3><p>The mega menu: every room down the side, styles and collections beside it, and a best seller.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="approver" data-pf-title="Indija · Shop"><h3>The shop</h3><p>Chairs in a grid, with filters by price, category, type, colour, size, rating and tag.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="approver" data-pf-title="Indija · Product"><h3>A product</h3><p>Price, size, material and colour, quantity, add to cart or buy now; then the description, reviews and shipping, and what else you might like.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="approver" data-pf-title="Indija · Offers"><h3>Get to know the offers</h3><p>An invitation to the newsletter, with the latest offers first.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="requester" data-pf-title="Indija · Cart"><h3>The cart</h3><p>Each piece with its options, quantity and subtotal; a coupon, how it ships, and the total.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="requester" data-pf-title="Indija · Sign in"><h3>Sign in</h3><p>Only when it&rsquo;s needed: at checkout, with a lost-password link.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="requester" data-pf-title="Indija · Checkout"><h3>Checkout</h3><p>Billing details, another address if needed, notes, then bank transfer, cheque or cash on delivery.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="Indija · Account"><h3>My account</h3><p>Orders, wishlist, coupons and gift cards, and the latest purchases with their delivery.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="Indija · Orders"><h3>My orders</h3><p>Every order with its date, address and total; open, cancelled or all.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="Indija · Cancel"><h3>Easy cancellation</h3><p>A reason and a comment, and it&rsquo;s cancelled.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="Indija · Order"><h3>An order</h3><p>What was bought, where it goes and how it was paid.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="Indija · Delivery"><h3>Delivery status</h3><p>Where the order is, step by step, and when it arrives.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="Indija · Review"><h3>Rate and review</h3><p>Stars, a few words and a photo, for the next shopper.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="Indija · Addresses"><h3>My addresses</h3><p>Home and work, with delivery hours.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="Indija · New address"><h3>Add an address</h3><p>Name, phone, pincode, landmark, and when to deliver.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="keeper" data-pf-title="Indija · Settings"><h3>Settings</h3><p>Profile, password and notifications.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 17</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <div class="pf-tour-view">
+              <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                <div class="pf-frame-bar">
+                  <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-frame-title>indija.in &middot; Home</span></span>
+                </div>
+                <div class="pf-screen" data-pf-zoom>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -87.5%; --d: 22.0s;">
+                    <img class="pf-shot-img" src="img/home.webp" width="1200" height="5381" alt="The home page, top to bottom: hero, offers, collections, trending, the deal, featured products, promises and the blog">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/mega-menu.webp" width="1200" height="675" loading="lazy" alt="The mega menu: rooms, styles, collections and a best-selling offer">
+                    <button type="button" class="pf-spot" style="--x: 8.3%; --y: 27%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Rooms</b>Dining to outdoor.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 58%; --y: 10%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Collections</b>By style.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 77%; --y: 65.7%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Best seller</b>Half price, this week.</span></button>
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -67.4%; --d: 9.8s;">
+                    <img class="pf-shot-img" src="img/product-listing.webp" width="1200" height="2071" loading="lazy" alt="The shop: products in a grid with filters on the right">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -78.6%; --d: 14.9s;">
+                    <img class="pf-shot-img" src="img/product-details.webp" width="1200" height="3147" loading="lazy" alt="A product page: gallery, options, description tabs, related, suggested and recently viewed products">
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 50.0%;">
+                    <img class="pf-shot-backdrop" src="img/home.webp" width="1200" height="5381" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/pop-newsletter-modal.webp" width="595" height="355" loading="lazy" alt="Get to know the offers: An invitation to the newsletter, with the latest offers first">
+                    <button type="button" class="pf-spot" style="--x: 68.7%; --y: 63%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>One field</b>An email, and submit.</span></button>
+                    </div>
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -48.7%; --d: 6.2s;">
+                    <img class="pf-shot-img" src="img/shopping-cart.webp" width="1200" height="1317" loading="lazy" alt="The shopping cart: items, coupon, shipping options and totals">
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 50.0%;">
+                    <img class="pf-shot-backdrop" src="img/checkout.webp" width="1200" height="1317" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/pop-sign-in.webp" width="595" height="355" loading="lazy" alt="Sign in: Only when it&rsquo;s needed: at checkout, with a lost-password link">
+                    <button type="button" class="pf-spot" style="--x: 85.5%; --y: 53%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Lost password</b>Right by the field.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 73%; --y: 84%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Submit</b>And straight on.</span></button>
+                    </div>
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -48.7%; --d: 6.2s;">
+                    <img class="pf-shot-img" src="img/checkout.webp" width="1200" height="1317" loading="lazy" alt="Checkout: billing details, the order summary and payment">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -34.1%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/my-account.webp" width="1200" height="1025" loading="lazy" alt="My account: counts and recent purchases with their delivery">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -34.1%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/my-order.webp" width="1200" height="1025" loading="lazy" alt="My orders as a table, with actions">
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 42.0%;">
+                    <img class="pf-shot-backdrop" src="img/my-order.webp" width="1200" height="1025" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/pop-cancellation-modal.webp" width="486" height="385" loading="lazy" alt="Easy cancellation: A reason and a comment, and it&rsquo;s cancelled">
+                    <button type="button" class="pf-spot" style="--x: 50%; --y: 33%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>The reason</b>From a list.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 50%; --y: 64%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>A comment</b>If they want.</span></button>
+                    </div>
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -34.1%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/order-details.webp" width="1200" height="1025" loading="lazy" alt="Order details">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -34.1%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/delivery-status.webp" width="1200" height="1025" loading="lazy" alt="Delivery status as a timeline">
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 40.0%;">
+                    <img class="pf-shot-backdrop" src="img/order-details.webp" width="1200" height="1025" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/pop-product-rating-and-review-modal.webp" width="486" height="513" loading="lazy" alt="Rate and review: Stars, a few words and a photo, for the next shopper">
+                    <button type="button" class="pf-spot" style="--x: 29%; --y: 24.6%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Stars</b>One to five.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 15%; --y: 75%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>A photo</b>Of it at home.</span></button>
+                    </div>
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -34.2%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/my-address.webp" width="1366" height="1167" loading="lazy" alt="Saved addresses">
+                  </figure>
+                  <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 40.0%;">
+                    <img class="pf-shot-backdrop" src="img/my-address.webp" width="1366" height="1167" loading="lazy" alt="">
+                    <div class="pf-shot-pop">
+                      <img src="img/pop-add-new-address-modal.webp" width="486" height="563" loading="lazy" alt="Add an address: Name, phone, pincode, landmark, and when to deliver">
+                    <button type="button" class="pf-spot" style="--x: 72.9%; --y: 77.9%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Address type</b>Home (7am to 9pm) or work.</span></button>
+                    <button type="button" class="pf-spot" style="--x: 50%; --y: 88.6%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Add address</b>Saved for next time.</span></button>
+                    </div>
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -34.1%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/my-settings.webp" width="1200" height="1025" loading="lazy" alt="Account settings">
+                  </figure>
+
+                  <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                </div>
+              </div>
+
+              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="chairs" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More company work</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../food-on-wheel/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-truck"></i>Food on Wheel</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; Client project</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#research" data-pf-nav>
+          <i class="bi bi-person-badge al-fs-16" aria-hidden="true"></i>Research
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#shop" data-pf-nav>
+          <i class="bi bi-bag al-fs-16" aria-hidden="true"></i>Shop
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

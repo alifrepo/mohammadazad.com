@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>Butterfly – Cosmetic E-commerce Website, UI Design &amp; Build | Mohammad Azad</title>
+    <meta name="description" content="Butterfly: an elegant e-commerce website for cosmetic and beauty brands. High-quality imagery, shopping by category and brand, product pages with reviews, promotional banners, a short checkout, and eight home pages from one kit. Designed and built by Mohammad Azad.">
+    <meta name="keywords" content="cosmetic e-commerce, beauty store website, e-commerce template, home page layouts, UI design, responsive website, Butterfly, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/templates/butterfly-cosmetic-eCommerce-website/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/templates/butterfly-cosmetic-eCommerce-website/index.html.md" title="Butterfly (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="Butterfly – a beauty store as polished as what it sells">
+    <meta property="og:description" content="Eight home pages from one kit, shopping by category and brand, product pages with reviews and a short checkout.">
+    <meta property="og:url" content="https://mohammadazad.com/templates/butterfly-cosmetic-eCommerce-website/">
+    <meta property="og:image" content="https://mohammadazad.com/templates/butterfly-cosmetic-eCommerce-website/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/templates/butterfly-cosmetic-eCommerce-website/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Butterfly: home pages and the shop, stacked">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/templates/butterfly-cosmetic-eCommerce-website/img/og.jpg">
+    <meta name="twitter:image:alt" content="Butterfly: home pages and the shop, stacked">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Butterfly",
+      "headline": "Butterfly – Cosmetic E-commerce Website, UI Design & Build",
+      "description": "An e-commerce website template for cosmetic and beauty brands with eight home page layouts.",
+      "url": "https://mohammadazad.com/templates/butterfly-cosmetic-eCommerce-website/",
+      "image": "https://mohammadazad.com/templates/butterfly-cosmetic-eCommerce-website/img/cover.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammad Azad",
+        "url": "https://mohammadazad.com/",
+        "@id": "https://mohammadazad.com/#person"
+      },
+      "keywords": "UI design, web development, e-commerce, beauty, template"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (web format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioWeb.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="twitter:title" content="Butterfly – a beauty store as polished as what it sells">
+    <meta name="twitter:description" content="Eight home pages from one kit, shopping by category and brand, product pages with reviews and a short checkout.">
+    <meta name="ai-summary" content="Butterfly: an elegant e-commerce website for cosmetic and beauty brands. High-quality imagery, shopping by category and brand, product pages with reviews, promotional banners, a short checkout, and eight home pages from one kit. Designed and built by Mohammad Azad. This page is a template or UI kit in the Templates section of the portfolio of Mohammad Azad, a Dubai-based Senior Product and UI/UX Designer and design team lead with 13+ years in B2B SaaS and enterprise dashboards.">
+    <meta name="ai-topic" content="cosmetic e-commerce, beauty store website, e-commerce template, home page layouts, UI design, responsive website, Butterfly, Mohammad Azad">
+    <meta name="ai-intent" content="buying or previewing a template, UI/UX case study, hiring">
+    <meta name="ai-brand" content="Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/templates/butterfly-cosmetic-eCommerce-website/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Templates",
+              "item": "https://mohammadazad.com/#pills-templates"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Butterfly",
+              "item": "https://mohammadazad.com/templates/butterfly-cosmetic-eCommerce-website/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/templates/butterfly-cosmetic-eCommerce-website/#webpage",
+          "url": "https://mohammadazad.com/templates/butterfly-cosmetic-eCommerce-website/",
+          "name": "Butterfly – Cosmetic E-commerce Website, UI Design & Build | Mohammad Azad",
+          "description": "Butterfly: an elegant e-commerce website for cosmetic and beauty brands. High-quality imagery, shopping by category and brand, product pages with reviews, promotional banners, a short checkout, and eight home pages from one kit. Designed and built by Mohammad Azad.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "url": "https://mohammadazad.com/",
+            "name": "Mohammad Azad Portfolio"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/templates/butterfly-cosmetic-eCommerce-website/#breadcrumb"
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://mohammadazad.com/#person",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com/"
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: Butterfly's rose pink (its top bar, its buttons) with the lilac of its petals, on a deep plum;
+     --pf-tint is the store's own white. The pages are 1920 wide -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #ec5aa6; --pf-accent-rgb: 236, 90, 166; --pf-accent-2: #c79bf0; --pf-on-accent: #2a0718; --pf-tint: #ffffff; --pf-screen-ratio: 1920 / 1080; --pf-screen-aspect: 1.778;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): a flower, for a beauty brand -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="M6.174 1.184a2 2 0 0 1 3.652 0A2 2 0 0 1 12.99 3.01a2 2 0 0 1 1.826 3.164 2 2 0 0 1 0 3.652 2 2 0 0 1-1.826 3.164 2 2 0 0 1-3.164 1.826 2 2 0 0 1-3.652 0A2 2 0 0 1 3.01 12.99a2 2 0 0 1-1.826-3.164 2 2 0 0 1 0-3.652A2 2 0 0 1 3.01 3.01a2 2 0 0 1 3.164-1.826M8 1a1 1 0 0 0-.998 1.03l.01.091q.017.116.054.296c.049.241.122.542.213.887.182.688.428 1.513.676 2.314L8 5.762l.045-.144c.248-.8.494-1.626.676-2.314.091-.345.164-.646.213-.887a5 5 0 0 0 .064-.386L9 2a1 1 0 0 0-1-1M2 9l.03-.002.091-.01a5 5 0 0 0 .296-.054c.241-.049.542-.122.887-.213a61 61 0 0 0 2.314-.676L5.762 8l-.144-.045a61 61 0 0 0-2.314-.676 17 17 0 0 0-.887-.213 5 5 0 0 0-.386-.064L2 7a1 1 0 1 0 0 2m7 5-.002-.03a5 5 0 0 0-.064-.386 16 16 0 0 0-.213-.888 61 61 0 0 0-.676-2.314L8 10.238l-.045.144c-.248.8-.494 1.626-.676 2.314-.091.345-.164.646-.213.887a5 5 0 0 0-.064.386L7 14a1 1 0 1 0 2 0m-5.696-2.134.025-.017a5 5 0 0 0 .303-.248c.184-.164.408-.377.661-.629A61 61 0 0 0 5.96 9.23l.103-.111-.147.033a61 61 0 0 0-2.343.572c-.344.093-.64.18-.874.258a5 5 0 0 0-.367.138l-.027.014a1 1 0 1 0 1 1.732zM4.5 14.062a1 1 0 0 0 1.366-.366l.014-.027q.014-.03.036-.084a5 5 0 0 0 .102-.283c.078-.233.165-.53.258-.874a61 61 0 0 0 .572-2.343l.033-.147-.11.102a61 61 0 0 0-1.743 1.667 17 17 0 0 0-.629.66 5 5 0 0 0-.248.304l-.017.025a1 1 0 0 0 .366 1.366m9.196-8.196a1 1 0 0 0-1-1.732l-.025.017a5 5 0 0 0-.303.248 17 17 0 0 0-.661.629A61 61 0 0 0 10.04 6.77l-.102.111.147-.033a61 61 0 0 0 2.342-.572c.345-.093.642-.18.875-.258a5 5 0 0 0 .367-.138zM11.5 1.938a1 1 0 0 0-1.366.366l-.014.027q-.014.03-.036.084a5 5 0 0 0-.102.283c-.078.233-.165.53-.258.875a61 61 0 0 0-.572 2.342l-.033.147.11-.102a61 61 0 0 0 1.743-1.667c.252-.253.465-.477.629-.66a5 5 0 0 0 .248-.304l.017-.025a1 1 0 0 0-.366-1.366M14 9a1 1 0 0 0 0-2l-.03.002a5 5 0 0 0-.386.064c-.242.049-.543.122-.888.213-.688.182-1.513.428-2.314.676L10.238 8l.144.045c.8.248 1.626.494 2.314.676.345.091.646.164.887.213a5 5 0 0 0 .386.064zM1.938 4.5a1 1 0 0 0 .393 1.38l.084.035q.108.045.283.103c.233.078.53.165.874.258a61 61 0 0 0 2.343.572l.147.033-.103-.111a61 61 0 0 0-1.666-1.742 17 17 0 0 0-.66-.629 5 5 0 0 0-.304-.248l-.025-.017a1 1 0 0 0-1.366.366m2.196-1.196.017.025a5 5 0 0 0 .248.303c.164.184.377.408.629.661A61 61 0 0 0 6.77 5.96l.111.102-.033-.147a61 61 0 0 0-.572-2.342c-.093-.345-.18-.642-.258-.875a5 5 0 0 0-.138-.367l-.014-.027a1 1 0 1 0-1.732 1m9.928 8.196a1 1 0 0 0-.366-1.366l-.027-.014a5 5 0 0 0-.367-.138c-.233-.078-.53-.165-.875-.258a61 61 0 0 0-2.342-.572l-.147-.033.102.111a61 61 0 0 0 1.667 1.742c.253.252.477.465.66.629a5 5 0 0 0 .304.248l.025.017a1 1 0 0 0 1.366-.366m-3.928 2.196a1 1 0 0 0 1.732-1l-.017-.025a5 5 0 0 0-.248-.303 17 17 0 0 0-.629-.661A61 61 0 0 0 9.23 10.04l-.111-.102.033.147a61 61 0 0 0 .572 2.342c.093.345.18.642.258.875a5 5 0 0 0 .138.367zM8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3" fill="#59ffc0"/>
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">butterfly loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-flower1 text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">Butterfly</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#homes" data-pf-nav><i class="bi bi-house" aria-hidden="true"></i>Homes</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Pages</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- butterflies drift over the screens and petals fall behind them (portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="flutter" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>Website template &middot; Beauty e-commerce</span>
+            <h1 class="pf-hero-title" data-pf-intro>Butterfly <em>a store as polished as what it sells</em></h1>
+            <p class="pf-lead" data-pf-intro>An e-commerce website for cosmetic and beauty brands: high-quality imagery, soft pinks and a luxurious calm, product pages with reviews, easy browsing by category and brand, promotions that sell, and a short way to checkout. Eight home pages, one design system.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#screens" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-layers"></i>Explore the pages</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#homes" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-house"></i>See the homes</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>Design &middot; Build</b><span>My role</span></li>
+              <li><b>8</b><span>Home pages</span></li>
+              <li><b>9</b><span>Pages</span></li>
+            </ul>
+          </div>
+
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack" data-pf-stack>
+              <div class="pf-stack-layer is-back">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/product-listing.webp" width="1920" height="3239" alt="The shop with filters by category, brand and price"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-mid">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/home-08.webp" width="1920" height="5889" alt="Home page: beauty inspired by real life"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-front">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-primary-25">
+                  <div class="pf-frame-bar">
+                    <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i>butterfly &middot; Home</span>
+                  </div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot>
+                      <img class="pf-shot-img" src="img/home-03.webp" width="1920" height="5246" fetchpriority="high" alt="Home page: let your skin do the walking, best of the week and offers">
+                    </figure>
+                    <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-glass-head mb-0"><span>Best of the week</span><span class="pf-status" style="color: #ff8cc6; background: rgba(231, 72, 155, 0.18);">Sale</span></div>
+                <div class="pf-bf-mini"><b>Selected skincare</b><span>Up to 30% off &middot; free shipping</span></div>
+              </div>
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-donut" style="background: conic-gradient(#e7489b 0 60%, #d4a0ee 0 85%, rgba(255, 255, 255, 0.14) 0 100%);"></span>
+                <span class="pf-glass-num"><b>8 home pages</b><span>One kit of blocks</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">A storefront that feels like the product</h2>
+        </div>
+
+        <div class="pf-bento">
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">What it fixes</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-shop"></i>A generic store</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-flower1"></i>Butterfly</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Products lost in a template made for anything</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Large, high-quality imagery and calm space around every product</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Shoppers hunting for skincare among everything else</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Shop by category (makeup, skincare, haircare, fragrance) or by brand</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>One home page for every brand and every season</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Eight home pages from one kit: pick the story, keep the system</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 3;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Offers that look like everything else</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Promotional banners for new arrivals, deals and seasons that sell</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>Design</b><small>A clean, luxurious look for beauty brands</small></li>
+              <li style="--i: 1;"><span>02</span><b>UX</b><small>Categories, filters, product pages and checkout</small></li>
+              <li style="--i: 2;"><span>03</span><b>Development</b><small>Responsive on phone, tablet and desktop</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">In numbers</h3>
+            <div class="pf-stats">
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-rooms" aria-hidden="true"><span style="--k: 0;"><i class="bi bi-palette"></i></span><span style="--k: 1;"><i class="bi bi-droplet"></i></span><span class="is-on" style="--k: 2;"><i class="bi bi-stars"></i></span><span style="--k: 3;"><i class="bi bi-flower1"></i></span><span style="--k: 4;"><i class="bi bi-scissors"></i></span><span style="--k: 5;"><i class="bi bi-gift"></i></span></div>
+                <b data-pf-countup="6">6</b><span>Categories to shop by</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-waffle is-small" style="--cols: 4;" aria-hidden="true"><span class="pf-role-shop" style="--k: 0;"></span><span class="pf-role-shop" style="--k: 1;"></span><span class="pf-role-shop" style="--k: 2;"></span><span class="pf-role-shop" style="--k: 3;"></span><span class="pf-role-shop" style="--k: 4;"></span><span class="pf-role-shop" style="--k: 5;"></span><span class="pf-role-shop" style="--k: 6;"></span><span class="pf-role-shop" style="--k: 7;"></span></div>
+                <b data-pf-countup="8">8</b><span>Home pages</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-views" aria-hidden="true"><span style="--k: 0;"><i class="bi bi-phone"></i></span><span style="--k: 1;"><i class="bi bi-tablet"></i></span><span class="is-on" style="--k: 2;"><i class="bi bi-laptop"></i></span></div>
+                <b data-pf-countup="3">3</b><span>Sizes: phone, tablet, desktop</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The palette</h3>
+            <ul class="pf-bf-palette">
+              <li style="--c: #e7489b;"><b>Rose</b><span>#E7489B</span></li>
+              <li style="--c: #f7d4e6;"><b>Blush</b><span>#F7D4E6</span></li>
+              <li style="--c: #e9f0ec;"><b>Sage</b><span>#E9F0EC</span></li>
+              <li style="--c: #1f1f24;"><b>Ink</b><span>#1F1F24</span></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">What&rsquo;s in it</h3>
+            <ul class="pf-features">
+              <li class="pf-role-shop al-corner al-border al-corner-all-10 al-border-1" style="--k: 0;"><span class="pf-features-name"><i class="bi bi-house"></i>Home</span><span class="pf-features-items"><span>8 layouts</span><span>Promo banners</span><span>Best of the week</span><span>New arrivals</span></span></li>
+              <li class="pf-role-story al-corner al-border al-corner-all-10 al-border-1" style="--k: 1;"><span class="pf-features-name"><i class="bi bi-grid"></i>Shop</span><span class="pf-features-items"><span>Categories</span><span>Brands</span><span>Filters</span><span>Reviews</span></span></li>
+              <li class="pf-role-access al-corner al-border al-corner-all-10 al-border-1" style="--k: 2;"><span class="pf-features-name"><i class="bi bi-bag"></i>Buy</span><span class="pf-features-items"><span>Cart</span><span>Checkout</span><span>Sign in</span><span>Free shipping</span></span></li>
+              <li class="pf-role-keeper al-corner al-border al-corner-all-10 al-border-1" style="--k: 3;"><span class="pf-features-name"><i class="bi bi-heart"></i>Brand</span><span class="pf-features-items"><span>About</span><span>Blog</span><span>FAQs</span><span>Contact &amp; stores</span></span></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">Tools &amp; methods</h3>
+            <ul class="pf-chips-tools">
+              <li><i class="bi bi-vector-pen"></i>Figma</li>
+              <li><i class="bi bi-image"></i>Photoshop</li>
+              <li><i class="bi bi-code-slash"></i>HTML</li>
+              <li><i class="bi bi-brush"></i>Sass</li>
+              <li><i class="bi bi-bootstrap"></i>Bootstrap</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start homes: eight home pages, one kit (portfolio.js) -->
+    <section id="homes" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">The core</span>
+          <h2 class="pf-h2">Eight home pages, one kit</h2>
+          <p class="pf-lead mb-0">Every home is built from the same blocks: heroes, category rails, product grids, offer banners, brand strips and journal cards. A brand picks the story it wants to tell first. Pick one and watch it scroll; it moves on to the next on its own.</p>
+        </div>
+
+        <div class="pf-homes" data-pf-homes data-pf-rise>
+          <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+            <div class="pf-frame-bar">
+              <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span>butterfly &middot; <span data-pf-homes-name>Home 1</span></span></span>
+            </div>
+            <div class="pf-homes-view" data-pf-homes-view>
+              <img data-pf-homes-img src="img/home-01.webp" width="1920" height="6009" alt="">
+            </div>
+          </div>
+          <div class="pf-homes-side">
+            <div class="pf-homes-picks" role="group" aria-label="Home pages">
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-01.webp" data-title="Home 1" data-parts="Sale hero|Categories|Best of the week|New arrivals|Autumn skincare|Featured|Latest news|Promises" aria-pressed="true"><img src="img/thumb-home-01.webp" width="240" height="240" loading="lazy" alt="">Home 1</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-03.webp" data-title="Home 2" data-parts="Product hero|Promises|Best of the week|Offer banners|New arrivals|Autumn skincare|Latest news" aria-pressed="false"><img src="img/thumb-home-03.webp" width="240" height="240" loading="lazy" alt="">Home 2</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-04.webp" data-title="Home 3" data-parts="Boxed hero|Collections|Best of the week|Special offer|Offer banners|More to discover" aria-pressed="false"><img src="img/thumb-home-04.webp" width="240" height="240" loading="lazy" alt="">Home 3</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-05.webp" data-title="Home 4" data-parts="Product hero|Shop by brand|Offer banners|Popular|Categories|New arrivals|Blog" aria-pressed="false"><img src="img/thumb-home-05.webp" width="240" height="240" loading="lazy" alt="">Home 4</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-06.webp" data-title="Home 5" data-parts="Product hero|Shop by category|New arrivals|Featured|Trending|Brands|Blog" aria-pressed="false"><img src="img/thumb-home-06.webp" width="240" height="240" loading="lazy" alt="">Home 5</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-07.webp" data-title="Home 6" data-parts="Best in beauty|Top brands|Only at Butterfly|Featured brands|Categories in focus|Discover more" aria-pressed="false"><img src="img/thumb-home-07.webp" width="240" height="240" loading="lazy" alt="">Home 6</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-08.webp" data-title="Home 7" data-parts="Inspired by real life|Best sellers|Best deals|Just in|Featured|Super savers|Shop by brand" aria-pressed="false"><img src="img/thumb-home-08.webp" width="240" height="240" loading="lazy" alt="">Home 7</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-09.webp" data-title="Home 8" data-parts="Split hero|Categories|Best of the week|New arrivals|Autumn skincare|Featured|Latest news" aria-pressed="false"><img src="img/thumb-home-09.webp" width="240" height="240" loading="lazy" alt="">Home 8</button>
+            </div>
+            <div class="pf-homes-info al-corner al-border al-corner-all-10 al-border-1">
+              <b>Built from</b>
+              <ol data-pf-homes-parts aria-live="polite"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end homes -->
+
+    <!-- start screens: pinned by portfolio.js, one screen per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">9 key pages &middot; 3 parts</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-shop al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="shop"><span class="pf-tour-tab-name">Shop</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-access al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="access"><span class="pf-tour-tab-name">Account</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-story al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="story"><span class="pf-tour-tab-name">Brand</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="shop" data-pf-title="Butterfly · Home"><h3>The home page</h3><p>A sale up front, categories, the best of the week, new arrivals, a seasonal story, featured products and the journal.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="shop" data-pf-title="Butterfly · Shop"><h3>The shop</h3><p>Products in a grid with filters by category, brand, price and rating, and an offer on the side.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="access" data-pf-title="Butterfly · Sign in"><h3>Sign in</h3><p>A soft, single card: email, password, remember me.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="story" data-pf-title="Butterfly · About"><h3>About us</h3><p>Who we are, why choose us, happy customers, the numbers and the team.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="story" data-pf-title="Butterfly · About · 2"><h3>About, another way</h3><p>The same story, with brands and a different rhythm.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="story" data-pf-title="Butterfly · Blog"><h3>The journal</h3><p>Beauty tips and product stories, to bring shoppers back.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="story" data-pf-title="Butterfly · FAQs"><h3>FAQs</h3><p>Shipping, returns and payment, answered before anyone asks.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="story" data-pf-title="Butterfly · Contact"><h3>Contact</h3><p>A form, the phone and email, and every way to reach the brand.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="story" data-pf-title="Butterfly · Stores"><h3>Our stores</h3><p>Contact details and the stores, on a map.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 9</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <div class="pf-tour-view">
+              <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                <div class="pf-frame-bar">
+                  <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-frame-title>butterfly &middot; Home</span></span>
+                </div>
+                <div class="pf-screen" data-pf-zoom>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -82.0%; --d: 17.8s;">
+                    <img class="pf-shot-img" src="img/home-01.webp" width="1920" height="6009" alt="Home page 1, top to bottom">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -66.7%; --d: 9.6s;">
+                    <img class="pf-shot-img" src="img/product-listing.webp" width="1920" height="3239" loading="lazy" alt="The shop with filters">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -27.1%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/sign-in.webp" width="1920" height="1482" loading="lazy" alt="Sign in">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -73.6%; --d: 12.1s;">
+                    <img class="pf-shot-img" src="img/about.webp" width="1920" height="4089" loading="lazy" alt="About page">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -72.9%; --d: 11.8s;">
+                    <img class="pf-shot-img" src="img/about-02.webp" width="1920" height="3981" loading="lazy" alt="Second about page">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -48.5%; --d: 6.2s;">
+                    <img class="pf-shot-img" src="img/blog.webp" width="1920" height="2099" loading="lazy" alt="Blog">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -50.7%; --d: 6.5s;">
+                    <img class="pf-shot-img" src="img/faqs.webp" width="1920" height="2191" loading="lazy" alt="FAQs">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -52.5%; --d: 6.7s;">
+                    <img class="pf-shot-img" src="img/contact-01.webp" width="1920" height="2275" loading="lazy" alt="Contact page">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -59.9%; --d: 8.0s;">
+                    <img class="pf-shot-img" src="img/contact-02.webp" width="1920" height="2690" loading="lazy" alt="Contact page with stores and map">
+                  </figure>
+
+                  <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                </div>
+              </div>
+
+              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="petals" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More company work</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../portfolio/tickly-support-ticket-system/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-headset"></i>Tickly</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; Website template</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#homes" data-pf-nav>
+          <i class="bi bi-house al-fs-16" aria-hidden="true"></i>Homes
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Pages
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "ocean-run",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Ocean Run: an endless underwater racing game with Classic (realistic ocean) and Cyber (neon tunnel) themes.",
+  "scripts": {
+    "build:css": "sass scss/main.scss css/main.css --no-source-map --style=expanded",
+    "build:css:min": "sass scss/main.scss css/main.min.css --no-source-map --style=compressed",
+    "build": "npm run build:css && npm run build:css:min",
+    "watch:css": "sass scss/main.scss css/main.css --watch --no-source-map --style=expanded"
+  },
+  "devDependencies": {
+    "sass": "1.79.5"
+  }
+}

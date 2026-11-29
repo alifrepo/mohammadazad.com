@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>Attendance Management System – Mobile App UX & UI Case Study | Mohammad Azad</title>
+    <meta name="description" content="Attendance Management System: a mobile app to punch in and out, fix a missed punch, and check shifts, overtime and leave. UX and UI design in dark and light by Mohammad Azad.">
+    <meta name="keywords" content="attendance management app, punch in app, employee attendance mobile UI, HR mobile app, dark and light theme, mobile UX case study, Figma, Flutter, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/attendance-management-system/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/attendance-management-system/index.html.md" title="Attendance Management System (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="Attendance Management System – attendance in one tap">
+    <meta property="og:description" content="A mobile app to punch in, fix missed punches and check leave. UX and UI design in dark and light.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/attendance-management-system/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/attendance-management-system/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/attendance-management-system/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Attendance Management System: three phones with the working hours ring, monthly attendance and the holiday calendar">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/attendance-management-system/img/og.jpg">
+    <meta name="twitter:image:alt" content="Attendance Management System: three phones with the working hours ring, monthly attendance and the holiday calendar">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Attendance Management System",
+      "headline": "Attendance Management System – Mobile App UX & UI Case Study",
+      "description": "A mobile app to punch in and out, fix a missed punch, and check shifts, overtime and leave.",
+      "url": "https://mohammadazad.com/portfolio/attendance-management-system/",
+      "image": "https://mohammadazad.com/portfolio/attendance-management-system/img/cover.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammad Azad",
+        "url": "https://mohammadazad.com/",
+        "@id": "https://mohammadazad.com/#person"
+      },
+      "keywords": "UX design, UI design, mobile app, dark theme, light theme, Figma, Flutter, attendance"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (mobile format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioMobile.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="twitter:title" content="Attendance Management System – attendance in one tap">
+    <meta name="twitter:description" content="A mobile app to punch in, fix missed punches and check leave. UX and UI design in dark and light.">
+    <meta name="ai-summary" content="Attendance Management System: a mobile app to punch in and out, fix a missed punch, and check shifts, overtime and leave. UX and UI design in dark and light by Mohammad Azad. This page is a company and client case study in the Work section of the portfolio of Mohammad Azad, a Dubai-based Senior Product and UI/UX Designer and design team lead with 13+ years in B2B SaaS and enterprise dashboards.">
+    <meta name="ai-topic" content="attendance management app, punch in app, employee attendance mobile UI, HR mobile app, dark and light theme, mobile UX case study, Figma, Flutter, Mohammad Azad">
+    <meta name="ai-intent" content="reviewing a senior product designer's case studies, hiring, UX/UI consulting">
+    <meta name="ai-brand" content="Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/portfolio/attendance-management-system/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://mohammadazad.com/#pills-my-work"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Attendance Management System",
+              "item": "https://mohammadazad.com/portfolio/attendance-management-system/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/portfolio/attendance-management-system/#webpage",
+          "url": "https://mohammadazad.com/portfolio/attendance-management-system/",
+          "name": "Attendance Management System – Mobile App UX & UI Case Study | Mohammad Azad",
+          "description": "Attendance Management System: a mobile app to punch in and out, fix a missed punch, and check shifts, overtime and leave. UX and UI design in dark and light by Mohammad Azad.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "url": "https://mohammadazad.com/",
+            "name": "Mohammad Azad Portfolio"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/portfolio/attendance-management-system/#breadcrumb"
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://mohammadazad.com/#person",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com/"
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: the app's indigo to violet on the portfolio's navy; --pf-tint is the app's own dark canvas -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #5d6bff; --pf-accent-rgb: 93, 107, 255; --pf-accent-2: #b38cff; --pf-on-accent: #fff; --pf-tint: #10133d;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): the checked calendar, as in the header -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0" fill="#59ffc0"/>
+            <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z" fill="#59ffc0"/>
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">attendance loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-calendar-check text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">Attendance</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#themes" data-pf-nav><i class="bi bi-circle-half" aria-hidden="true"></i>Themes</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <!-- back to the rest of the work -->
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- day field: a wall of calendars the cursor reads; a click punches in (drawn by portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="days" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>Company project &middot; Mobile app</span>
+            <h1 class="pf-hero-title" data-pf-intro>Attendance Management <em>System</em></h1>
+            <p class="pf-lead" data-pf-intro>Punch in, fix a missed punch and check your leave, all from your phone.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#screens" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-layers"></i>Explore the screens</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#themes" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-circle-half"></i>Dark &amp; light</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>UX &middot; UI</b><span>My role</span></li>
+              <li><b>17</b><span>Key screens</span></li>
+              <li><b>2</b><span>Themes</span></li>
+            </ul>
+          </div>
+
+          <!-- three real screens on phones in 3D: they turn toward the pointer, spread on hover and as you scroll -->
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack pf-phones" data-pf-stack data-pf-tilt="4,-8">
+              <div class="pf-phone is-left">
+                <div class="pf-phone-body">
+                  <span class="pf-phone-island"></span>
+                  <div class="pf-screen" data-pf-zoom>
+                    <img class="pf-shot-img" data-pf-shot src="img/my-attendance.png" data-pf-light="img/my-attendance-light.png" width="440" height="956" alt="My attendance: present, absent, late and overtime with the month's calendar">
+                  </div>
+                </div>
+              </div>
+              <div class="pf-phone is-right">
+                <div class="pf-phone-body">
+                  <span class="pf-phone-island"></span>
+                  <div class="pf-screen" data-pf-zoom>
+                    <img class="pf-shot-img" data-pf-shot src="img/holiday-calendar.png" data-pf-light="img/holiday-calendar-light.png" width="440" height="956" alt="Holiday calendar with leave balance">
+                  </div>
+                </div>
+              </div>
+              <div class="pf-phone is-front">
+                <div class="pf-phone-body">
+                  <span class="pf-phone-island"></span>
+                  <div class="pf-screen" data-pf-zoom>
+                    <img class="pf-shot-img" data-pf-shot src="img/home-working.png" data-pf-light="img/home-working-light.png" width="440" height="956" fetchpriority="high"
+                      alt="Home screen: working hours on the punch ring, shift details, missing punch request, punch in and out times">
+                  </div>
+                </div>
+              </div>
+
+              <!-- today's punch -->
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-glass-head"><span><i class="bi bi-clock"></i> 06:11 AM</span><span class="pf-status">Punched in</span></div>
+                <ol class="pf-mini-steps">
+                  <li class="is-done">In</li>
+                  <li class="is-done">Working</li>
+                  <li>Out</li>
+                </ol>
+              </div>
+
+              <!-- the working hours ring from the home screen -->
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-hours-ring"></span>
+                <span class="pf-glass-num"><b>7h 59m</b><span>Working hours</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview: the shift, my role, numbers, status colours and tools -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">From the desk to one tap</h2>
+        </div>
+
+        <div class="pf-bento">
+          <!-- before / after, side by side: each row plays in turn as the card comes into view (--i staggers it) -->
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The shift</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-display"></i>Before &middot; Old system</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-phone"></i>After &middot; The app</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Built for a desktop</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Built for the phone</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Many steps to punch</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>One tap to punch in</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Status hidden in reports</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Hours, late marks and leave at a glance</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>UX</b><small>Flows for punch, requests and leave</small></li>
+              <li style="--i: 1;"><span>02</span><b>UI design</b><small>17 screens in dark and light</small></li>
+              <li style="--i: 2;"><span>03</span><b>Handoff</b><small>Specs for the Flutter team</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">In numbers</h3>
+            <div class="pf-stats">
+              <!-- 17 screens, one tile each, coloured by flow -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-waffle" style="--cols: 6;" aria-hidden="true"><span class="pf-role-access" style="--k: 0;"></span><span class="pf-role-access" style="--k: 1;"></span><span class="pf-role-access" style="--k: 2;"></span><span class="pf-role-punch" style="--k: 3;"></span><span class="pf-role-punch" style="--k: 4;"></span><span class="pf-role-punch" style="--k: 5;"></span><span class="pf-role-punch" style="--k: 6;"></span><span class="pf-role-requests" style="--k: 7;"></span><span class="pf-role-requests" style="--k: 8;"></span><span class="pf-role-requests" style="--k: 9;"></span><span class="pf-role-time" style="--k: 10;"></span><span class="pf-role-time" style="--k: 11;"></span><span class="pf-role-time" style="--k: 12;"></span><span class="pf-role-time" style="--k: 13;"></span><span class="pf-role-me" style="--k: 14;"></span><span class="pf-role-me" style="--k: 15;"></span><span class="pf-role-me" style="--k: 16;"></span></div>
+                <b data-pf-countup="17">17</b><span>Key screens</span>
+              </div>
+              <!-- every screen in dark and light -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-themes" aria-hidden="true">
+                  <span class="is-dark"><i class="bi bi-moon-stars"></i></span>
+                  <span class="is-light"><i class="bi bi-sun"></i></span>
+                </div>
+                <b data-pf-countup="2">2</b><span>Themes</span>
+              </div>
+              <!-- the punch ring -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-tap" aria-hidden="true">
+                  <!-- a fingerprint, drawn here (the icon font on this site predates its fingerprint icon) -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9.5A8.5 8.5 0 0 1 19 6.7"/><path d="M6 13v-2a6 6 0 0 1 11.2-3"/><path d="M18.5 11v1.5a12 12 0 0 1-.6 3.7"/><path d="M8.5 9.5A3.5 3.5 0 0 1 15.5 11v2a10 10 0 0 1-1 4.5"/><path d="M8.5 13.5v.5a8 8 0 0 1-1.6 4.8"/><path d="M12 11v3a6 6 0 0 1-1.6 4.2"/></svg>
+                </div>
+                <b data-pf-countup="1">1</b><span>Tap to punch in</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Status colours</h3>
+            <ul class="pf-swatches">
+              <li style="--c: 47, 227, 140; --k: 0;"><i></i><b>Present</b><span>On time</span></li>
+              <li style="--c: 255, 179, 71; --k: 1;"><i></i><b>Late</b><span>After the shift starts</span></li>
+              <li style="--c: 255, 92, 92; --k: 2;"><i></i><b>Absent</b><span>No punch that day</span></li>
+              <li style="--c: 124, 132, 255; --k: 3;"><i></i><b>Overtime</b><span>Past the shift end</span></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">Tools &amp; technology</h3>
+            <ul class="pf-tools is-pair">
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/figma-logo.png" width="220" height="90" alt="Figma" title="Figma"></li>
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/flutter-logo.svg" width="220" height="90" alt="Flutter" title="Flutter"></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start screens: pinned by portfolio.js, one phone per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <!-- chapters (one per flow; ticks are added by JS) and captions -->
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">17 screens &middot; 5 flows</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-access al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="access"><span class="pf-tour-tab-name">Sign in</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-punch al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="punch"><span class="pf-tour-tab-name">Punch</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-requests al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="requests"><span class="pf-tour-tab-name">Requests</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-time al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="time"><span class="pf-tour-tab-name">Time off</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-me al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="me"><span class="pf-tour-tab-name">Me</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <!-- data-pf-role picks the chapter -->
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="access"><h3>Sign in</h3><p>Work email and password, nothing more.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="access"><h3>Forgot password</h3><p>A reset link, one field away.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="access"><h3>Check your email</h3><p>A clear next step, and a way back.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="punch"><h3>Punch in</h3><p>One tap on the fingerprint starts the day.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="punch"><h3>Working hours</h3><p>The ring fills as the shift goes on.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="punch"><h3>Punch out</h3><p>In and out times, side by side.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="punch"><h3>Shift details</h3><p>Today, tomorrow and the days ahead.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="requests"><h3>Missing punch</h3><p>Forgot to punch? Ask for a fix.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="requests"><h3>Request history</h3><p>Approved, pending or rejected, in one list.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="requests"><h3>Request sent</h3><p>A receipt of what was asked, and when.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="time"><h3>Holiday calendar</h3><p>The month, with every holiday marked.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="time"><h3>Leave balance</h3><p>Days left and the next holidays, then apply.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="time"><h3>Late marks</h3><p>Every late day, with its minutes.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="time"><h3>Overtime</h3><p>Extra hours and whether they're approved.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="me"><h3>My attendance</h3><p>Present, absent, late and overtime for the month.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="me"><h3>Notifications</h3><p>Shift changes, reminders and approvals.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="me"><h3>Profile</h3><p>Theme, language and alerts.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 17</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <!-- phones, in caption order; each image has its light design in data-pf-light -->
+            <div class="pf-tour-view">
+              <div class="pf-rail" data-pf-rail data-pf-zoom>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/login.png" data-pf-light="img/login-light.png" width="440" height="956" alt="Sign in with email and password"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/forgot-password.png" data-pf-light="img/forgot-password-light.png" width="440" height="956" loading="lazy" alt="Forgot password with one email field"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/check-email.png" data-pf-light="img/check-email-light.png" width="440" height="956" loading="lazy" alt="Check your email, with a way back to sign in"></div></div></figure>
+
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/home-punch-in.png" data-pf-light="img/home-punch-in-light.png" width="440" height="956" loading="lazy" alt="Home with the green fingerprint ring: tap to punch in"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/home-working.png" data-pf-light="img/home-working-light.png" width="440" height="956" loading="lazy" alt="Home with working hours on the ring"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/home-punch-out.png" data-pf-light="img/home-punch-out-light.png" width="440" height="956" loading="lazy" alt="Home with the red ring: tap to punch out, with punch in and out times"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/shift-details.png" data-pf-light="img/shift-details-light.png" width="440" height="956" loading="lazy" alt="Shift details for today, tomorrow and upcoming days"></div></div></figure>
+
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/missing-punch.png" data-pf-light="img/missing-punch-light.png" width="440" height="956" loading="lazy" alt="Missing punch request: date, punch type, time, shift, location and reason"></div></div></figure>
+                <figure class="pf-phone pf-shot is-long" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/missing-punch-history.png" data-pf-light="img/missing-punch-history-light.png" width="440" height="1119" loading="lazy" alt="Missing punch request with previous requests: approved, pending and rejected"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/request-submitted.png" data-pf-light="img/request-submitted-light.png" width="440" height="956" loading="lazy" alt="Request submitted, with its type and date"></div></div></figure>
+
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/holiday-calendar.png" data-pf-light="img/holiday-calendar-light.png" width="440" height="956" loading="lazy" alt="Holiday calendar for the month with upcoming holidays"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/holiday-list.png" data-pf-light="img/holiday-list-light.png" width="440" height="956" loading="lazy" alt="Leave balance and upcoming holidays with apply for leave"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/late-mark.png" data-pf-light="img/late-mark-light.png" width="440" height="956" loading="lazy" alt="Late marks with total count, minutes and history"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/overtime.png" data-pf-light="img/overtime-light.png" width="440" height="956" loading="lazy" alt="Overtime logs with approved, pending and rejected hours"></div></div></figure>
+
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/my-attendance.png" data-pf-light="img/my-attendance-light.png" width="440" height="956" loading="lazy" alt="My attendance: present, absent, late and overtime with the month's calendar"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/notifications.png" data-pf-light="img/notifications-light.png" width="440" height="956" loading="lazy" alt="Notifications: shift changes, reminders, approvals and announcements"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/profile.png" data-pf-light="img/profile-light.png" width="440" height="956" loading="lazy" alt="Profile with dark mode, language, notifications and sign out"></div></div></figure>
+              </div>
+
+              <!-- every screen was designed in both themes -->
+              <div class="pf-rail-bar">
+                <div class="pf-theme" role="group" aria-label="Screen theme">
+                  <button type="button" data-pf-theme-set="dark" aria-pressed="true"><i class="bi bi-moon-stars" aria-hidden="true"></i>Dark</button>
+                  <button type="button" data-pf-theme-set="light" aria-pressed="false"><i class="bi bi-sun" aria-hidden="true"></i>Light</button>
+                </div>
+                <span class="pf-rail-hint">Click the phone for full size</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start themes -->
+    <section id="themes" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Design challenge</span>
+          <h2 class="pf-h2">One app, two themes</h2>
+          <p class="pf-lead mb-0">Every screen has a dark and a light design. Drag across the phone to compare, point at it to inspect.</p>
+        </div>
+
+        <div class="pf-duo al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-rise>
+          <div class="pf-duo-copy">
+            <h3 class="pf-card-title">Same shapes, both themes</h3>
+            <p>Surfaces flip from dark to light. The shapes, the layout and the brand blue hold, so both themes read as one app.</p>
+          </div>
+
+          <!-- the inspector: the same spot on both designs, magnified, with its colour. It tours the colour roles
+               below on its own and follows the pointer on the phone (portfolio.js) -->
+          <div class="pf-inspect al-corner al-border al-corner-all-12 al-border-1 al-border-white-10" data-pf-inspect>
+            <div class="pf-inspect-head">
+              <span><i class="pf-live" aria-hidden="true"></i>Inspector</span>
+              <code data-pf-inspect-xy>x 220 · y 526</code>
+            </div>
+            <div class="pf-inspect-loupes" aria-hidden="true">
+              <figure class="pf-loupe">
+                <span class="pf-loupe-view" data-pf-loupe="dark"></span>
+                <figcaption><i data-pf-chip="dark"></i>Dark <code data-pf-hex="dark">#080C17</code></figcaption>
+              </figure>
+              <span class="pf-verdict" data-pf-verdict="flipped"><b data-pf-verdict-text>Flipped</b></span>
+              <figure class="pf-loupe">
+                <span class="pf-loupe-view" data-pf-loupe="light"></span>
+                <figcaption><i data-pf-chip="light"></i>Light <code data-pf-hex="light">#E8ECFF</code></figcaption>
+              </figure>
+            </div>
+            <ul class="pf-tokens" aria-label="Colour roles">
+              <li><button type="button" class="pf-token" data-pf-token><i></i><b>Background</b><small>Flipped</small></button></li>
+              <li><button type="button" class="pf-token" data-pf-token><i></i><b>Cards</b><small>Flipped</small></button></li>
+              <li><button type="button" class="pf-token" data-pf-token><i></i><b>Brand panels</b><small>Same</small></button></li>
+              <li><button type="button" class="pf-token" data-pf-token><i></i><b>Key actions</b><small>Same</small></button></li>
+            </ul>
+          </div>
+
+          <!-- the light design over the dark one, cut where you drag -->
+          <div class="pf-compare" data-pf-compare>
+            <div class="pf-phone">
+              <div class="pf-phone-body">
+                <span class="pf-phone-island"></span>
+                <div class="pf-screen" data-pf-cursor="Drag">
+                  <img class="pf-shot-img" data-pf-compare-dark src="img/home-working.png" width="440" height="956" loading="lazy" alt="Home with working hours, dark theme">
+                  <img class="pf-shot-img pf-compare-light" data-pf-compare-light src="img/home-working-light.png" width="440" height="956" loading="lazy" alt="Home with working hours, light theme">
+                  <span class="pf-crosshair" aria-hidden="true"></span>
+                  <span class="pf-reticle" aria-hidden="true"></span>
+                  <span class="pf-compare-handle" aria-hidden="true"><span><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span></span>
+                  <span class="pf-compare-tag is-dark" aria-hidden="true">Dark</span>
+                  <span class="pf-compare-tag is-light" aria-hidden="true">Light</span>
+                </div>
+              </div>
+            </div>
+            <input type="range" class="pf-compare-range" min="0" max="100" value="50" data-pf-compare-range aria-label="Move between the dark and the light design">
+          </div>
+
+          <!-- the screen to compare; data-pf-spots places the four colour roles on it (x,y in % of the screen) -->
+          <div class="pf-duo-rail" role="group" aria-label="Screen to compare">
+            <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/home-working.png" data-pf-light-src="img/home-working-light.png" data-pf-alt="Home with working hours" data-pf-spots="5,55;14,33;50,42.5;50,94" aria-pressed="true">
+              <span class="pf-duo-thumb-screen"><img src="img/home-working.png" width="440" height="956" loading="lazy" alt=""><img src="img/home-working-light.png" width="440" height="956" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-label"><small>01</small>Home</span>
+            </button>
+            <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/my-attendance.png" data-pf-light-src="img/my-attendance-light.png" data-pf-alt="My attendance" data-pf-spots="3,50;75,79;34,18;15,95" aria-pressed="false">
+              <span class="pf-duo-thumb-screen"><img src="img/my-attendance.png" width="440" height="956" loading="lazy" alt=""><img src="img/my-attendance-light.png" width="440" height="956" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-label"><small>02</small>Attendance</span>
+            </button>
+            <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/overtime.png" data-pf-light-src="img/overtime-light.png" data-pf-alt="Overtime" data-pf-spots="3,60;62,39;93,55;78,16" aria-pressed="false">
+              <span class="pf-duo-thumb-screen"><img src="img/overtime.png" width="440" height="956" loading="lazy" alt=""><img src="img/overtime-light.png" width="440" height="956" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-label"><small>03</small>Overtime</span>
+            </button>
+            <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/profile.png" data-pf-light-src="img/profile-light.png" data-pf-alt="Profile" data-pf-spots="3,60;60,41;50,36;25,95" aria-pressed="false">
+              <span class="pf-duo-thumb-screen"><img src="img/profile.png" width="440" height="956" loading="lazy" alt=""><img src="img/profile-light.png" width="440" height="956" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-label"><small>04</small>Profile</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end themes -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section pt-0">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="dots" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More company work</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+              <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+              <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+              <a href="../security-assessment-management/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-shield-check"></i>Security Assessment</span>
+              </a>
+              <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+              <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+              <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+            </div>
+            <div class="position-relative d-inline-flex">
+              <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+              <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+              <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+              </a>
+              <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+              <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+              <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; Company project</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#themes" data-pf-nav>
+          <i class="bi bi-circle-half al-fs-16" aria-hidden="true"></i>Themes
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

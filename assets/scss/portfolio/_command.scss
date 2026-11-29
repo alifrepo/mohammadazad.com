@@ -1,0 +1,1028 @@
+// ==========================================================================
+// Command (first used by iMonitor, a transport control and command centre): the hero's alert card, the live
+// layers, and the command desk: the alert queue, the incident with its map, cameras and steps, and the
+// response log. portfolio.js drives the desk (data-pf-cmd) and the hero field (data-pf-field="radar")
+// ==========================================================================
+
+@use 'base';
+
+// -------------------------
+// Hero glass: a live alert and the patrol on its way
+// -------------------------
+.pf-alert-mini {
+  display: grid;
+  gap: 9px;
+
+  .pf-alert-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    > i {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 32px;
+      height: 30px;
+      padding-top: 6px;
+      font-size: 13px;
+      font-style: normal;
+      font-weight: 700;
+      color: #1c0410;
+      background: #ff4d6d;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    b {
+      display: block;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    small {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+  }
+
+  .pf-alert-eta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px;
+    font-family: var(--bs-font-monospace);
+    font-size: 10.5px;
+    color: rgb(47, 211, 120);
+    background: rgba(47, 211, 120, 0.1);
+    @include base.pf-cut(4px);
+  }
+}
+
+.pf-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff4d6d;
+    box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.6);
+    animation: pf-live 1.6s infinite;
+  }
+}
+
+@keyframes pf-live {
+  70% {
+    box-shadow: 0 0 0 8px rgba(255, 77, 109, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 109, 0);
+  }
+}
+
+// -------------------------
+// Overview: the nine live layers, as the product's hexagon bar
+// -------------------------
+.pf-viz-layers {
+  display: grid;
+  grid-template-columns: repeat(5, 30px);
+  gap: 4px 3px;
+
+  > span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+    color: #fff;
+    background: linear-gradient(160deg, rgba(var(--pf-accent-rgb), 0.85), rgba(40, 70, 200, 0.85));
+    clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+    transition: transform 0.45s base.$pf-ease calc(var(--k, 0) * 0.05s), opacity 0.45s calc(var(--k, 0) * 0.05s);
+
+    &:nth-child(n + 6) {
+      transform: translateX(16px);
+    }
+
+    &.is-alert {
+      background: linear-gradient(160deg, #ff4d6d, #b3123a);
+    }
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) .pf-viz-layers > span {
+  opacity: 0;
+}
+
+.pf-viz-clock {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 36px;
+
+  i {
+    flex: 1;
+    max-width: 8px;
+    height: calc(var(--v) * 1%);
+    background: linear-gradient(rgba(var(--pf-accent-rgb), 0.9), rgba(var(--pf-accent-rgb), 0.25));
+    transform-origin: bottom;
+    transition: transform 0.5s base.$pf-ease calc(var(--k, 0) * 0.03s);
+
+    &.is-hot {
+      background: linear-gradient(#ff4d6d, rgba(255, 77, 109, 0.3));
+    }
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) .pf-viz-clock i {
+  transform: scaleY(0);
+}
+
+// -------------------------
+// Command desk: alert queue (left), the incident (middle), the response log (right). The incident colour
+// (--pf-cmd-rgb) follows the alert type and turns green when resolved
+// -------------------------
+.pf-cmd {
+  --pf-cmd-rgb: 255, 77, 109;
+  margin-top: 48px;
+  padding: clamp(14px, 2.4vw, 30px);
+  @include base.pf-cut-bg(16px, base.$pf-card); // the live content repaints often: the fill holds its own cut
+}
+
+// the counters across the top
+.pf-cmd-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 clamp(14px, 2vw, 22px);
+  padding: 0;
+  list-style: none;
+
+  li {
+    --al-border-bg: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  i {
+    font-size: 18px;
+    color: var(--pf-accent);
+  }
+
+  b {
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+
+  span {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .is-alert i {
+    color: #ff4d6d;
+  }
+
+  .is-ok i {
+    color: rgb(47, 211, 120);
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pf-cmd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr) minmax(0, 0.9fr);
+  gap: clamp(12px, 1.6vw, 20px);
+  align-items: stretch;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+
+    > .pf-cmd-logbox {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-cmd-panel {
+  --al-border-bg: rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(12px, 1.4vw, 18px);
+  background: rgba(5, 8, 36, 0.6);
+}
+
+.pf-cmd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+// the queue: one card per alert, red-edged like the product's live alerts
+.pf-cmd-queue {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.pf-cmd-alert {
+  --a: 255, 77, 109;
+  --al-border-bg: rgba(var(--a), 0.35);
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  text-align: start;
+  color: #fff;
+  background: rgba(var(--a), 0.07);
+  border: 0;
+  animation: pf-cmd-in 0.45s base.$pf-ease both;
+  transition: background-color 0.25s;
+
+  > i {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    color: rgb(var(--a));
+    background: rgba(var(--a), 0.15);
+    clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+  }
+
+  b {
+    display: block;
+    overflow: hidden;
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    small {
+      font-family: var(--bs-font-monospace);
+      font-size: 10px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.45);
+    }
+  }
+
+  > span > small {
+    display: block;
+    overflow: hidden;
+    font-size: 11.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  em {
+    padding: 2px 6px;
+    font-family: var(--bs-font-monospace);
+    font-size: 9px;
+    font-style: normal;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgb(var(--a));
+    background: rgba(var(--a), 0.12);
+    @include base.pf-cut(3px);
+  }
+
+  &:hover {
+    background: rgba(var(--a), 0.13);
+  }
+
+  &.is-on {
+    --al-border-bg: rgb(var(--a));
+    background: rgba(var(--a), 0.18);
+  }
+
+  &.is-done {
+    --a: 47, 211, 120;
+    opacity: 0.7;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-accent);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes pf-cmd-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+// the incident
+.pf-cmd-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  > i {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    color: rgb(var(--pf-cmd-rgb));
+    background: rgba(var(--pf-cmd-rgb), 0.15);
+    clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+    transition: color 0.3s, background-color 0.3s;
+  }
+
+  b {
+    display: block;
+    font-size: 1.05rem;
+    color: #fff;
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+}
+
+// the steps of a response: tabs; pick one and the alert jumps there (portfolio.js)
+.pf-cmd-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  button {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    padding: 0 0 4px;
+    font-size: 11px;
+    line-height: 1.25;
+    text-align: start;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.45);
+    background: none;
+    border: 0;
+    transition: color 0.25s;
+
+    &::before {
+      content: '';
+      height: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background-color 0.3s, box-shadow 0.3s;
+    }
+
+    &:hover {
+      color: #fff;
+
+      &::before {
+        background: rgba(255, 255, 255, 0.35);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pf-accent);
+      outline-offset: 3px;
+    }
+  }
+
+  .is-done button {
+    color: rgba(255, 255, 255, 0.8);
+
+    &::before {
+      background: var(--pf-accent);
+    }
+  }
+
+  .is-now button {
+    color: #fff;
+
+    &::before {
+      background: rgb(var(--pf-cmd-rgb));
+      box-shadow: 0 0 8px rgba(var(--pf-cmd-rgb), 0.8);
+    }
+  }
+
+  // phones: the bars, and only the step that's on, named
+  @media (max-width: 575.98px) {
+    li:not(.is-now) button {
+      font-size: 0;
+    }
+
+    button {
+      min-height: 20px;
+    }
+  }
+}
+
+// the live map: the product's own night map, its layers on top. A fixed shape, so the panel never grows; the
+// cameras open in a column on its right, as in the product
+.pf-cmd-map {
+  --al-border-bg: rgba(var(--pf-accent-rgb), 0.25);
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #050a2e;
+
+  // the map image (in the page's markup) and a glow around the alert being worked
+  > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 38% 50%;
+    opacity: 0.9;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(40% 50% at var(--pf-cmd-x, 40%) var(--pf-cmd-y, 50%), rgba(var(--pf-cmd-rgb), 0.22), transparent 70%);
+    pointer-events: none;
+    transition: background 0.6s;
+  }
+
+  > svg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+    line {
+      stroke: rgba(47, 211, 120, 0.45);
+      stroke-width: 1.2px;
+      stroke-dasharray: 4 4;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .is-chosen {
+      stroke: rgb(47, 211, 120);
+      stroke-width: 2px;
+      animation: pf-cmd-dash 1s linear infinite;
+    }
+  }
+
+  // a layer switched off
+  &.is-off-alerts .pf-cmd-pin.is-other,
+  &.is-off-patrols .pf-cmd-pin.is-patrol,
+  &.is-off-patrols > svg,
+  &.is-off-fleet .pf-cmd-pin.is-fleet,
+  &.is-off-cams .pf-cmd-pin.is-cam,
+  &.is-off-cams .pf-cmd-cams {
+    display: none;
+  }
+}
+
+@keyframes pf-cmd-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+// the layer switches: the product's hexagon buttons, down the map's left
+.pf-cmd-layers {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  display: grid;
+  gap: 5px;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 13px;
+    color: #fff;
+    background: linear-gradient(160deg, rgba(var(--pf-accent-rgb), 0.9), rgba(40, 70, 200, 0.9));
+    border: 0;
+    clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+    transition: opacity 0.25s, filter 0.25s;
+
+    span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    &[aria-pressed='false'] {
+      opacity: 0.45;
+      filter: grayscale(1);
+    }
+
+    &:hover {
+      filter: brightness(1.2);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.pf-cmd-pin {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  transition: left 1.2s base.$pf-ease, top 1.2s base.$pf-ease;
+
+  // the alert being worked
+  &.is-alert {
+    z-index: 3;
+    width: 34px;
+    height: 30px;
+    padding-top: 8px;
+    font-size: 15px;
+    color: #1c0410;
+    background: rgb(var(--pf-cmd-rgb));
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    filter: drop-shadow(0 0 10px rgba(var(--pf-cmd-rgb), 0.9));
+  }
+
+  // the other open alerts: smaller triangles, outlined, click one to take it
+  &.is-other {
+    --a: 255, 77, 109;
+    width: 20px;
+    height: 18px;
+    cursor: pointer;
+    background: rgb(var(--a));
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    opacity: 0.85;
+    transition: transform 0.2s, opacity 0.2s;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 3px 4px 2px;
+      background: rgba(5, 8, 36, 0.8);
+      clip-path: polygon(50% 18%, 100% 100%, 0 100%);
+    }
+
+    &:hover {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.25);
+    }
+  }
+
+  // buses and taxis on the move
+  &.is-fleet {
+    z-index: 1;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%; // a vehicle dot
+    background: #ffd60a;
+    box-shadow: 0 0 6px rgba(255, 214, 10, 0.7);
+
+    &.is-bus {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: var(--pf-accent);
+      box-shadow: 0 0 6px rgba(var(--pf-accent-rgb), 0.7);
+    }
+  }
+
+  // cameras around the alert; live once they're open
+  &.is-cam {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(5, 8, 36, 0.85);
+    box-shadow: inset 0 0 0 1px rgba(var(--pf-accent-rgb), 0.5);
+    border-radius: 50%; // a camera's lens
+
+    &.is-live {
+      color: #031327;
+      background: var(--pf-accent);
+      box-shadow: 0 0 0 4px rgba(var(--pf-accent-rgb), 0.25);
+    }
+  }
+
+  // patrols: a green hexagon, with its distance under it (the hexagon is a pseudo-element, so the label isn't clipped)
+  &.is-patrol {
+    width: 22px;
+    height: 22px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgb(47, 211, 120);
+      clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+      box-shadow: inset 0 0 0 5px rgba(5, 10, 46, 0.6);
+    }
+
+    b {
+      position: absolute;
+      top: 100%;
+      margin-top: 3px;
+      padding: 1px 4px;
+      font-family: var(--bs-font-monospace);
+      font-size: 9px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: rgb(47, 211, 120);
+      background: rgba(5, 10, 46, 0.85);
+    }
+
+    &.is-chosen {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  &.is-asset {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+    color: #fff;
+    background: rgba(var(--pf-accent-rgb), 0.85);
+    clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+    animation: pf-cmd-pop 0.5s base.$pf-ease both;
+  }
+}
+
+// the ping around the alert being worked (on a wrapper-free pseudo-element, outside the triangle's clip)
+.pf-cmd-map::after {
+  content: '';
+  position: absolute;
+  left: var(--pf-cmd-x, 40%);
+  top: var(--pf-cmd-y, 50%);
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border: 2px solid rgba(var(--pf-cmd-rgb), 0.7);
+  border-radius: 50%;
+  animation: pf-cmd-ping 1.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes pf-cmd-ping {
+  from {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes pf-cmd-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+}
+
+// the cameras nearby: a column over the map's right edge, three live frames
+.pf-cmd-cams {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  display: grid;
+  grid-template-rows: auto repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  width: 25%;
+  padding: 6px;
+  background: rgba(5, 8, 36, 0.82);
+  box-shadow: inset 0 0 0 1px rgba(var(--pf-accent-rgb), 0.3);
+  backdrop-filter: blur(6px);
+  @include base.pf-cut(6px);
+  animation: pf-cmd-slide 0.45s base.$pf-ease both;
+
+  &[hidden] {
+    display: none;
+  }
+
+  > b {
+    font-family: var(--bs-font-monospace);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pf-accent);
+  }
+
+  span {
+    position: relative;
+    min-height: 0;
+    background-color: #0a1240;
+    background-size: cover;
+    background-position: center;
+
+    i {
+      position: absolute;
+      left: 4px;
+      bottom: 3px;
+      padding: 1px 4px;
+      font-family: var(--bs-font-monospace);
+      font-size: 8px;
+      font-style: normal;
+      color: #fff;
+      background: rgba(5, 8, 36, 0.75);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ff4d6d;
+      animation: pf-live 1.6s infinite;
+    }
+  }
+}
+
+@keyframes pf-cmd-slide {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes pf-cmd-pop2 {
+  from {
+    opacity: 0;
+  }
+}
+
+// what can be done now
+.pf-cmd-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+}
+
+.pf-cmd-btn {
+  --al-border-bg: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 0;
+  animation: pf-cmd-pop2 0.35s both;
+  transition: background-color 0.25s, color 0.25s;
+
+  em {
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  &.is-main {
+    color: #031327;
+    background: var(--pf-accent);
+
+    &:hover {
+      background: #7be6ff;
+    }
+  }
+
+  &.is-step,
+  &.is-toggle {
+    --al-border-bg: rgba(var(--pf-accent-rgb), 0.5);
+    color: #fff;
+    background: rgba(var(--pf-accent-rgb), 0.1);
+
+    &:hover {
+      background: rgba(var(--pf-accent-rgb), 0.2);
+    }
+  }
+
+  &.is-toggle[aria-pressed='true'] {
+    --al-border-bg: var(--pf-accent);
+    background: rgba(var(--pf-accent-rgb), 0.28);
+  }
+
+  &.is-ok {
+    color: #031a0d;
+    background: rgb(47, 211, 120);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+// the response log: as tall as the row, scrolling inside
+.pf-cmd-logwrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+
+  @media (max-width: 1199.98px) {
+    flex: none;
+    height: 300px;
+  }
+}
+
+.pf-cmd-log {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 6px 28px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--pf-accent-rgb), 0.4) transparent;
+  -webkit-mask: linear-gradient(#000 calc(100% - 36px), transparent);
+  mask: linear-gradient(#000 calc(100% - 36px), transparent);
+}
+
+.pf-cmd-entry {
+  --e: var(--pf-accent-rgb);
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 8px;
+  animation: pf-cmd-in 0.45s base.$pf-ease both;
+
+  &.is-new {
+    --e: 255, 77, 109;
+  }
+
+  &.is-ok {
+    --e: 47, 211, 120;
+  }
+
+  &:nth-child(n + 5) {
+    opacity: 0.6;
+  }
+
+  > div {
+    --al-border-bg: rgba(var(--e), 0.35);
+    display: grid;
+    gap: 1px;
+    padding: 7px 10px;
+    background: rgba(var(--e), 0.06);
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 9.5px;
+    color: rgb(var(--e));
+  }
+
+  strong {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  span {
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.pf-cmd-time {
+  padding-top: 8px;
+  font-family: var(--bs-font-monospace);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-cmd-alert,
+  .pf-cmd-entry,
+  .pf-cmd-btn,
+  .pf-cmd-pin,
+  .pf-live::before,
+  .pf-cmd-cams span::after,
+  .pf-cmd-map::after,
+  .pf-cmd-cams,
+  .pf-cmd-map svg .is-chosen {
+    animation: none !important;
+  }
+}
+
+.pf-cmd-kpis b span {
+  font-size: inherit;
+  color: inherit;
+}
+
+// the action row keeps its room, so the panel is the same height at every step (two rows where it can wrap)
+.pf-cmd-act {
+  align-content: flex-start;
+  min-height: 40px;
+
+  @media (max-width: 767.98px) {
+    min-height: 87px;
+  }
+}
+
+// pins that are only markers let clicks through to the alerts under them
+.pf-cmd-pin.is-fleet,
+.pf-cmd-pin.is-cam,
+.pf-cmd-pin.is-patrol,
+.pf-cmd-pin.is-asset {
+  pointer-events: none;
+}
+
+// phones: compact actions, so even the three patrols fit two rows
+@media (max-width: 575.98px) {
+  .pf-cmd-act {
+    gap: 6px;
+  }
+
+  .pf-cmd-btn {
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+
+// phones: a wider camera column, smaller layer switches, a taller map
+@media (max-width: 575.98px) {
+  .pf-cmd-map {
+    aspect-ratio: 4 / 3;
+  }
+
+  .pf-cmd-cams {
+    width: 34%;
+
+    > b {
+      font-size: 7.5px;
+    }
+  }
+
+  .pf-cmd-layers {
+    top: 6px;
+    left: 6px;
+    gap: 4px;
+
+    button {
+      width: 24px;
+      height: 24px;
+      font-size: 11px;
+    }
+  }
+}

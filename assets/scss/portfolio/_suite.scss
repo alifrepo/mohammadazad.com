@@ -1,0 +1,2765 @@
+// ==========================================================================
+// Suite: the parts of four enterprise case studies (iRecruite, Projects, Security Risk Management and the visitor
+// monitoring command centre): the screen wipe, the approval chain, the project and support board, the SLA
+// pipeline and the visitor command centre. portfolio.js drives each one (data-pf-wipe, data-pf-vet, data-pf-pm,
+// data-pf-sla, data-pf-sentry) and the hero fields (ladder, gantt, shield, heat)
+// ==========================================================================
+
+@use 'base';
+
+$ok: '20, 199, 138';
+$warn: '255, 181, 71';
+$bad: '255, 84, 104';
+
+// -------------------------
+// Shared: a live console (counters across the top, panels below), its heads and buttons
+// -------------------------
+@mixin console {
+  margin-top: 48px;
+  padding: clamp(14px, 2.4vw, 30px);
+  @include base.pf-cut-bg(16px, base.$pf-card); // live content repaints often: the fill holds its own cut
+}
+
+@mixin kpis($cols: 4) {
+  display: grid;
+  grid-template-columns: repeat($cols, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 clamp(14px, 2vw, 22px);
+  padding: 0;
+  list-style: none;
+
+  li {
+    --al-border-bg: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    transition: background-color 0.4s;
+  }
+
+  i {
+    font-size: 18px;
+    color: var(--pf-accent);
+  }
+
+  b {
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: #fff;
+
+    span {
+      display: inline;
+      font-size: inherit;
+      color: inherit;
+    }
+  }
+
+  span {
+    display: block;
+    overflow: hidden;
+    font-size: 11.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .is-ok i {
+    color: unquote('rgb(#{$ok})');
+  }
+
+  .is-back i {
+    color: unquote('rgb(#{$warn})');
+  }
+
+  .is-bad i {
+    color: unquote('rgb(#{$bad})');
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    li {
+      padding: 9px 11px;
+      gap: 10px;
+    }
+
+    b {
+      font-size: 1.15rem;
+    }
+  }
+}
+
+@mixin panel {
+  --al-border-bg: rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(12px, 1.4vw, 18px);
+  background: rgba(4, 8, 30, 0.55);
+}
+
+@mixin head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  small {
+    overflow: hidden;
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+// a console button: main (filled), step (outlined), ok (green), back (amber)
+.pf-sbtn {
+  --al-border-bg: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 0;
+  animation: pf-s-pop 0.35s both;
+  transition: background-color 0.25s, color 0.25s;
+
+  &.is-main {
+    color: var(--pf-on-accent);
+    background: var(--pf-accent);
+
+    &:hover {
+      background: color-mix(in srgb, var(--pf-accent) 80%, #fff);
+    }
+  }
+
+  &.is-step {
+    --al-border-bg: rgba(var(--pf-accent-rgb), 0.5);
+    color: #fff;
+    background: rgba(var(--pf-accent-rgb), 0.1);
+
+    &:hover {
+      background: rgba(var(--pf-accent-rgb), 0.2);
+    }
+  }
+
+  &.is-back {
+    --al-border-bg: unquote('rgba(#{$warn}, 0.55)');
+    color: unquote('rgb(#{$warn})');
+    background: unquote('rgba(#{$warn}, 0.08)');
+
+    &:hover {
+      background: unquote('rgba(#{$warn}, 0.16)');
+    }
+  }
+
+  &.is-bad {
+    --al-border-bg: unquote('rgba(#{$bad}, 0.55)');
+    color: unquote('rgb(#{$bad})');
+    background: unquote('rgba(#{$bad}, 0.08)');
+
+    &:hover {
+      background: unquote('rgba(#{$bad}, 0.16)');
+    }
+  }
+
+  &.is-ok {
+    color: #04170f;
+    background: unquote('rgb(#{$ok})');
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes pf-s-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes pf-s-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+// a small chip: <em class="pf-chip is-ok">Clear</em>
+.pf-chip {
+  --c: var(--pf-accent-rgb);
+  display: inline-block;
+  flex: none;
+  padding: 2px 7px;
+  font-family: var(--bs-font-monospace);
+  font-size: 9.5px;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: rgb(var(--c));
+  background: rgba(var(--c), 0.13);
+  transition: color 0.3s, background-color 0.3s;
+  @include base.pf-cut(3px);
+
+  &.is-ok {
+    --c: #{$ok};
+  }
+
+  &.is-back {
+    --c: #{$warn};
+  }
+
+  &.is-bad {
+    --c: #{$bad};
+  }
+
+  &.is-dim {
+    --c: 255, 255, 255;
+    opacity: 0.55;
+  }
+}
+
+// -------------------------
+// Screen wipe (data-pf-wipe): two designs of the same screen, one over the other; drag across to wipe between them
+// (light and dark, left to right and right to left, normal and high alert). The picks choose the pair
+// -------------------------
+.pf-wipe {
+  margin-top: 48px;
+}
+
+.pf-wipe-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--pf-screen-ratio, 1920 / 960);
+  background: var(--pf-tint);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    pointer-events: none;
+  }
+
+  .pf-wipe-b {
+    clip-path: inset(0 0 0 var(--pf-pos, 50%));
+  }
+}
+
+.pf-wipe-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pf-pos, 50%);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--pf-accent);
+  box-shadow: 0 0 14px rgba(var(--pf-accent-rgb), 0.8);
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    font-style: normal;
+    color: var(--pf-on-accent);
+    background: var(--pf-accent);
+    transform: translate(-50%, -50%);
+    clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+  }
+}
+
+.pf-wipe-tag {
+  position: absolute;
+  top: 12px;
+  padding: 5px 10px;
+  font-family: var(--bs-font-monospace);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(4, 8, 30, 0.78);
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.3s;
+  @include base.pf-cut(5px);
+
+  &.is-a {
+    left: 12px;
+  }
+
+  &.is-b {
+    right: 12px;
+  }
+
+  @media (max-width: 575.98px) {
+    top: 6px;
+    padding: 3px 7px;
+    font-size: 9px;
+
+    &.is-a {
+      left: 6px;
+    }
+
+    &.is-b {
+      right: 6px;
+    }
+  }
+}
+
+.pf-wipe-range {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pf-wipe-screen:has(.pf-wipe-range:focus-visible) .pf-wipe-line i {
+  outline: 2px solid #fff;
+}
+
+.pf-wipe-picks {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-wipe-pick {
+  --al-border-bg: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px;
+  text-align: start;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+  border: 0;
+  transition: background-color 0.25s;
+
+  img {
+    flex: none;
+    width: 92px;
+    height: 50px;
+    object-fit: cover;
+    object-position: top;
+    @include base.pf-cut(5px);
+  }
+
+  b {
+    display: block;
+    font-size: 14px;
+  }
+
+  small {
+    display: block;
+    font-family: var(--bs-font-monospace);
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  &:hover {
+    background: rgba(var(--pf-accent-rgb), 0.08);
+  }
+
+  &[aria-pressed='true'] {
+    --al-border-bg: var(--pf-accent);
+    background: rgba(var(--pf-accent-rgb), 0.12);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-accent);
+    outline-offset: 2px;
+  }
+}
+
+// -------------------------
+// iRecruite: the hero's request on its way up, the overview's ladder and hiring types
+// -------------------------
+.pf-vet-mini {
+  display: grid;
+  gap: 8px;
+
+  .pf-glass-head {
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  > b {
+    font-size: 15px;
+    color: #fff;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.14);
+
+      &.is-done {
+        background: var(--pf-accent);
+      }
+
+      &.is-now {
+        background: var(--pf-accent-2);
+        box-shadow: 0 0 8px var(--pf-accent-2);
+      }
+    }
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.pf-viz-ladder {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 40px;
+
+  span {
+    width: 14px;
+    height: calc(18% + var(--k) * 16%);
+    background: linear-gradient(rgba(var(--pf-accent-rgb), 0.95), rgba(var(--pf-accent-rgb), 0.3));
+    transform-origin: bottom;
+    transition: transform 0.5s base.$pf-ease calc(var(--k) * 0.07s);
+    @include base.pf-cut(2px);
+
+    &.is-check {
+      background: linear-gradient(unquote('rgb(#{$warn})'), unquote('rgba(#{$warn}, 0.3)'));
+    }
+
+    &.is-top {
+      background: linear-gradient(var(--pf-accent-2), rgba(215, 224, 33, 0.3));
+    }
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) .pf-viz-ladder span {
+  transform: scaleY(0);
+}
+
+.pf-viz-hire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 190px;
+
+  span {
+    padding: 3px 7px;
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.06);
+    transition: opacity 0.45s calc(var(--k) * 0.08s), transform 0.45s base.$pf-ease calc(var(--k) * 0.08s);
+    @include base.pf-cut(3px);
+
+    &.is-on {
+      color: var(--pf-on-accent);
+      background: var(--pf-accent);
+    }
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) .pf-viz-hire span {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+// -------------------------
+// iRecruite: the approval chain (data-pf-vet). The request, its six levels as tabs, security's checks and the
+// trail. Every list has a fixed number of rows, so the console never changes height
+// -------------------------
+.pf-vet {
+  @include console;
+}
+
+.pf-vet-kpis {
+  @include kpis;
+}
+
+.pf-vet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(12px, 1.6vw, 20px);
+  align-items: stretch;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+
+    > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-vet-panel {
+  @include panel;
+}
+
+.pf-vet-head {
+  @include head;
+}
+
+.pf-vet-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+
+  b {
+    display: block;
+    overflow: hidden;
+    font-size: 15px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #fff;
+  }
+
+  small {
+    display: block;
+    overflow: hidden;
+    font-size: 12px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  > div {
+    min-width: 0;
+  }
+}
+
+.pf-vet-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(150deg, var(--pf-accent), #6a3fd8);
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+}
+
+.pf-vet-types {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+
+  span {
+    padding: 6px 2px;
+    overflow: hidden;
+    font-size: 11px;
+    text-align: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.05);
+    transition: color 0.3s, background-color 0.3s;
+    @include base.pf-cut(4px);
+
+    &.is-on {
+      font-weight: 600;
+      color: var(--pf-on-accent);
+      background: var(--pf-accent);
+    }
+  }
+}
+
+.pf-vet-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+
+  div {
+    min-width: 0;
+  }
+
+  dt {
+    font-size: 10.5px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  dd {
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--bs-font-monospace);
+    font-size: 12.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #fff;
+  }
+}
+
+// the SLA: days left, or days over
+.pf-vet-sla {
+  --c: 215, 224, 33;
+  --al-border-bg: rgba(var(--c), 0.35);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: rgba(var(--c), 0.07);
+  transition: background-color 0.4s;
+
+  > span {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  b {
+    min-width: 2ch;
+    font-size: 1.5rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    color: rgb(var(--c));
+  }
+
+  small {
+    font-size: 11.5px;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  > i {
+    height: 5px;
+    background: rgba(255, 255, 255, 0.1);
+
+    em {
+      display: block;
+      width: var(--left, 50%);
+      height: 100%;
+      background: rgb(var(--c));
+      transition: width 0.6s base.$pf-ease;
+    }
+  }
+
+  &.is-late {
+    --c: #{$bad};
+  }
+}
+
+// the inbox: three requests, the one on show marked
+.pf-vet-inbox {
+  display: grid;
+  gap: 6px;
+}
+
+.pf-vet-req {
+  --al-border-bg: rgba(255, 255, 255, 0.08);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 10px;
+  text-align: start;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+  border: 0;
+  animation: pf-s-in 0.45s base.$pf-ease both;
+  transition: background-color 0.25s;
+
+  b {
+    display: block;
+    overflow: hidden;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  small {
+    display: block;
+    font-family: var(--bs-font-monospace);
+    font-size: 9.5px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  &:hover {
+    background: rgba(var(--pf-accent-rgb), 0.08);
+  }
+
+  &.is-on {
+    --al-border-bg: var(--pf-accent);
+    background: rgba(var(--pf-accent-rgb), 0.14);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-accent);
+    outline-offset: 2px;
+  }
+}
+
+// the chain: one row per level, a line runs through the badges
+.pf-vet-chain {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+
+    // the line to the next level
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 27px;
+      width: 2px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      transition: background-color 0.3s;
+    }
+
+    &.is-done:not(:last-child)::after {
+      background: unquote('rgb(#{$ok})');
+    }
+  }
+
+  button {
+    --s: 255, 255, 255;
+    --al-border-bg: rgba(255, 255, 255, 0.07);
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 48px;
+    padding: 0 10px;
+    text-align: start;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.025);
+    border: 0;
+    transition: background-color 0.3s;
+
+    > i {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 32px;
+      font-size: 15px;
+      color: rgba(var(--s), 0.75);
+      background: rgba(var(--s), 0.1);
+      clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+      transition: color 0.3s, background-color 0.3s;
+    }
+
+    b {
+      display: block;
+      overflow: hidden;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    small {
+      display: block;
+      overflow: hidden;
+      font-size: 11px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    &:hover {
+      background: rgba(var(--pf-accent-rgb), 0.07);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pf-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .is-done button {
+    --s: #{$ok};
+  }
+
+  .is-back button {
+    --s: #{$warn};
+  }
+
+  .is-bad button {
+    --s: #{$bad};
+  }
+
+  .is-now button {
+    --s: var(--pf-accent-rgb);
+    --al-border-bg: rgba(var(--pf-accent-rgb), 0.6);
+    background: rgba(var(--pf-accent-rgb), 0.1);
+
+    > i {
+      color: var(--pf-on-accent);
+      background: var(--pf-accent);
+      box-shadow: 0 0 0 0 rgba(var(--pf-accent-rgb), 0.6);
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    button {
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      gap: 8px;
+      padding: 0 8px;
+
+      > i {
+        width: 30px;
+        height: 28px;
+        font-size: 13px;
+      }
+    }
+
+    li:not(:last-child)::after {
+      top: 38px;
+      left: 23px;
+      height: 16px;
+    }
+  }
+}
+
+// one row of buttons, always the same height
+.pf-vet-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 7px;
+  min-height: 40px;
+  margin-top: auto;
+
+  @media (max-width: 575.98px) {
+    min-height: 87px;
+
+    .pf-sbtn {
+      flex: 1 1 40%;
+      justify-content: center;
+      padding: 9px 8px;
+      font-size: 12px;
+    }
+  }
+}
+
+// security's checks: four rows
+.pf-vet-checks {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 8px;
+    font-size: 12.5px;
+    background: rgba(255, 255, 255, 0.03);
+    @include base.pf-cut(4px);
+
+    > i {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    > span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    &.is-run > i {
+      color: var(--pf-accent);
+      animation: pf-s-spin 1s linear infinite;
+    }
+  }
+}
+
+@keyframes pf-s-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// the trail: a fixed window, newest on top
+.pf-vet-log {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  height: 232px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  -webkit-mask: linear-gradient(#000 calc(100% - 40px), transparent);
+  mask: linear-gradient(#000 calc(100% - 40px), transparent);
+
+  @media (max-width: 1199.98px) {
+    height: 186px;
+  }
+}
+
+.pf-vet-entry {
+  --e: var(--pf-accent-rgb);
+  --al-border-bg: rgba(var(--e), 0.3);
+  display: grid;
+  gap: 1px;
+  padding: 7px 10px;
+  background: rgba(var(--e), 0.06);
+  animation: pf-s-in 0.45s base.$pf-ease both;
+
+  &.is-ok {
+    --e: #{$ok};
+  }
+
+  &.is-back {
+    --e: #{$warn};
+  }
+
+  &.is-bad {
+    --e: #{$bad};
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 9.5px;
+    color: rgb(var(--e));
+  }
+
+  strong {
+    overflow: hidden;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #fff;
+  }
+
+  span {
+    overflow: hidden;
+    font-size: 11.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-sbtn,
+  .pf-vet-req,
+  .pf-vet-entry,
+  .pf-vet-checks .is-run > i {
+    animation: none;
+  }
+}
+
+// -------------------------
+// Projects: the hero's timer, the overview's views and themes
+// -------------------------
+.pf-pm-mini {
+  display: grid;
+  gap: 6px;
+
+  .pf-glass-head {
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  > b {
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: #fff;
+  }
+
+  small {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.pf-pm-run {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--bs-font-monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: unquote('rgb(#{$ok})');
+
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pf-s-blink 1.2s infinite;
+  }
+
+  &.is-paused {
+    color: unquote('rgb(#{$warn})');
+
+    &::before {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pf-s-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.pf-viz-views {
+  display: grid;
+  grid-template-columns: repeat(4, 28px);
+  gap: 4px;
+
+  span {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 24px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(var(--pf-accent-rgb), 0.16);
+    transition: opacity 0.4s calc(var(--k) * 0.06s), transform 0.4s base.$pf-ease calc(var(--k) * 0.06s);
+    @include base.pf-cut(4px);
+
+    &.is-on {
+      color: var(--pf-on-accent);
+      background: var(--pf-accent);
+    }
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) .pf-viz-views span {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.pf-viz-modes2 {
+  display: flex;
+  gap: 6px;
+
+  span {
+    width: 46px;
+    height: 34px;
+    background: linear-gradient(90deg, #f4f6fb 0 26%, #e6e9f5 26% 100%);
+    transition: transform 0.6s base.$pf-ease;
+    @include base.pf-cut(5px);
+
+    + span {
+      background: linear-gradient(90deg, #0f1117 0 26%, #1b1e2b 26% 100%);
+      transition-delay: 0.12s;
+    }
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) .pf-viz-modes2 span {
+  transform: rotateY(90deg);
+}
+
+// -------------------------
+// Projects: ticket to done (data-pf-pm). The queue, the board (four columns of up to three cards) and the timer
+// -------------------------
+.pf-pm {
+  @include console;
+}
+
+.pf-pm-kpis {
+  @include kpis;
+}
+
+.pf-pm-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.1fr) minmax(0, 0.9fr);
+  gap: clamp(12px, 1.6vw, 20px);
+  align-items: stretch;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    > :nth-child(2) {
+      grid-column: 1 / -1;
+      order: -1;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-pm-panel {
+  @include panel;
+}
+
+.pf-pm-head {
+  @include head;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.pf-pm-progress {
+  height: 5px;
+  margin-top: -4px;
+  background: rgba(255, 255, 255, 0.08);
+
+  i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--pf-accent), var(--pf-accent-2));
+    transition: width 0.6s base.$pf-ease;
+  }
+}
+
+// the queue: room for three tickets, always
+.pf-pm-tickets {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(3, 98px);
+  gap: 8px;
+}
+
+.pf-pm-ticket {
+  --al-border-bg: rgba(255, 255, 255, 0.09);
+  display: grid;
+  align-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px 11px;
+  text-align: start;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+  border: 0;
+  animation: pf-s-in 0.45s base.$pf-ease both;
+  transition: background-color 0.25s;
+
+  b {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  &:hover {
+    --al-border-bg: rgba(var(--pf-accent-rgb), 0.5);
+    background: rgba(var(--pf-accent-rgb), 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-accent);
+    outline-offset: 2px;
+  }
+}
+
+.pf-pm-ticket-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+
+  small {
+    overflow: hidden;
+    font-family: var(--bs-font-monospace);
+    font-size: 9.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+.pf-pm-ticket-sla {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--bs-font-monospace);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+
+  > span {
+    margin-inline-start: auto;
+    color: var(--pf-accent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  &.is-late {
+    color: unquote('rgb(#{$bad})');
+  }
+}
+
+.pf-pm-ticket:hover .pf-pm-ticket-sla > span,
+.pf-pm-ticket:focus-visible .pf-pm-ticket-sla > span {
+  opacity: 1;
+}
+
+.pf-pm-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+
+  i {
+    font-size: 22px;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// the board: four columns, three cards each
+.pf-pm-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pf-pm-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  @include base.pf-cut(6px);
+
+  h4 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+
+    b {
+      font-size: 12px;
+      color: #fff;
+    }
+  }
+
+  &:nth-child(1) h4 b {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  &:nth-child(2) h4 b {
+    color: var(--pf-accent);
+  }
+
+  &:nth-child(3) h4 b {
+    color: unquote('rgb(#{$warn})');
+  }
+
+  &:nth-child(4) h4 b {
+    color: unquote('rgb(#{$ok})');
+  }
+}
+
+.pf-pm-cards {
+  display: grid;
+  grid-template-rows: repeat(3, 92px);
+  gap: 6px;
+}
+
+.pf-pm-card {
+  --al-border-bg: rgba(255, 255, 255, 0.08);
+  display: grid;
+  align-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 9px;
+  text-align: start;
+  color: #fff;
+  background: rgba(10, 14, 40, 0.75);
+  border: 0;
+  animation: pf-s-in 0.4s base.$pf-ease both;
+  transition: background-color 0.25s;
+
+  b {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  &:not(:disabled):hover {
+    --al-border-bg: rgba(var(--pf-accent-rgb), 0.55);
+    background: rgba(var(--pf-accent-rgb), 0.1);
+  }
+
+  &.is-live {
+    --al-border-bg: var(--pf-accent);
+    background: rgba(var(--pf-accent-rgb), 0.12);
+  }
+
+  &.is-done {
+    opacity: 0.7;
+
+    b {
+      text-decoration: line-through;
+      text-decoration-color: rgba(255, 255, 255, 0.35);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-accent);
+    outline-offset: 2px;
+  }
+}
+
+.pf-pm-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+
+  small {
+    overflow: hidden;
+    font-family: var(--bs-font-monospace);
+    font-size: 9px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.45);
+  }
+}
+
+.pf-pm-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pf-pm-who {
+  display: flex;
+  flex: none;
+
+  i {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin-inline-end: -4px;
+    font-size: 7.5px;
+    font-style: normal;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(150deg, var(--pf-accent), var(--pf-accent-2));
+    border: 1.5px solid #0a0e28;
+    border-radius: 50%;
+
+    + i {
+      background: linear-gradient(150deg, #2fd4c4, #2f7bff);
+    }
+  }
+}
+
+.pf-pm-rec {
+  flex: none;
+  margin-inline-start: 6px;
+  font-family: var(--bs-font-monospace);
+  font-size: 8.5px;
+  text-transform: uppercase;
+  color: unquote('rgb(#{$ok})');
+}
+
+.pf-pm-bar {
+  flex: 1;
+  min-width: 16px;
+  height: 4px;
+  margin-inline-start: 6px;
+  background: rgba(255, 255, 255, 0.1);
+
+  i {
+    display: block;
+    height: 100%;
+    background: var(--pf-accent);
+  }
+}
+
+.pf-pm-card.is-done .pf-pm-bar i {
+  background: unquote('rgb(#{$ok})');
+}
+
+// the timer
+.pf-pm-timer {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+  text-align: center;
+  background: rgba(var(--pf-accent-rgb), 0.06);
+  @include base.pf-cut(8px);
+
+  > b {
+    font-size: clamp(1.9rem, 2.6vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+
+  > small {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 12px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.pf-pm-timer-act {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 8px;
+
+  .pf-sbtn {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+}
+
+.pf-pm-miles {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 9px;
+    background: rgba(255, 255, 255, 0.03);
+    @include base.pf-cut(4px);
+
+    > i {
+      font-size: 14px;
+      color: var(--pf-accent);
+    }
+
+    &.is-done > i {
+      color: unquote('rgb(#{$ok})');
+    }
+
+    b {
+      display: block;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    span > i {
+      display: block;
+      height: 3px;
+      margin-top: 5px;
+      background: rgba(255, 255, 255, 0.1);
+
+      em {
+        display: block;
+        height: 100%;
+        background: var(--pf-accent);
+        transition: width 0.6s base.$pf-ease;
+      }
+    }
+
+    &.is-done span > i em {
+      background: unquote('rgb(#{$ok})');
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-pm-ticket,
+  .pf-pm-card,
+  .pf-pm-run::before {
+    animation: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pf-pm-head:has(h3 .pf-chip) > small {
+    display: none;
+  }
+}
+
+// -------------------------
+// Security Risk: the hero's bottleneck, the overview's hexagons, looks and levels
+// -------------------------
+.pf-sla-mini {
+  display: grid;
+  gap: 7px;
+
+  .pf-glass-head {
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  > b {
+    font-size: 15px;
+    color: #fff;
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.pf-sla-mini-bar,
+.pf-sla-meter {
+  position: relative;
+  display: block;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+
+  i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, unquote('rgb(#{$ok})'), unquote('rgb(#{$warn})') 45%, unquote('rgb(#{$bad})'));
+    transition: width 0.6s base.$pf-ease;
+  }
+
+  // the target
+  em {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: #fff;
+    transition: left 0.6s base.$pf-ease;
+  }
+}
+
+.pf-sla-mini-bar i {
+  width: 100%;
+}
+
+.pf-viz-hexflow {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 30px;
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    color: #fff;
+    background: rgba(var(--pf-accent-rgb), 0.22);
+    clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+    transition: opacity 0.4s calc(var(--k) * 0.1s), transform 0.4s base.$pf-ease calc(var(--k) * 0.1s);
+
+    &.is-slow {
+      background: unquote('rgba(#{$bad}, 0.55)');
+    }
+
+    &:last-child {
+      background: unquote('rgba(#{$ok}, 0.45)');
+    }
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) .pf-viz-hexflow span {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.pf-viz-looks {
+  display: flex;
+  gap: 5px;
+
+  span {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(160deg, #3b2fc9, #1a1670);
+    transition: transform 0.6s base.$pf-ease;
+    @include base.pf-cut(5px);
+
+    &:nth-child(2) {
+      background: linear-gradient(160deg, #23263a, #0b0c14);
+      transition-delay: 0.1s;
+    }
+
+    &:nth-child(3) {
+      background: linear-gradient(160deg, #eef0ff, #c5cbf3);
+      transition-delay: 0.2s;
+    }
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) .pf-viz-looks span {
+  transform: rotateY(90deg);
+}
+
+.pf-sla-levels-list i {
+  &.is-bad {
+    color: unquote('rgb(#{$bad})') !important;
+  }
+
+  &.is-back {
+    color: unquote('rgb(#{$warn})') !important;
+  }
+
+  &.is-mid {
+    color: #ffd23f !important;
+  }
+}
+
+// -------------------------
+// Security Risk: where the fix is waiting (data-pf-sla). Levels, the lifecycle with its timed steps, the stage on
+// show, the teams against the SLA and the live feed. Every list has a fixed number of rows
+// -------------------------
+.pf-sla {
+  @include console;
+}
+
+.pf-sla-kpis {
+  @include kpis;
+}
+
+.pf-sla-levels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: clamp(12px, 1.6vw, 20px);
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pf-sla-level {
+  --al-border-bg: rgba(255, 255, 255, 0.08);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 12px;
+  text-align: start;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+  border: 0;
+  transition: background-color 0.25s;
+
+  > span {
+    overflow: hidden;
+    font-size: 12px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  > b {
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &:hover {
+    background: rgba(var(--pf-accent-rgb), 0.07);
+  }
+
+  &.is-on {
+    --al-border-bg: var(--pf-accent);
+    background: rgba(var(--pf-accent-rgb), 0.12);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-accent);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: auto minmax(0, 1fr);
+
+    > span {
+      display: none;
+    }
+  }
+}
+
+.pf-sla-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(12px, 1.6vw, 20px);
+  align-items: stretch;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-sla-panel {
+  @include panel;
+}
+
+.pf-sla-head {
+  @include head;
+}
+
+// the lifecycle: five hexagons, the timed steps between them
+.pf-sla-pipe {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  margin: 6px 0 4px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  button {
+    display: grid;
+    flex: none;
+    justify-items: center;
+    gap: 6px;
+    padding: 0;
+    color: #fff;
+    background: none;
+    border: 0;
+
+    small {
+      font-size: 11.5px;
+      white-space: nowrap;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pf-accent);
+      outline-offset: 4px;
+    }
+  }
+
+  .is-on small {
+    color: #fff;
+  }
+}
+
+.pf-sla-hex {
+  --h: var(--pf-accent-rgb);
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 54px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(var(--h), 0.16);
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  transition: background-color 0.3s, transform 0.3s base.$pf-ease;
+
+  .is-on & {
+    color: var(--pf-on-accent);
+    background: rgb(var(--h));
+    transform: scale(1.08);
+  }
+
+  .is-slow & {
+    --h: #{$bad};
+  }
+
+  .is-done & {
+    --h: #{$ok};
+  }
+
+  button:hover & {
+    transform: scale(1.08);
+  }
+}
+
+.pf-sla-arrow {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 6px 0;
+
+  b {
+    font-family: var(--bs-font-monospace);
+    font-size: 11.5px;
+    font-weight: 400;
+    white-space: nowrap;
+    color: #fff;
+  }
+
+  i {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(var(--pf-accent-rgb), 0.8));
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      right: -1px;
+      border: 5px solid transparent;
+      border-left-color: rgba(var(--pf-accent-rgb), 0.9);
+      border-right: 0;
+    }
+  }
+
+  small {
+    overflow: hidden;
+    max-width: 100%;
+    font-family: var(--bs-font-monospace);
+    font-size: 9.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  &.is-slow {
+    b,
+    small {
+      color: unquote('rgb(#{$bad})');
+    }
+
+    i {
+      background: linear-gradient(90deg, transparent, unquote('rgb(#{$bad})'));
+      animation: pf-s-blink 1.2s infinite;
+
+      &::after {
+        border-left-color: unquote('rgb(#{$bad})');
+      }
+    }
+  }
+
+  // phones: the steps stack, each hexagon with its step beside it
+  @media (max-width: 575.98px) {
+    i {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pf-sla-pipe {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+
+    li {
+      align-items: center;
+      gap: 12px;
+    }
+
+    button {
+      grid-template-columns: 46px auto;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+
+  .pf-sla-hex {
+    width: 46px;
+    height: 40px;
+    font-size: 0.95rem;
+  }
+
+  .pf-sla-arrow {
+    justify-items: end;
+    padding: 0;
+  }
+}
+
+// the stage on show
+.pf-sla-stage {
+  --al-border-bg: rgba(var(--pf-accent-rgb), 0.3);
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  height: 178px;
+  margin-top: auto;
+  padding: 12px 14px;
+  background: rgba(var(--pf-accent-rgb), 0.05);
+  transition: background-color 0.3s;
+
+  &.is-slow {
+    --al-border-bg: rgba(255, 84, 104, 0.45);
+    background: unquote('rgba(#{$bad}, 0.05)');
+  }
+
+  ul {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 9px;
+    height: 40px;
+
+    > i {
+      font-size: 15px;
+      color: var(--pf-accent);
+    }
+
+    b {
+      display: block;
+      overflow: hidden;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    small {
+      display: block;
+      overflow: hidden;
+      font-size: 11px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: rgba(255, 255, 255, 0.55);
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    height: 214px;
+  }
+}
+
+.pf-sla-stage-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+
+  b {
+    font-size: 15px;
+  }
+
+  span {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+  }
+}
+
+// teams against the SLA
+.pf-sla-teams {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    --t: #{$ok};
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    height: 42px;
+    padding: 0 10px;
+    background: rgba(255, 255, 255, 0.03);
+    @include base.pf-cut(4px);
+
+    &.is-back {
+      --t: #{$warn};
+    }
+
+    &.is-bad {
+      --t: #{$bad};
+    }
+
+    > i {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    b {
+      display: block;
+      overflow: hidden;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    span > i {
+      display: block;
+      height: 4px;
+      margin-top: 5px;
+      background: rgba(255, 255, 255, 0.08);
+
+      em {
+        display: block;
+        height: 100%;
+        background: rgb(var(--t));
+        transition: width 0.6s base.$pf-ease;
+      }
+    }
+  }
+}
+
+.pf-sla-team-n {
+  text-align: end;
+
+  b {
+    font-variant-numeric: tabular-nums;
+    color: rgb(var(--t));
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 9.5px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+// the live feed: three rows
+.pf-sla-feed {
+  display: grid;
+  grid-template-rows: repeat(3, 46px);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.pf-sla-event {
+  --e: var(--pf-accent-rgb);
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  background: rgba(var(--e), 0.06);
+  box-shadow: inset 2px 0 rgba(var(--e), 0.7);
+  @include base.pf-cut(5px);
+  animation: pf-s-in 0.45s base.$pf-ease both;
+
+  &.is-new {
+    --e: #{$bad};
+  }
+
+  &.is-report {
+    --e: #{$warn};
+  }
+
+  &.is-ok {
+    --e: #{$ok};
+  }
+
+  > i {
+    font-size: 14px;
+    color: rgb(var(--e));
+  }
+
+  b {
+    display: block;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  small {
+    display: block;
+    overflow: hidden;
+    font-size: 10.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-sla-event,
+  .pf-sla-arrow.is-slow i {
+    animation: none;
+  }
+}
+
+// where the days go: the four steps as one bar, the SLA marked
+.pf-sla-days {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+
+  .pf-sla-head small.is-late {
+    color: unquote('rgb(#{$bad})');
+  }
+}
+
+.pf-sla-split {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 44px;
+  margin-bottom: 18px;
+
+  span {
+    display: grid;
+    align-content: center;
+    min-width: 0;
+    padding: 0 8px;
+    overflow: hidden;
+    background: rgba(var(--pf-accent-rgb), 0.16);
+    transition: width 0.6s base.$pf-ease, background-color 0.3s;
+
+    &:nth-child(2) {
+      background: rgba(var(--pf-accent-rgb), 0.24);
+    }
+
+    &:nth-child(4) {
+      background: rgba(var(--pf-accent-rgb), 0.1);
+    }
+
+    &.is-on {
+      box-shadow: inset 0 -2px var(--pf-accent);
+    }
+
+    &.is-slow {
+      background: unquote('rgba(#{$bad}, 0.3)');
+    }
+
+    b {
+      overflow: hidden;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    small {
+      font-family: var(--bs-font-monospace);
+      font-size: 10px;
+      white-space: nowrap;
+      color: rgba(255, 255, 255, 0.65);
+    }
+  }
+
+  em {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: #fff;
+    transition: left 0.6s base.$pf-ease;
+
+    small {
+      position: absolute;
+      top: 100%;
+      right: 4px;
+      margin-top: 2px;
+      font-family: var(--bs-font-monospace);
+      font-size: 9.5px;
+      font-style: normal;
+      white-space: nowrap;
+      color: rgba(255, 255, 255, 0.75);
+    }
+  }
+}
+
+// -------------------------
+// Visitor monitoring: the hero's alert, the overview's threat levels
+// -------------------------
+.pf-gd-mini {
+  display: grid;
+  gap: 6px;
+
+  .pf-glass-head {
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  > b {
+    font-size: 15px;
+    color: #fff;
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.pf-viz-threat {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 36px;
+
+  span {
+    width: 18px;
+    height: calc(40% + var(--k) * 30%);
+    background: unquote('rgb(#{$ok})');
+    transform-origin: bottom;
+    transition: transform 0.5s base.$pf-ease calc(var(--k) * 0.1s);
+    @include base.pf-cut(3px);
+
+    &:nth-child(2) {
+      background: unquote('rgb(#{$warn})');
+    }
+
+    &:nth-child(3) {
+      background: #ff3b4e;
+    }
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) .pf-viz-threat span {
+  transform: scaleY(0);
+}
+
+// -------------------------
+// Visitor monitoring: the command centre (data-pf-sentry). The threat level and counts, the live site plan with its
+// alert take-over, the gate log and the four alerts. The level tints the whole console
+// -------------------------
+.pf-gd {
+  --lv: 56, 182, 255;
+  @include console;
+
+  &.is-lv-1 {
+    --lv: 255, 176, 32;
+  }
+
+  &.is-lv-2 {
+    --lv: 255, 59, 78;
+
+    &::before {
+      background: linear-gradient(rgba(255, 59, 78, 0.08), rgba(255, 59, 78, 0.02)), base.$pf-card;
+    }
+  }
+}
+
+.pf-gd-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: clamp(14px, 2vw, 22px);
+}
+
+.pf-gd-level {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  @include base.pf-cut(8px);
+
+  > span {
+    padding: 0 10px 0 8px;
+    font-family: var(--bs-font-monospace);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  button {
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    background: none;
+    border: 0;
+    transition: background-color 0.3s, color 0.3s;
+    @include base.pf-cut(6px);
+
+    &:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    &[aria-pressed='true'] {
+      color: #0a0b14;
+      background: rgb(var(--lv));
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.pf-gd-kpis {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+
+  i {
+    align-self: center;
+    font-size: 15px;
+    color: rgb(var(--lv));
+    transition: color 0.4s;
+  }
+
+  b {
+    min-width: 3ch;
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+
+  span {
+    font-size: 11.5px;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .is-bad i {
+    color: #ff3b4e;
+  }
+
+  @media (max-width: 767.98px) {
+    display: grid;
+    flex-basis: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pf-gd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: clamp(12px, 1.6vw, 20px);
+  align-items: stretch;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-gd-side {
+  display: grid;
+  gap: clamp(12px, 1.6vw, 20px);
+  min-width: 0;
+
+  @media (min-width: 576px) and (max-width: 991.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pf-gd-panel {
+  @include panel;
+}
+
+.pf-gd-head {
+  flex-wrap: wrap;
+  @include head;
+}
+
+.pf-gd-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  button {
+    --al-border-bg: rgba(255, 255, 255, 0.1);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.03);
+    border: 0;
+    transition: color 0.25s, background-color 0.25s;
+    @include base.pf-cut(4px);
+
+    &[aria-pressed='true'] {
+      color: #fff;
+      background: rgba(var(--lv), 0.18);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    span {
+      display: none;
+    }
+  }
+}
+
+// the plan: a fixed shape, so the console never grows
+.pf-gd-plan {
+  --al-border-bg: rgba(var(--lv), 0.35);
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: 100 / 56;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(var(--lv), 0.08), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 24px 24px,
+    #050a1c;
+  transition: background-color 0.4s;
+
+  > canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// an emergency takes over the plan, as on the wall
+.pf-gd-take {
+  --a: 255, 59, 78;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(var(--a), 0.12);
+  animation: pf-s-pop 0.35s both;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// alfuix corner and border (al-corner al-border in the HTML); the fill keeps its own cut, as its text changes
+.pf-gd-take-box {
+  --al-border-bg: rgba(var(--a), 0.75);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: min(100%, 340px);
+  padding: 16px 18px;
+  text-align: center;
+  @include base.pf-cut-bg(12px, rgba(40, 6, 14, 0.92));
+
+  > i {
+    font-size: 28px;
+    color: rgb(var(--a));
+    animation: pf-s-blink 1s infinite;
+  }
+
+  > b {
+    font-size: 1.1rem;
+    color: rgb(var(--a));
+  }
+
+  > strong {
+    font-size: 14px;
+    color: #fff;
+  }
+
+  > span {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  @media (max-width: 575.98px) {
+    gap: 2px;
+    padding: 10px 12px;
+
+    > i {
+      font-size: 20px;
+    }
+
+    > b {
+      font-size: 0.95rem;
+    }
+  }
+}
+
+.pf-gd-take-act {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+
+  .pf-sbtn {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .pf-sbtn.is-main {
+    color: #fff;
+    background: rgb(var(--a));
+  }
+}
+
+// the gate log: five rows
+.pf-gd-log {
+  display: grid;
+  grid-template-rows: repeat(5, 38px);
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.pf-gd-entry {
+  --e: 20, 199, 138;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  background: rgba(255, 255, 255, 0.03);
+  animation: pf-s-in 0.4s base.$pf-ease both;
+  @include base.pf-cut(4px);
+
+  &.is-out {
+    --e: 255, 255, 255;
+  }
+
+  &.is-car {
+    --e: 255, 176, 32;
+  }
+
+  &.is-lv {
+    --e: 255, 59, 78;
+  }
+
+  em {
+    font-family: var(--bs-font-monospace);
+    font-size: 9.5px;
+    font-style: normal;
+    text-align: center;
+    color: rgb(var(--e));
+    background: rgba(var(--e), 0.12);
+    @include base.pf-cut(3px);
+  }
+
+  b {
+    display: block;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  small {
+    display: block;
+    overflow: hidden;
+    font-size: 10.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  time {
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+// the four alerts, always listed
+.pf-gd-alerts {
+  display: grid;
+  grid-template-rows: repeat(4, 46px);
+  gap: 6px;
+}
+
+.pf-gd-alert {
+  --al-border-bg: rgba(255, 255, 255, 0.07);
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  text-align: start;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.025);
+  border: 0;
+  transition: background-color 0.25s;
+
+  > i {
+    font-size: 15px;
+    color: rgba(var(--a), 0.6);
+  }
+
+  b {
+    display: block;
+    overflow: hidden;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  small {
+    display: block;
+    overflow: hidden;
+    font-size: 10.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  &.is-open {
+    --al-border-bg: rgba(var(--a), 0.45);
+    background: rgba(var(--a), 0.07);
+
+    > i {
+      color: rgb(var(--a));
+    }
+  }
+
+  &.is-on {
+    --al-border-bg: rgb(var(--a));
+    background: rgba(var(--a), 0.15);
+  }
+
+  &:hover {
+    background: rgba(var(--a), 0.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-gd-entry,
+  .pf-gd-take,
+  .pf-gd-take-box > i {
+    animation: none;
+  }
+}

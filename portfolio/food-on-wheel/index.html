@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>Food on Wheel – Food Trucks &amp; Karts Near You, Mobile UX Case Study | Mohammad Azad</title>
+    <meta name="description" content="Food on Wheel: a mobile app that puts the food trucks and fruit and vegetable karts near you on a map. See what each one sells, when it will be on your street, read its reviews, and raise your hand so it stops at your door. UX and UI design by Mohammad Azad.">
+    <meta name="keywords" content="Food on Wheel, food truck app, street vendor app, vegetable cart, fruit cart, local vendors, map, schedule, reviews, mobile UX case study, Figma, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/food-on-wheel/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/food-on-wheel/index.html.md" title="Food on Wheel (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="Food on Wheel – the food trucks and karts near you, and a hand to stop them">
+    <meta property="og:description" content="Live on the map, items and prices, schedules and reviews, and one tap to make a vendor stop at your door. Mobile UX and UI design.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/food-on-wheel/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/food-on-wheel/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/food-on-wheel/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Food on Wheel: three phones with the home screen, the map of vendors near you and a vegetable kart">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/food-on-wheel/img/og.jpg">
+    <meta name="twitter:image:alt" content="Food on Wheel: three phones with the home screen, the map of vendors near you and a vegetable kart">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Food on Wheel",
+      "headline": "Food on Wheel – Food Trucks & Karts Near You, Mobile UX Case Study",
+      "description": "A mobile app that connects people with the food trucks and fruit and vegetable karts in their neighbourhood: live on a map, items and prices, schedules, reviews, and a raised hand to make a vendor stop.",
+      "url": "https://mohammadazad.com/portfolio/food-on-wheel/",
+      "image": "https://mohammadazad.com/portfolio/food-on-wheel/img/cover.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammad Azad",
+        "url": "https://mohammadazad.com/",
+        "@id": "https://mohammadazad.com/#person"
+      },
+      "keywords": "UX design, UI design, mobile app, Figma, food trucks, street vendors, local commerce"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (mobile format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioMobile.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="twitter:title" content="Food on Wheel – the food trucks and karts near you, and a hand to stop them">
+    <meta name="twitter:description" content="Live on the map, items and prices, schedules and reviews, and one tap to make a vendor stop at your door. Mobile UX and UI design.">
+    <meta name="ai-summary" content="Food on Wheel: a mobile app that puts the food trucks and fruit and vegetable karts near you on a map. See what each one sells, when it will be on your street, read its reviews, and raise your hand so it stops at your door. UX and UI design by Mohammad Azad. This page is a company and client case study in the Work section of the portfolio of Mohammad Azad, a Dubai-based Senior Product and UI/UX Designer and design team lead with 13+ years in B2B SaaS and enterprise dashboards.">
+    <meta name="ai-topic" content="Food on Wheel, food truck app, street vendor app, vegetable cart, fruit cart, local vendors, map, schedule, reviews, mobile UX case study, Figma, Mohammad Azad">
+    <meta name="ai-intent" content="reviewing a senior product designer's case studies, hiring, UX/UI consulting">
+    <meta name="ai-brand" content="Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/portfolio/food-on-wheel/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://mohammadazad.com/#pills-my-work"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Food on Wheel",
+              "item": "https://mohammadazad.com/portfolio/food-on-wheel/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/portfolio/food-on-wheel/#webpage",
+          "url": "https://mohammadazad.com/portfolio/food-on-wheel/",
+          "name": "Food on Wheel – Food Trucks & Karts Near You, Mobile UX Case Study | Mohammad Azad",
+          "description": "Food on Wheel: a mobile app that puts the food trucks and fruit and vegetable karts near you on a map. See what each one sells, when it will be on your street, read its reviews, and raise your hand so it stops at your door. UX and UI design by Mohammad Azad.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "url": "https://mohammadazad.com/",
+            "name": "Mohammad Azad Portfolio"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/portfolio/food-on-wheel/#breadcrumb"
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://mohammadazad.com/#person",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com/"
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: Food on Wheel's red (its log-in, its hand before it's raised) with its yellow (the offer, the
+     raised hand), on the portfolio's navy; --pf-tint is the app's white. The screens are 530 x 1152 -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #ff3048; --pf-accent-rgb: 255, 48, 72; --pf-accent-2: #ffc700; --pf-on-accent: #fff; --pf-tint: #ffffff;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): a food truck -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A2 2 0 0 1 4.732 11h5.536a2 2 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2" fill="#59ffc0"/>
+          </g>
+        </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">food on wheel loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-truck text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">Food on Wheel</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#hand" data-pf-nav><i class="bi bi-hand-index-thumb" aria-hidden="true"></i>Raise a hand</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#themes" data-pf-nav><i class="bi bi-circle-half" aria-hidden="true"></i>Themes</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <!-- back to the rest of the work -->
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- food trucks and karts drive the streets, produce drifting off them; the pointer is you, with a 300 m ring,
+           and a click raises your hand: the nearest vendor comes over (portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="wheels" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>Concept app &middot; Mobile &middot; Light &amp; dark</span>
+            <h1 class="pf-hero-title" data-pf-intro>Food on Wheel <em>near you</em></h1>
+            <p class="pf-lead" data-pf-intro>Food trucks and fruit and vegetable karts, on a map near you. See what each one sells, when it&rsquo;ll be on your street, and raise your hand so it stops at your door.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#screens" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-layers"></i>Explore the screens</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#hand" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-hand-index-thumb"></i>Raise a hand</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>UX &middot; UI</b><span>My role</span></li>
+              <li><b>15</b><span>Screens, light &amp; dark</span></li>
+              <li><b>1 tap</b><span>To stop a vendor</span></li>
+            </ul>
+          </div>
+
+          <!-- three real screens on phones in 3D: they turn toward the pointer, spread on hover and as you scroll -->
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack pf-phones" data-pf-stack data-pf-tilt="4,-8">
+              <div class="pf-phone is-left">
+                <div class="pf-phone-body">
+                  <span class="pf-phone-island"></span>
+                  <div class="pf-screen" data-pf-zoom>
+                    <img class="pf-shot-img" data-pf-shot src="img/Locations.png" width="530" height="1152" alt="Trucks and karts on the map near you, each with its rating and distance">
+                  </div>
+                </div>
+              </div>
+              <div class="pf-phone is-right">
+                <div class="pf-phone-body">
+                  <span class="pf-phone-island"></span>
+                  <div class="pf-screen" data-pf-zoom>
+                    <img class="pf-shot-img" data-pf-shot src="img/Trolley%20Details-1.png" width="530" height="1152" alt="A vegetable kart: its items and prices, in the dark theme, the hand raised">
+                  </div>
+                </div>
+              </div>
+              <div class="pf-phone is-front">
+                <div class="pf-phone-body">
+                  <span class="pf-phone-island"></span>
+                  <div class="pf-screen" data-pf-zoom>
+                    <img class="pf-shot-img" data-pf-shot src="img/Home.png" width="530" height="1152" fetchpriority="high"
+                      alt="Home: your location, categories, an offer and what's near you">
+                  </div>
+                </div>
+              </div>
+
+              <!-- a vendor near you, and the hand going up -->
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-vendor-mini">
+                  <div class="pf-glass-head mb-0"><span>67 m away</span><span class="pf-status">Moving</span></div>
+                  <div class="pf-vendor-row"><span class="pf-hand-av" style="--c: 63, 178, 72;">VF</span><span><b>Veg Farmer</b><small>★ 4.3 &middot; Tomato, onion &middot; $1.2/kg</small></span><span class="pf-vendor-hand"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M8.5 3.5a1.3 1.3 0 0 1 2.6 0V10h.6V2.6a1.3 1.3 0 0 1 2.6 0V10h.6V3.8a1.3 1.3 0 0 1 2.6 0V11h.5V6.6a1.3 1.3 0 0 1 2.6 0v7.9c0 4.2-2.9 7.5-7 7.5-2.6 0-4.4-1.2-5.8-3.3L4 13.9a1.4 1.4 0 0 1 2.2-1.7l2.3 2.6V3.5z"/></svg></span></div>
+                </div>
+              </div>
+
+              <!-- near you -->
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-rider-ico"><i class="bi bi-truck"></i></span>
+                <span class="pf-glass-num"><b>8 nearby</b><span>Within 300 m &middot; Al Nadha 2</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview: the shift, my role, numbers, features and tools -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">The street vendor, one tap away</h2>
+        </div>
+
+        <div class="pf-bento">
+          <article class="pf-card pf-shift is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">The shift</h3>
+            <div class="pf-shift-head" aria-hidden="true">
+              <span class="pf-shift-tag is-before"><i class="bi bi-bell"></i>Before &middot; Listen for the bell</span>
+              <span class="pf-shift-tag is-after"><i class="bi bi-truck"></i>After &middot; Food on Wheel</span>
+            </div>
+            <ol class="pf-shift-rows">
+              <li class="pf-shift-row" style="--i: 0;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>You hear the kart after it has passed</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Every truck and kart near you, live on the map</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 1;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>No idea what it has until you walk out</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Its items and prices before it reaches you</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 2;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Shouting from the balcony to make it stop</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Raise your hand; the vendor gets it and stops</span></div>
+              </li>
+              <li class="pf-shift-row" style="--i: 3;">
+                <div class="pf-shift-cell is-before" data-label="Before"><i class="bi bi-x-lg"></i><span>Guessing when it will be back</span></div>
+                <span class="pf-shift-arrow" aria-hidden="true"></span>
+                <div class="pf-shift-cell is-after" data-label="After"><i class="bi bi-check2"></i><span>Its schedule: where it will be, and when</span></div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>UX</b><small>From finding a vendor near you to stopping it at your door</small></li>
+              <li style="--i: 1;"><span>02</span><b>UI design</b><small>15 screens, light and dark</small></li>
+              <li style="--i: 2;"><span>03</span><b>Brand</b><small>Red and yellow, the hand button, and the food photography</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">In numbers</h3>
+            <div class="pf-stats">
+              <!-- who sells on wheels -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-vans" aria-hidden="true">
+                  <span class="al-corner al-border al-corner-all-6 al-border-1" style="--c: 255, 48, 72; --k: 0;"><i class="bi bi-truck"></i>Truck</span>
+                  <span class="al-corner al-border al-corner-all-6 al-border-1" style="--c: 63, 178, 72; --k: 1;"><i class="bi bi-cart"></i>Veg</span>
+                  <span class="al-corner al-border al-corner-all-6 al-border-1" style="--c: 255, 168, 30; --k: 2;"><i class="bi bi-basket"></i>Fruit</span>
+                </div>
+                <b data-pf-countup="3">3</b><span>Kinds of vendor, one map</span>
+              </div>
+              <!-- 15 screens by chapter -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-waffle is-small" style="--cols: 5;" aria-hidden="true"><span class="pf-role-browse" style="--k: 0;"></span><span class="pf-role-browse" style="--k: 1;"></span><span class="pf-role-browse" style="--k: 2;"></span><span class="pf-role-browse" style="--k: 3;"></span><span class="pf-role-browse" style="--k: 4;"></span><span class="pf-role-vendor" style="--k: 5;"></span><span class="pf-role-vendor" style="--k: 6;"></span><span class="pf-role-vendor" style="--k: 7;"></span><span class="pf-role-vendor" style="--k: 8;"></span><span class="pf-role-vendor" style="--k: 9;"></span><span class="pf-role-schedule" style="--k: 10;"></span><span class="pf-role-schedule" style="--k: 11;"></span><span class="pf-role-schedule" style="--k: 12;"></span><span class="pf-role-schedule" style="--k: 13;"></span><span class="pf-role-account" style="--k: 14;"></span></div>
+                <b data-pf-countup="15">15</b><span>Screens, light and dark</span>
+              </div>
+              <!-- categories -->
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-waffle is-small" style="--cols: 6;" aria-hidden="true"><span style="--k: 0; --pf-role-rgb: 255, 168, 30;"></span><span style="--k: 1; --pf-role-rgb: 255, 48, 72;"></span><span style="--k: 2; --pf-role-rgb: 167, 139, 250;"></span><span style="--k: 3; --pf-role-rgb: 63, 178, 72;"></span><span style="--k: 4; --pf-role-rgb: 255, 199, 0;"></span><span style="--k: 5; --pf-role-rgb: 45, 212, 191;"></span><span style="--k: 6; --pf-role-rgb: 176, 122, 72;"></span><span style="--k: 7; --pf-role-rgb: 255, 140, 40;"></span><span style="--k: 8; --pf-role-rgb: 255, 92, 140;"></span><span style="--k: 9; --pf-role-rgb: 125, 211, 252;"></span><span style="--k: 10; --pf-role-rgb: 255, 120, 180;"></span><span style="--k: 11; --pf-role-rgb: 148, 163, 184;"></span></div>
+                <b data-pf-countup="12">12</b><span>Categories, breakfast to ice cream</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- light and dark -->
+          <article class="pf-card pf-lang is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">Day and night</h3>
+            <div class="pf-lang-pair" aria-hidden="true">
+              <span class="pf-lang-en"><i class="bi bi-sun"></i></span>
+              <span class="pf-lang-arrow"><i class="bi bi-arrow-left-right"></i></span>
+              <span class="pf-lang-ar"><i class="bi bi-moon-stars"></i></span>
+            </div>
+            <p>Night markets and late food trucks are half the point, so the key screens come in light and dark.</p>
+          </article>
+
+          <!-- what it does -->
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">What it does</h3>
+            <ul class="pf-features">
+              <li class="pf-role-browse al-corner al-border al-corner-all-10 al-border-1" style="--k: 0;"><span class="pf-features-name"><i class="bi bi-geo-alt"></i>Find</span><span class="pf-features-items"><span>Live map</span><span>Nearest first</span><span>Categories</span><span>Search</span><span>Who sells an item</span></span></li>
+              <li class="pf-role-vendor al-corner al-border al-corner-all-10 al-border-1" style="--k: 1;"><span class="pf-features-name"><i class="bi bi-truck"></i>Vendor</span><span class="pf-features-items"><span>Items &amp; prices</span><span>Moving or parked</span><span>Rating</span><span>Favourite</span></span></li>
+              <li class="pf-role-schedule al-corner al-border al-corner-all-10 al-border-1" style="--k: 2;"><span class="pf-features-name"><i class="bi bi-calendar-week"></i>Plan</span><span class="pf-features-items"><span>Schedule by place</span><span>Route on the map</span><span>Reviews</span></span></li>
+              <li class="pf-role-account al-corner al-border al-corner-all-10 al-border-1" style="--k: 3;"><span class="pf-features-name"><i class="bi bi-hand-index-thumb"></i>Stop it</span><span class="pf-features-items"><span>Raise your hand</span><span>Vendor notified</span><span>Offers</span><span>Notifications</span></span></li>
+            </ul>
+          </article>
+
+          <article class="pf-card is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">Tools &amp; methods</h3>
+            <ul class="pf-tools">
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/figma-logo.png" width="220" height="90" alt="Figma" title="Figma"></li>
+              <li><img class="al-corner al-corner-all-6" src="../../assets/img/tools/ui-ux-logo.png" width="220" height="90" alt="UI/UX design" title="UI/UX design"></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start hand: both sides of "raise your hand", working (portfolio.js) -->
+    <section id="hand" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Design challenge</span>
+          <h2 class="pf-h2">Raise your hand</h2>
+          <p class="pf-lead mb-0">The one idea the app is built around: see a vendor near you, pick what you want and raise your hand. The vendor gets it on their phone with how far you are and what you want, and stops at your spot. Both sides, side by side. It plays on its own; tap anything and it&rsquo;s yours.</p>
+        </div>
+
+        <div class="pf-hand al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-hand data-pf-rise>
+          <div class="pf-hand-grid">
+            <!-- the customer -->
+            <div class="pf-hand-panel al-corner al-border al-corner-all-12 al-border-1">
+              <div class="pf-hand-label"><h3>Near you</h3><small>Customer &middot; Al Nadha 2</small></div>
+              <div class="pf-hand-cats" role="group" aria-label="Category">
+                <button type="button" class="al-corner al-border al-corner-all-6 al-border-1" data-pf-hand-cat="all" aria-pressed="true">All</button>
+                <button type="button" class="al-corner al-border al-corner-all-6 al-border-1" data-pf-hand-cat="veg" aria-pressed="false">Vegetables</button>
+                <button type="button" class="al-corner al-border al-corner-all-6 al-border-1" data-pf-hand-cat="fruit" aria-pressed="false">Fruits</button>
+                <button type="button" class="al-corner al-border al-corner-all-6 al-border-1" data-pf-hand-cat="food" aria-pressed="false">Food trucks</button>
+              </div>
+              <div class="pf-hand-list" data-pf-hand-list role="group" aria-label="Vendors near you"></div>
+            </div>
+
+            <!-- the map, and the vendor the customer opened -->
+            <div class="pf-hand-panel al-corner al-border al-corner-all-12 al-border-1">
+              <div class="pf-hand-map al-corner al-border al-corner-all-8 al-border-1" data-pf-hand-map>
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" data-pf-hand-route aria-hidden="true"></svg>
+              </div>
+              <div class="pf-hand-detail al-corner al-border al-corner-all-8 al-border-1" data-pf-hand-detail aria-live="polite"></div>
+            </div>
+
+            <!-- the vendor -->
+            <div class="pf-hand-panel pf-hand-vendor al-corner al-border al-corner-all-12 al-border-1" data-pf-hand-vendor>
+              <div class="pf-hand-label"><h3>The vendor&rsquo;s phone</h3><small>Vendor</small></div>
+              <div class="pf-hand-app al-corner al-border al-corner-all-12 al-border-1">
+                <div class="pf-hand-me"><span class="pf-hand-av" style="--c: 63, 178, 72;">VF</span><span><b data-pf-hand-who>Veg Farmer</b><small>Al Nadha &middot; today</small></span></div>
+                <span class="pf-hand-status" data-pf-hand-status aria-live="polite">Moving &middot; waiting for hands</span>
+                <div class="pf-hand-note al-corner al-border al-corner-all-8 al-border-1" data-pf-hand-note hidden></div>
+                <div class="pf-hand-logwrap"><ol class="pf-hand-log" data-pf-hand-log aria-label="Today's hands"></ol></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hand -->
+
+    <!-- start screens: pinned by portfolio.js, one phone per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <!-- chapters (ticks are added by JS) and captions -->
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">15 screens &middot; 4 chapters</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-browse al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="browse"><span class="pf-tour-tab-name">Browse</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-vendor al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="vendor"><span class="pf-tour-tab-name">Vendors</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-schedule al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="schedule"><span class="pf-tour-tab-name">Schedule</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-account al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="account"><span class="pf-tour-tab-name">You</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <!-- data-pf-role picks the chapter -->
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="browse"><h3>Welcome back</h3><p>Log in, or create an account.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="browse"><h3>Home</h3><p>Your location, categories, an offer and what&rsquo;s near you.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="browse"><h3>Home, after dark</h3><p>The same home in the dark theme.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="browse"><h3>Categories</h3><p>Breakfast to ice cream, twelve of them.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="browse"><h3>Vegetables</h3><p>Every item in a category, with its rating.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="vendor"><h3>On the map</h3><p>Trucks and karts near you, each with its rating and distance.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="vendor"><h3>Nearest first</h3><p>Every truck and kart around you, closest first.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="vendor"><h3>Who sells it</h3><p>Pick an item and see every vendor that has it, and their price.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="vendor"><h3>A vendor&rsquo;s items</h3><p>What it sells and for how much. The hand button stops it for you.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="vendor"><h3>Hand raised</h3><p>In the dark theme, with the hand up: the vendor has your request.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="schedule"><h3>Its schedule</h3><p>Where it will be today and when, on the map and as a list.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="schedule"><h3>Schedule, after dark</h3><p>The same schedule in the dark theme.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="schedule"><h3>Reviews</h3><p>What neighbours say, with their rating.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="schedule"><h3>Reviews, after dark</h3><p>The same reviews in the dark theme.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="account"><h3>My account</h3><p>Favourites, offers, notifications, reviews and settings.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 15</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <!-- phones, in caption order -->
+            <div class="pf-tour-view">
+              <div class="pf-rail" data-pf-rail data-pf-zoom>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Login.png" width="530" height="1152" alt="Log in with username and password, or create an account"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Home.png" width="530" height="1152" loading="lazy" alt="Home: location, search, categories, an offer, breakfast and vegetables near you"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Home-1.png" width="530" height="1152" loading="lazy" alt="Home in the dark theme"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Categories.png" width="530" height="1152" loading="lazy" alt="Categories: breakfast, lunch, dinner, vegetables, fruits, tea, coffee, biryani, juice, ice cream, cake and others"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Items.png" width="530" height="1152" loading="lazy" alt="Vegetables: tomato, beans, broccoli, onion, potato and ladyfinger"></div></div></figure>
+
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Locations.png" width="530" height="1152" loading="lazy" alt="The map: trucks near your location with rating and distance"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Truck%20-%20Trolley%20Listing.png" width="530" height="1152" loading="lazy" alt="Truck listing: burgers, fish and chips, tacos, street food and more, nearest first"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20listing-%20who%20sell%20the%20particular%20item.png" width="530" height="1152" loading="lazy" alt="Broccoli, and the karts that sell it with price, rating and distance"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details.png" width="530" height="1152" loading="lazy" alt="Veg Farmer: items with prices, the favourite and hand buttons"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details-1.png" width="530" height="1152" loading="lazy" alt="Veg Farmer in the dark theme with the hand raised"></div></div></figure>
+
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details%20-%20Schedule.png" width="530" height="1152" loading="lazy" alt="Schedule: the route on the map and the stops with their times"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details%20-%20Schedule-1.png" width="530" height="1152" loading="lazy" alt="Schedule in the dark theme"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details%20-%20Review.png" width="530" height="1152" loading="lazy" alt="Reviews of Veg Farmer with star ratings"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details%20-%20Review-1.png" width="530" height="1152" loading="lazy" alt="Reviews in the dark theme"></div></div></figure>
+
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/My%20Account.png" width="530" height="1152" loading="lazy" alt="My account: favourites, offers, notifications, reviews, settings, help and log out"></div></div></figure>
+              </div>
+
+              <div class="pf-rail-bar">
+                <span class="pf-rail-hint">Click the phone for full size</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start themes: the same screen in dark (for night shifts) and light; drag to compare, point to inspect (portfolio.js) -->
+    <section id="themes" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Design challenge</span>
+          <h2 class="pf-h2">Day and night</h2>
+          <p class="pf-lead mb-0">Food trucks do their best trade after dark, so the key screens have a dark design too. Drag across the phone to compare, point at it to inspect.</p>
+        </div>
+
+        <div class="pf-duo al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-rise>
+          <div class="pf-duo-copy">
+            <h3 class="pf-card-title">Same shapes, both themes</h3>
+            <p>Surfaces and cards flip from white to near black. The red of every action and the yellow of offers, ratings and the raised hand hold, so the next tap is just as easy to find at night.</p>
+          </div>
+
+          <!-- the inspector: the same spot on both designs, magnified, with its colour. It tours the colour roles
+               below on its own and follows the pointer on the phone (portfolio.js) -->
+          <div class="pf-inspect al-corner al-border al-corner-all-12 al-border-1 al-border-white-10" data-pf-inspect>
+            <div class="pf-inspect-head">
+              <span><i class="pf-live" aria-hidden="true"></i>Inspector</span>
+              <code data-pf-inspect-xy>x 180 · y 374</code>
+            </div>
+            <div class="pf-inspect-loupes" aria-hidden="true">
+              <figure class="pf-loupe">
+                <span class="pf-loupe-view" data-pf-loupe="dark"></span>
+                <figcaption><i data-pf-chip="dark"></i>Dark <code data-pf-hex="dark">#262626</code></figcaption>
+              </figure>
+              <span class="pf-verdict" data-pf-verdict="flipped"><b data-pf-verdict-text>Flipped</b></span>
+              <figure class="pf-loupe">
+                <span class="pf-loupe-view" data-pf-loupe="light"></span>
+                <figcaption><i data-pf-chip="light"></i>Light <code data-pf-hex="light">#F2F6FF</code></figcaption>
+              </figure>
+            </div>
+            <ul class="pf-tokens" aria-label="Colour roles">
+              <li><button type="button" class="pf-token" data-pf-token><i></i><b>Background</b><small>Flipped</small></button></li>
+              <li><button type="button" class="pf-token" data-pf-token><i></i><b>Cards</b><small>Flipped</small></button></li>
+              <li><button type="button" class="pf-token" data-pf-token><i></i><b>Brand yellow</b><small>Same</small></button></li>
+              <li><button type="button" class="pf-token" data-pf-token><i></i><b>Brand red</b><small>Same</small></button></li>
+            </ul>
+          </div>
+
+          <!-- the light design over the dark one, cut where you drag -->
+          <div class="pf-compare" data-pf-compare>
+            <div class="pf-phone">
+              <div class="pf-phone-body">
+                <span class="pf-phone-island"></span>
+                <div class="pf-screen" data-pf-cursor="Drag">
+                  <img class="pf-shot-img" data-pf-compare-dark src="img/Home-1.png" width="530" height="1152" loading="lazy" alt="Home, dark theme">
+                  <img class="pf-shot-img pf-compare-light" data-pf-compare-light src="img/Home.png" width="530" height="1152" loading="lazy" alt="Home, light theme">
+                  <span class="pf-crosshair" aria-hidden="true"></span>
+                  <span class="pf-reticle" aria-hidden="true"></span>
+                  <span class="pf-compare-handle" aria-hidden="true"><span><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span></span>
+                  <span class="pf-compare-tag is-dark" aria-hidden="true">Dark</span>
+                  <span class="pf-compare-tag is-light" aria-hidden="true">Light</span>
+                </div>
+              </div>
+            </div>
+            <input type="range" class="pf-compare-range" min="0" max="100" value="50" data-pf-compare-range aria-label="Move between the dark and the light design">
+          </div>
+
+          <!-- the screen to compare; data-pf-spots places the four colour roles on it (x,y in % of the screen) -->
+          <div class="pf-duo-rail" role="group" aria-label="Screen to compare">
+            <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/Home-1.png" data-pf-light-src="img/Home.png" data-pf-alt="Home" data-pf-spots="50.0,95.5;50.0,53.3;57.9,27.8;10.0,97.1" aria-pressed="true">
+              <span class="pf-duo-thumb-screen"><img src="img/Home-1.png" width="530" height="1152" loading="lazy" alt=""><img src="img/Home.png" width="530" height="1152" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-label"><small>01</small>Home</span>
+            </button>
+            <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/Trolley%20Details-1.png" data-pf-light-src="img/Trolley%20Details.png" data-pf-alt="A vendor" data-pf-spots="50.0,95.5;50.0,49.7;50.0,34.8;17.4,34.7" aria-pressed="false">
+              <span class="pf-duo-thumb-screen"><img src="img/Trolley%20Details-1.png" width="530" height="1152" loading="lazy" alt=""><img src="img/Trolley%20Details.png" width="530" height="1152" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-label"><small>02</small>A vendor</span>
+            </button>
+            <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/Trolley%20Details%20-%20Schedule-1.png" data-pf-light-src="img/Trolley%20Details%20-%20Schedule.png" data-pf-alt="Schedule" data-pf-spots="50.0,95.4;50.0,66.6;40.0,11.8;70.4,31.5" aria-pressed="false">
+              <span class="pf-duo-thumb-screen"><img src="img/Trolley%20Details%20-%20Schedule-1.png" width="530" height="1152" loading="lazy" alt=""><img src="img/Trolley%20Details%20-%20Schedule.png" width="530" height="1152" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-label"><small>03</small>Schedule</span>
+            </button>
+            <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/Trolley%20Details%20-%20Review-1.png" data-pf-light-src="img/Trolley%20Details%20-%20Review.png" data-pf-alt="Reviews" data-pf-spots="50.0,95.5;50.0,50.0;42.3,35.1;10.0,97.1" aria-pressed="false">
+              <span class="pf-duo-thumb-screen"><img src="img/Trolley%20Details%20-%20Review-1.png" width="530" height="1152" loading="lazy" alt=""><img src="img/Trolley%20Details%20-%20Review.png" width="530" height="1152" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-label"><small>04</small>Reviews</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end themes -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section pt-0">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="produce" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More case studies</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+              <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+              <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+              <a href="../delivery-riders/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-bicycle"></i><span class="pf-de" aria-hidden="true">De</span>Livery</span>
+              </a>
+              <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+              <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+              <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+            </div>
+            <div class="position-relative d-inline-flex">
+              <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+              <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+              <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+              </a>
+              <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+              <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+              <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; UX research &amp; design</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#hand" data-pf-nav>
+          <i class="bi bi-hand-index-thumb al-fs-16" aria-hidden="true"></i>Raise a hand
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#themes" data-pf-nav>
+          <i class="bi bi-circle-half al-fs-16" aria-hidden="true"></i>Themes
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

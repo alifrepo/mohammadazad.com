@@ -1,0 +1,452 @@
+// ==========================================================================
+// Quint: Jaye's order across three phones (data-pf-trio) and Alif's concept-to-live redesign (a data-pf-wipe with
+// a notes panel). Phones keep one size and captions their lines, so nothing changes height as they play
+// ==========================================================================
+
+@use 'base';
+@use 'quad';
+
+// a small round icon used in the hero glass and the order card
+.pf-jy-ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  color: var(--pf-on-accent);
+  background: var(--pf-accent);
+  @include base.pf-cut(8px);
+}
+
+// -------------------------
+// Jaye: one order, three phones
+// -------------------------
+.pf-trio {
+  @include quad.console;
+}
+
+.pf-trio-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.pf-trio-order {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+
+  small {
+    display: block;
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  b {
+    display: block;
+    font-size: 1.1rem;
+    color: #fff;
+  }
+}
+
+.pf-trio-steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  flex: 1 1 520px;
+  max-width: 720px;
+
+  button {
+    display: grid;
+    gap: 2px;
+    padding: 8px 6px;
+    font-size: 12.5px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.04);
+    border: 0;
+    transition: background-color 0.25s, color 0.25s;
+    @include base.pf-cut(5px);
+
+    span {
+      font-family: var(--bs-font-monospace);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    &.is-done {
+      color: #fff;
+
+      span {
+        color: var(--pf-accent-2);
+      }
+    }
+
+    &[aria-selected='true'] {
+      color: var(--pf-on-accent);
+      background: var(--pf-accent);
+
+      span {
+        color: inherit;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pf-trio-bar {
+  height: 3px;
+  margin: 18px 0 22px;
+  background: rgba(255, 255, 255, 0.08);
+
+  i {
+    display: block;
+    width: var(--p, 16%);
+    height: 100%;
+    background: linear-gradient(90deg, var(--pf-accent), var(--pf-accent-2));
+    transition: width 0.6s base.$pf-ease;
+  }
+}
+
+.pf-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 3vw, 44px);
+  max-width: 980px;
+  margin-inline: auto;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 300px;
+  }
+}
+
+.pf-trio-phone {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  opacity: 0.42;
+  transform: scale(0.95);
+  transition: opacity 0.45s, transform 0.45s base.$pf-ease;
+
+  &.is-on {
+    opacity: 1;
+    transform: none;
+  }
+
+  // on a phone screen only the phone whose turn it is shows; all three keep one size, so nothing moves
+  @media (max-width: 767.98px) {
+    opacity: 1;
+    transform: none;
+
+    &:not(.is-focus) {
+      display: none;
+    }
+  }
+
+  figcaption {
+    display: grid;
+    gap: 4px;
+    min-height: calc(1.2rem + 3 * 1.45em);
+    font-size: 13px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.72);
+
+    b {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--bs-font-monospace);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgb(var(--pf-role-rgb, var(--pf-accent-rgb)));
+    }
+  }
+}
+
+.pf-trio-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 362 / 650;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.06), 0 22px 50px rgba(0, 0, 0, 0.45);
+  transition: box-shadow 0.45s;
+
+  .is-on > & {
+    box-shadow: 0 0 0 2px rgb(var(--pf-role-rgb, var(--pf-accent-rgb))), 0 0 0 7px rgba(var(--pf-role-rgb, var(--pf-accent-rgb)), 0.18), 0 22px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    &.is-in {
+      animation: pf-trio-in 0.45s base.$pf-ease both;
+    }
+  }
+}
+
+@keyframes pf-trio-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(10px);
+  }
+}
+
+// three trees, one per app
+.pf-ia-set {
+  display: grid;
+  gap: 10px;
+
+  .pf-ia + .pf-ia-label {
+    margin-top: 22px;
+  }
+}
+
+.pf-ia-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--bs-font-monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--pf-role-rgb, var(--pf-accent-rgb)));
+}
+
+.pf-duo-img.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// -------------------------
+// Alif: concept and live, wiped one over the other, and what changed
+// -------------------------
+.pf-redesign {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  gap: clamp(14px, 2vw, 24px);
+  align-items: start;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-redesign-main {
+  min-width: 0;
+}
+
+.pf-wipe-picks.is-six {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  .pf-wipe-pick {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1920 / 989;
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pf-redesign-notes {
+  --al-border-bg: rgba(var(--pf-accent-rgb), 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(16px, 2vw, 24px);
+  background: rgba(var(--pf-accent-rgb), 0.05);
+
+  // room for the longest list, so the panel keeps its height
+  @media (min-width: 1200px) {
+    min-height: 440px;
+  }
+
+  @media (max-width: 1199.98px) {
+    min-height: 300px;
+  }
+
+  @media (max-width: 575.98px) {
+    min-height: 400px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    color: #fff;
+  }
+
+  ol {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: change;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+    counter-increment: change;
+    animation: pf-s-in 0.4s base.$pf-ease both;
+    animation-delay: calc(var(--k) * 0.07s);
+
+    &::before {
+      content: counter(change, decimal-leading-zero);
+      padding-top: 2px;
+      font-family: var(--bs-font-monospace);
+      font-size: 11px;
+      color: var(--pf-accent-2);
+    }
+  }
+}
+
+.pf-redesign-eyebrow {
+  font-family: var(--bs-font-monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pf-accent);
+}
+
+.pf-redesign-key {
+  display: flex;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 14px;
+  font-family: var(--bs-font-monospace);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  i {
+    width: 22px;
+    height: 12px;
+    @include base.pf-cut(3px);
+  }
+
+  .is-a i {
+    background: linear-gradient(120deg, #e6f0f1, #9fd4d2);
+  }
+
+  .is-b i {
+    background: linear-gradient(120deg, #1b3b61, #0a1a39);
+    box-shadow: inset 0 0 0 1px var(--pf-accent);
+  }
+}
+
+// overview: the five prayers, the four scripts, the two designs
+.pf-viz-salah {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 36px;
+
+  i {
+    width: 8px;
+    height: calc(14px + var(--k) * 4px);
+    background: rgba(255, 255, 255, 0.16);
+    transition: transform 0.5s base.$pf-ease;
+    transition-delay: calc(var(--k) * 70ms);
+    transform-origin: bottom;
+    @include base.pf-cut(2px);
+
+    &.is-on {
+      background: var(--pf-accent);
+      box-shadow: 0 0 10px rgba(var(--pf-accent-rgb), 0.6);
+    }
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) .pf-viz-salah i {
+  transform: scaleY(0);
+}
+
+.pf-viz-mushaf {
+  display: flex;
+  gap: 4px;
+
+  i {
+    width: 16px;
+    height: 34px;
+    background: linear-gradient(180deg, rgba(var(--pf-accent-rgb), 0.5), rgba(var(--pf-accent-rgb), 0.15));
+    border-left: 3px solid var(--pf-accent-2);
+    transition: transform 0.5s base.$pf-ease;
+    @include base.pf-cut(3px);
+
+    &:nth-child(2) {
+      transition-delay: 0.08s;
+    }
+
+    &:nth-child(3) {
+      transition-delay: 0.16s;
+    }
+
+    &:nth-child(4) {
+      transition-delay: 0.24s;
+    }
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) .pf-viz-mushaf i {
+  transform: translateY(8px) rotate(-8deg);
+}
+
+.pf-viz-looks.is-alif span {
+  width: 48px;
+  background: linear-gradient(160deg, #eef5f5, #9fd4d2);
+
+  &:nth-child(2) {
+    background: linear-gradient(160deg, #1b3b61, #0a1a39);
+    box-shadow: inset 0 0 0 1px var(--pf-accent);
+  }
+}

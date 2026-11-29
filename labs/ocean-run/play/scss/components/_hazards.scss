@@ -1,0 +1,33 @@
+// ==========================================================================
+// Hazard ladder on the start screen: the obstacle kinds of each level for
+// the chosen difficulty (rendered by renderHazards() in js/ui.js).
+// ==========================================================================
+@use '../abstracts/mixins' as *;
+
+.hazards {
+  display: grid; gap: 6px; margin: 0; padding: 0; list-style: none;
+
+  &__row {
+    display: grid; grid-template-columns: 4.6rem 1fr auto; align-items: center; gap: .75rem;
+    padding: .55rem .85rem;
+    @include glass;
+    @include frame(var(--or-line));
+    @include down(sm) { grid-template-columns: 1fr auto; .hazards__chips { grid-column: 1 / -1; grid-row: 2; } }
+  }
+  &__lv { @include eyebrow(.5625rem); color: var(--or-ink-3); letter-spacing: .24em; white-space: nowrap; }
+  &__chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  &__n {
+    text-align: right; line-height: 1;
+    b { display: block; @include numeric(1.05rem); font-weight: 500; color: var(--or-ink); }
+    small { display: block; margin-top: .2rem; font-size: .5rem; letter-spacing: .18em; text-transform: uppercase; color: var(--or-ink-3); white-space: nowrap; }
+  }
+}
+
+.hz {
+  padding: .3rem .6rem;
+  font-size: .6875rem; letter-spacing: .04em; white-space: nowrap;
+  color: var(--or-ink-2);
+  background: var(--or-surface-hi);
+  cursor: default;
+  &.is-new { color: var(--or-on-accent); background: var(--or-cta); font-weight: 500; }
+}

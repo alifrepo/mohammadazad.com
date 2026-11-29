@@ -1,0 +1,3015 @@
+// ==========================================================================
+// Ocean Run - underwater racing game case study page (oceanRun.html)
+// Compiled to assets/dist/css/oceanRun.css
+// Motion is driven by assets/dist/js/oceanRun.js (GSAP + ScrollTrigger, three.js for the fish school)
+// Custom classes use the or- prefix; data-or-* attributes are JS hooks only
+// ==========================================================================
+
+$or-header-h: 85px; // header row: 50px button / 51.5px nav + py-3 + border
+$or-header-h-sm: 73px; // below lg: 40px button + py-3 + border
+$or-tabbar-h: 61px; // visible bar height (below lg only)
+$or-tabbar-gap: 12px; // space under the bar
+$or-tabbar-space: calc(#{$or-tabbar-h} + #{$or-tabbar-gap} + env(safe-area-inset-bottom));
+$or-lagoon: #45d3e6; // sunlit lagoon, this page's primary
+$or-reef: #1d8fd1; // deeper blue, the cool end of the gradients
+$or-gold: #ffd54a; // the game's golden fish
+$or-foam: #dff8ff; // surface foam, the light end of the gradients
+$or-abyss: #021627; // deep water, behind images while they load
+$or-cyan: #00f0ff; // Cyber neon
+$or-magenta: #ff2bd6;
+$or-violet: #7a5cff;
+$or-ink: #021a22; // text on lagoon
+$or-ease: cubic-bezier(0.16, 1, 0.3, 1);
+$or-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+// the game's mark (a fin over waves) as a mask: the eyebrow mark, painted in currentColor
+$or-fin-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21C11 13.5 15.5 7.5 23 5.5c-2.2 4.8-2.6 10-1.2 15.5'/%3E%3Cpath d='M4.5 25c2.5-1.4 5-1.4 7.5 0s5 1.4 7.5 0 5-1.4 7.5 0'/%3E%3C/svg%3E");
+
+// The page's lagoon theme: the portfolio's mint (primary, links) and the loader's green (success) become lagoon blue.
+// They read --or-accent, so the Cyber look (html.or-cyber, switched on the page) re-points everything to neon at once
+:root {
+  --or-accent: #{$or-lagoon};
+  --or-accent-rgb: 69, 211, 230;
+  --or-accent-2: #{$or-reef};
+  --or-accent-3: #{$or-gold};
+  --or-accent-3-rgb: 255, 213, 74;
+  --or-on-accent: #{$or-ink};
+  --bs-primary: var(--or-accent);
+  --bs-primary-rgb: var(--or-accent-rgb);
+  --bs-success: var(--or-accent);
+  --bs-success-rgb: var(--or-accent-rgb);
+  --bs-link-color: var(--or-accent);
+  --bs-link-color-rgb: var(--or-accent-rgb);
+  --bs-link-hover-color: #{$or-foam};
+  --bs-link-hover-color-rgb: 223, 248, 255;
+}
+
+.or-cyber {
+  --or-accent: #{$or-magenta};
+  --or-accent-rgb: 255, 43, 214;
+  --or-accent-2: #{$or-violet};
+  --or-accent-3: #{$or-cyan};
+  --or-accent-3-rgb: 0, 240, 255;
+  --or-on-accent: #1a0016;
+}
+
+// hero stays hidden until GSAP has set its intro state (inline fallback removes the class after 3s)
+.or-preload {
+  [data-or-hero],
+  [data-or-rise] {
+    visibility: hidden;
+  }
+}
+
+.or-text-gold {
+  color: var(--or-accent-3);
+}
+
+// the logo's tooltip (Bootstrap puts it in <body>, outside the chrome)
+.tooltip {
+  --bs-tooltip-bg: var(--or-accent);
+  --bs-tooltip-color: var(--or-on-accent);
+}
+
+.or {
+  // ==========================================================================
+  // Layout & type
+  // ==========================================================================
+  &-section {
+    scroll-margin-top: $or-header-h;
+
+    @media (max-width: 991.98px) {
+      scroll-margin-top: $or-header-h-sm;
+    }
+
+    // every other section gets a faint wash of water so neighbours read as separate blocks
+    &-alt {
+      background: linear-gradient(180deg, rgba(var(--or-accent-rgb), 0.035), rgba(var(--or-accent-rgb), 0.01));
+    }
+  }
+
+  &-py {
+    padding-block: clamp(3.5rem, 6vw, 5.5rem);
+
+    // short laptop screens: less padding, so a section like Tracks still fits one screen
+    @media (min-width: 992px) and (max-height: 820px) {
+      padding-block: 2.75rem;
+    }
+  }
+
+  // between a section's intro and its content
+  &-mt-xl {
+    --or-mt: clamp(1.75rem, 3vw, 2.75rem);
+    margin-top: var(--or-mt);
+
+    // on a row, the gutter above its columns counts towards it
+    &.row {
+      margin-top: calc(var(--or-mt) - var(--bs-gutter-y));
+    }
+  }
+
+  &-measure {
+    max-width: 36em;
+  }
+
+  // the game's fin instead of the Burj's sail, Mizan's balance or Alif's star
+  &-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      background: currentColor;
+      -webkit-mask: $or-fin-mask center / contain no-repeat;
+      mask: $or-fin-mask center / contain no-repeat;
+    }
+  }
+
+  &-display {
+    font-size: clamp(2.6rem, min(6vw, 9svh), 5.2rem); // also capped by height so the hero fits one screen
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  // each headline line is a slot its words rise out of
+  &-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  &-gradient {
+    background: linear-gradient(110deg, $or-foam 0%, var(--or-accent) 45%, var(--or-accent-3) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  &-heading {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  &-lead {
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.6;
+    color: rgba(var(--bs-white-rgb), 0.72);
+  }
+
+  &-label {
+    display: block;
+    font-family: var(--bs-font-monospace);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(var(--bs-white-rgb), 0.5);
+  }
+
+  &-spec {
+    padding-top: 0.9rem;
+    border-top: 1px dashed rgba(var(--bs-white-rgb), 0.12);
+    color: rgba(var(--or-accent-rgb), 0.85);
+  }
+
+  // ==========================================================================
+  // The fish school (fixed WebGL canvas behind the page)
+  // ==========================================================================
+  &-field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.6s ease;
+
+    &.is-ready {
+      opacity: 1;
+    }
+  }
+
+  // ==========================================================================
+  // Header, scroll progress, back to top
+  // ==========================================================================
+  &-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--or-accent-2), var(--or-accent), var(--or-accent-3));
+    box-shadow: 0 0 12px rgba(var(--or-accent-rgb), 0.7);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  &-nav .nav-link {
+    padding-inline: 0.75rem;
+
+    @media (min-width: 1200px) {
+      padding-inline: 1rem;
+    }
+
+    .bi {
+      display: none;
+
+      @media (min-width: 1400px) {
+        display: inline-block;
+      }
+    }
+  }
+
+  &-header-btn {
+    height: 2.5rem;
+    padding-inline: 1rem;
+
+    @media (min-width: 992px) {
+      height: 3.125rem;
+      padding-inline: 1.25rem;
+    }
+  }
+
+  &-glyph {
+    flex-shrink: 0;
+  }
+
+  // below lg the header nav moves to a bar fixed at the bottom of the screen
+  &-tabbar {
+    padding-bottom: calc(#{$or-tabbar-gap} + env(safe-area-inset-bottom));
+
+    > .nav {
+      max-width: 32rem;
+      box-shadow: 0 -8px 32px rgba(var(--bs-black-rgb), 0.45);
+    }
+  }
+
+  // keep the footer and back-to-top clear of the fixed bar
+  &-has-tabbar {
+    @media (max-width: 991.98px) {
+      padding-bottom: $or-tabbar-space;
+    }
+  }
+
+  // site chrome (nav pills, tab bar, footer links, back-to-top) in the page's accent instead of the portfolio mint
+  &-chrome,
+  &-tabbar,
+  &-to-top {
+    .nav {
+      --bs-nav-link-hover-color: var(--or-accent);
+    }
+
+    .nav-pills {
+      --bs-nav-pills-link-active-bg: var(--or-accent);
+      --bs-nav-pills-link-active-color: var(--or-on-accent);
+    }
+  }
+
+  &-to-top {
+    bottom: 1.5rem;
+
+    @media (max-width: 991.98px) {
+      bottom: calc(#{$or-tabbar-space} + 1rem);
+    }
+  }
+
+  // ==========================================================================
+  // Buttons: corner-cut (alfuix al-corner in the HTML). On hover the button fills with water: a turning, rounded
+  // square rises from below like a wave (the Burj page uses a glint of sun instead). The clip removes anything
+  // outside the box, so ghost buttons get alfuix's al-border line (::after) and the water is ::before
+  // ==========================================================================
+  &-btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding-inline: 1.3rem;
+    overflow: hidden;
+    border: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--bs-white);
+    background: rgba(var(--bs-white-rgb), 0.04);
+    transition: transform 0.35s $or-ease, background-color 0.3s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      z-index: -1;
+      width: max(240%, 14rem);
+      aspect-ratio: 1;
+      border-radius: 42%;
+      background: rgba(var(--or-accent-rgb), 0.2);
+      transform: translateX(-50%);
+      transition: top 0.7s $or-ease;
+      animation: or-spin 5s linear infinite paused;
+    }
+
+    &:hover {
+      color: var(--bs-white);
+      transform: translateY(-2px);
+
+      &::before {
+        top: 35%;
+        animation-play-state: running;
+      }
+    }
+
+    &:active {
+      transform: translateY(1px) scale(0.98);
+      transition-duration: 0.08s;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--or-accent);
+      outline-offset: -4px;
+    }
+
+    &-primary,
+    &-primary:hover {
+      color: var(--or-on-accent);
+      background: linear-gradient(120deg, var(--or-accent), var(--or-accent-3));
+    }
+
+    &-primary::before {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    &-primary:focus-visible {
+      outline-color: var(--or-on-accent);
+    }
+
+    &-ghost:hover {
+      --al-border-bg: rgba(var(--or-accent-rgb), 0.6) !important;
+    }
+
+    &-lg {
+      height: 3.25rem;
+      padding-inline: 1.7rem;
+      font-size: 0.9375rem;
+    }
+  }
+
+  // ==========================================================================
+  // Hero
+  // ==========================================================================
+  &-hero {
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    padding-block: clamp(1.5rem, 5svh, 4rem) clamp(1rem, 3svh, 2rem);
+
+    @media (min-width: 992px) {
+      min-height: calc(100svh - #{$or-header-h});
+    }
+
+    // short laptop screens: tighter spacing so the numbers band still sits on the first screen
+    @media (min-width: 992px) and (max-height: 820px) {
+      .or-badges {
+        margin-bottom: 1rem !important;
+      }
+
+      .or-lead {
+        font-size: 1rem;
+      }
+    }
+
+    // light falling from the surface: soft rays fanning down and left from the top right corner of the screen, faded
+    // at their ends. The hero is only as wide as the container, so this box reaches out to both edges of the screen
+    // and clips the rays at its sides
+    &-glow {
+      position: absolute;
+      inset-block: 0;
+      right: calc(50% - 50vw);
+      z-index: -1;
+      width: 100vw;
+      overflow-x: clip;
+      pointer-events: none;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: min(120vw, 1100px);
+        aspect-ratio: 1;
+        background:
+          repeating-conic-gradient(from 180deg at 100% 0%, rgba(var(--or-accent-rgb), 0.11) 0deg 2.5deg, transparent 2.5deg 7.5deg),
+          radial-gradient(circle at 100% 0%, rgba(var(--or-accent-rgb), 0.18), transparent 40%);
+        -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 8%, transparent 66%);
+        mask-image: radial-gradient(circle at 100% 0%, #000 8%, transparent 66%);
+        transform-origin: 100% 0; // the rays sway about their source
+        animation: or-rays 14s ease-in-out infinite alternate;
+      }
+    }
+  }
+
+  &-badges {
+    gap: 0.5rem 0;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    // a small bubble between badges
+    li + li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-inline: 0.8rem 0.35rem;
+      border: 1.5px solid rgba(var(--bs-white-rgb), 0.35);
+      border-radius: 50%;
+    }
+  }
+
+  // a bubble with smaller ones rising off it
+  &-bubble-dot {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--or-accent);
+    border-radius: 50%;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      width: 4px;
+      height: 4px;
+      border: 1px solid var(--or-accent);
+      border-radius: 50%;
+      opacity: 0;
+      animation: or-rise 2.4s ease-out infinite;
+    }
+
+    &::after {
+      left: -1px;
+      animation-delay: 1.2s;
+    }
+  }
+
+  // ==========================================================================
+  // Hero numbers: four corner-cut tiles, each with something to play with along its bottom (JS)
+  // ==========================================================================
+  &-band {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: clamp(1.25rem, 4svh, 3rem);
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  &-stat {
+    &-num {
+      display: block;
+      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    &-label {
+      display: block;
+      min-height: 2.5em; // labels of one and two lines leave the play rows level
+      font-size: 0.75rem;
+      line-height: 1.25;
+      color: rgba(var(--bs-white-rgb), 0.6);
+    }
+  }
+
+  &-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    width: 100%;
+    padding: 0.9rem 1rem 1rem;
+    border: 0;
+    text-align: start;
+    color: var(--bs-white);
+    background: rgba(var(--bs-body-bg-rgb), 0.6);
+
+    // the row along the bottom that you play with
+    &-play {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 2.1rem;
+      margin-top: auto;
+    }
+
+    &-btn {
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      &:hover,
+      &.is-playing {
+        --al-border-bg: rgba(var(--or-accent-rgb), 0.45) !important;
+        background: rgba(var(--or-accent-rgb), 0.06);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--or-accent);
+        outline-offset: -3px;
+      }
+    }
+  }
+
+  // fifteen fish, each a dot in its Cyber colour: two rows of eight
+  &-fish-dots {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    justify-items: start;
+    gap: 0.4rem 0.3rem;
+    width: 100%;
+  }
+
+  &-fish-dot {
+    width: 0.85rem;
+    height: 0.85rem;
+    padding: 0;
+    border: 2px solid var(--or-dot);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff 0 12%, var(--or-dot) 13% 45%, transparent 47%);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    transition: transform 0.35s $or-spring, box-shadow 0.3s ease;
+
+    @media (max-width: 767.98px) {
+      width: 0.7rem;
+      height: 0.7rem;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &.is-on {
+      outline: 0;
+      transform: scale(1.3);
+      box-shadow: 0 0 12px var(--or-dot);
+    }
+  }
+
+  // the eight tracks from above, one button each in two rows of four (JS draws the svg); the lit one glows and a
+  // fish swims it
+  &-routes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem 0.6rem;
+    width: 100%;
+
+    @media (max-width: 767.98px) {
+      gap: 0.3rem;
+    }
+  }
+
+  &-route {
+    width: 100%;
+    min-width: 0;
+    height: 1.45rem;
+    padding: 0;
+    border: 0;
+    color: rgba(var(--bs-white-rgb), 0.3);
+    background: none;
+    transition: color 0.3s ease, transform 0.35s $or-spring;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+      transition: filter 0.3s ease;
+    }
+
+    circle {
+      fill: var(--or-accent-3);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &.is-on {
+      color: var(--or-accent);
+      transform: scale(1.12);
+
+      path {
+        filter: drop-shadow(0 0 4px rgba(var(--or-accent-rgb), 0.6));
+      }
+    }
+
+    &.is-on circle {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--or-accent);
+      outline-offset: 3px;
+    }
+  }
+
+  // an equaliser that dances while the synth plays (JS sets --or-h on each bar)
+  &-eq {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    width: 100%;
+    height: 1.4rem;
+
+    i {
+      flex: 1;
+      height: var(--or-h, 18%);
+      border-radius: 1px;
+      background: linear-gradient(0deg, var(--or-accent-2), var(--or-accent));
+      opacity: 0.45;
+      transition: height 0.12s ease, opacity 0.3s ease;
+    }
+
+    .is-playing & i {
+      opacity: 1;
+    }
+  }
+
+  &-switch {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 4px;
+    border: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--bs-white);
+    background: rgba(var(--bs-white-rgb), 0.04);
+
+    &-opt {
+      position: relative;
+      z-index: 1;
+      padding: 0.55rem 1.2rem;
+      text-align: center;
+      transition: color 0.3s ease;
+    }
+
+    &-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      background: linear-gradient(120deg, var(--or-accent), var(--or-accent-3));
+      transition: transform 0.5s $or-spring;
+    }
+
+    &[aria-checked="true"] &-thumb {
+      transform: translateX(100%);
+    }
+
+    &[aria-checked="false"] &-opt:first-child,
+    &[aria-checked="true"] &-opt:nth-child(2) {
+      color: var(--or-on-accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--or-accent);
+      outline-offset: -2px;
+    }
+
+    // the compact one in the hero numbers
+    &-sm {
+      padding: 3px;
+      font-size: 0.75rem;
+
+      .or-switch-opt {
+        padding: 0.3rem 0.65rem;
+      }
+
+      .or-switch-thumb {
+        top: 3px;
+        bottom: 3px;
+        left: 3px;
+        width: calc(50% - 3px);
+      }
+    }
+  }
+
+  // ==========================================================================
+  // Cards: corner-cut with alfuix (al-corner + an al-border line along the cut, set in the HTML). Under the
+  // pointer a pool of light opens with a caustic net in it, like sun on a sandy floor (JS sets --or-gx/--or-gy);
+  // both live in ::before, since al-border draws its line with ::after
+  // ==========================================================================
+  &-card {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(1.4rem, 2.4vw, 2rem);
+    overflow: hidden;
+    background: linear-gradient(200deg, rgba(var(--or-accent-rgb), 0.07), transparent 55%), rgba(var(--bs-body-bg-rgb), 0.74);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        repeating-linear-gradient(60deg, rgba(var(--or-accent-rgb), 0.1) 0 1px, transparent 1px 14px),
+        repeating-linear-gradient(-60deg, rgba(var(--or-accent-rgb), 0.1) 0 1px, transparent 1px 14px),
+        radial-gradient(340px circle at var(--or-gx, 50%) var(--or-gy, 50%), rgba(var(--or-accent-rgb), 0.14), transparent 65%);
+      -webkit-mask-image: radial-gradient(260px circle at var(--or-gx, 50%) var(--or-gy, 50%), #000, transparent 70%);
+      mask-image: radial-gradient(260px circle at var(--or-gx, 50%) var(--or-gy, 50%), #000, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    &:hover {
+      --al-border-bg: rgba(var(--or-accent-rgb), 0.35) !important;
+
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+
+  // ==========================================================================
+  // Brief
+  // ==========================================================================
+  &-facts {
+    > div {
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 1rem;
+      padding-block: 0.8rem;
+      border-bottom: 1px dashed rgba(var(--bs-white-rgb), 0.1);
+
+      &:first-child {
+        padding-top: 0;
+      }
+
+      &:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+    }
+
+    dt {
+      padding-top: 0.2em;
+      font-family: var(--bs-font-monospace);
+      font-size: 0.6875rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(var(--bs-white-rgb), 0.5);
+    }
+
+    dd {
+      margin: 0;
+      color: var(--bs-white);
+    }
+  }
+
+  &-case-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+    padding: 0.3rem 0.7rem;
+    font-family: var(--bs-font-monospace);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--or-accent);
+  }
+
+  // ==========================================================================
+  // Gameplay: three framed modes, the tools ladder, the race gauge and the hazards
+  // ==========================================================================
+  &-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.8rem;
+    color: var(--or-accent);
+
+    // there's no pointer to chase on a touch screen
+    @media (hover: none) {
+      display: none;
+    }
+  }
+
+  &-mode {
+    &-img {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: $or-abyss;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1.2s $or-ease;
+      }
+    }
+
+    &:hover &-img img {
+      transform: scale(1.05);
+    }
+
+    &-tag {
+      position: absolute;
+      top: 0.8rem;
+      left: 0.8rem;
+      padding: 0.3rem 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: $or-gold;
+      background: rgba(0, 0, 0, 0.6);
+
+      &-cyber {
+        color: $or-cyan;
+      }
+    }
+  }
+
+  // five tools on a score line; each lights as the score passes it
+  &-ladder {
+    position: relative;
+    height: 4.6rem;
+    margin-inline: 1.2rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 1.15rem;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(var(--bs-white-rgb), 0.1);
+    }
+
+    &-fill {
+      position: absolute;
+      top: 1.15rem;
+      left: 0;
+      width: var(--or-fill, 0%);
+      height: 2px;
+      background: linear-gradient(90deg, var(--or-accent-2), var(--or-accent), var(--or-accent-3));
+      box-shadow: 0 0 10px rgba(var(--or-accent-rgb), 0.7);
+    }
+
+    &-tools li {
+      position: absolute;
+      top: 0;
+      left: var(--or-at);
+      display: grid;
+      justify-items: center;
+      gap: 0.15rem;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      color: rgba(var(--bs-white-rgb), 0.45);
+      transform: translateX(-50%);
+      transition: color 0.3s ease;
+
+      .bi {
+        display: grid;
+        place-items: center;
+        width: 2.3rem;
+        height: 2.3rem;
+        margin-bottom: 0.25rem;
+        border: 1px solid rgba(var(--bs-white-rgb), 0.15);
+        border-radius: 50%;
+        font-size: 0.95rem;
+        background: $or-abyss;
+        transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.45s $or-spring;
+      }
+
+      small {
+        font-family: var(--bs-font-monospace);
+        font-size: 0.6875rem;
+        opacity: 0.6;
+      }
+
+      &.is-on {
+        color: var(--bs-white);
+
+        .bi {
+          border-color: var(--or-accent);
+          color: var(--or-on-accent);
+          background: var(--or-accent);
+          transform: scale(1.08);
+        }
+      }
+
+      // the label under each icon gets crowded on phones: only a smaller icon and its points stay
+      @media (max-width: 575.98px) {
+        span {
+          display: none;
+        }
+
+        .bi {
+          width: 2rem;
+          height: 2rem;
+          font-size: 0.85rem;
+        }
+      }
+    }
+
+    // invisible over the line: drag or click anywhere, and arrow keys work
+    &-range {
+      position: absolute;
+      inset: 0 -1.2rem;
+      width: calc(100% + 2.4rem);
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: pan-y;
+    }
+
+    &:focus-within::before {
+      box-shadow: 0 0 0 1px var(--or-accent);
+    }
+  }
+
+  // the tools card shares its row with the race gauge: the ladder sits at the foot of whichever is taller
+  &-tools {
+    display: flex;
+    flex-direction: column;
+
+    .or-ladder {
+      margin-top: auto;
+    }
+  }
+
+  // Grand Race's speed gauge, like the game's: the speed, a bar to full nitro speed with a mark at top speed (the
+  // tinted end is nitro only) and the tank in ten cells. JS sets --or-fill, --or-at and lights the cells
+  &-gauge {
+    --al-border-bg: rgba(var(--bs-white-rgb), 0.08) !important;
+    padding: 1rem 1.1rem 1.1rem;
+    background: rgba(var(--bs-body-bg-rgb), 0.7);
+
+    &-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25rem 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    &-v {
+      min-width: 3ch;
+      font-size: clamp(2rem, 3.4vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--bs-white);
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+
+      .is-nitro & {
+        color: var(--or-accent-3);
+        text-shadow: 0 0 18px rgba(var(--or-accent-3-rgb), 0.6);
+      }
+    }
+
+    &-unit {
+      font-size: 0.75rem;
+      color: rgba(var(--bs-white-rgb), 0.55);
+    }
+
+    &-fish {
+      margin-left: auto;
+      font-size: 0.6875rem;
+      color: rgba(var(--bs-white-rgb), 0.5);
+
+      b {
+        color: var(--or-accent);
+        font-weight: 600;
+      }
+    }
+
+    &-bar {
+      position: relative;
+      height: 0.5rem;
+      border-radius: 4px;
+      background:
+        linear-gradient(90deg, transparent var(--or-at, 69%), rgba(var(--or-accent-3-rgb), 0.12) var(--or-at, 69%)),
+        rgba(var(--bs-white-rgb), 0.08);
+    }
+
+    &-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--or-fill, 0%);
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--or-accent-2), var(--or-accent));
+      box-shadow: 0 0 12px rgba(var(--or-accent-rgb), 0.5);
+
+      .is-nitro & {
+        background: linear-gradient(90deg, var(--or-accent-2), var(--or-accent), var(--or-accent-3));
+      }
+    }
+
+    &-mark {
+      position: absolute;
+      top: -0.25rem;
+      bottom: -0.25rem;
+      left: var(--or-at, 69%);
+      width: 2px;
+      background: var(--bs-white);
+    }
+
+    &-tank {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(var(--bs-white-rgb), 0.55);
+
+      b {
+        min-width: 4ch;
+        margin-left: auto;
+        text-align: end;
+        color: var(--bs-white);
+      }
+    }
+
+    &-cells {
+      display: flex;
+      flex: 1;
+      gap: 3px;
+      max-width: 14rem;
+
+      i {
+        flex: 1;
+        height: 0.55rem;
+        border-radius: 1px;
+        background: rgba(var(--bs-white-rgb), 0.1);
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+        &.is-on {
+          background: var(--or-accent);
+        }
+      }
+
+      .is-nitro & i.is-on {
+        background: var(--or-accent-3);
+        box-shadow: 0 0 6px rgba(var(--or-accent-3-rgb), 0.7);
+      }
+    }
+
+    &-change {
+      color: rgba(var(--bs-white-rgb), 0.6);
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--or-accent);
+      }
+    }
+  }
+
+  // hold-to-use pedals (Gas, Nitro) and the one-press nitro cell
+  &-pedal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--bs-white);
+    background: rgba(var(--bs-white-rgb), 0.04);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s $or-spring;
+
+    &:hover {
+      background: rgba(var(--or-accent-rgb), 0.1);
+    }
+
+    &:active,
+    &[aria-pressed="true"] {
+      --al-border-bg: var(--or-accent) !important;
+      color: var(--or-on-accent);
+      background: var(--or-accent);
+      transform: scale(0.97);
+    }
+
+    &-nitro[aria-pressed="true"] {
+      --al-border-bg: var(--or-accent-3) !important;
+      background: var(--or-accent-3);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--or-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  // a small segmented switch: one radio per option, the picked one filled
+  &-seg {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    background: rgba(var(--bs-body-bg-rgb), 0.6);
+
+    &-btn {
+      padding: 0.45rem 0.9rem;
+      border: 0;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: rgba(var(--bs-white-rgb), 0.6);
+      background: none;
+      transition: color 0.25s ease, background-color 0.25s ease;
+
+      &:hover {
+        color: var(--bs-white);
+      }
+
+      &[aria-checked="true"] {
+        color: var(--or-on-accent);
+        background: var(--or-accent);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--or-accent);
+        outline-offset: 2px;
+      }
+    }
+
+    &-sm &-btn {
+      padding: 0.3rem 0.65rem;
+      font-size: 0.75rem;
+    }
+  }
+
+  // hazards: a row per level (and one for a race), the kinds as chips in their Help colours, new ones in gold
+  &-hz {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid rgba(var(--bs-white-rgb), 0.1);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: rgba(var(--bs-white-rgb), 0.85);
+    background: rgba(var(--bs-body-bg-rgb), 0.6);
+
+    .bi {
+      font-size: 0.7rem;
+      color: var(--or-hz);
+    }
+
+    &.is-new {
+      border-color: rgba($or-gold, 0.6);
+      color: $or-gold;
+      box-shadow: 0 0 12px rgba($or-gold, 0.15);
+    }
+
+    &-ladder {
+      display: grid;
+      gap: 0.5rem;
+
+      li {
+        display: grid;
+        grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.55rem 0.8rem;
+        border-left: 2px solid rgba(var(--or-accent-rgb), 0.35);
+        background: linear-gradient(90deg, rgba(var(--or-accent-rgb), 0.06), transparent 70%);
+
+        &.is-race {
+          margin-top: 0.35rem;
+          border-left-color: var(--or-accent-3);
+          background: linear-gradient(90deg, rgba(var(--or-accent-3-rgb), 0.07), transparent 70%);
+        }
+
+        @media (max-width: 575.98px) {
+          grid-template-columns: minmax(0, 1fr) auto;
+
+          .or-hz-chips {
+            grid-column: 1 / -1;
+            grid-row: 2;
+          }
+        }
+      }
+
+      &.is-fresh li {
+        animation: or-fix 0.5s $or-ease both;
+
+        @for $i from 2 through 5 {
+          &:nth-child(#{$i}) {
+            animation-delay: #{($i - 1) * 0.05}s;
+          }
+        }
+      }
+    }
+
+    &-lv {
+      font-size: 0.75rem;
+      color: rgba(var(--bs-white-rgb), 0.6);
+    }
+
+    &-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    &-n {
+      font-size: 0.6875rem;
+      white-space: nowrap;
+      color: rgba(var(--bs-white-rgb), 0.5);
+
+      b {
+        font-size: 0.875rem;
+        color: var(--bs-white);
+      }
+    }
+
+    // the gold key in the note under the ladder
+    &-key {
+      display: inline-block;
+      width: 0.7rem;
+      height: 0.7rem;
+      margin-right: 0.25rem;
+      vertical-align: -1px;
+      border: 1px solid rgba($or-gold, 0.6);
+      border-radius: 50%;
+    }
+
+    &-facts {
+      display: grid;
+      gap: 0.35rem;
+
+      div {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.35rem;
+        border-bottom: 1px dashed rgba(var(--bs-white-rgb), 0.1);
+      }
+
+      dt {
+        font-weight: 400;
+        color: rgba(var(--bs-white-rgb), 0.5);
+      }
+
+      dd {
+        margin: 0;
+        color: var(--or-accent);
+      }
+    }
+  }
+
+  // ==========================================================================
+  // The shoal: the picked fish's card beside the roster. --or-fc is the fish's Cyber colour
+  // ==========================================================================
+  &-fishcard {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    &-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 2.4 / 1;
+      overflow: hidden;
+      background:
+        radial-gradient(50% 60% at 50% 55%, color-mix(in srgb, var(--or-fc) 22%, transparent), transparent 70%),
+        repeating-linear-gradient(0deg, rgba(var(--bs-white-rgb), 0.025) 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(90deg, rgba(var(--bs-white-rgb), 0.025) 0 1px, transparent 1px 32px),
+        linear-gradient(180deg, rgba(var(--or-accent-rgb), 0.08), rgba(var(--bs-body-bg-rgb), 0.6));
+      transition: background 0.6s ease;
+
+      // sun shafts in Classic; the grid alone in Cyber
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -20% 0 0;
+        background: repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.05) 0 2.5%, transparent 2.5% 9%);
+        -webkit-mask-image: linear-gradient(180deg, #000, transparent 80%);
+        mask-image: linear-gradient(180deg, #000, transparent 80%);
+        pointer-events: none;
+
+        .or-cyber & {
+          opacity: 0;
+        }
+      }
+
+      img {
+        position: relative;
+        width: min(92%, 30rem);
+        height: auto;
+        filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.45));
+        animation: or-bob 2.4s ease-in-out infinite alternate;
+      }
+    }
+
+    &.is-fresh &-stage img {
+      animation: or-swim-in 0.7s $or-ease both, or-bob 2.4s 0.7s ease-in-out infinite alternate;
+    }
+
+    &-no {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.9rem;
+      letter-spacing: 0.14em;
+      color: var(--or-fc);
+    }
+
+    &-body {
+      display: grid;
+      gap: 1.5rem;
+
+      @media (min-width: 768px) {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 2rem;
+      }
+    }
+
+    &-name {
+      font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    }
+
+    &-sci {
+      font-style: italic;
+      font-size: 0.875rem;
+      color: rgba(var(--bs-white-rgb), 0.5);
+    }
+  }
+
+  // the ability in a hexagon chip, like the game's
+  &-ability {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    --al-border-bg: color-mix(in srgb, var(--or-fc) 35%, transparent) !important;
+    padding: 0.9rem 1rem;
+    background: color-mix(in srgb, var(--or-fc) 7%, transparent);
+
+    &-icon {
+      display: grid;
+      flex-shrink: 0;
+      place-items: center;
+      width: 2.4rem;
+      aspect-ratio: 1;
+      font-size: 1.05rem;
+      color: #04121a;
+      background: var(--or-fc);
+    }
+  }
+
+  // four stats as bars of ten
+  &-fishstats {
+    display: grid;
+    gap: 0.6rem;
+
+    div {
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    dt {
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: rgba(var(--bs-white-rgb), 0.6);
+    }
+
+    dd {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0;
+
+      i {
+        position: relative;
+        flex: 1;
+        height: 0.4rem;
+        border-radius: 3px;
+        background: repeating-linear-gradient(90deg, rgba(var(--bs-white-rgb), 0.08) 0 calc(10% - 2px), transparent calc(10% - 2px) 10%);
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0 auto 0 0;
+          width: calc(var(--or-v) * 10%);
+          border-radius: inherit;
+          background: linear-gradient(90deg, color-mix(in srgb, var(--or-fc) 55%, transparent), var(--or-fc));
+          box-shadow: 0 0 10px color-mix(in srgb, var(--or-fc) 45%, transparent);
+          transition: width 0.6s $or-ease;
+        }
+      }
+
+      b {
+        width: 1.4rem;
+        font-size: 0.875rem;
+        text-align: end;
+        color: var(--bs-white);
+      }
+    }
+  }
+
+  &-fishfacts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px dashed rgba(var(--bs-white-rgb), 0.12);
+
+    div {
+      padding-top: 0.9rem;
+
+      & + div {
+        padding-left: 0.9rem;
+        border-left: 1px dashed rgba(var(--bs-white-rgb), 0.12);
+      }
+    }
+
+    dt {
+      margin-bottom: 0.2rem;
+      font-weight: 400;
+      font-size: 0.625rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(var(--bs-white-rgb), 0.5);
+    }
+
+    dd {
+      margin: 0;
+      font-size: 0.75rem;
+      color: rgba(var(--bs-white-rgb), 0.6);
+
+      b {
+        font-size: 1.2rem;
+        color: var(--bs-white);
+      }
+    }
+  }
+
+  // the roster: three portraits a row, the picked one in its fish's colour
+  &-roster {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+
+    // the border is alfuix's al-border, so it follows the cut corners
+    &-btn {
+      --al-border-bg: rgba(var(--bs-white-rgb), 0.08) !important;
+      position: relative;
+      display: grid;
+      justify-items: center;
+      gap: 0.15rem;
+      width: 100%;
+      padding: 0.5rem 0.4rem 0.55rem;
+      border: 0;
+      color: rgba(var(--bs-white-rgb), 0.6);
+      background: rgba(var(--bs-body-bg-rgb), 0.6);
+      transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+
+      img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 2 / 1;
+        object-fit: contain;
+        transition: transform 0.45s $or-spring;
+      }
+
+      span {
+        max-width: 100%;
+        overflow: hidden;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      &:hover {
+        --al-border-bg: color-mix(in srgb, var(--or-fc) 40%, transparent) !important;
+        color: var(--bs-white);
+
+        img {
+          transform: translateX(4%) scale(1.06);
+        }
+      }
+
+      // the glow sits inside: the clip would cut one drawn outside
+      &[aria-selected="true"] {
+        --al-border-bg: var(--or-fc) !important;
+        color: var(--bs-white);
+        background: radial-gradient(80% 70% at 50% 40%, color-mix(in srgb, var(--or-fc) 18%, transparent), rgba(var(--bs-body-bg-rgb), 0.7));
+        box-shadow: inset 0 0 18px color-mix(in srgb, var(--or-fc) 25%, transparent);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--or-accent);
+        outline-offset: -4px;
+      }
+    }
+  }
+
+  // a picture in each look: CSS shows the one for the page's look (the other never loads while it's lazy)
+  &-pic-cyber,
+  &-if-cyber {
+    display: none !important;
+  }
+
+  .or-cyber &-pic-classic,
+  .or-cyber &-if-classic {
+    display: none !important;
+  }
+
+  .or-cyber &-pic-cyber {
+    display: block !important;
+  }
+
+  .or-cyber &-if-cyber {
+    display: inline !important;
+  }
+
+  // ==========================================================================
+  // Tracks: eight tabs (equations down the left, traced circuits down the right), the picked route drawn from
+  // above with a racer on it, and its maths
+  // ==========================================================================
+  &-track-heads {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(var(--bs-white-rgb), 0.5);
+  }
+
+  &-track-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    gap: 0.5rem 0.6rem;
+  }
+
+  &-track-tab {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.6rem;
+    width: 100%;
+    height: 100%;
+    padding: 0.6rem 0.75rem;
+    overflow: hidden;
+    border: 0;
+    text-align: start;
+    color: rgba(var(--bs-white-rgb), 0.7);
+    background: rgba(var(--bs-body-bg-rgb), 0.6);
+    transition: color 0.3s ease, background-color 0.3s ease;
+
+    // a current running along the bottom of the picked one
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--or-accent), var(--or-accent-3), transparent);
+      background-size: 50% 100%;
+      background-repeat: no-repeat;
+      opacity: 0;
+      animation: or-current 2.6s linear infinite;
+      transition: opacity 0.3s ease;
+    }
+
+    &:hover {
+      color: var(--bs-white);
+      background: rgba(var(--or-accent-rgb), 0.05);
+    }
+
+    &[aria-selected="true"] {
+      --al-border-bg: rgba(var(--or-accent-rgb), 0.5) !important;
+      color: var(--bs-white);
+      background: linear-gradient(100deg, rgba(var(--or-accent-rgb), 0.12), rgba(var(--bs-body-bg-rgb), 0.7) 70%);
+
+      &::before {
+        opacity: 1;
+      }
+
+      .or-track-no {
+        color: var(--or-on-accent);
+        background: var(--or-accent);
+        border-color: var(--or-accent);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--or-accent);
+      outline-offset: -3px;
+    }
+  }
+
+  &-track {
+    &-no {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid rgba(var(--bs-white-rgb), 0.15);
+      border-radius: 50%;
+      font-size: 0.625rem;
+      transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+
+      // two tabs a row on phones: the name gets the room
+      @media (max-width: 575.98px) {
+        display: none;
+      }
+    }
+
+    &-name {
+      display: grid;
+      gap: 0.1rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.25;
+
+      small {
+        font-size: 0.6875rem;
+        font-weight: 400;
+        color: rgba(var(--bs-white-rgb), 0.5);
+      }
+    }
+
+    &-km {
+      padding-top: 0.15rem;
+      font-size: 0.6875rem;
+      white-space: nowrap;
+      color: var(--or-accent);
+    }
+
+    // the narrowest columns (lg up to 1300px, and phones): the km goes under the name, so names keep to one line;
+    // phones drop the number too
+    @media (min-width: 992px) and (max-width: 1299.98px), (max-width: 575.98px) {
+      &-tab {
+        grid-template-columns: 2rem minmax(0, 1fr);
+        column-gap: 0.6rem;
+        row-gap: 0;
+      }
+
+      &-km {
+        grid-column: 2;
+        padding-top: 0.1rem;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      &-tab {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      &-km {
+        grid-column: 1;
+      }
+    }
+
+    // the map and the picked track's equation in one frame: side by side from xxl, the equation under the map
+    // below that. The frame runs as tall as the intro and the list beside it
+    &-panel {
+      display: flex;
+      flex-direction: column;
+
+      @media (min-width: 1400px) {
+        flex-direction: row;
+      }
+    }
+
+    // open water: no fill, so the school behind the page shows through and swims the drawn route
+    &-stage {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      min-height: 18rem;
+      overflow: hidden;
+      background:
+        radial-gradient(70% 70% at 50% 50%, rgba(var(--or-accent-rgb), 0.06), transparent 70%),
+        repeating-linear-gradient(0deg, rgba(var(--bs-white-rgb), 0.025) 0 1px, transparent 1px 40px),
+        repeating-linear-gradient(90deg, rgba(var(--bs-white-rgb), 0.025) 0 1px, transparent 1px 40px);
+
+      @media (max-width: 991.98px) {
+        flex: none;
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+      }
+
+      &-tag {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.6rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--or-accent);
+        background: rgba(0, 0, 0, 0.45);
+      }
+
+      // the depth colours of the route, deep to shallow
+      &-legend {
+        position: absolute;
+        right: 1rem;
+        bottom: 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(var(--bs-white-rgb), 0.5);
+
+        i {
+          width: 4rem;
+          height: 3px;
+          border-radius: 2px;
+          background: linear-gradient(90deg, var(--or-accent-2), var(--or-accent), var(--or-accent-3));
+        }
+      }
+    }
+
+    &-map {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    // the equation, its numbers and the side view. Under the map (md to xxl) the code takes the left and the rest
+    // stacks beside it, so the map keeps its height
+    &-eq {
+      display: grid;
+      align-content: center;
+      gap: 1.25rem 1.5rem;
+      padding: 1.25rem;
+      border-top: 1px dashed rgba(var(--bs-white-rgb), 0.1);
+      background: rgba(var(--bs-body-bg-rgb), 0.72);
+
+      @media (min-width: 768px) and (max-width: 1399.98px) {
+        grid-template-columns: auto minmax(0, 1fr);
+
+        > pre {
+          grid-row: span 2;
+        }
+      }
+
+      @media (min-width: 1400px) {
+        flex: 0 0 25rem;
+        border-top: 0;
+        border-left: 1px dashed rgba(var(--bs-white-rgb), 0.1);
+      }
+
+      .or-code-foot {
+        align-self: end;
+        margin-top: 0;
+        gap: 0.4rem 1.25rem;
+      }
+    }
+
+    &-profile {
+      &-plot {
+        position: relative;
+        height: 4.5rem;
+        padding-left: 3.4rem; // room for the scale
+      }
+
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      path {
+        fill: none;
+        vector-effect: non-scaling-stroke; // the plot stretches; the lines keep their weight
+      }
+
+      &-zero {
+        stroke: rgba(var(--bs-white-rgb), 0.15);
+        stroke-width: 1;
+        stroke-dasharray: 3 4;
+      }
+
+      &-line {
+        stroke: url(#or-depth);
+        stroke-width: 2;
+        stroke-linejoin: round;
+        filter: drop-shadow(0 0 4px rgba(var(--or-accent-rgb), 0.5));
+      }
+
+      &-scale {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        font-size: 0.625rem;
+        color: rgba(var(--bs-white-rgb), 0.45);
+      }
+    }
+  }
+
+  // the side view's colours: the map's, shallow at the top to deep at the bottom
+  &-depth-high {
+    stop-color: var(--or-accent-3);
+  }
+
+  &-depth-mid {
+    stop-color: var(--or-accent);
+  }
+
+  &-depth-low {
+    stop-color: var(--or-accent-2);
+  }
+
+  // ==========================================================================
+  // Code: excerpts from the game (tabs in Build, one per track in Tracks)
+  // ==========================================================================
+  &-code {
+    display: flex;
+    flex-direction: column;
+
+    &-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(var(--bs-white-rgb), 0.1);
+    }
+
+    &-tab {
+      padding: 0.55rem 0.9rem;
+      border: 0;
+      font-family: var(--bs-font-monospace);
+      font-size: 0.75rem;
+      color: rgba(var(--bs-white-rgb), 0.55);
+      background: transparent;
+      transition: color 0.3s ease, background-color 0.3s ease;
+
+      &:hover {
+        color: var(--bs-white);
+      }
+
+      &[aria-selected="true"] {
+        color: var(--or-on-accent);
+        background: var(--or-accent);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--or-accent);
+        outline-offset: 2px;
+      }
+    }
+
+    &-panel {
+      flex: 1;
+      margin: 0;
+      padding: 1.1rem 1.2rem;
+      overflow-x: auto;
+      font-size: 0.8125rem;
+      line-height: 1.75;
+      color: rgba(var(--bs-white-rgb), 0.85);
+      background: rgba(0, 0, 0, 0.35);
+      border-left: 2px solid rgba(var(--or-accent-rgb), 0.5);
+      -webkit-overflow-scrolling: touch;
+
+      &:focus-visible {
+        outline: 2px solid var(--or-accent);
+        outline-offset: 2px;
+      }
+
+      .c { color: rgba(var(--bs-white-rgb), 0.42); font-style: italic; }
+      .k { color: #8fb6ff; }
+      .f { color: var(--or-accent); }
+      .n { color: var(--or-accent-3); }
+      .s { color: #9df2b1; }
+    }
+
+    &-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin-top: 1.25rem;
+      color: rgba(var(--bs-white-rgb), 0.55);
+
+      .bi {
+        margin-right: 0.3rem;
+        color: var(--or-accent);
+      }
+    }
+  }
+
+  &-track-code {
+    flex: 0 0 auto;
+    padding: 0.9rem 1rem;
+    font-size: 0.7rem;
+    white-space: pre;
+  }
+
+  // ==========================================================================
+  // Modes: Classic | Cyber compare, the page's own switch
+  // ==========================================================================
+  // Classic underneath, Cyber on top clipped to the right of the split (JS and the range set --or-split).
+  // xxl+: it fills its column, so it ends level with the card beside it
+  &-compare {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: $or-abyss;
+    user-select: none;
+
+    @media (min-width: 768px) and (max-width: 1399.98px) {
+      aspect-ratio: 2 / 1;
+    }
+
+    @media (min-width: 1400px) {
+      width: 100%;
+      height: 100%;
+      min-height: 26rem;
+    }
+
+    &-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &-top {
+      clip-path: inset(0 0 0 var(--or-split, 50%));
+    }
+
+    // the split is a line of rising bubbles: a dotted stroke with a round lens to grab
+    &-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--or-split, 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2px;
+      margin-left: -1px;
+      font-size: 0.7rem;
+      color: var(--bs-white);
+      background: repeating-linear-gradient(180deg, var(--bs-white) 0 6px, transparent 6px 11px);
+      box-shadow: 0 0 14px rgba($or-cyan, 0.6);
+      pointer-events: none;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 2.9rem;
+        height: 2.9rem;
+        margin: -1.45rem 0 0 -1.45rem;
+        border: 2px solid var(--bs-white);
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.08) 45%, rgba(0, 0, 0, 0.35));
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 6px 20px rgba(var(--bs-black-rgb), 0.4);
+        transition: transform 0.3s $or-spring;
+      }
+
+      .bi {
+        position: relative;
+      }
+    }
+
+    &:hover &-handle::before,
+    &:focus-within &-handle::before {
+      transform: scale(1.12);
+    }
+
+    &:focus-within &-handle::before {
+      box-shadow: 0 0 0 3px var(--or-accent), 0 6px 20px rgba(var(--bs-black-rgb), 0.4);
+    }
+
+    &-tag {
+      position: absolute;
+      top: 1rem;
+      padding: 0.3rem 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+
+      &-start {
+        left: 1rem;
+        color: $or-gold;
+      }
+
+      &-end {
+        right: 1rem;
+        color: $or-cyan;
+      }
+    }
+
+    // invisible, over the whole image: drag or click anywhere, and arrow keys work
+    &-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: pan-y;
+    }
+  }
+
+  &-modes-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 0.6rem 0.5rem;
+      border-bottom: 1px dashed rgba(var(--bs-white-rgb), 0.1);
+      text-align: start;
+      vertical-align: middle;
+    }
+
+    thead th {
+      font-family: var(--bs-font-monospace);
+      font-size: 0.6875rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(var(--bs-white-rgb), 0.5);
+    }
+
+    tbody th {
+      font-weight: 400;
+      color: rgba(var(--bs-white-rgb), 0.5);
+    }
+
+    tr:last-child > * {
+      border-bottom: 0;
+    }
+
+    // the column of the look this page is in is lit
+    .is-classic,
+    .is-cyber {
+      transition: color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .is-classic {
+      color: var(--bs-white);
+      background: rgba(var(--or-accent-rgb), 0.08);
+    }
+
+    .is-cyber {
+      color: rgba(var(--bs-white-rgb), 0.55);
+    }
+
+    .or-cyber & {
+      .is-classic {
+        color: rgba(var(--bs-white-rgb), 0.55);
+        background: transparent;
+      }
+
+      .is-cyber {
+        color: var(--bs-white);
+        background: rgba(var(--or-accent-rgb), 0.1);
+      }
+    }
+  }
+
+  // a live window on the look this page is in, filling the card under the table. Classic: sun rays through the
+  // water and a caustic net drifting over the sand; Cyber: neon rings rushing down a spoked tunnel. The two layers
+  // cross-fade with html.or-cyber, and three fish swim through in the accent of the moment
+  &-mood {
+    position: relative;
+    isolation: isolate;
+    min-height: 9rem;
+    overflow: hidden;
+    background: #05101c;
+
+    &-classic,
+    &-cyber {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      transition: opacity 0.8s ease;
+    }
+
+    &-classic {
+      background:
+        repeating-conic-gradient(from 150deg at 72% -15%, rgba($or-foam, 0.09) 0deg 2deg, transparent 2deg 7deg),
+        linear-gradient(180deg, #0f6a83 0%, #0a4560 45%, #22403e 76%, #5a553e 100%);
+
+      // the caustic net, only on the floor
+      i {
+        position: absolute;
+        inset: -30% -20%;
+        background:
+          repeating-linear-gradient(62deg, rgba($or-foam, 0.16) 0 1.5px, transparent 1.5px 17px),
+          repeating-linear-gradient(-58deg, rgba($or-foam, 0.13) 0 1.5px, transparent 1.5px 21px);
+        filter: blur(0.6px);
+        -webkit-mask-image: linear-gradient(180deg, transparent 52%, #000 85%);
+        mask-image: linear-gradient(180deg, transparent 52%, #000 85%);
+        animation: or-caustic 9s ease-in-out infinite alternate;
+      }
+    }
+
+    &-cyber {
+      opacity: 0;
+      background:
+        radial-gradient(circle at 50% 50%, rgba($or-magenta, 0.35), transparent 16%),
+        repeating-conic-gradient(from 0deg at 50% 50%, rgba($or-cyan, 0.3) 0deg 0.5deg, transparent 0.5deg 15deg),
+        #06020f;
+
+      // rings rush out of the far end, faster as they near you
+      i {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 150%;
+        aspect-ratio: 1;
+        border: 2px solid rgba($or-magenta, 0.75);
+        border-radius: 50%;
+        box-shadow: 0 0 10px rgba($or-magenta, 0.5), inset 0 0 10px rgba($or-magenta, 0.35);
+        translate: -50% -50%;
+        scale: 0;
+        animation: or-tunnel 2.8s cubic-bezier(0.55, 0, 1, 0.45) infinite;
+
+        &:nth-child(2) { animation-delay: -0.7s; border-color: rgba($or-cyan, 0.7); box-shadow: 0 0 10px rgba($or-cyan, 0.45); }
+        &:nth-child(3) { animation-delay: -1.4s; }
+        &:nth-child(4) { animation-delay: -2.1s; border-color: rgba($or-cyan, 0.7); box-shadow: 0 0 10px rgba($or-cyan, 0.45); }
+      }
+    }
+
+    .or-cyber & {
+      &-classic {
+        opacity: 0;
+      }
+
+      &-cyber {
+        opacity: 1;
+      }
+    }
+
+    &-fish {
+      position: absolute;
+      left: -12%;
+      top: 38%;
+      width: 1.4rem;
+      fill: var(--or-accent-3);
+      filter: drop-shadow(0 0 5px rgba(var(--or-accent-3-rgb), 0.6));
+      animation: or-swim 12s linear infinite, or-bob 1.4s ease-in-out infinite alternate;
+
+      &:nth-of-type(2) {
+        top: 55%;
+        width: 1.05rem;
+        animation-duration: 15s, 1.2s;
+        animation-delay: -6s, -0.4s;
+      }
+
+      &:nth-of-type(3) {
+        top: 26%;
+        width: 0.9rem;
+        animation-duration: 18s, 1.6s;
+        animation-delay: -11s, -0.9s;
+      }
+    }
+
+    &-tag {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.25rem 0.55rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--or-accent);
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    &-if-cyber,
+    .or-cyber &-if-classic {
+      display: none;
+    }
+
+    .or-cyber &-if-cyber {
+      display: inline;
+    }
+
+    // the page's three accents for this look
+    &-swatches {
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      display: flex;
+      gap: 0.35rem;
+
+      i {
+        width: 0.7rem;
+        height: 0.7rem;
+        border: 1.5px solid rgba(var(--bs-white-rgb), 0.6);
+        border-radius: 50%;
+        background: var(--or-accent-2);
+        transition: background-color 0.5s ease;
+
+        &:nth-child(2) { background: var(--or-accent); }
+        &:nth-child(3) { background: var(--or-accent-3); }
+      }
+    }
+  }
+
+  &-swatch {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    vertical-align: 0.05em;
+
+    &-classic {
+      background: linear-gradient(135deg, $or-gold, $or-lagoon);
+    }
+
+    &-cyber {
+      background: linear-gradient(135deg, $or-magenta, $or-cyan);
+    }
+  }
+
+  // ==========================================================================
+  // Build: the HUD capture and the systems
+  // ==========================================================================
+  &-hud {
+    display: flex;
+    flex-direction: column;
+
+    &-img {
+      flex: 1;
+      position: relative;
+      min-height: 14rem;
+      overflow: hidden;
+      background: $or-abyss;
+
+      img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 30%;
+      }
+    }
+  }
+
+  &-sys-icon {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+    color: var(--or-accent);
+  }
+
+  // the result card the game draws, tilted a touch like a print on the table; it straightens under the pointer
+  &-share {
+    &-card img {
+      width: 100%;
+      height: auto;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(var(--bs-white-rgb), 0.08);
+      transform: perspective(1200px) rotateY(6deg) rotateZ(-1deg);
+      transition: transform 0.8s $or-ease;
+    }
+
+    &:hover &-card img {
+      transform: none;
+    }
+
+    &-ways {
+      display: grid;
+      gap: 0.55rem;
+      color: rgba(var(--bs-white-rgb), 0.7);
+
+      li {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+      }
+
+      .bi {
+        color: var(--or-accent);
+      }
+    }
+  }
+
+  // ==========================================================================
+  // Maker: five hats as contacts on a sonar, the maker at its centre. JS turns the sweep; each contact flares as
+  // it passes and fades over the turn (--or-glow), and the picked one sits in a turning reticle. The readout beside
+  // it reports the picked contact
+  // ==========================================================================
+  &-sonar {
+    position: relative;
+    width: min(100%, 28rem);
+    aspect-ratio: 1;
+    margin-inline: auto;
+    overflow: hidden; // the turning beam's square corners would stick out (and scroll phones sideways)
+    border: 1px solid rgba(var(--or-accent-rgb), 0.4);
+    border-radius: 50%;
+    background:
+      linear-gradient(rgba(var(--or-accent-rgb), 0.14), rgba(var(--or-accent-rgb), 0.14)) center / 1px 100% no-repeat,
+      linear-gradient(rgba(var(--or-accent-rgb), 0.14), rgba(var(--or-accent-rgb), 0.14)) center / 100% 1px no-repeat,
+      repeating-radial-gradient(circle closest-side, transparent 0 calc(25% - 1px), rgba(var(--or-accent-rgb), 0.2) calc(25% - 1px) 25%),
+      radial-gradient(circle closest-side, rgba(var(--or-accent-rgb), 0.1), rgba(2, 10, 24, 0.88) 78%);
+    box-shadow: 0 0 0 8px rgba(var(--or-accent-rgb), 0.04), 0 0 70px rgba(var(--or-accent-rgb), 0.12);
+
+    // bearing ticks round the rim: long every 30°, short every 10°
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    &::before {
+      background: repeating-conic-gradient(from -0.4deg, rgba(var(--or-accent-rgb), 0.75) 0deg 0.8deg, transparent 0.8deg 30deg);
+      -webkit-mask-image: radial-gradient(circle closest-side, transparent calc(100% - 14px), #000 calc(100% - 13px));
+      mask-image: radial-gradient(circle closest-side, transparent calc(100% - 14px), #000 calc(100% - 13px));
+    }
+
+    &::after {
+      background: repeating-conic-gradient(from -0.25deg, rgba(var(--bs-white-rgb), 0.3) 0deg 0.5deg, transparent 0.5deg 10deg);
+      -webkit-mask-image: radial-gradient(circle closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+      mask-image: radial-gradient(circle closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+    }
+
+    // the beam: bright on its leading edge, its trail fading behind
+    &-sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(transparent 0deg 250deg, rgba(var(--or-accent-rgb), 0.04) 280deg, rgba(var(--or-accent-rgb), 0.3) 359deg, rgba(var(--or-accent-rgb), 0.95) 359deg 360deg);
+      transform: rotate(38deg); // without JS it rests on the first contact
+      pointer-events: none;
+    }
+
+    &-brg b {
+      position: absolute;
+      font-size: 0.625rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: rgba(var(--bs-white-rgb), 0.45);
+
+      &:nth-child(1) { top: 1.15rem; left: 50%; translate: -50% 0; }
+      &:nth-child(2) { right: 1.15rem; top: 50%; translate: 0 -50%; }
+      &:nth-child(3) { bottom: 1.15rem; left: 50%; translate: -50% 0; }
+      &:nth-child(4) { left: 1.15rem; top: 50%; translate: 0 -50%; }
+    }
+
+    // the maker, sending out a pulse
+    &-me {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 24%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 2px solid rgba(var(--or-accent-rgb), 0.75);
+      border-radius: 50%;
+      translate: -50% -50%;
+      animation: or-pulse 3s ease-out infinite;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &-cap {
+      color: rgba(var(--bs-white-rgb), 0.5);
+    }
+  }
+
+  &-blip {
+    --or-glow: 0;
+    position: absolute;
+    left: calc(50% + sin(var(--b) * 1deg) * var(--r) * 50%);
+    top: calc(50% - cos(var(--b) * 1deg) * var(--r) * 50%);
+    z-index: 1;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin: -1.3rem 0 0 -1.3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: var(--or-accent);
+    background: none;
+    transition: color 0.3s ease;
+
+    // the contact, and its ping: a ring that spreads as the sweep passes (JS restarts it)
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      margin: -5px 0 0 -5px;
+      border-radius: 50%;
+    }
+
+    &::before {
+      background: currentColor;
+      opacity: calc(0.3 + var(--or-glow) * 0.7);
+      box-shadow: 0 0 calc(3px + var(--or-glow) * 16px) currentColor;
+    }
+
+    &::after {
+      border: 1.5px solid currentColor;
+      opacity: 0;
+    }
+
+    &.is-ping::after {
+      animation: or-ping 1.4s $or-ease;
+    }
+
+    // locked on: four arcs turning round the contact
+    &-lock {
+      position: absolute;
+      inset: 0.1rem;
+      border-radius: 50%;
+      background: repeating-conic-gradient(currentColor 0deg 22deg, transparent 22deg 90deg);
+      -webkit-mask-image: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+      mask-image: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+      opacity: 0;
+      scale: 1.5;
+      transition: opacity 0.3s ease, scale 0.5s $or-spring;
+    }
+
+    &-label {
+      position: absolute;
+      top: calc(100% - 0.15rem);
+      left: 50%;
+      font-family: var(--bs-font-monospace);
+      font-size: 0.625rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(var(--bs-white-rgb), calc(0.45 + var(--or-glow) * 0.35));
+      translate: -50% 0;
+      transition: color 0.3s ease;
+      pointer-events: none;
+    }
+
+    &:hover .or-blip-label {
+      color: var(--bs-white);
+    }
+
+    &[aria-selected="true"] {
+      color: var(--or-accent-3);
+
+      .or-blip-lock {
+        opacity: 1;
+        scale: 1;
+        animation: or-spin 6s linear infinite;
+      }
+
+      .or-blip-label {
+        color: var(--or-accent-3);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--or-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  &-readout {
+    &-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed rgba(var(--bs-white-rgb), 0.12);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--or-accent);
+    }
+
+    &-live {
+      display: inline-block;
+      width: 0.5rem;
+      height: 0.5rem;
+      margin-right: 0.5rem;
+      border-radius: 50%;
+      background: var(--or-accent);
+      box-shadow: 0 0 8px var(--or-accent);
+      animation: or-caret 1.2s steps(1) infinite;
+    }
+  }
+
+  // the five readouts share one spot, so the card keeps the height of the longest
+  &-hats {
+    display: grid;
+  }
+
+  &-hat {
+    grid-area: 1 / 1;
+
+    &[hidden] {
+      display: block !important;
+      visibility: hidden;
+    }
+
+    &:not([hidden]) {
+      animation: or-fix 0.6s $or-ease;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--or-accent);
+      outline-offset: 6px;
+    }
+
+    &-fix {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.25rem;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(var(--or-accent-rgb), 0.85);
+    }
+
+    &-title {
+      margin-bottom: 0.9rem;
+      font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+      letter-spacing: -0.02em;
+    }
+
+    &-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+
+      li {
+        padding: 0.3rem 0.65rem;
+        border: 1px solid rgba(var(--or-accent-rgb), 0.3);
+        border-radius: 0.35rem;
+        color: var(--or-accent);
+        background: rgba(var(--or-accent-rgb), 0.06);
+      }
+    }
+  }
+
+  // four numbers, each against a depth scale
+  &-gauges {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+
+    @media (max-width: 575.98px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    > div {
+      position: relative;
+      padding-left: 1rem;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.15rem;
+        bottom: 0.15rem;
+        width: 6px;
+        border-left: 1px solid rgba(var(--or-accent-rgb), 0.6);
+        background: repeating-linear-gradient(180deg, rgba(var(--or-accent-rgb), 0.6) 0 1px, transparent 1px 5px);
+      }
+    }
+
+    dt {
+      font-family: var(--bs-font-monospace);
+      font-size: 0.6875rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(var(--bs-white-rgb), 0.5);
+    }
+
+    dd {
+      margin: 0.4rem 0 0;
+      font-family: var(--bs-font-monospace);
+      font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--bs-white);
+
+      b {
+        color: var(--or-accent);
+      }
+    }
+  }
+
+  // references: one tile per source, four a row on wide screens, two below
+  &-refs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+
+    @media (max-width: 991.98px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &-ref {
+    position: relative;
+    display: grid;
+    gap: 0.2rem;
+    height: 100%;
+    padding: 0.85rem 2.2rem 0.85rem 1rem;
+    color: var(--bs-white);
+    text-decoration: none;
+    background: rgba(var(--bs-body-bg-rgb), 0.6);
+    transition: background-color 0.3s ease;
+
+    strong {
+      font-size: 0.9375rem;
+    }
+
+    span {
+      font-size: 0.75rem;
+      color: rgba(var(--bs-white-rgb), 0.55);
+    }
+
+    // leans out on hover
+    .bi {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.9rem;
+      font-size: 0.8rem;
+      color: rgba(var(--bs-white-rgb), 0.4);
+      transition: color 0.3s ease, translate 0.35s $or-spring;
+    }
+
+    &:hover,
+    &:focus-visible {
+      --al-border-bg: rgba(var(--or-accent-rgb), 0.45) !important;
+      color: var(--bs-white);
+      background: rgba(var(--or-accent-rgb), 0.06);
+
+      .bi {
+        color: var(--or-accent);
+        translate: 2px -2px;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--or-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  // ==========================================================================
+  // Launch: the school swirls on the right of this card
+  // ==========================================================================
+  &-portal {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(2rem, 5vw, 4.5rem);
+    overflow: hidden;
+    background: radial-gradient(120% 120% at 90% 50%, rgba(var(--or-accent-rgb), 0.1), transparent 55%), rgba(var(--bs-body-bg-rgb), 0.45);
+
+    &-glyph {
+      display: block;
+      width: 3.5rem;
+      height: 3.5rem;
+
+      // drawn on when the card arrives: JS sets the dash, and it inherits into the <use> copy of the glyph
+      stroke-dasharray: var(--or-dash, none);
+      stroke-dashoffset: var(--or-dash-off, 0);
+    }
+
+    &-meta {
+      gap: 0.5rem 0;
+
+      li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      li + li::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        margin-inline: 1rem;
+        border: 1.5px solid rgba(var(--bs-white-rgb), 0.3);
+        border-radius: 50%;
+      }
+    }
+  }
+
+  // ==========================================================================
+  // Footer typer: a small bubble for a caret (the Burj page uses a horizon line, Mizan a block)
+  // ==========================================================================
+  &-typer {
+    display: inline-grid;
+    text-align: start;
+
+    > [aria-hidden] {
+      grid-area: 1 / 1;
+      white-space: nowrap;
+    }
+
+    &-size {
+      visibility: hidden;
+      padding-right: 0.75em; // room for the caret
+    }
+
+    &-text::after {
+      content: "";
+      display: inline-block;
+      width: 0.42em;
+      height: 0.42em;
+      margin-left: 0.15em;
+      border: 1.5px solid var(--or-accent);
+      border-radius: 50%;
+      vertical-align: 0.05em;
+      animation: or-caret 1s steps(1) infinite;
+    }
+  }
+
+  // ==========================================================================
+  // Cursor (fine pointers, motion allowed; the native cursor stays visible):
+  // a glowing pearl trails the pointer and sheds bubbles that rise, wobble and pop (canvas). Over anything
+  // clickable it opens into a porthole ring with rivets, and data-or-cursor writes a word under it
+  // ==========================================================================
+  &-bubbles {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &-pearl {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1091;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    &.is-on {
+      opacity: 1;
+    }
+
+    &-core {
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff 0 20%, var(--or-accent) 45%, rgba(var(--or-accent-rgb), 0.2) 100%);
+      box-shadow: 0 0 12px rgba(var(--or-accent-rgb), 0.9), 0 0 2px #fff;
+      transition: transform 0.35s $or-spring, opacity 0.3s ease;
+    }
+
+    // the porthole: a thick ring with a ring of rivets just outside it
+    &-port {
+      position: absolute;
+      top: -27px;
+      left: -27px;
+      width: 54px;
+      height: 54px;
+      border: 2px solid rgba(var(--or-accent-rgb), 0.85);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.14), rgba(var(--or-accent-rgb), 0.06) 60%, transparent 70%);
+      box-shadow: inset 0 0 12px rgba(var(--or-accent-rgb), 0.35);
+      opacity: 0;
+      transform: scale(0.3) rotate(-60deg);
+      transition: transform 0.45s $or-spring, opacity 0.25s ease;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -7px;
+        border-radius: 50%;
+        background: repeating-conic-gradient(rgba(var(--or-accent-rgb), 0.9) 0deg 6deg, transparent 6deg 45deg);
+        -webkit-mask: radial-gradient(circle, transparent 29px, #000 30px 32px, transparent 33px);
+        mask: radial-gradient(circle, transparent 29px, #000 30px 32px, transparent 33px);
+      }
+    }
+
+    &-label {
+      position: absolute;
+      top: 34px;
+      left: 0;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--or-on-accent);
+      background: var(--or-accent);
+      opacity: 0;
+      transform: translate(-50%, -4px);
+      transition: opacity 0.25s ease, transform 0.35s $or-ease;
+    }
+
+    &.is-port &-core {
+      transform: scale(0.6);
+    }
+
+    &.is-port &-port {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    &.is-port.has-label &-label {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    &.is-down &-port {
+      transform: scale(0.82);
+    }
+  }
+}
+
+@keyframes or-spin {
+  to { rotate: 360deg; }
+}
+
+@keyframes or-rise {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(2px, -16px) scale(1.1); }
+}
+
+@keyframes or-rays {
+  from { transform: rotate(-3deg); opacity: 0.8; }
+  to { transform: rotate(4deg); opacity: 1; }
+}
+
+@keyframes or-current {
+  from { background-position: -100% 0; }
+  to { background-position: 200% 0; }
+}
+
+@keyframes or-caret {
+  50% { opacity: 0; }
+}
+
+@keyframes or-caustic {
+  from { transform: translate(-5%, -2%) rotate(-2deg); }
+  to { transform: translate(5%, 2%) rotate(2deg); }
+}
+
+@keyframes or-tunnel {
+  0% { scale: 0; opacity: 0; }
+  15% { opacity: 1; }
+  100% { scale: 1; opacity: 1; }
+}
+
+@keyframes or-swim {
+  to { left: 112%; }
+}
+
+@keyframes or-bob {
+  to { translate: 0 -4px; }
+}
+
+@keyframes or-ping {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(4.5); }
+}
+
+@keyframes or-pulse {
+  from { box-shadow: 0 0 0 0 rgba(var(--or-accent-rgb), 0.45); }
+  to { box-shadow: 0 0 0 22px rgba(var(--or-accent-rgb), 0); }
+}
+
+@keyframes or-fix {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+// the picked fish swims in from the left
+@keyframes or-swim-in {
+  from { opacity: 0; transform: translateX(-18%) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .or-bubble-dot::before,
+  .or-bubble-dot::after,
+  .or-hero-glow::before,
+  .or-track-tab::before,
+  .or-typer-text::after,
+  .or-mood-classic i,
+  .or-mood-fish,
+  .or-sonar-me,
+  .or-blip.is-ping::after,
+  .or-blip[aria-selected="true"] .or-blip-lock,
+  .or-readout-live,
+  .or-hat:not([hidden]),
+  .or-fishcard-stage img,
+  .or-fishcard.is-fresh .or-fishcard-stage img,
+  .or-hz-ladder.is-fresh li {
+    animation: none;
+  }
+
+  .or-fishstats dd i::after,
+  .or-roster-btn img,
+  .or-pedal {
+    transition: none;
+  }
+
+  // a still tunnel: the rings stay put at set depths
+  .or-mood-cyber i {
+    animation: none;
+    opacity: 1;
+    scale: 0.25;
+
+    &:nth-child(2) { scale: 0.45; }
+    &:nth-child(3) { scale: 0.7; }
+    &:nth-child(4) { scale: 1; }
+  }
+
+  .or-mood-fish:nth-of-type(1) { left: 20%; }
+  .or-mood-fish:nth-of-type(2) { left: 62%; }
+  .or-mood-fish:nth-of-type(3) { left: 44%; }
+
+  .or-btn,
+  .or-btn::before,
+  .or-switch-thumb,
+  .or-mode-img img,
+  .or-fish-dot {
+    transition: none;
+  }
+
+  // names don't type, so no caret either
+  .or-typer-text::after {
+    display: none;
+  }
+}

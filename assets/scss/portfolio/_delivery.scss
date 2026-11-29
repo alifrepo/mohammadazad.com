@@ -1,0 +1,1036 @@
+// ==========================================================================
+// Delivery apps (first used by Livery, an app for parcel riders): the order and earnings cards on the hero,
+// the research cards (design process, personas, what testers said), small number graphics and the route
+// planner (pick orders, the app plans one route through them on a phone, sized in container units so it
+// scales with the phone). portfolio.js draws the route and keeps the totals
+// ==========================================================================
+
+@use 'base';
+
+// "DeLivery": the "De" of delivery in a faint outline, so the eye lands on "Livery" (as on the app's cover)
+.pf-de {
+  color: rgba(255, 255, 255, 0.14);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+
+  .pf-brand & {
+    -webkit-text-stroke: 0;
+    color: rgba(255, 255, 255, 0.32);
+  }
+
+  // on the loader: the same yellow as its text, only fainter
+  .fui-status-text & {
+    -webkit-text-stroke: 0;
+    color: inherit;
+    opacity: 0.35;
+  }
+}
+
+// -------------------------
+// Hero glass: a new order (pickup, distance, drop) and the day's earnings
+// -------------------------
+.pf-hop {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: base.$pf-muted;
+
+  // the ride between the two stops: a dashed line with its distance on it
+  i {
+    position: relative;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--pf-accent) 0 5px, transparent 5px 9px);
+    background-size: 18px 2px;
+    animation: pf-hop-ride 1.2s linear infinite;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%; // a map pin's dot
+      background: var(--pf-accent);
+      box-shadow: 0 0 0 3px rgba(var(--pf-accent-rgb), 0.25);
+      transform: translateY(-50%);
+    }
+
+    &::before {
+      left: -2px;
+    }
+
+    &::after {
+      right: -2px;
+    }
+  }
+
+  b {
+    font-weight: 500;
+    color: #fff;
+  }
+}
+
+@keyframes pf-hop-ride {
+  to {
+    background-position: 18px 0;
+  }
+}
+
+// the rider on the earnings card: the app's yellow tile with a bike
+.pf-rider-ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  color: var(--pf-on-accent);
+  background: var(--pf-accent);
+  @include base.pf-cut(8px);
+
+  @media (max-width: 575.98px) {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+}
+
+// -------------------------
+// Small number graphics
+// -------------------------
+// 4 languages: each script as a tile (Arabic and Urdu read right to left)
+.pf-viz-scripts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  span {
+    padding: 7px 10px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #fff;
+    background: rgba(var(--pf-accent-rgb), 0.14);
+    transition: transform 0.45s base.$pf-ease calc(var(--k, 0) * 0.1s), opacity 0.45s calc(var(--k, 0) * 0.1s);
+    @include base.pf-cut(6px);
+
+    &:first-child {
+      color: var(--pf-on-accent);
+      background: var(--pf-accent);
+    }
+  }
+
+  .pf-stat:hover & span {
+    transform: translateY(-3px);
+  }
+}
+
+// 5 testers: one figure each, they light up in turn
+.pf-viz-people {
+  display: flex;
+  gap: 6px;
+
+  i {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 34px;
+    font-size: 17px;
+    color: var(--pf-on-accent);
+    background: var(--pf-accent);
+    transition: transform 0.45s base.$pf-ease calc(var(--k, 0) * 0.09s), opacity 0.45s calc(var(--k, 0) * 0.09s), background-color 0.3s;
+    @include base.pf-cut(5px);
+  }
+
+  .pf-stat:hover & i {
+    transform: translateY(-3px);
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) {
+  .pf-viz-scripts span,
+  .pf-viz-people i {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+// -------------------------
+// Research: three alfuix-clipped panels (an off-centre top notch holds each panel's label). The process runs as a
+// pipeline of notched phase cards with a loop back from testing; the riders are ID cards whose pain points end in
+// the Livery features that answer them; the test is a debrief: who took part, what worked, what's next
+// -------------------------
+.pf-rs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.pf-rs-facts {
+  display: flex;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  span {
+    font-weight: 700;
+    color: var(--pf-on-accent);
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: base.$pf-muted;
+  }
+}
+
+// a panel: the label sits in the notch's shoulder, top left
+.pf-rs-block {
+  position: relative;
+  margin-top: 20px;
+  padding: clamp(46px, 5vw, 58px) clamp(18px, 3vw, 36px) clamp(22px, 3vw, 36px);
+
+  // narrow screens: a shorter notch, further along, so it clears the corner
+  @media (max-width: 767.98px) {
+    --al-extend-t: 36px !important;
+    --al-center-t: 82% !important;
+  }
+}
+
+.pf-rs-label {
+  position: absolute;
+  top: 18px;
+  left: clamp(18px, 3vw, 36px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--bs-font-monospace);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+
+  span {
+    padding: 2px 7px;
+    font-weight: 700;
+    color: var(--pf-on-accent);
+    background: var(--pf-accent);
+    @include base.pf-cut(4px);
+  }
+}
+
+// -- the pipeline: phase cards joined by a lit connector, testing loops back to ideas
+.pf-flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    position: relative;
+    display: flex;
+    transition: transform 0.5s base.$pf-ease calc(var(--k, 0) * 0.1s), opacity 0.5s calc(var(--k, 0) * 0.1s);
+
+    // the connector to the next phase: a line with a chevron, drawn as the panel comes into view
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 38px;
+      right: -22px;
+      width: 22px;
+      height: 10px;
+      background:
+        linear-gradient(var(--pf-accent), var(--pf-accent)) left center / 14px 1.5px no-repeat,
+        conic-gradient(from -135deg at 100% 50%, var(--pf-accent) 0 90deg, transparent 0) right center / 6px 10px no-repeat;
+      opacity: 0.8;
+      transform-origin: left center;
+      transition: transform 0.5s base.$pf-ease calc(var(--k, 0) * 0.1s + 0.25s);
+    }
+  }
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    > li:nth-child(3)::after {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+
+    > li:not(:last-child)::after,
+    > li:nth-child(3)::after {
+      display: block;
+      top: auto;
+      right: auto;
+      bottom: -18px;
+      left: 44px;
+      width: 10px;
+      height: 18px;
+      background:
+        linear-gradient(var(--pf-accent), var(--pf-accent)) center top / 1.5px 12px no-repeat,
+        conic-gradient(from 135deg at 50% 100%, var(--pf-accent) 0 90deg, transparent 0) center bottom / 10px 6px no-repeat;
+      transform-origin: center top;
+    }
+
+    > li:last-child::after {
+      display: none;
+    }
+  }
+}
+
+.pf-flow-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 20px 18px 26px;
+  transition: transform 0.35s base.$pf-ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  small {
+    margin-top: 12px;
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pf-accent);
+  }
+
+  b {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  p {
+    flex: 1;
+    margin: 4px 0 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: base.$pf-muted;
+  }
+
+  // the outcome of the phase, as a quiet tag
+  em {
+    align-self: flex-start;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.06);
+    @include base.pf-cut(4px);
+  }
+}
+
+.pf-flow-badge {
+  font-size: 16px;
+  color: var(--pf-accent);
+
+  .is-loop-from & {
+    color: var(--pf-on-accent);
+  }
+}
+
+// the loop back: a dashed bracket under Ideate to Test, with its label on it
+.pf-flow-loop {
+  position: relative;
+  height: 34px;
+  margin: 10px calc(10% - 11px) 0 calc(50% - 11px);
+  border: 1.5px dashed rgba(var(--pf-accent-rgb), 0.45);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+
+  // an arrow head up into Ideate
+  &::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -6px;
+    border: 5px solid transparent;
+    border-top: 0;
+    border-bottom: 7px solid rgba(var(--pf-accent-rgb), 0.8);
+  }
+
+  span {
+    position: absolute;
+    left: 50%;
+    bottom: -11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    font-size: 11px;
+    white-space: nowrap;
+    color: var(--pf-accent);
+    background: #0b1424;
+    transform: translateX(-50%);
+    @include base.pf-cut(4px);
+  }
+
+  @media (max-width: 1199.98px) {
+    display: none;
+  }
+}
+
+// -- the riders: ID cards with side ports, like a badge on a lanyard
+.pf-ids {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+    transition: transform 0.5s base.$pf-ease calc(var(--k, 0) * 0.12s), opacity 0.5s calc(var(--k, 0) * 0.12s);
+  }
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-id {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 22px 24px;
+  transition: transform 0.35s base.$pf-ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+// the primary persona's tab, hung from the top edge
+.pf-id-tag {
+  position: absolute;
+  top: 0;
+  right: 28px;
+  z-index: 2;
+  padding: 3px 10px 4px;
+  font-family: var(--bs-font-monospace);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pf-on-accent);
+  background: var(--pf-accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 6px 100%);
+}
+
+.pf-id-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 14px;
+
+  b {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  small {
+    font-size: 13px;
+    color: base.$pf-muted;
+  }
+
+  code {
+    grid-column: 2;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+// the face: a hexagon in the rider's own colour
+.pf-id-face {
+  grid-row: span 2;
+  font-weight: 700;
+  color: rgb(var(--c));
+  --al-border-bg: rgba(var(--c), 0.8) !important;
+  --al-inlay-bg: rgba(var(--c), 0.16) !important;
+}
+
+// a dashed rule with its label, as on a printed card
+.pf-id-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 10px;
+  font-family: var(--bs-font-monospace);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: base.$pf-muted;
+
+  &::after {
+    content: '';
+    flex: 1;
+    border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  }
+}
+
+.pf-id-pains {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.82);
+
+    // a small x in a cut square
+    &::before {
+      content: '\00d7';
+      position: absolute;
+      top: 1px;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 14px;
+      height: 14px;
+      font-size: 12px;
+      line-height: 1;
+      color: #ff7a7a;
+      background: rgba(255, 92, 92, 0.12);
+      @include base.pf-cut(3px);
+    }
+  }
+}
+
+// the features that answer them, pinned to the bottom of the card
+.pf-id-fix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 18px;
+
+  span {
+    width: 100%;
+    margin-bottom: 2px;
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pf-accent);
+  }
+
+  i {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-style: normal;
+    color: var(--pf-on-accent);
+    background: var(--pf-accent);
+    @include base.pf-cut(5px);
+  }
+}
+
+// -- the debrief: who took part, then what worked and what goes on the roadmap
+.pf-debrief {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 36px);
+  margin-top: 18px;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .pf-debrief-who {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf-debrief-faces {
+  display: flex;
+  gap: 6px;
+
+  span {
+    color: var(--pf-accent);
+    transition: transform 0.45s base.$pf-ease calc(var(--k, 0) * 0.08s), opacity 0.45s calc(var(--k, 0) * 0.08s);
+  }
+}
+
+.pf-debrief-num {
+  display: block;
+  margin-top: 16px;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  background: linear-gradient(100deg, var(--pf-accent), var(--pf-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pf-debrief-who p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: base.$pf-muted;
+}
+
+.pf-debrief-col {
+  h4 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &.is-good h4 {
+    color: rgb(47, 227, 140);
+  }
+
+  &.is-next h4 {
+    color: var(--pf-accent);
+  }
+
+  ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.88);
+    transition: transform 0.45s base.$pf-ease calc(var(--k, 0) * 0.08s), opacity 0.45s calc(var(--k, 0) * 0.08s);
+
+    i {
+      flex: none;
+    }
+  }
+
+  &.is-good i {
+    color: rgb(47, 227, 140);
+  }
+
+  &.is-next i {
+    color: var(--pf-accent);
+  }
+}
+
+// held back until the panel is in view
+.pf-inview-ready [data-pf-inview]:not(.is-in) {
+  .pf-flow > li,
+  .pf-ids > li,
+  .pf-debrief-faces span,
+  .pf-debrief-col li {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .pf-flow > li::after {
+    transform: scaleX(0);
+  }
+}
+
+// -------------------------
+// Route planner: orders to pick on the left (the builder's rows), the app's route screen on a phone on the right,
+// and under the orders what one route saves against one order per trip
+// -------------------------
+.pf-order-meta {
+  font-variant-numeric: tabular-nums;
+}
+
+// one order per trip against one route: two bars on the same scale
+.pf-save {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  @include base.pf-cut(10px);
+}
+
+.pf-save-row {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: base.$pf-muted;
+
+  > i {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    @include base.pf-cut(3px);
+
+    &::before {
+      content: '';
+      display: block;
+      width: var(--w, 0%);
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      transition: width 0.7s base.$pf-ease;
+    }
+  }
+
+  > b {
+    font-weight: 600;
+    text-align: right;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &.is-one > i::before {
+    background: linear-gradient(90deg, var(--pf-accent), var(--pf-accent-2));
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 96px minmax(0, 1fr) 58px;
+  }
+}
+
+.pf-save-total {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: base.$pf-muted;
+
+  b {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--pf-accent);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// the app's route screen: its own yellow, navy and pale blue canvas, sized from the phone's width
+.pf-rt {
+  --y: #fbd54f;
+  --y-deep: #f8cb33;
+  --ink: #2b3044;
+  --ink-2: #6b7186;
+  --canvas: #f2f6ff;
+  display: flex;
+  flex-direction: column;
+  font-size: 3.4cqi;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--ink);
+  background: var(--canvas);
+  cursor: default;
+
+  i {
+    line-height: 1;
+  }
+}
+
+.pf-rt-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2.4cqi;
+  padding: 3.6cqi 4cqi;
+  background: #fff;
+
+  b {
+    flex: 1;
+    font-weight: 500;
+  }
+
+  span {
+    display: grid;
+    place-items: center;
+    width: 6.4cqi;
+    height: 6.4cqi;
+    border-radius: 50%;
+    font-size: 0.8em;
+    background: var(--y);
+  }
+}
+
+// the map: streets, a park and the creek, drawn once in SVG; portfolio.js lays the route and the pins on it
+.pf-rt-map {
+  position: relative;
+  flex: none;
+  aspect-ratio: 300 / 200;
+  background: #e6edf7;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.pf-rt-street {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+
+  &.is-main {
+    stroke: #fff4cc;
+    stroke-width: 7;
+  }
+}
+
+.pf-rt-water {
+  fill: #c6dcf5;
+}
+
+.pf-rt-park {
+  fill: #d4ecd6;
+}
+
+// the route: a soft wide line under a dashed one that rides along it
+.pf-rt-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &.is-glow {
+    stroke: rgba(248, 203, 51, 0.45);
+    stroke-width: 9;
+  }
+
+  &.is-dash {
+    stroke: var(--ink);
+    stroke-width: 2.6;
+    stroke-dasharray: 6 5;
+    animation: pf-rt-ride 1s linear infinite;
+  }
+}
+
+@keyframes pf-rt-ride {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+
+// a stop: yellow with its letter when it's on the route, grey when it's not
+.pf-rt-pin {
+  transition: opacity 0.3s;
+
+  circle {
+    fill: #c2c9d3;
+    stroke: #fff;
+    stroke-width: 2;
+    transition: fill 0.3s;
+  }
+
+  text {
+    font-family: var(--bs-body-font-family);
+    font-size: 10px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+    fill: #fff;
+  }
+
+  &.is-on circle {
+    fill: var(--y);
+    stroke: var(--ink);
+  }
+
+  &.is-on text {
+    fill: var(--ink);
+  }
+
+  &.is-new circle {
+    animation: pf-rt-pop 0.6s base.$pf-ease;
+  }
+}
+
+@keyframes pf-rt-pop {
+  from {
+    r: 16;
+  }
+}
+
+// you, the rider: navy with a bike, a ring that pulses
+.pf-rt-me {
+  circle {
+    fill: var(--ink);
+    stroke: #fff;
+    stroke-width: 2;
+  }
+
+  .pf-rt-ring {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pf-rt-ring 2s ease-out infinite;
+  }
+}
+
+@keyframes pf-rt-ring {
+  from {
+    opacity: 0.6;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+// the stops, in route order, then the totals and the button
+.pf-rt-list {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 2.2cqi;
+  min-height: 0;
+  margin: 0;
+  padding: 3.2cqi 3.6cqi;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.pf-rt-stop {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2.6cqi;
+  padding: 2.6cqi 3cqi;
+  border-radius: 2.6cqi; // the app's own cards are round
+  background: #fff;
+  box-shadow: 0 0.6cqi 2cqi rgba(43, 48, 68, 0.06);
+  animation: pf-rt-in 0.45s base.$pf-ease both;
+  animation-delay: calc(var(--k, 0) * 0.06s);
+
+  > span {
+    display: grid;
+    place-items: center;
+    width: 6.6cqi;
+    height: 6.6cqi;
+    border-radius: 50%;
+    font-weight: 700;
+    background: var(--y);
+  }
+
+  b {
+    display: block;
+    overflow: hidden;
+    font-size: 0.95em;
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  small {
+    font-size: 0.8em;
+    color: #d39b00;
+  }
+
+  em {
+    font-size: 0.85em;
+    font-style: normal;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes pf-rt-in {
+  from {
+    opacity: 0;
+    transform: translateY(2cqi);
+  }
+}
+
+.pf-rt-empty {
+  display: grid;
+  justify-items: center;
+  gap: 2cqi;
+  margin: 6cqi 0 0;
+  font-size: 0.9em;
+  text-align: center;
+  color: var(--ink-2);
+
+  i {
+    font-size: 2em;
+    color: var(--y-deep);
+  }
+}
+
+.pf-rt-foot {
+  flex: none;
+  display: grid;
+  gap: 2.4cqi;
+  padding: 3cqi 3.6cqi 3.6cqi;
+  background: #fff;
+}
+
+.pf-rt-sum {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85em;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+
+  b {
+    font-weight: 600;
+    color: var(--ink);
+  }
+}
+
+.pf-rt-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3cqi 4cqi;
+  border-radius: 2.4cqi;
+  font-weight: 500;
+  background: var(--y);
+  transition: opacity 0.3s;
+
+  .is-empty & {
+    opacity: 0.45;
+  }
+}

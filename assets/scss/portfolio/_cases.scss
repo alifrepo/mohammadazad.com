@@ -1,0 +1,900 @@
+// ==========================================================================
+// Cases (first used by the case management system: a report moves from the admin office to the section manager
+// and the investigation team, and back): the hero's case card, the status ribbons, and the case tracker that
+// follows one case through every role. portfolio.js drives the tracker (data-pf-case) and the hero field
+// ==========================================================================
+
+@use 'base';
+
+// the product's statuses, in its own ribbon colours
+$pf-case-status: (
+  new: (125, 211, 252),
+  progress: (9, 166, 255),
+  returned: (255, 157, 28),
+  final: (167, 139, 250),
+  reopened: (251, 191, 36),
+  closed: (47, 211, 120),
+  archived: (148, 163, 184),
+);
+
+@function rgb-list($c) {
+  @return #{nth($c, 1)}, #{nth($c, 2)}, #{nth($c, 3)};
+}
+
+@each $name, $c in $pf-case-status {
+  .pf-st-#{$name} {
+    --pf-st-rgb: #{rgb-list($c)};
+  }
+}
+
+// a status ribbon, cut like the product's (a trapezoid hanging off the card's top edge)
+.pf-ribbon {
+  --pf-st-rgb: 9, 166, 255;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 14px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: #04101f;
+  background: rgb(var(--pf-st-rgb));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 8px 100%);
+  transition: background-color 0.4s;
+
+  span[lang='ar'] {
+    font-weight: 700;
+    opacity: 0.75;
+  }
+}
+
+// -------------------------
+// Hero glass: a case card as on the inbox, and the inbox's counts
+// -------------------------
+.pf-case-mini {
+  display: grid;
+  gap: 8px;
+
+  .pf-ribbon {
+    justify-self: start;
+    margin: -14px 0 2px;
+  }
+
+  b {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  small {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  em {
+    padding: 1px 7px;
+    font-style: normal;
+    color: #ff8b80;
+    background: rgba(255, 120, 110, 0.14);
+    @include base.pf-cut(3px);
+  }
+}
+
+.pf-donut.is-cases {
+  background: conic-gradient(rgb(47, 211, 120) 0 59%, rgb(255, 157, 28) 0 82%, rgb(9, 166, 255) 0 96%, rgb(167, 139, 250) 0);
+}
+
+// -------------------------
+// Overview: the seven statuses as ribbons, stacked
+// -------------------------
+.pf-viz-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 260px;
+
+  .pf-ribbon {
+    padding: 2px 10px 3px;
+    font-size: 10px;
+    transition: transform 0.45s base.$pf-ease calc(var(--k, 0) * 0.07s), opacity 0.45s calc(var(--k, 0) * 0.07s);
+  }
+
+  .pf-stat:hover & .pf-ribbon {
+    transform: translateY(-2px);
+  }
+}
+
+.pf-inview-ready [data-pf-inview]:not(.is-in) .pf-viz-status .pf-ribbon {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+// -------------------------
+// Case tracker: the stage line on top; the case card with what you can do now on the left; the action log on
+// the right. The status colour (--pf-case-rgb) and the stage (--pf-case-p, 0 to 1) are set by portfolio.js
+// -------------------------
+.pf-case {
+  --pf-case-rgb: 148, 163, 184;
+  --pf-case-p: 0;
+  margin-top: 48px;
+  padding: clamp(16px, 2.6vw, 34px);
+  @include base.pf-cut-bg(16px, base.$pf-card); // the live content repaints often: the fill holds its own cut
+}
+
+// the six stages, joined by a line that fills as the case moves on
+.pf-case-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0 0 clamp(20px, 3vw, 34px);
+  padding: 0;
+  list-style: none;
+
+  // the line runs between the first and last stage's tiles
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 21px;
+    left: calc(100% / 12);
+    height: 2px;
+  }
+
+  &::before {
+    right: calc(100% / 12);
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 5px, transparent 5px 9px);
+  }
+
+  &::after {
+    width: calc((100% - 100% / 6) * var(--pf-case-p));
+    background: linear-gradient(90deg, var(--pf-accent), rgb(var(--pf-case-rgb)));
+    box-shadow: 0 0 12px rgba(var(--pf-case-rgb), 0.6);
+    transition: width 0.7s base.$pf-ease, background 0.4s;
+  }
+
+  li {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  // each stage is a tab: pick one and the case jumps there (portfolio.js)
+  .pf-case-tab {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    width: 100%;
+    padding: 0 4px 4px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.45);
+    background: none;
+    border: 0;
+    transition: color 0.3s;
+
+    // the glow behind the stage that's on (the tile itself is clipped, so it can't carry a shadow)
+    &::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(var(--pf-case-rgb), 0.55), transparent);
+      opacity: 0;
+      transform: translateX(-50%) scale(0.6);
+      transition: opacity 0.4s, transform 0.5s base.$pf-ease;
+      pointer-events: none;
+    }
+
+    &:hover {
+      color: #fff;
+
+      i {
+        --al-border-bg: rgba(var(--pf-accent-rgb), 0.8);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pf-accent);
+      outline-offset: 4px;
+    }
+  }
+
+  // the stage tile: alfuix cuts its corners and draws the border along the cut
+  i {
+    --al-border-bg: rgba(255, 255, 255, 0.16);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 6px;
+    font-size: 18px;
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.5);
+    background: #0a1830;
+    transition: color 0.3s, background-color 0.3s, transform 0.4s base.$pf-ease;
+  }
+
+  b {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .is-done .pf-case-tab {
+    color: rgba(255, 255, 255, 0.8);
+
+    i {
+      --al-border-bg: rgba(var(--pf-accent-rgb), 0.55);
+      color: var(--pf-accent);
+      background: #0c2442;
+    }
+  }
+
+  .is-now .pf-case-tab {
+    color: #fff;
+
+    &::before {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    i {
+      --al-border-bg: rgba(255, 255, 255, 0.55);
+      color: #04101f;
+      background: rgb(var(--pf-case-rgb));
+      transform: translateY(-2px) scale(1.06);
+    }
+
+    small {
+      color: rgb(var(--pf-case-rgb));
+    }
+  }
+
+  // phones: the tiles and the stage that's on, nothing else
+  @media (max-width: 575.98px) {
+    &::before,
+    &::after {
+      top: 16px;
+    }
+
+    i {
+      width: 32px;
+      height: 32px;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    b {
+      font-size: 10px;
+    }
+
+    small {
+      display: none;
+    }
+
+    li:not(.is-now) b {
+      opacity: 0;
+    }
+
+    .pf-case-tab::before {
+      top: -14px;
+      width: 52px;
+      height: 52px;
+    }
+  }
+}
+
+.pf-case-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(16px, 2.4vw, 32px);
+  align-items: stretch;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// the case, as on the product's inbox: its ribbon, number, type and the people on both sides
+.pf-case-card {
+  --al-border-bg: rgba(var(--pf-case-rgb), 0.45);
+  position: relative;
+  padding: 0 clamp(16px, 2vw, 24px) clamp(16px, 2vw, 22px);
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(var(--pf-case-rgb), 0.16), transparent 60%),
+    rgba(8, 22, 46, 0.7);
+  transition: background 0.5s;
+
+  > .pf-ribbon {
+    margin-bottom: 14px;
+    background: rgb(var(--pf-case-rgb));
+  }
+}
+
+.pf-case-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  > i {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    color: rgb(var(--pf-case-rgb));
+    background: rgba(var(--pf-case-rgb), 0.14);
+    clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+    transition: color 0.4s, background-color 0.4s;
+  }
+
+  small {
+    display: block;
+    font-family: var(--bs-font-monospace);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  b {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+
+    span {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.6);
+    }
+  }
+}
+
+.pf-case-sla {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+  padding: 4px 6px 4px 10px;
+  font-family: var(--bs-font-monospace);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.06);
+  @include base.pf-cut(5px);
+
+  b {
+    display: grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    font-size: 12px;
+    color: #fff;
+    background: var(--pf-accent);
+    border-radius: 50%; // the product's SLA counter is a dot
+    transition: background-color 0.3s;
+  }
+
+  &.is-low b {
+    background: #ff5c5c;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// the facts: two columns of label and value
+.pf-case-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  div {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  dt {
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  em {
+    padding: 1px 8px;
+    font-size: 11px;
+    font-style: normal;
+    color: #ff8b80;
+    background: rgba(255, 120, 110, 0.14);
+    @include base.pf-cut(3px);
+
+    &.is-info {
+      color: #ffb86b;
+      background: rgba(255, 157, 28, 0.14);
+    }
+  }
+
+  .pf-role {
+    padding: 3px 9px;
+    font-size: 10px;
+  }
+}
+
+// both sides: who reported it and who it is about
+.pf-case-sides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+
+  > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.85);
+    --al-border-bg: color-mix(in srgb, var(--c) 55%, transparent);
+    background: color-mix(in srgb, var(--c) 7%, transparent);
+
+    i {
+      font-size: 18px;
+      color: var(--c);
+    }
+
+    small {
+      display: block;
+      font-family: var(--bs-font-monospace);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+    }
+  }
+
+  > i {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  // phones: one side above the other
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+
+    > i {
+      display: none;
+    }
+  }
+}
+
+// what the case holds so far
+.pf-case-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.035);
+    @include base.pf-cut(6px);
+  }
+
+  b {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+
+  span {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 575.98px) {
+    gap: 6px;
+
+    li {
+      padding: 8px 9px;
+    }
+
+    span {
+      font-size: 9.5px;
+    }
+  }
+}
+
+// what the role holding the case can do now
+.pf-case-now {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+
+  > p {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+}
+
+.pf-case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.pf-case-act {
+  --al-corner-bg: transparent;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 0;
+  transition: background-color 0.25s, color 0.25s, box-shadow 0.25s, transform 0.2s, opacity 0.25s;
+  animation: pf-case-in 0.4s base.$pf-ease both;
+
+  &.is-main {
+    color: #04101f;
+    background: var(--pf-accent);
+
+    &:hover {
+      background: #4cc0ff;
+    }
+  }
+
+  &.is-main {
+    --al-border-bg: transparent;
+  }
+
+  &.is-step {
+    --al-border-bg: rgba(var(--pf-accent-rgb), 0.6);
+    color: #fff;
+    background: rgba(var(--pf-accent-rgb), 0.16);
+
+    &:hover {
+      background: rgba(var(--pf-accent-rgb), 0.28);
+    }
+  }
+
+  &.is-back {
+    --al-border-bg: rgba(255, 157, 28, 0.55);
+    color: #ffb86b;
+    background: rgba(255, 157, 28, 0.1);
+
+    &:hover {
+      background: rgba(255, 157, 28, 0.2);
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  // the autoplay's next move, so you can see what it is about to do
+  // (alfuix draws the border with ::after, so the pulse uses ::before: a white frame inside the cut)
+  &.is-next {
+    --al-border-bg: #fff;
+  }
+
+  &.is-next::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.14);
+    animation: pf-case-next 1.3s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes pf-case-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes pf-case-next {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.pf-case-note {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+
+  i {
+    color: var(--pf-accent);
+  }
+}
+
+// the action log: newest on top, a line through the role dots
+// the log box follows the case card's height: the card sets the row, the log scrolls inside what's left
+.pf-case-logbox {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+  min-height: 0;
+  padding: clamp(16px, 2vw, 22px);
+  background: rgba(255, 255, 255, 0.025);
+
+  .pf-case-loghead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    h3 {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+
+      span {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.5);
+      }
+    }
+
+    small {
+      font-family: var(--bs-font-monospace);
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+  }
+}
+
+.pf-case-logwrap {
+  position: relative;
+  min-height: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--pf-accent);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 991.98px) {
+    height: 380px;
+  }
+}
+
+.pf-case-log {
+  position: absolute;
+  inset: 0;
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 6px 28px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--pf-accent-rgb), 0.4) transparent;
+  // a fade at the foot, so the scroll reads as more below
+  -webkit-mask: linear-gradient(#000 calc(100% - 40px), transparent);
+  mask: linear-gradient(#000 calc(100% - 40px), transparent);
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 15px;
+    width: 1px;
+    background: linear-gradient(rgba(255, 255, 255, 0.2), transparent);
+  }
+}
+
+.pf-case-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+
+  &.is-new {
+    animation: pf-case-log 0.6s base.$pf-ease both;
+  }
+
+  // older entries step back
+  &:nth-child(n + 4) {
+    opacity: 0.55;
+  }
+
+  > div {
+    display: grid;
+    gap: 2px;
+    padding: 9px 12px;
+    --al-border-bg: rgba(var(--pf-role-rgb), 0.35);
+    background: rgba(var(--pf-role-rgb), 0.06);
+  }
+
+  &:first-child > div {
+    --al-border-bg: rgba(var(--pf-role-rgb), 0.75);
+    background: rgba(var(--pf-role-rgb), 0.12);
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.5);
+
+    b {
+      font-weight: 500;
+      color: rgb(var(--pf-role-rgb));
+    }
+  }
+
+  strong {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  span {
+    font-size: 12px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.pf-case-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+  color: rgb(var(--pf-role-rgb));
+  background: rgba(var(--pf-role-rgb), 0.6);
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+
+  // the fill, a hexagon 1px inside the border one
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 1.5px;
+    background: #0a1830;
+    clip-path: inherit;
+  }
+
+  i {
+    position: relative;
+  }
+}
+
+@keyframes pf-case-log {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+// the rules under the tracker
+.pf-case-rules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: clamp(18px, 2.4vw, 26px) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    @include base.pf-cut(8px);
+  }
+
+  i {
+    font-size: 18px;
+    color: var(--pf-accent);
+  }
+
+  b {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 13.5px;
+    color: #fff;
+  }
+
+  span {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-case-act,
+  .pf-case-entry.is-new {
+    animation: none;
+  }
+
+  .pf-case-act.is-next::before {
+    animation: none;
+  }
+}

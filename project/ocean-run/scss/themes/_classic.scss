@@ -1,0 +1,57 @@
+// ==========================================================================
+// Theme · Classic: realistic ocean. Midnight navy, champagne gold and pearl,
+// with a serif display face for a quiet, five-star feel.
+// ==========================================================================
+[data-theme='classic'] {
+  --or-bg: #050f1a;
+  --or-bg-rgb: 4, 12, 21;
+  --or-bg-2: #0a1c2d;
+  --or-surface: rgba(6, 18, 30, .72);
+  --or-surface-2: rgba(9, 25, 40, .9);
+  --or-surface-hi: rgba(201, 168, 106, .09);
+  --or-bar: rgba(5, 15, 26, .78);
+  --or-ink: #f4ede1;
+  --or-ink-2: rgba(244, 237, 225, .74);
+  --or-ink-3: rgba(244, 237, 225, .5);
+  --or-accent: #c9a86a;
+  --or-accent-2: #ead6a6;
+  --or-accent-3: #9c7b43;
+  --or-accent-rgb: 201, 168, 106;
+  --or-alt: #8fd0d8;
+  --or-nitro: #ffcf6e;            // Grand Race nitro: golden, like the nitro pearls
+  --or-nitro-rgb: 255, 207, 110;
+  --or-line: rgba(201, 168, 106, .22);
+  --or-line-2: rgba(201, 168, 106, .48);
+  --or-on-accent: #0b1622;
+  --or-cta: linear-gradient(135deg, #ecd7a4 0%, #c9a86a 48%, #a6834a 100%);
+  --or-cta-hover: linear-gradient(135deg, #f5e6c0 0%, #d8ba7e 48%, #b69254 100%);
+  --or-stage: radial-gradient(90% 80% at 50% 0%, rgba(143, 208, 216, .28), transparent 65%), linear-gradient(180deg, #0f4655 0%, #0a2c3d 55%, #06192a 100%);
+  --or-text-glow: none;
+  --or-font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --or-font-num: 'Cormorant Garamond', 'Times New Roman', serif;
+  --or-font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --or-display-weight: 500;
+  --or-display-tracking: .005em;
+  --or-display-scale: 1;
+  --or-num-scale: 1.12;
+  // lobby vignette: the 3D tour shows through the middle, the edges stay calm behind the bars
+  --or-veil: radial-gradient(120% 95% at 50% 48%, rgba(4, 12, 21, .52) 0%, rgba(4, 12, 21, .74) 58%, rgba(4, 12, 21, .92) 100%);
+
+  // Bootstrap bridge: also drives the alfuix *-primary utilities
+  --bs-body-bg: #050f1a;
+  --bs-body-color: #f4ede1;
+  --bs-body-font-family: var(--or-font-body);
+  --bs-emphasis-color: #fff;
+  --bs-secondary-color: rgba(244, 237, 225, .74);
+  --bs-tertiary-bg: #0a1c2d;
+  --bs-border-color: rgba(201, 168, 106, .22);
+  --bs-primary: #c9a86a;
+  --bs-primary-rgb: 201, 168, 106;
+  --bs-secondary: #0a1c2d;
+  --bs-secondary-rgb: 10, 28, 45;
+  --bs-link-color: #ead6a6;
+  --bs-link-color-rgb: 234, 214, 166;
+  --bs-link-hover-color: #ffffff;
+  --bs-link-hover-color-rgb: 255, 255, 255;
+  color-scheme: dark;
+}

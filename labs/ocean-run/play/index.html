@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-bs-theme="dark" data-theme="classic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06121f">
+<meta name="description" content="Ocean Run: an underwater racing game. Escape the Mega Shark or race rival fish through four ocean tracks, in a realistic Classic theme or a neon Cyber theme.">
+<title>Ocean Run</title>
+<!-- link previews when the game link is posted. og:image / twitter:image need an absolute URL to a 1200 × 630 picture
+     on the live site; add them once the game is hosted (Download on the Share panel makes a picture in that size) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ocean Run · underwater racing game">
+<meta property="og:description" content="Escape the Mega Shark or race rival fish through four ocean tracks. Free to play in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- favicon: theme.js swaps it to the saved theme (Classic gold / Cyber neon) -->
+<link id="favicon" rel="icon" type="image/svg+xml" href="img/favicon-classic.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Orbitron:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alfuix@1.0.14/dist/css/alfuix.min.css">
+<link rel="stylesheet" href="css/main.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<div class="veil" aria-hidden="true"></div>
+
+<!-- ============ START SCREEN: a console-style front end, one decision per screen ============
+     01 Mode → 02 Players → 03 Fish → 04 Track → 05 Rivals (Grand Race only) → 06 Briefing. Top bar: brand, stepper, settings.
+     Bottom bar: Back (Esc), your choices (click to jump), Next / Start (Enter). ← → browse fish, tracks and rivals. -->
+<main id="menu" class="lobby" aria-label="Start screen">
+  <header class="lobby-bar">
+    <div class="container-xxl lobby-bar__in">
+      <a class="brand" href="#menu" aria-label="Ocean Run: back to the first step" title="Back to the first step">
+        <span class="brand__mark al-corner al-ts-12 al-be-12 al-border al-border-1" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21C11 13.5 15.5 7.5 23 5.5c-2.2 4.8-2.6 10-1.2 15.5"/><path d="M4.5 25c2.5-1.4 5-1.4 7.5 0s5 1.4 7.5 0 5-1.4 7.5 0"/></svg>
+        </span>
+        <span class="brand__text"><span class="brand__name">Ocean Run</span><span class="brand__tag">The deep-sea grand tour</span></span>
+      </a>
+      <nav class="stepper" aria-label="Setup steps">
+        <ol class="stepper__list">
+          <li><button class="stepper__item" type="button" data-go="0"><span class="stepper__no al-hexa al-hexa-border">01</span><span class="stepper__label">Mode</span></button></li>
+          <li><button class="stepper__item" type="button" data-go="1"><span class="stepper__no al-hexa al-hexa-border">02</span><span class="stepper__label">Players</span></button></li>
+          <li><button class="stepper__item" type="button" data-go="2"><span class="stepper__no al-hexa al-hexa-border">03</span><span class="stepper__label">Fish</span></button></li>
+          <li><button class="stepper__item" type="button" data-go="3"><span class="stepper__no al-hexa al-hexa-border">04</span><span class="stepper__label">Track</span></button></li>
+          <li><button class="stepper__item" type="button" data-go="4"><span class="stepper__no al-hexa al-hexa-border">05</span><span class="stepper__label">Rivals</span></button></li>
+          <li><button class="stepper__item" type="button" data-go="5"><span class="stepper__no al-hexa al-hexa-border">06</span><span class="stepper__label">Briefing</span></button></li>
+        </ol>
+      </nav>
+      <div class="lobby-bar__tools">
+        <div class="seg seg--theme al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="Game theme">
+          <input type="radio" class="btn-check" name="theme" id="th-classic" value="classic" autocomplete="off">
+          <label class="seg__opt al-corner al-ts-10 al-be-8" for="th-classic"><i class="bi bi-water"></i><span>Classic</span></label>
+          <input type="radio" class="btn-check" name="theme" id="th-cyber" value="cyber" autocomplete="off">
+          <label class="seg__opt al-corner al-ts-8 al-be-10" for="th-cyber"><i class="bi bi-cpu"></i><span>Cyber</span></label>
+        </div>
+        <button class="icon-btn sba al-corner al-ts-8 al-be-8 al-border al-border-1" type="button"></button>
+        <button class="icon-btn sbs al-corner al-ts-8 al-be-8 al-border al-border-1" type="button"></button>
+        <button id="hb" class="icon-btn icon-btn--label al-corner al-ts-8 al-be-8 al-border al-border-1" type="button"><i class="bi bi-question-lg"></i><span>Help</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lobby-stage">
+    <!-- 01 · MODE -->
+    <section class="screen" data-step="0" aria-labelledby="h-mode">
+      <div class="container-xxl">
+        <div class="hero">
+          <p class="eyebrow">Welcome aboard</p>
+          <h1 class="hero__title">Ocean <em>Run</em></h1>
+          <p class="hero__lead">Choose how you want to play. You can change anything before the start.</p>
+        </div>
+        <h2 id="h-mode" class="visually-hidden">Choose a mode</h2>
+        <div class="row g-3 modes" role="radiogroup" aria-labelledby="h-mode">
+          <div class="col-md-6 col-xl-3">
+            <input type="radio" class="btn-check" name="mode" id="mode-run" value="0" checked autocomplete="off">
+            <label class="mode-card al-corner al-ts-24 al-be-24 al-border al-border-1" for="mode-run">
+              <span class="mode-card__top"><span class="mode-card__icon al-hexa" aria-hidden="true"><i class="bi bi-lightning-charge"></i></span><span class="mode-card__check" aria-hidden="true"><i class="bi bi-check-lg"></i></span></span>
+              <span class="mode-card__kicker">Solo · High score</span>
+              <span class="mode-card__title">Run &amp; Escape</span>
+              <span class="mode-card__text">Collect fish, dodge obstacles and outswim the Mega Shark across four tracks in a row.</span>
+              <span class="mode-card__facts"><span>1 player</span><span>4 levels</span><span>Shark chase</span></span>
+            </label>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <input type="radio" class="btn-check" name="mode" id="mode-race" value="1" autocomplete="off">
+            <label class="mode-card al-corner al-ts-24 al-be-24 al-border al-border-1" for="mode-race">
+              <span class="mode-card__top"><span class="mode-card__icon al-hexa" aria-hidden="true"><i class="bi bi-trophy"></i></span><span class="mode-card__check" aria-hidden="true"><i class="bi bi-check-lg"></i></span></span>
+              <span class="mode-card__kicker">Solo · Versus</span>
+              <span class="mode-card__title">Grand Race</span>
+              <span class="mode-card__text">Three laps against three AI rivals you choose. Hold the gas, steer through every bend, and grab nitro cells for boosts.</span>
+              <span class="mode-card__facts"><span>1 player</span><span>3 laps</span><span>3 AI rivals</span></span>
+            </label>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <input type="radio" class="btn-check" name="mode" id="mode-duel" value="2" autocomplete="off">
+            <label class="mode-card al-corner al-ts-24 al-be-24 al-border al-border-1" for="mode-duel">
+              <span class="mode-card__top"><span class="mode-card__icon al-hexa" aria-hidden="true"><i class="bi bi-people"></i></span><span class="mode-card__check" aria-hidden="true"><i class="bi bi-check-lg"></i></span></span>
+              <span class="mode-card__kicker">Split screen · Versus</span>
+              <span class="mode-card__title">Two-player race</span>
+              <span class="mode-card__text">Race a friend side by side on one keyboard: head to head, or with one or two AI rivals.</span>
+              <span class="mode-card__warn"><i class="bi bi-keyboard" aria-hidden="true"></i>Needs a keyboard: Player 2 has no touch controls</span>
+              <span class="mode-card__facts"><span>2 players</span><span>0–2 AI rivals</span><span>Keyboard</span></span>
+            </label>
+          </div>
+          <!-- a single-player season: one round per track, unlocked one by one, saved per player (js/champ.js) -->
+          <div class="col-md-6 col-xl-3">
+            <input type="radio" class="btn-check" name="mode" id="mode-champ" value="3" autocomplete="off">
+            <label class="mode-card al-corner al-ts-24 al-be-24 al-border al-border-1" for="mode-champ">
+              <span class="mode-card__top"><span class="mode-card__icon al-hexa" aria-hidden="true"><i class="bi bi-flag"></i></span><span class="mode-card__check" aria-hidden="true"><i class="bi bi-check-lg"></i></span></span>
+              <span class="mode-card__kicker">Solo · Season</span>
+              <span class="mode-card__title">Championship</span>
+              <span class="mode-card__text">A season of eight rounds against the same three rivals. Win a round to unlock the next track, score points and take the title.</span>
+              <span class="mode-card__facts"><span>1 player</span><span id="chFact">8 rounds</span><span>Saved</span></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · PLAYERS: who is playing (one name, two in a two-player race) and that player's log (js/profile.js) -->
+    <section class="screen" data-step="1" aria-labelledby="h-who" hidden>
+      <div class="container-xxl">
+        <header class="screen__head"><div><p class="eyebrow" data-eb="Players">Step 02 · Players</p><h2 id="h-who" class="screen__title">Who's playing?</h2></div></header>
+        <div class="row g-3 g-xl-4">
+          <div class="col-lg-5">
+            <div class="who">
+              <div id="who1" class="who__card al-corner al-ts-16 al-be-16 al-border al-border-1" style="--pc:#ffffff">
+                <label class="who__field" for="pn1"><span><b class="who__tag">P1</b> Your name</span></label>
+                <span class="who__box al-corner al-ts-8 al-be-8 al-border al-border-1"><input id="pn1" class="who__input" type="text" maxlength="16" placeholder="Player 1" spellcheck="false" autocomplete="off" enterkeyhint="next"></span>
+                <div id="known1" class="who__known" role="group" aria-label="Names played before"></div>
+              </div>
+              <div id="who2" class="who__card al-corner al-ts-16 al-be-16 al-border al-border-1" style="--pc:#ffcf4a" hidden>
+                <label class="who__field" for="pn2"><span><b class="who__tag">P2</b> Your friend's name</span></label>
+                <span class="who__box al-corner al-ts-8 al-be-8 al-border al-border-1"><input id="pn2" class="who__input" type="text" maxlength="16" placeholder="Player 2" spellcheck="false" autocomplete="off" enterkeyhint="next"></span>
+                <div id="known2" class="who__known" role="group" aria-label="Names played before"></div>
+              </div>
+            </div>
+            <p class="field-note">Pick a name you played with before, or type a new one: every name keeps its own scores and history, and in Grand Race it floats over that player's fish. Left empty, you play as Player 1. Kept in cookies on this device until you clear them.</p>
+          </div>
+          <div class="col-lg-7">
+            <div class="panel log al-corner al-ts-24 al-be-24 al-border al-border-1">
+              <div class="log__head">
+                <div class="seg seg--log al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="Show">
+                  <input type="radio" class="btn-check" name="logv" id="logv-0" value="0" checked autocomplete="off">
+                  <label class="seg__opt al-corner al-ts-10 al-be-8" for="logv-0"><i class="bi bi-journal-text"></i><span>Captain's log</span></label>
+                  <input type="radio" class="btn-check" name="logv" id="logv-1" value="1" autocomplete="off">
+                  <label class="seg__opt al-corner al-ts-8 al-be-10" for="logv-1"><i class="bi bi-trophy"></i><span>Hall of fame</span></label>
+                </div>
+                <div id="logWho" class="log__who" role="radiogroup" aria-label="Whose log"></div>
+              </div>
+              <div id="logBody" class="log__body"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · FISH -->
+    <section class="screen" data-step="2" aria-labelledby="h-fish" hidden>
+      <div class="container-xxl">
+        <header class="screen__head">
+          <div><p class="eyebrow" data-eb="Companion">Step 03 · Companion</p><h2 id="h-fish" class="screen__title">Choose your fish</h2></div>
+          <div class="screen__tools">
+            <div id="pickBar" class="seg seg--pick al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="Who is choosing" hidden>
+              <input type="radio" class="btn-check" name="pick" id="pick-1" value="0" checked autocomplete="off">
+              <label class="seg__opt al-corner al-ts-10 al-be-8" for="pick-1"><b>P1</b><span id="pick1Name"></span></label>
+              <input type="radio" class="btn-check" name="pick" id="pick-2" value="1" autocomplete="off">
+              <label class="seg__opt al-corner al-ts-8 al-be-10" for="pick-2"><b>P2</b><span id="pick2Name"></span></label>
+            </div>
+            <!-- the colour of the fish being viewed: natural, presets or any colour (renderTint() in js/ui.js) -->
+            <div class="tint al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="Colour of the fish">
+              <span class="tint__lbl"><i class="bi bi-palette" aria-hidden="true"></i><span>Colour</span></span>
+              <div id="tint" class="tint__opts"></div>
+            </div>
+          </div>
+        </header>
+        <div class="row g-3 g-xl-4">
+          <div class="col-lg-3 order-2 order-lg-1 roster-col"><div id="c0" class="roster roster--fish roster--fill" role="radiogroup" aria-labelledby="h-fish"></div></div>
+          <div class="col-lg-5 order-1 order-lg-2">
+            <div id="pv" class="showcase al-corner al-ts-24 al-be-24 al-border al-border-1">
+              <canvas id="pvc" aria-label="3D preview of the selected fish"></canvas>
+              <span class="showcase__badge"><span class="showcase__dot"></span>Live preview</span>
+              <button id="fPrev" class="nav-arrow nav-arrow--prev al-corner al-ts-8 al-be-8 al-border al-border-1" type="button" aria-label="Previous fish"><i class="bi bi-chevron-left"></i></button>
+              <button id="fNext" class="nav-arrow nav-arrow--next al-corner al-ts-8 al-be-8 al-border al-border-1" type="button" aria-label="Next fish"><i class="bi bi-chevron-right"></i></button>
+              <div class="showcase__tools">
+                <button id="ld" class="chip-btn al-corner al-ts-6 al-be-6" type="button" title="Replace the dolphin's shape with your own .glb model"><i class="bi bi-box"></i> Load .glb</button>
+                <button id="fl" class="chip-btn al-corner al-ts-6 al-be-6" type="button" title="Flip the model if it faces backwards"><i class="bi bi-arrow-left-right"></i> Flip</button>
+                <input id="gf" type="file" accept=".glb" hidden>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 order-3">
+            <div class="panel al-corner al-ts-20 al-be-20 al-border al-border-1">
+              <div id="showcaseBody" class="showcase__body">
+                <p id="fishKicker" class="showcase__kicker"></p>
+                <h3 id="fishName" class="showcase__name"></h3>
+                <p id="fishSci" class="showcase__sci"></p>
+                <p id="fishDesc" class="showcase__desc"></p>
+                <div id="fishAbility" class="ability al-corner al-ts-10 al-be-10 al-border al-border-1" hidden></div>
+                <div id="fishStats" class="meters"></div>
+                <div id="fishSpecs" class="specs row g-0"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · TRACK -->
+    <section class="screen" data-step="3" aria-labelledby="h-track" hidden>
+      <div class="container-xxl">
+        <header class="screen__head"><div><p class="eyebrow" data-eb="Route">Step 04 · Route</p><h2 id="h-track" class="screen__title">Choose a track</h2></div></header>
+        <div class="row g-3 g-xl-4">
+          <div class="col-lg-4 order-2 order-lg-1 roster-col"><div id="trk" class="roster roster--tracks roster--fill" role="radiogroup" aria-labelledby="h-track"></div></div>
+          <div class="col-lg-8 order-1 order-lg-2">
+            <div class="panel route al-corner al-ts-24 al-be-24 al-border al-border-1">
+              <div class="route__map">
+                <canvas id="trkMap" aria-label="Map of the selected track"></canvas>
+                <span class="showcase__badge"><span class="showcase__dot"></span>Live tour</span>
+                <button id="tPrev" class="nav-arrow nav-arrow--prev al-corner al-ts-8 al-be-8 al-border al-border-1" type="button" aria-label="Previous track"><i class="bi bi-chevron-left"></i></button>
+                <button id="tNext" class="nav-arrow nav-arrow--next al-corner al-ts-8 al-be-8 al-border al-border-1" type="button" aria-label="Next track"><i class="bi bi-chevron-right"></i></button>
+              </div>
+              <div class="route__info">
+                <p id="trkNo" class="showcase__kicker"></p>
+                <h3 id="trkName" class="showcase__name"></h3>
+                <p id="trkBlurb" class="showcase__desc"></p>
+                <dl id="trkFacts" class="facts"></dl>
+              </div>
+            </div>
+            <!-- Championship only: the season calendar and standings (chPanel() in js/champ.js) -->
+            <div id="chBox" class="panel champ al-corner al-ts-24 al-be-24 al-border al-border-1" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · RIVALS (Grand Race only): the AI fish you race, picked one by one or random every race (js/ui.js) -->
+    <section class="screen" data-step="4" aria-labelledby="h-riv" hidden>
+      <div class="container-xxl">
+        <header class="screen__head">
+          <div><p class="eyebrow" data-eb="Rivals">Step 05 · Rivals</p><h2 id="h-riv" class="screen__title">Choose your rivals</h2></div>
+          <div class="screen__tools">
+            <!-- two-player race only: just the two of you, or one or two computer rivals as well -->
+            <div id="rivCount" class="seg seg--rivn al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="Computer rivals in the race" hidden>
+              <input type="radio" class="btn-check" name="rivn" id="rivn-0" value="0" autocomplete="off">
+              <label class="seg__opt al-corner al-ts-10 al-be-8" for="rivn-0"><i class="bi bi-people"></i><span>Head to head</span></label>
+              <input type="radio" class="btn-check" name="rivn" id="rivn-1" value="1" autocomplete="off">
+              <label class="seg__opt al-corner al-ts-8 al-be-8" for="rivn-1"><span>+1 rival</span></label>
+              <input type="radio" class="btn-check" name="rivn" id="rivn-2" value="2" checked autocomplete="off">
+              <label class="seg__opt al-corner al-ts-8 al-be-10" for="rivn-2"><span>+2 rivals</span></label>
+            </div>
+            <div class="seg seg--riv al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="How the rivals are chosen">
+              <input type="radio" class="btn-check" name="rivmode" id="riv-pick" value="0" checked autocomplete="off">
+              <label class="seg__opt al-corner al-ts-10 al-be-8" for="riv-pick"><i class="bi bi-hand-index"></i><span>Your picks</span></label>
+              <input type="radio" class="btn-check" name="rivmode" id="riv-rand" value="1" autocomplete="off">
+              <label class="seg__opt al-corner al-ts-8 al-be-10" for="riv-rand"><i class="bi bi-dice-5"></i><span>Random every race</span></label>
+            </div>
+            <button id="rivShuffle" class="btn-lux al-corner al-ts-10 al-be-10 al-border al-border-1" type="button"><i class="bi bi-shuffle"></i> Shuffle</button>
+          </div>
+        </header>
+        <div id="rivSlots" class="row g-3 rivals" role="radiogroup" aria-label="Rival to change"></div>
+        <p id="rivLock" class="field-label rivals__hint rivals__lock" hidden><i class="bi bi-lock-fill" aria-hidden="true"></i> Season field · your rivals stay the same until the season ends</p>
+        <p id="rivHint" class="field-label rivals__hint">Pick a fish for <b id="rivFor">Rival 1</b> · your own fish can't be a rival</p>
+        <div id="rivRoster" class="roster roster--fish roster--rivals" role="radiogroup" aria-labelledby="rivHint"></div>
+      </div>
+    </section>
+
+    <!-- 06 · BRIEFING -->
+    <section class="screen" data-step="5" aria-labelledby="h-brief" hidden>
+      <div class="container-xxl">
+        <header class="screen__head"><div><p class="eyebrow" data-eb="Briefing">Step 06 · Briefing</p><h2 id="h-brief" class="screen__title">Set the challenge</h2></div></header>
+        <div class="row g-3 g-xl-4 align-items-stretch">
+          <div class="col-lg-5">
+            <p class="field-label" id="lbl-diff">Difficulty</p>
+            <div class="row g-2" role="radiogroup" aria-labelledby="lbl-diff">
+              <div class="col-4">
+                <input type="radio" class="btn-check" name="diff" id="df-0" value="0" autocomplete="off">
+                <label class="diff-card al-corner al-ts-16 al-be-16 al-border al-border-1" for="df-0"><i class="diff-card__icon bi bi-water" aria-hidden="true"></i><span class="diff-card__name">Easy</span><span class="diff-card__tag">Fewer, smaller obstacles</span></label>
+              </div>
+              <div class="col-4">
+                <input type="radio" class="btn-check" name="diff" id="df-1" value="1" checked autocomplete="off">
+                <label class="diff-card al-corner al-ts-16 al-be-16 al-border al-border-1" for="df-1"><i class="diff-card__icon bi bi-tsunami" aria-hidden="true"></i><span class="diff-card__name">Normal</span><span class="diff-card__tag">The intended challenge</span></label>
+              </div>
+              <div class="col-4">
+                <input type="radio" class="btn-check" name="diff" id="df-2" value="2" autocomplete="off">
+                <label class="diff-card al-corner al-ts-16 al-be-16 al-border al-border-1" for="df-2"><i class="diff-card__icon bi bi-lightning" aria-hidden="true"></i><span class="diff-card__name">Hard</span><span class="diff-card__tag">Dense, big and fast</span></label>
+              </div>
+            </div>
+            <p id="diffNote" class="field-note"></p>
+            <p class="field-label mt-4" id="lbl-cam">Camera</p>
+            <div class="row g-2" role="radiogroup" aria-labelledby="lbl-cam">
+              <div class="col-6">
+                <input type="radio" class="btn-check" name="cam" id="cam-close" value="0" checked autocomplete="off">
+                <label class="diff-card al-corner al-ts-16 al-be-16 al-border al-border-1" for="cam-close"><i class="diff-card__icon bi bi-camera-video" aria-hidden="true"></i><span class="diff-card__name">Close</span><span class="diff-card__tag">Right behind your fish: the fastest feel</span></label>
+              </div>
+              <div class="col-6">
+                <input type="radio" class="btn-check" name="cam" id="cam-wide" value="1" autocomplete="off">
+                <label class="diff-card al-corner al-ts-16 al-be-16 al-border al-border-1" for="cam-wide"><i class="diff-card__icon bi bi-arrows-fullscreen" aria-hidden="true"></i><span class="diff-card__name">Wide</span><span class="diff-card__tag">Higher and further back: see more around you</span></label>
+              </div>
+            </div>
+            <p id="camNote" class="field-note"></p>
+            <button id="hzHelp" class="chip-btn chip-btn--link al-corner al-ts-6 al-be-6" type="button"><i class="bi bi-info-circle"></i> Hazards and controls for this route</button>
+          </div>
+          <!-- live camera: the stage behind shows the chosen chase camera following your fish, centred in this frame -->
+          <div class="col-lg-7 d-none d-lg-block">
+            <div id="camview" class="camview al-corner al-ts-24 al-be-24 al-border al-border-1" role="img" aria-label="Live preview of the chosen camera">
+              <span class="showcase__badge"><span class="showcase__dot"></span>Live camera · <b id="camLbl">Close</b></span>
+              <span class="camview__hint">Your fish on this track, exactly as the game will show it</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="actionbar">
+    <div class="container-xxl actionbar__in">
+      <button id="back" class="btn-lux al-corner al-ts-10 al-be-10 al-border al-border-1" type="button"><i class="bi bi-arrow-left"></i><span>Back</span><kbd>Esc</kbd></button>
+      <div class="loadout" aria-label="Your choices">
+        <button class="loadout__chip" type="button" data-go="0"><span>Mode</span><b id="ldMode"></b></button>
+        <button class="loadout__chip loadout__chip--who" type="button" data-go="1"><span>Players</span><b id="ldWho"></b></button>
+        <button class="loadout__chip" type="button" data-go="2"><span>Fish</span><b id="ldFish"></b></button>
+        <button class="loadout__chip" type="button" data-go="3"><span>Track</span><b id="ldTrack"></b></button>
+        <button id="ldRivChip" class="loadout__chip" type="button" data-go="4"><span>Rivals</span><b id="ldRiv"></b></button>
+        <button class="loadout__chip" type="button" data-go="5"><span>Difficulty</span><b id="ldDiff"></b></button>
+      </div>
+      <button id="go" class="btn-cta al-clip al-ts-16 al-be-16 al-hover-glass-shine js-ripple" type="button"><span id="goLabel">Next</span><i class="bi bi-arrow-right"></i><kbd>Enter</kbd></button>
+    </div>
+  </footer>
+</main>
+
+<!-- ============ IN-GAME LAYERS ============ -->
+<div id="huds"></div><div id="split"></div><div id="cd"></div><div id="dg"></div>
+
+<div id="pz" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pzTitle">
+  <div class="dialog dialog--wide al-clip-border al-ts-32 al-be-32 al-t-8 al-extend-t-50 al-border-1">
+    <p class="dialog__eyebrow">Intermission</p>
+    <h2 id="pzTitle" class="dialog__title">Paused</h2>
+    <!-- the controls of the run or race in progress, filled by pauseCtl() in js/ui.js -->
+    <div id="pzCtl" class="pz-ctl al-corner al-ts-16 al-be-16 al-border al-border-1"></div>
+    <div class="d-grid gap-2 mt-4">
+      <button id="rs" class="btn-cta al-clip al-ts-12 al-be-12 al-hover-glass-shine js-ripple" type="button"><i class="bi bi-play-fill"></i><span>Resume</span></button>
+      <div class="d-flex gap-2">
+        <button id="ph" class="btn-lux flex-fill al-corner al-ts-10 al-be-10 al-border al-border-1" type="button"><i class="bi bi-question-lg"></i> Help</button>
+        <button id="qt" class="btn-lux flex-fill al-corner al-ts-10 al-be-10 al-border al-border-1" type="button"><i class="bi bi-box-arrow-left"></i> Quit to menu</button>
+      </div>
+      <!-- the ocean sounds and sound effects buttons live here too: phones show only the pause button in game -->
+      <div class="d-flex justify-content-center gap-2 mt-1">
+        <button class="icon-btn sba al-corner al-ts-8 al-be-8 al-border al-border-1" type="button"></button>
+        <button class="icon-btn sbs al-corner al-ts-8 al-be-8 al-border al-border-1" type="button"></button>
+      </div>
+    </div>
+    <p class="dialog__hint"><kbd>P</kbd> or <kbd>Esc</kbd> to resume</p>
+  </div>
+</div>
+
+<!-- reload guard: F5 or Ctrl / Cmd + R anywhere in the game opens this instead of reloading (askLeave() in js/game.js) -->
+<div id="leave" class="overlay overlay--top" role="alertdialog" aria-modal="true" aria-labelledby="leaveTitle" aria-describedby="leaveText">
+  <div class="dialog al-clip-border al-ts-32 al-be-32 al-t-8 al-extend-t-50 al-border-1">
+    <span class="dialog__icon al-hexa" aria-hidden="true"><i class="bi bi-arrow-clockwise"></i></span>
+    <p class="dialog__eyebrow">Hold on</p>
+    <h2 id="leaveTitle" class="dialog__title">Reload the game?</h2>
+    <p id="leaveText" class="dialog__text"></p>
+    <div class="d-grid gap-2 mt-4">
+      <button id="leaveStay" class="btn-cta al-clip al-ts-12 al-be-12 al-hover-glass-shine js-ripple" type="button"><i class="bi bi-play-fill"></i><span>Keep playing</span></button>
+      <button id="leaveGo" class="btn-lux al-corner al-ts-10 al-be-10 al-border al-border-1" type="button"><i class="bi bi-arrow-clockwise"></i> Reload anyway</button>
+    </div>
+    <p class="dialog__hint"><kbd>Esc</kbd> to stay</p>
+  </div>
+</div>
+<div id="msg" class="level-msg"><p class="eyebrow">Stage cleared</p><h2 id="mh"></h2><p id="mp"></p><p id="mn" class="level-msg__new al-corner al-ts-8 al-be-8" hidden></p></div>
+<div id="pad"><div id="ring"><div id="knob"></div></div></div>
+
+<!-- the winner's celebration at the finish (a few seconds, any key or a tap skips it), before the results -->
+<div id="celeb" class="celeb" aria-live="polite">
+  <div class="celeb__confetti" aria-hidden="true"></div>
+  <div class="celeb__tags" aria-hidden="true"></div>
+  <div class="celeb__banner"><p id="celebEyebrow" class="celeb__eyebrow">Race winner</p><h2 id="celebName" class="celeb__name"></h2><p id="celebSub" class="celeb__sub"></p></div>
+  <p class="celeb__skip">Press any key or tap to see the results</p>
+</div>
+
+<div id="res" class="overlay" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+  <div class="dialog dialog--wide al-clip-border al-ts-32 al-be-32 al-t-8 al-extend-t-80 al-border-1">
+    <p id="resEyebrow" class="dialog__eyebrow">Run over</p>
+    <h2 id="resTitle" class="dialog__title">GAME OVER</h2>
+    <div id="rl" class="results"></div>
+    <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+      <button id="again" class="btn-cta al-clip al-ts-12 al-be-12 al-hover-glass-shine js-ripple" type="button"><i class="bi bi-arrow-repeat"></i><span>Run again</span></button>
+      <button id="shareRes" class="btn-lux al-corner al-ts-10 al-be-10 al-border al-border-1" type="button"><i class="bi bi-share"></i> Share</button>
+      <button id="tomenu" class="btn-lux al-corner al-ts-10 al-be-10 al-border al-border-1" type="button"><i class="bi bi-grid"></i> Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- share: the result card drawn at run time (js/share.js), the device's share sheet, social links, download and copy -->
+<div id="share" class="overlay overlay--top" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="dialog dialog--share al-clip-border al-ts-32 al-be-32 al-t-8 al-extend-t-50 al-border-1">
+    <button id="shareClose" class="icon-btn dialog__close al-corner al-ts-8 al-be-8 al-border al-border-1" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    <p class="dialog__eyebrow">Show it off</p>
+    <h2 id="shareTitle" class="dialog__title">Share your result</h2>
+    <figure id="shareFig" class="share__fig al-corner al-ts-16 al-be-16 al-border al-border-1"><img id="shareImg" class="share__img" alt="Your result card: score, fish, track and the game link"></figure>
+    <button id="shareNative" class="btn-cta share__main al-clip al-ts-12 al-be-12 al-hover-glass-shine js-ripple" type="button"><i class="bi bi-share-fill"></i><span>Share picture &amp; link</span></button>
+    <p class="share__label">Post on</p>
+    <div class="share__nets" role="group" aria-label="Post on a social site">
+      <a class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="x" target="_blank" rel="noopener"><i class="bi bi-twitter-x" aria-hidden="true"></i><span>X</span></a>
+      <a class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="facebook" target="_blank" rel="noopener"><i class="bi bi-facebook" aria-hidden="true"></i><span>Facebook</span></a>
+      <a class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="whatsapp" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+      <a class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="linkedin" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+      <a class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="telegram" target="_blank" rel="noopener"><i class="bi bi-telegram" aria-hidden="true"></i><span>Telegram</span></a>
+      <a class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="reddit" target="_blank" rel="noopener"><i class="bi bi-reddit" aria-hidden="true"></i><span>Reddit</span></a>
+    </div>
+    <div class="share__tools">
+      <button id="shareDl" class="btn-lux al-corner al-ts-10 al-be-10 al-border al-border-1" type="button"><i class="bi bi-download"></i> Download</button>
+      <button id="shareCopyImg" class="btn-lux al-corner al-ts-10 al-be-10 al-border al-border-1" type="button"><i class="bi bi-image"></i> Copy picture</button>
+      <button id="shareCopyTxt" class="btn-lux al-corner al-ts-10 al-be-10 al-border al-border-1" type="button"><i class="bi bi-link-45deg"></i> Copy text</button>
+    </div>
+    <p class="dialog__hint">Social sites post the text and the game link. To add the picture, download or copy it and attach it to your post.</p>
+  </div>
+</div>
+
+<!-- ============ HELP (Bootstrap modal): side menu + card pages at a fixed size.
+     Tool, track, hazard, fish and key cards are built from the game's own data by renderHelp() in js/ui.js. -->
+<div class="modal fade" id="help" tabindex="-1" aria-labelledby="helpTitle" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content help al-corner al-ts-32 al-be-32 al-border al-border-1">
+      <div class="modal-header">
+        <div><p class="eyebrow mb-1">Concierge</p><h2 class="modal-title" id="helpTitle">How to play</h2></div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body help__body">
+        <nav class="help__nav" aria-label="Help topics">
+          <div class="nav" role="tablist" aria-orientation="vertical">
+            <button class="nav-link active al-corner al-ts-8 al-be-8" id="hl-about" data-bs-toggle="pill" data-bs-target="#hp-about" type="button" role="tab" aria-controls="hp-about" aria-selected="true"><i class="bi bi-compass" aria-hidden="true"></i><span>About</span></button>
+            <button class="nav-link al-corner al-ts-8 al-be-8" id="hl-controls" data-bs-toggle="pill" data-bs-target="#hp-controls" type="button" role="tab" aria-controls="hp-controls" aria-selected="false"><i class="bi bi-controller" aria-hidden="true"></i><span>Controls</span></button>
+            <button class="nav-link al-corner al-ts-8 al-be-8" id="hl-tools" data-bs-toggle="pill" data-bs-target="#hp-tools" type="button" role="tab" aria-controls="hp-tools" aria-selected="false"><i class="bi bi-tools" aria-hidden="true"></i><span>Tools</span></button>
+            <button class="nav-link al-corner al-ts-8 al-be-8" id="hl-tracks" data-bs-toggle="pill" data-bs-target="#hp-tracks" type="button" role="tab" aria-controls="hp-tracks" aria-selected="false"><i class="bi bi-signpost-split" aria-hidden="true"></i><span>Tracks</span></button>
+            <button class="nav-link al-corner al-ts-8 al-be-8" id="hl-hazards" data-bs-toggle="pill" data-bs-target="#hp-hazards" type="button" role="tab" aria-controls="hp-hazards" aria-selected="false"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>Hazards</span></button>
+            <button class="nav-link al-corner al-ts-8 al-be-8" id="hl-fish" data-bs-toggle="pill" data-bs-target="#hp-fish" type="button" role="tab" aria-controls="hp-fish" aria-selected="false"><i class="bi bi-water" aria-hidden="true"></i><span>Fish</span></button>
+            <button class="nav-link al-corner al-ts-8 al-be-8" id="hl-scoring" data-bs-toggle="pill" data-bs-target="#hp-scoring" type="button" role="tab" aria-controls="hp-scoring" aria-selected="false"><i class="bi bi-trophy" aria-hidden="true"></i><span>Scoring</span></button>
+            <button class="nav-link al-corner al-ts-8 al-be-8" id="hl-faq" data-bs-toggle="pill" data-bs-target="#hp-faq" type="button" role="tab" aria-controls="hp-faq" aria-selected="false"><i class="bi bi-question-circle" aria-hidden="true"></i><span>FAQ</span></button>
+          </div>
+        </nav>
+        <div class="tab-content help__panes">
+          <!-- ABOUT -->
+          <section class="tab-pane fade show active" id="hp-about" role="tabpanel" tabindex="0" aria-labelledby="hl-about">
+            <p class="help__lead"><b>Ocean Run</b> is an underwater racing game. Outswim a shark, race rival fish, or take on a friend, in a realistic ocean or a neon tunnel.</p>
+            <h3>Three ways to play</h3>
+            <div class="hgrid">
+              <article class="hcard al-corner al-ts-16 al-be-16 al-border al-border-1"><span class="hcard__icon al-hexa" aria-hidden="true"><i class="bi bi-lightning-charge"></i></span><p class="hcard__kicker">Solo · High score</p><h4 class="hcard__title">Run &amp; Escape</h4><p>Collect fish, dodge obstacles and outswim the Mega Shark across four levels. If it catches you, the run ends.</p><div class="hcard__meta"><span>1 player</span><span>4 levels</span><span>Shark chase</span></div></article>
+              <article class="hcard al-corner al-ts-16 al-be-16 al-border al-border-1"><span class="hcard__icon al-hexa" aria-hidden="true"><i class="bi bi-trophy"></i></span><p class="hcard__kicker">Solo · Versus</p><h4 class="hcard__title">Grand Race</h4><p>Three laps against three AI fish, raced like a bike: hold the gas, ease off for the sharp bends and fire your nitro.</p><div class="hcard__meta"><span>1 player</span><span>3 laps</span><span>Nitro</span></div></article>
+              <article class="hcard al-corner al-ts-16 al-be-16 al-border al-border-1"><span class="hcard__icon al-hexa" aria-hidden="true"><i class="bi bi-people"></i></span><p class="hcard__kicker">Split screen · Versus</p><h4 class="hcard__title">Two-player race</h4><p>Race a friend side by side on one keyboard, with a nitro tank each: head to head, or with one or two AI rivals (Rivals step).</p><div class="hcard__meta"><span>2 players</span><span>3 laps</span><span>Keyboard</span></div></article>
+            </div>
+            <h3>Two themes, same game</h3>
+            <div class="hgrid">
+              <article class="hcard hcard--theme al-corner al-ts-16 al-be-16 al-border al-border-1"><span class="theme-chip theme-chip--classic al-corner al-te-8 al-bs-8" aria-hidden="true"></span><div><h4 class="hcard__title">Classic</h4><p>A sunlit rocky canyon with coral, kelp, jellyfish, moray eels and lifelike fish.</p></div></article>
+              <article class="hcard hcard--theme al-corner al-ts-16 al-be-16 al-border al-border-1"><span class="theme-chip theme-chip--cyber al-corner al-te-8 al-bs-8" aria-hidden="true"></span><div><h4 class="hcard__title">Cyber</h4><p>The neon tunnel: glowing data shapes, laser lances and a neon road in Grand Race.</p></div></article>
+            </div>
+            <h3>The start screen, step by step</h3>
+            <ol class="hsteps" aria-label="Start screen steps">
+              <li class="hsteps__item"><span class="hsteps__no al-hexa al-hexa-border">01</span><div class="hsteps__txt"><b><i class="bi bi-grid" aria-hidden="true"></i>Mode</b><small>How you play</small><em class="hsteps__here">You are here</em></div></li>
+              <li class="hsteps__item"><span class="hsteps__no al-hexa al-hexa-border">02</span><div class="hsteps__txt"><b><i class="bi bi-person-badge" aria-hidden="true"></i>Players</b><small>Your name, your scores and history</small><em class="hsteps__here">You are here</em></div></li>
+              <li class="hsteps__item"><span class="hsteps__no al-hexa al-hexa-border">03</span><div class="hsteps__txt"><b><i class="bi bi-water" aria-hidden="true"></i>Fish</b><small>Your swimmer and its stats</small><em class="hsteps__here">You are here</em></div></li>
+              <li class="hsteps__item"><span class="hsteps__no al-hexa al-hexa-border">04</span><div class="hsteps__txt"><b><i class="bi bi-signpost-split" aria-hidden="true"></i>Track</b><small>Route, live map and corners</small><em class="hsteps__here">You are here</em></div></li>
+              <li class="hsteps__item"><span class="hsteps__no al-hexa al-hexa-border">05</span><div class="hsteps__txt"><b><i class="bi bi-people" aria-hidden="true"></i>Rivals</b><small>Grand Race: pick the AI fish, or random</small><em class="hsteps__here">You are here</em></div></li>
+              <li class="hsteps__item"><span class="hsteps__no al-hexa al-hexa-border">06</span><div class="hsteps__txt"><b><i class="bi bi-clipboard-check" aria-hidden="true"></i>Briefing</b><small>Difficulty, camera, hazards, keys</small><em class="hsteps__here">You are here</em></div></li>
+            </ol>
+            <p class="help__note"><kbd>Enter</kbd> next (start on the last step) · <kbd>Esc</kbd> back · <kbd>←</kbd> <kbd>→</kbd> browse fish, tracks and rivals. Your choices stay in the bottom bar; click one to change it.</p>
+            <p class="help__credit">Dolphin model by <a href="https://skfb.ly/oTOws" target="_blank" rel="noopener">Alex_Pfe</a> (CC BY 4.0). The ocean sounds and the sound effects are generated in your browser.</p>
+          </section>
+
+          <!-- CONTROLS -->
+          <section class="tab-pane fade" id="hp-controls" role="tabpanel" tabindex="0" aria-labelledby="hl-controls">
+            <div class="seg seg--help al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="Show the controls for">
+              <input type="radio" class="btn-check" name="hctl" id="hc-0" value="0" autocomplete="off"><label class="seg__opt al-corner al-ts-10 al-be-8" for="hc-0"><i class="bi bi-lightning-charge"></i>Run &amp; Escape</label>
+              <input type="radio" class="btn-check" name="hctl" id="hc-1" value="1" autocomplete="off"><label class="seg__opt al-corner al-ts-8 al-be-8" for="hc-1"><i class="bi bi-trophy"></i>Grand Race</label>
+              <input type="radio" class="btn-check" name="hctl" id="hc-2" value="2" autocomplete="off"><label class="seg__opt al-corner al-ts-8 al-be-8" for="hc-2"><i class="bi bi-people"></i>Two players</label>
+              <input type="radio" class="btn-check" name="hctl" id="hc-3" value="3" autocomplete="off"><label class="seg__opt al-corner al-ts-8 al-be-10" for="hc-3"><i class="bi bi-phone"></i>Touch</label>
+            </div>
+            <div id="hpCtl" class="hgrid"></div>
+            <h3>Everywhere</h3>
+            <div class="keystrip">
+              <span class="al-corner al-ts-6 al-be-6"><kbd>C</kbd> Camera view</span>
+              <span class="al-corner al-ts-6 al-be-6"><kbd>P</kbd> <kbd>Esc</kbd> Pause</span>
+              <span class="al-corner al-ts-6 al-be-6"><kbd>Delete</kbd> Quit to menu</span>
+              <span class="al-corner al-ts-6 al-be-6"><kbd>M</kbd> Ocean sounds</span>
+              <span class="al-corner al-ts-6 al-be-6"><kbd>O</kbd> Sound effects</span>
+            </div>
+          </section>
+
+          <!-- TOOLS -->
+          <section class="tab-pane fade" id="hp-tools" role="tabpanel" tabindex="0" aria-labelledby="hl-tools">
+            <p class="help__lead">Tools are part of Run &amp; Escape: they unlock as your score grows, then recharge after each use. Grand Race has no tools; it is gas, nitro and your racing line.</p>
+            <div id="hpTools" class="hgrid"></div>
+          </section>
+
+          <!-- TRACKS -->
+          <section class="tab-pane fade" id="hp-tracks" role="tabpanel" tabindex="0" aria-labelledby="hl-tracks">
+            <p class="help__lead">Eight routes, each with its own look in both themes. Run &amp; Escape tours four of them in a row, starting from the one you pick. The corner bars show how sharp the bends get: one bar is wide and gentle, four bars means hairpins you must ease off the gas for.</p>
+            <div id="hpTracks" class="hgrid hgrid--wide"></div>
+          </section>
+
+          <!-- HAZARDS -->
+          <section class="tab-pane fade" id="hp-hazards" role="tabpanel" tabindex="0" aria-labelledby="hl-hazards">
+            <p class="help__lead">Five kinds of obstacle. Which ones you meet depends on the difficulty and the level. A run or race starts almost clear and they build up over the first two laps. They always stand well apart, never on a trail of small fish, and never appear right in front of you.</p>
+            <div id="hpKinds" class="hgrid"></div>
+            <h3>What each level brings</h3>
+            <div class="seg seg--help al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="Difficulty">
+              <input type="radio" class="btn-check" name="hzd" id="hzd-0" value="0" autocomplete="off"><label class="seg__opt al-corner al-ts-10 al-be-8" for="hzd-0">Easy</label>
+              <input type="radio" class="btn-check" name="hzd" id="hzd-1" value="1" autocomplete="off"><label class="seg__opt al-corner al-ts-8 al-be-8" for="hzd-1">Normal</label>
+              <input type="radio" class="btn-check" name="hzd" id="hzd-2" value="2" autocomplete="off"><label class="seg__opt al-corner al-ts-8 al-be-10" for="hzd-2">Hard</label>
+            </div>
+            <ol id="hpLadder" class="hazards" aria-label="Obstacles per level, and how far apart they stand at least"></ol>
+            <p id="hpLadderNote" class="help__note"></p>
+          </section>
+
+          <!-- FISH -->
+          <section class="tab-pane fade" id="hp-fish" role="tabpanel" tabindex="0" aria-labelledby="hl-fish">
+            <div class="hgrid hgrid--tiles hgrid--quad mb-2">
+              <div class="tile al-corner al-ts-12 al-be-12 al-border al-border-1"><i class="bi bi-speedometer2" aria-hidden="true"></i><b class="tile__lbl">Speed</b><small>Top speed</small></div>
+              <div class="tile al-corner al-ts-12 al-be-12 al-border al-border-1"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><b class="tile__lbl">Acceleration</b><small>How fast you reach it</small></div>
+              <div class="tile al-corner al-ts-12 al-be-12 al-border al-border-1"><i class="bi bi-bezier2" aria-hidden="true"></i><b class="tile__lbl">Handling</b><small>Steering and grip in bends</small></div>
+              <div class="tile al-corner al-ts-12 al-be-12 al-border al-border-1"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i><b class="tile__lbl">Attack</b><small>Boost and nitro power</small></div>
+            </div>
+            <div id="hpFish" class="hgrid"></div>
+          </section>
+
+          <!-- SCORING -->
+          <section class="tab-pane fade" id="hp-scoring" role="tabpanel" tabindex="0" aria-labelledby="hl-scoring">
+            <h3>Small fish (Run &amp; Escape)</h3>
+            <div class="hgrid hgrid--tiles">
+              <div class="tile al-corner al-ts-12 al-be-12 al-border al-border-1"><i class="bi bi-circle-fill tile__dot" style="--s:.6" aria-hidden="true"></i><b class="tile__num">10</b><small>Small fish</small></div>
+              <div class="tile al-corner al-ts-12 al-be-12 al-border al-border-1"><i class="bi bi-circle-fill tile__dot" style="--s:.85" aria-hidden="true"></i><b class="tile__num">30</b><small>Medium fish</small></div>
+              <div class="tile al-corner al-ts-12 al-be-12 al-border al-border-1"><i class="bi bi-circle-fill tile__dot" style="--s:1.15" aria-hidden="true"></i><b class="tile__num">100</b><small>Large fish</small></div>
+            </div>
+            <h3>Bonuses</h3>
+            <div class="hgrid hgrid--tiles hgrid--quad">
+              <div class="tile al-corner al-ts-12 al-be-12 al-border al-border-1"><b class="tile__num">×5</b><small>Combo: grab fish quickly</small></div>
+              <div class="tile al-corner al-ts-12 al-be-12 al-border al-border-1"><b class="tile__num">250</b><small>Every kilometre</small></div>
+              <div class="tile al-corner al-ts-12 al-be-12 al-border al-border-1"><b class="tile__num">100</b><small>Every lap</small></div>
+              <div class="tile al-corner al-ts-12 al-be-12 al-border al-border-1"><b class="tile__num">25</b><small>Each obstacle smashed</small></div>
+            </div>
+            <h3>Hitting an obstacle</h3>
+            <div class="hgrid hgrid--tiles">
+              <div class="tile tile--warn al-corner al-ts-12 al-be-12 al-border al-border-1"><b class="tile__num">−35%</b><small>Speed on Easy</small></div>
+              <div class="tile tile--warn al-corner al-ts-12 al-be-12 al-border al-border-1"><b class="tile__num">−50%</b><small>Speed on Normal</small></div>
+              <div class="tile tile--warn al-corner al-ts-12 al-be-12 al-border al-border-1"><b class="tile__num">−60%</b><small>Speed on Hard</small></div>
+            </div>
+            <p class="help__note">An impact also resets your combo. Distance earns points all the time. In Grand Race your finishing position is what counts.</p>
+          </section>
+
+          <!-- FAQ -->
+          <section class="tab-pane fade" id="hp-faq" role="tabpanel" tabindex="0" aria-labelledby="hl-faq">
+            <div class="faq" id="faqAcc">
+              <div class="faq__item al-corner al-ts-12 al-be-12 al-border al-border-1"><h4 class="faq__q"><button class="collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq-1" aria-expanded="false" aria-controls="fq-1">The shark caught me quickly<i class="bi bi-chevron-down" aria-hidden="true"></i></button></h4><div id="fq-1" class="collapse" data-bs-parent="#faqAcc"><p>Boost with Space or the BOOST button, collect fish to refill boost energy, and avoid obstacles, because every hit slows you down.</p></div></div>
+              <div class="faq__item al-corner al-ts-12 al-be-12 al-border al-border-1"><h4 class="faq__q"><button class="collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq-2" aria-expanded="false" aria-controls="fq-2">How do I refill boost or nitro?<i class="bi bi-chevron-down" aria-hidden="true"></i></button></h4><div id="fq-2" class="collapse" data-bs-parent="#faqAcc"><p>In Run &amp; Escape, collect small fish; the large ones give the most. In Grand Race, swim through nitro cells (glowing capsules in Cyber, golden pearls in Classic): each refills 40% of your tank.</p></div></div>
+              <div class="faq__item al-corner al-ts-12 al-be-12 al-border al-border-1"><h4 class="faq__q"><button class="collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq-3" aria-expanded="false" aria-controls="fq-3">I keep hitting the wall in bends<i class="bi bi-chevron-down" aria-hidden="true"></i></button></h4><div id="fq-3" class="collapse" data-bs-parent="#faqAcc"><p>You are too fast for the bend. Steer into the turn early, let go of the gas (or hold ↓ to slow down hard) before sharp bends, and save nitro for the straights. Fish with better handling hold their line more easily. On Easy, a turn sign at the top warns you before each sharp bend and says EASE OFF! when it is time.</p></div></div>
+              <div class="faq__item al-corner al-ts-12 al-be-12 al-border al-border-1"><h4 class="faq__q"><button class="collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq-4" aria-expanded="false" aria-controls="fq-4">Why is a tool locked?<i class="bi bi-chevron-down" aria-hidden="true"></i></button></h4><div id="fq-4" class="collapse" data-bs-parent="#faqAcc"><p>Tools unlock only by earning points in the current run. They are Run &amp; Escape only; Grand Race has none.</p></div></div>
+              <div class="faq__item al-corner al-ts-12 al-be-12 al-border al-border-1"><h4 class="faq__q"><button class="collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq-5" aria-expanded="false" aria-controls="fq-5">How do I race a friend?<i class="bi bi-chevron-down" aria-hidden="true"></i></button></h4><div id="fq-5" class="collapse" data-bs-parent="#faqAcc"><p>Choose Two-player race on the first screen. On the Rivals step pick Head to head for just the two of you, or add one or two AI rivals. Use the P1 / P2 switch on the Fish screen to pick each player's fish. You share one keyboard: Player 1 on the left side (A D steer, W gas, S slow, Left Alt nitro), Player 2 on the right (← → steer, ↑ gas, ↓ slow, Right Alt nitro). Add both names on the Players step.</p></div></div>
+              <div class="faq__item al-corner al-ts-12 al-be-12 al-border al-border-1"><h4 class="faq__q"><button class="collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq-6" aria-expanded="false" aria-controls="fq-6">Can I use my own fish model?<i class="bi bi-chevron-down" aria-hidden="true"></i></button></h4><div id="fq-6" class="collapse" data-bs-parent="#faqAcc"><p>Yes. On the Fish step of the start screen, use Load .glb in the live preview. Your model replaces the Bottlenose Dolphin's shape; use Flip if it faces backwards.</p></div></div>
+              <div class="faq__item al-corner al-ts-12 al-be-12 al-border al-border-1"><h4 class="faq__q"><button class="collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq-7" aria-expanded="false" aria-controls="fq-7">There is no sound<i class="bi bi-chevron-down" aria-hidden="true"></i></button></h4><div id="fq-7" class="collapse" data-bs-parent="#faqAcc"><p>Behind the game you hear the ocean (surf and distant seagulls, no music), and over it the sound effects (points, nitro, hits, the countdown). Each has its own button at the top of the start screen and of the game screen: the wave button (or M) for the ocean, the speaker (or O) for the effects. Browsers only start audio after you click or press a key.</p></div></div>
+              <div class="faq__item al-corner al-ts-12 al-be-12 al-border al-border-1"><h4 class="faq__q"><button class="collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq-8" aria-expanded="false" aria-controls="fq-8">Keys do nothing<i class="bi bi-chevron-down" aria-hidden="true"></i></button></h4><div id="fq-8" class="collapse" data-bs-parent="#faqAcc"><p>Click once inside the game, then try again. With two players, some keyboards can't register many keys at once; a keyboard with n-key rollover avoids this.</p></div></div>
+              <div class="faq__item al-corner al-ts-12 al-be-12 al-border al-border-1"><h4 class="faq__q"><button class="collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq-9" aria-expanded="false" aria-controls="fq-9">Why is a track locked?<i class="bi bi-chevron-down" aria-hidden="true"></i></button></h4><div id="fq-9" class="collapse" data-bs-parent="#faqAcc"><p>In a Championship, only a win opens the next round, one track at a time. In Run &amp; Escape a track opens as a start once a run reaches it. A quick Grand Race and a two-player race can use any track. Progress is saved for each player name, so it is still there after you close the browser.</p></div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/dolphin.js"></script>
+<script src="js/fish.js"></script>
+<script src="js/dolphin-model.js"></script>
+<script src="js/game.js"></script>
+<script src="js/abilities.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/share.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/champ.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

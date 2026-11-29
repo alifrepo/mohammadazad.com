@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="pf-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- seo -->
+    <title>Skymet &amp; Mahavedh – Weather Forecast &amp; Station Data, UX Case Study | Mohammad Azad</title>
+    <meta name="description" content="Skymet and Mahavedh: one weather company, two products. Skymet is the public forecast website; Mahavedh is the data platform fed by 20,000+ of the company&rsquo;s own automatic weather stations across India, for farmers, companies, researchers and developers. UX and UI design by Mohammad Azad.">
+    <meta name="keywords" content="weather forecast website, weather data platform, automatic weather station, AWS network, weather API, agriculture weather, UX case study, Skymet, Mahavedh, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mohammadazad.com/portfolio/skymet-weather-forecast/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/portfolio/skymet-weather-forecast/index.html.md" title="Skymet &amp; Mahavedh (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- open graph / social -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="Skymet & Mahavedh – the forecast, and the data behind it">
+    <meta property="og:description" content="A public forecast website and a station-data platform fed by 20,000+ weather stations. UX and UI design.">
+    <meta property="og:url" content="https://mohammadazad.com/portfolio/skymet-weather-forecast/">
+    <meta property="og:image" content="https://mohammadazad.com/portfolio/skymet-weather-forecast/img/og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/portfolio/skymet-weather-forecast/img/og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Skymet forecast pages and the Mahavedh station dashboard, side by side">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mohammadazad.com/portfolio/skymet-weather-forecast/img/og.jpg">
+    <meta name="twitter:image:alt" content="Skymet forecast pages and the Mahavedh station dashboard, side by side">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Skymet & Mahavedh",
+      "headline": "Skymet & Mahavedh – Weather Forecast & Station Data, UX Case Study",
+      "description": "Two weather products: the Skymet forecast website and the Mahavedh station-data platform.",
+      "url": "https://mohammadazad.com/portfolio/skymet-weather-forecast/",
+      "image": "https://mohammadazad.com/portfolio/skymet-weather-forecast/img/cover.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammad Azad",
+        "url": "https://mohammadazad.com/",
+        "@id": "https://mohammadazad.com/#person"
+      },
+      "keywords": "UX design, UI design, weather, data platform"
+    }
+    </script>
+
+    <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix css -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- portfolio css -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- case study css (web format) -->
+    <link rel="stylesheet" href="../../assets/dist/css/portfolioWeb.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="twitter:title" content="Skymet & Mahavedh – the forecast, and the data behind it">
+    <meta name="twitter:description" content="A public forecast website and a station-data platform fed by 20,000+ weather stations. UX and UI design.">
+    <meta name="ai-summary" content="Skymet and Mahavedh: one weather company, two products. Skymet is the public forecast website; Mahavedh is the data platform fed by 20,000+ of the company’s own automatic weather stations across India, for farmers, companies, researchers and developers. UX and UI design by Mohammad Azad. This page is a company and client case study in the Work section of the portfolio of Mohammad Azad, a Dubai-based Senior Product and UI/UX Designer and design team lead with 13+ years in B2B SaaS and enterprise dashboards.">
+    <meta name="ai-topic" content="weather forecast website, weather data platform, automatic weather station, AWS network, weather API, agriculture weather, UX case study, Skymet, Mahavedh, Mohammad Azad">
+    <meta name="ai-intent" content="reviewing a senior product designer's case studies, hiring, UX/UI consulting">
+    <meta name="ai-brand" content="Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/portfolio/skymet-weather-forecast/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://mohammadazad.com/#pills-my-work"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Skymet & Mahavedh",
+              "item": "https://mohammadazad.com/portfolio/skymet-weather-forecast/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/portfolio/skymet-weather-forecast/#webpage",
+          "url": "https://mohammadazad.com/portfolio/skymet-weather-forecast/",
+          "name": "Skymet & Mahavedh – Weather Forecast & Station Data, UX Case Study | Mohammad Azad",
+          "description": "Skymet and Mahavedh: one weather company, two products. Skymet is the public forecast website; Mahavedh is the data platform fed by 20,000+ of the company’s own automatic weather stations across India, for farmers, companies, researchers and developers. UX and UI design by Mohammad Azad.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "url": "https://mohammadazad.com/",
+            "name": "Mohammad Azad Portfolio"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/portfolio/skymet-weather-forecast/#breadcrumb"
+          },
+          "author": {
+            "@type": "Person",
+            "@id": "https://mohammadazad.com/#person",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com/"
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<!-- project colours: Skymet's sunrise orange with Mahavedh's field green, on a deep night blue.
+     The screens are 1366 wide; most are long pages that pan in the frame -->
+<body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #f47b20; --pf-accent-rgb: 244, 123, 32; --pf-accent-2: #8bc34a; --pf-on-accent: #1f0d00; --pf-tint: #fff3e8; --pf-screen-ratio: 1366 / 768; --pf-screen-aspect: 1.779;">
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center project mark (Pulsing Core): a sun behind a cloud, the forecast -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
+            <path d="M7 8a3.5 3.5 0 0 1 3.5 3.555.5.5 0 0 0 .624.492A1.503 1.503 0 0 1 13 13.5a1.5 1.5 0 0 1-1.5 1.5H3a2 2 0 1 1 .1-3.998.5.5 0 0 0 .51-.375A3.5 3.5 0 0 1 7 8m4.473 3a4.5 4.5 0 0 0-8.72-.99A3 3 0 0 0 3 16h8.5a2.5 2.5 0 0 0 0-5z" fill="#59ffc0"/>
+            <path d="M10.5 1.5a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zm3.743 1.964a.5.5 0 1 0-.707-.707l-.708.707a.5.5 0 0 0 .708.708zm-7.779-.707a.5.5 0 0 0-.707.707l.707.708a.5.5 0 1 0 .708-.708zm1.734 3.374a2 2 0 1 1 3.296 2.198q.3.423.516.898a3 3 0 1 0-4.84-3.225q.529.017 1.028.129m4.484 4.074c.6.215 1.125.59 1.522 1.072a.5.5 0 0 0 .039-.742l-.707-.707a.5.5 0 0 0-.854.377M14.5 6.5a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1z" fill="#59ffc0"/>
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">skymet + mahavedh loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+  <!-- start header -->
+  <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col" style="min-width: 0;">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <i class="bi bi-cloud-sun text-primary al-fs-20" aria-hidden="true"></i>
+              <span class="al-fs-15 fw-semibold">Skymet &amp; Mahavedh</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="pf-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#overview" data-pf-nav><i class="bi bi-compass" aria-hidden="true"></i>Overview</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#skymet" data-pf-nav><i class="bi bi-cloud-sun" aria-hidden="true"></i>Skymet</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#mahavedh" data-pf-nav><i class="bi bi-broadcast" aria-hidden="true"></i>Mahavedh</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#screens" data-pf-nav><i class="bi bi-layers" aria-hidden="true"></i>Screens</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <div class="col-auto">
+          <div class="position-relative d-inline-flex">
+            <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+            <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+            <a href="../../" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-3 al-py-6 al-hover-glass-shine">
+              <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-grid"></i> All work</span>
+            </a>
+            <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+            <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+            <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="pf-progress" data-pf-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero -->
+    <section class="pf-hero">
+      <!-- wind streams across the hero around passing lows; Skymet's stations (orange) and Mahavedh's ATWS (green)
+           pulse as they report (portfolio.js) -->
+      <canvas class="pf-field" data-pf-field="isobars" aria-hidden="true"></canvas>
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-hero-grid">
+          <div class="pf-hero-copy">
+            <span class="pf-eyebrow" data-pf-intro>Company project &middot; Weather forecasting</span>
+            <h1 class="pf-hero-title" data-pf-intro>Skymet <em>&amp; Mahavedh</em></h1>
+            <p class="pf-lead" data-pf-intro>One weather company, two products. <b class="pf-brand-word">Skymet</b> is the company&rsquo;s public website: forecasts, news and maps for everyone. <b class="pf-brand-word is-mahavedh">Mahavedh</b> is its data platform: live readings from its own automatic weather stations, 20,000+ of them across India, for farmers, companies and researchers.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4" data-pf-intro>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#screens" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-layers"></i>Explore the screens</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+              <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="#mahavedh" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-broadcast"></i>The station network</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            </div>
+            <ul class="pf-hero-meta" data-pf-intro>
+              <li><b>UX &middot; UI</b><span>Both products</span></li>
+              <li><b>20K+</b><span>Weather stations</span></li>
+              <li><b>19</b><span>Screens</span></li>
+            </ul>
+          </div>
+
+          <div class="pf-hero-stage" data-pf-intro>
+            <div class="pf-stack" data-pf-stack>
+              <div class="pf-stack-layer is-back">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/mahavedh-explore-map.webp" width="1366" height="768" alt="Mahavedh: every weather station on the map"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-mid">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                  <div class="pf-frame-bar"><span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/mahavedh-dashboard.webp" width="1366" height="2026" alt="Mahavedh dashboard: active stations, highest readings and comparisons"></figure>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-stack-layer is-front">
+                <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-primary-25">
+                  <div class="pf-frame-bar">
+                    <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i>skymetweather.com</span>
+                  </div>
+                  <div class="pf-screen" data-pf-zoom>
+                    <figure class="pf-shot" data-pf-shot>
+                      <img class="pf-shot-img" src="img/skymet-home.webp" width="1366" height="4428" fetchpriority="high" alt="Skymet home page: today's weather, the forecast by part of day, news and maps">
+                    </figure>
+                    <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pf-glass is-a al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <div class="pf-glass-head mb-0"><span class="pf-brand-tag is-mahavedh">Mahavedh</span><span>ATWS &middot; Pimpri</span></div>
+                <div class="pf-bf-mini"><b>23.9 °C &middot; 98% RH</b><span>Live from the station &middot; rain 0 mm</span></div>
+              </div>
+              <div class="pf-glass is-b al-corner al-border al-corner-all-10 al-border-1 al-border-primary-25" aria-hidden="true">
+                <span class="pf-donut" style="background: conic-gradient(#f47b20 0 50%, #8bc34a 0 100%);"></span>
+                <span class="pf-glass-num"><b>Two products</b><span>For the public &middot; for the field</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+
+    <!-- start overview: the two products, side by side -->
+    <section id="overview" class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-eyebrow">Overview</span>
+          <h2 class="pf-h2 mb-5">Same sky, two very different readers</h2>
+        </div>
+
+        <div class="pf-brands" data-pf-rise>
+          <article class="pf-brand-card al-corner al-border al-corner-all-16 al-border-1">
+            <header><i class="bi bi-cloud-sun" aria-hidden="true"></i><div><small>The company website</small><b>Skymet</b></div></header>
+            <p>The face of the company: live weather, forecasts by the hour, the week and the month, satellite images, weather news and videos, for anyone planning a day or a season.</p>
+            <dl>
+              <dt>For</dt><dd>Everyone: the public, travellers, readers</dd>
+              <dt>Data</dt><dd>Forecasts, radar, satellite, air quality</dd>
+              <dt>Looks</dt><dd>Four themes: orange, blue, purple and dark</dd>
+              <dt>Goal</dt><dd>Read the weather at a glance, and come back daily</dd>
+            </dl>
+          </article>
+          <article class="pf-brand-card is-mahavedh al-corner al-border al-corner-all-16 al-border-1">
+            <header><i class="bi bi-broadcast-pin" aria-hidden="true"></i><div><small>The data platform</small><b>Mahavedh</b></div></header>
+            <p>Live readings straight from the company&rsquo;s own automatic weather stations (ATWS), more than 20,000 across India, with history, rainfall reports and an API, for those who act on the weather.</p>
+            <dl>
+              <dt>For</dt><dd>Farmers, agri-businesses, researchers, logistics, transport &amp; shipping, insurers</dd>
+              <dt>Data</dt><dd>Station readings, rainfall, history, forecasts per station</dd>
+              <dt>Access</dt><dd>Sign in; reports, downloads and a weather API</dd>
+              <dt>Goal</dt><dd>Decide: when to sow, ship, reroute or pay out</dd>
+            </dl>
+          </article>
+        </div>
+
+        <div class="pf-bento mt-4">
+          <article class="pf-card is-narrow al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">My role</h3>
+            <ol class="pf-role-steps">
+              <li style="--i: 0;"><span>01</span><b>UX</b><small>Complex weather data, made simple to read</small></li>
+              <li style="--i: 1;"><span>02</span><b>UI design</b><small>Both products: a public site and a data platform</small></li>
+              <li style="--i: 2;"><span>03</span><b>Responsive</b><small>Phone and desktop, four themes for Skymet</small></li>
+            </ol>
+          </article>
+
+          <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-inview data-pf-rise>
+            <h3 class="pf-card-title">In numbers</h3>
+            <div class="pf-stats">
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-dots" aria-hidden="true"><span class="is-on" style="--k: 0;"></span><span style="--k: 1;"></span><span style="--k: 2;"></span><span class="is-on" style="--k: 3;"></span><span style="--k: 4;"></span><span class="is-on" style="--k: 5;"></span><span style="--k: 6;"></span><span style="--k: 7;"></span><span class="is-on" style="--k: 8;"></span><span style="--k: 9;"></span><span class="is-on" style="--k: 10;"></span><span style="--k: 11;"></span><span style="--k: 12;"></span><span class="is-on" style="--k: 13;"></span><span style="--k: 14;"></span><span class="is-on" style="--k: 15;"></span><span style="--k: 16;"></span><span style="--k: 17;"></span><span class="is-on" style="--k: 18;"></span><span style="--k: 19;"></span><span class="is-on" style="--k: 20;"></span><span style="--k: 21;"></span><span style="--k: 22;"></span><span class="is-on" style="--k: 23;"></span><span style="--k: 24;"></span><span class="is-on" style="--k: 25;"></span><span style="--k: 26;"></span><span style="--k: 27;"></span><span class="is-on" style="--k: 28;"></span><span style="--k: 29;"></span><span class="is-on" style="--k: 30;"></span><span style="--k: 31;"></span><span style="--k: 32;"></span><span class="is-on" style="--k: 33;"></span><span style="--k: 34;"></span><span class="is-on" style="--k: 35;"></span></div>
+                <b>20K+</b><span>ATWS across India, feeding Mahavedh</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-looks is-sky" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <b data-pf-countup="4">4</b><span>Skymet themes</span>
+              </div>
+              <div class="pf-stat">
+                <div class="pf-viz pf-viz-views" aria-hidden="true"><span style="--k: 0;"><i class="bi bi-clock"></i></span><span style="--k: 1;"><i class="bi bi-calendar-week"></i></span><span class="is-on" style="--k: 2;"><i class="bi bi-calendar3"></i></span></div>
+                <b data-pf-countup="3">3</b><span>Forecast ranges: hourly, 7 days, monthly</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pf-card is-full al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
+            <h3 class="pf-card-title">Who relies on Mahavedh</h3>
+            <ul class="pf-features">
+              <li class="pf-role-mahavedh al-corner al-border al-corner-all-10 al-border-1" style="--k: 0;"><span class="pf-features-name"><i class="bi bi-flower1"></i>Agriculture</span><span class="pf-features-items"><span>Farmers</span><span>Crop advisory</span><span>Agri companies</span><span>Rainfall reports</span></span></li>
+              <li class="pf-role-skymet al-corner al-border al-corner-all-10 al-border-1" style="--k: 1;"><span class="pf-features-name"><i class="bi bi-truck"></i>Logistics</span><span class="pf-features-items"><span>E-commerce delivery</span><span>Transport</span><span>Shipping</span><span>Route risk</span></span></li>
+              <li class="pf-role-access al-corner al-border al-corner-all-10 al-border-1" style="--k: 2;"><span class="pf-features-name"><i class="bi bi-shield-check"></i>Insurance</span><span class="pf-features-items"><span>Crop insurance</span><span>Claim payouts</span><span>Weather triggers</span></span></li>
+              <li class="pf-role-keeper al-corner al-border al-corner-all-10 al-border-1" style="--k: 3;"><span class="pf-features-name"><i class="bi bi-code-square"></i>Research &amp; API</span><span class="pf-features-items"><span>Historical data</span><span>Researchers</span><span>Weather API</span><span>Downloads</span></span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- end overview -->
+
+    <!-- start skymet: the public website, in its four looks (portfolio.js wipe) -->
+    <section id="skymet" class="pf-section is-band">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-brand-tag">Skymet &middot; The public website</span>
+          <h2 class="pf-h2 mt-3">The weather, at a glance</h2>
+          <p class="pf-lead mb-0">Today&rsquo;s weather and air quality first, then the day in four parts, then the stories behind it. One design in four themes, so the brand can follow the season or the hour. Drag across the screen to wipe between them.</p>
+        </div>
+
+        <div class="pf-wipe" data-pf-wipe data-pf-rise>
+          <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+            <div class="pf-frame-bar">
+              <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-wipe-title>skymetweather.com</span></span>
+            </div>
+            <div class="pf-wipe-screen" data-pf-wipe-screen>
+              <img data-pf-wipe-a src="img/skymet-home.webp" width="1366" height="4428" loading="lazy" alt="">
+              <img class="pf-wipe-b" data-pf-wipe-b src="img/skymet-home-dark.webp" width="1366" height="4428" loading="lazy" alt="">
+              <span class="pf-wipe-tag is-a" data-pf-wipe-tag-a>Orange</span>
+              <span class="pf-wipe-tag is-b" data-pf-wipe-tag-b>Dark</span>
+              <span class="pf-wipe-line" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></span>
+              <input type="range" class="pf-wipe-range" min="0" max="100" value="50" data-pf-wipe-range aria-label="Move between the two themes">
+            </div>
+          </div>
+          <div class="pf-wipe-picks" style="--n: 4;" role="group" aria-label="Themes to compare">
+            <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/skymet-home.webp" data-pf-b="img/skymet-home-dark.webp" data-pf-a-label="Orange" data-pf-b-label="Dark" data-pf-title="skymetweather.com · Home" data-pf-alt="Skymet home" aria-pressed="true">
+              <img src="img/skymet-home-dark.webp" width="1366" height="4428" loading="lazy" alt=""><span><b>Home</b><small>Orange &middot; dark</small></span>
+            </button>
+            <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/skymet-home.webp" data-pf-b="img/skymet-home-blue.webp" data-pf-a-label="Orange" data-pf-b-label="Blue" data-pf-title="skymetweather.com · Home" data-pf-alt="Skymet home" aria-pressed="false">
+              <img src="img/skymet-home-blue.webp" width="1366" height="4428" loading="lazy" alt=""><span><b>Home</b><small>Orange &middot; blue</small></span>
+            </button>
+            <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/skymet-home-blue.webp" data-pf-b="img/skymet-home-purple.webp" data-pf-a-label="Blue" data-pf-b-label="Purple" data-pf-title="skymetweather.com · Home" data-pf-alt="Skymet home" aria-pressed="false">
+              <img src="img/skymet-home-purple.webp" width="1366" height="4428" loading="lazy" alt=""><span><b>Home</b><small>Blue &middot; purple</small></span>
+            </button>
+            <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/skymet-hourly.webp" data-pf-b="img/skymet-hourly-dark.webp" data-pf-a-label="Light" data-pf-b-label="Dark" data-pf-title="skymetweather.com · Hourly forecast" data-pf-alt="Skymet hourly forecast" aria-pressed="false">
+              <img src="img/skymet-hourly-dark.webp" width="1366" height="3807" loading="lazy" alt=""><span><b>Hourly</b><small>Light &middot; dark</small></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end skymet -->
+
+    <!-- start mahavedh: the station network (portfolio.js) -->
+    <section id="mahavedh" class="pf-section is-mahavedh">
+      <div class="container-xxl px-4 px-lg-5">
+        <div data-pf-rise>
+          <span class="pf-brand-tag is-mahavedh">Mahavedh &middot; The data platform</span>
+          <h2 class="pf-h2 mt-3">Every station, live, and what it means</h2>
+          <p class="pf-lead mb-0">Mahavedh reads the company&rsquo;s own automatic weather stations directly. Colour the network by what matters to you, pick a station for its live reading and the next three days, and see what a farmer, a logistics company, an insurer or a developer takes from it. The map shows one state&rsquo;s network; it plays on its own until you click.</p>
+        </div>
+
+        <div class="pf-aws al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-aws data-pf-aws-points='[[35.4,11.4],[37.0,12.2],[37.9,10.7],[35.3,14.9],[37.1,14.4],[38.2,14.9],[40.1,14.6],[41.6,14.9],[58.3,14.4],[69.2,14.3],[79.0,14.1],[82.6,13.8],[84.3,14.7],[35.5,16.1],[36.5,17.2],[38.1,17.2],[40.1,17.6],[41.2,17.2],[43.2,15.7],[45.0,17.1],[56.9,16.0],[58.6,15.8],[60.2,16.0],[61.9,17.4],[62.5,17.6],[65.3,17.6],[66.0,17.2],[67.8,16.3],[69.1,17.1],[71.3,17.2],[72.9,17.4],[75.2,17.1],[76.2,16.0],[77.6,17.6],[79.3,15.7],[80.7,16.0],[83.3,15.7],[85.0,16.3],[35.0,18.7],[36.3,19.3],[38.6,19.4],[39.9,19.1],[41.1,19.4],[43.8,18.7],[45.0,18.3],[47.1,20.2],[48.7,20.1],[49.9,18.8],[51.1,19.1],[56.0,19.4],[57.8,19.9],[60.0,18.3],[61.1,19.7],[62.8,19.7],[64.7,19.7],[65.8,20.1],[68.4,18.3],[69.7,19.3],[71.1,20.2],[73.3,18.7],[75.0,18.3],[75.9,18.7],[78.3,19.0],[79.3,19.3],[81.7,19.1],[83.1,19.9],[84.5,18.7],[36.9,22.4],[38.3,21.2],[39.7,21.9],[42.0,21.2],[43.9,21.9],[45.5,21.0],[46.4,21.5],[48.6,21.5],[49.5,21.5],[52.0,22.7],[52.7,21.2],[54.3,21.0],[56.3,22.3],[58.3,22.3],[59.8,21.2],[61.0,22.3],[63.5,21.8],[65.1,21.3],[66.8,21.5],[68.3,22.7],[69.9,21.0],[71.8,21.0],[72.5,21.3],[74.7,21.3],[75.8,22.9],[78.2,21.8],[79.8,21.8],[81.7,21.6],[82.5,22.4],[84.9,21.2],[86.5,22.6],[36.2,24.1],[38.9,24.5],[40.4,24.1],[41.3,24.8],[42.8,24.3],[44.4,24.9],[46.0,23.7],[47.7,25.2],[50.3,24.9],[51.2,24.1],[52.9,24.5],[55.2,24.6],[56.5,24.1],[58.5,24.8],[60.3,24.6],[61.3,24.9],[62.6,24.5],[65.3,23.7],[65.9,24.0],[67.5,24.6],[69.1,24.6],[71.0,24.6],[73.4,25.4],[74.1,24.9],[76.0,24.5],[77.9,24.9],[79.5,25.2],[80.9,23.7],[82.8,24.5],[84.1,25.5],[86.2,25.1],[33.6,28.2],[35.4,27.9],[37.1,26.8],[38.6,26.6],[40.6,27.4],[41.4,27.6],[43.2,27.3],[45.0,27.3],[46.8,27.9],[47.8,27.4],[49.3,28.1],[51.6,28.2],[53.1,27.4],[55.3,28.1],[56.3,26.8],[57.8,27.1],[59.7,26.6],[61.3,27.6],[63.6,27.7],[65.1,27.4],[67.0,27.7],[68.6,26.6],[69.8,27.3],[71.8,27.4],[72.9,27.7],[74.9,28.2],[76.9,26.3],[78.4,28.2],[80.0,27.3],[81.1,27.7],[83.2,28.1],[84.2,27.9],[86.4,26.6],[34.0,29.8],[35.4,30.6],[37.2,29.2],[38.6,29.6],[39.8,29.2],[41.1,29.8],[43.8,29.0],[45.5,29.9],[46.1,29.5],[48.7,29.5],[49.3,30.1],[52.0,29.9],[53.1,29.2],[55.4,30.6],[57.0,29.2],[57.8,30.7],[59.9,30.7],[61.9,29.9],[63.3,29.9],[65.2,29.2],[66.0,29.3],[67.5,29.3],[70.1,30.1],[71.6,30.3],[73.1,30.1],[74.6,30.4],[76.3,29.5],[78.3,29.6],[79.4,30.4],[80.7,29.6],[82.9,30.7],[84.9,29.8],[32.0,33.5],[33.0,33.4],[35.1,33.1],[37.2,32.4],[38.8,33.4],[39.7,32.8],[41.4,32.0],[43.9,32.0],[44.9,33.4],[46.0,32.1],[48.0,33.4],[50.1,32.8],[51.7,32.4],[52.8,33.1],[54.5,32.4],[56.8,32.9],[58.2,33.4],[59.9,32.4],[61.4,33.4],[63.7,33.5],[64.3,33.5],[66.5,32.8],[67.9,32.3],[69.3,31.8],[71.8,33.2],[72.8,33.4],[74.8,33.1],[76.5,33.2],[78.1,33.4],[79.7,31.8],[81.1,32.4],[83.4,32.9],[84.1,33.1],[26.4,35.1],[27.9,36.1],[30.6,35.3],[31.7,36.2],[33.3,34.8],[35.0,35.4],[36.6,35.3],[38.6,34.3],[40.0,36.1],[41.3,34.6],[43.4,35.3],[44.8,36.2],[46.2,36.1],[48.7,35.4],[50.1,35.1],[51.5,36.2],[53.5,34.5],[55.4,36.2],[56.1,34.6],[58.0,35.7],[60.0,35.9],[62.0,34.6],[62.6,35.4],[65.1,36.1],[66.6,34.3],[68.4,36.1],[69.5,35.7],[71.8,34.8],[73.6,34.3],[74.7,35.3],[76.1,35.4],[77.6,34.3],[79.1,34.6],[81.3,36.2],[83.5,35.0],[84.8,35.4],[26.6,38.6],[28.8,37.1],[30.2,38.6],[31.9,38.4],[33.8,38.7],[35.2,38.7],[36.4,37.6],[38.7,38.7],[40.5,38.2],[42.2,37.9],[43.1,38.2],[45.0,38.9],[46.8,37.8],[47.7,37.8],[50.5,38.4],[51.7,37.8],[53.4,37.8],[54.5,37.5],[56.2,38.4],[58.1,38.4],[59.3,37.6],[61.5,38.1],[62.9,38.6],[64.8,38.2],[66.0,38.4],[74.3,37.6],[76.4,37.5],[77.7,38.1],[79.1,38.6],[81.4,38.4],[82.5,37.1],[84.4,38.4],[85.6,37.3],[26.5,41.4],[28.5,40.1],[30.5,40.6],[31.4,40.9],[32.8,40.3],[34.7,40.9],[37.3,40.1],[38.6,41.5],[39.9,40.0],[41.8,41.2],[43.0,40.4],[45.4,40.6],[47.1,39.8],[47.7,40.4],[50.1,40.3],[51.2,40.8],[52.7,41.4],[54.7,41.4],[56.2,41.2],[57.8,41.1],[59.3,40.9],[61.9,41.2],[63.0,39.8],[64.2,40.0],[66.0,41.1],[67.6,40.0],[78.1,40.0],[80.1,39.8],[82.7,41.1],[84.4,41.2],[26.9,44.0],[27.9,42.9],[29.7,43.3],[31.5,43.6],[33.4,43.1],[34.6,42.8],[37.2,43.3],[38.2,44.0],[39.7,43.7],[42.1,43.7],[43.4,42.5],[44.6,42.5],[47.0,44.0],[48.7,43.9],[50.3,44.2],[52.0,42.5],[53.7,43.4],[54.5,43.3],[56.8,42.5],[57.9,42.8],[60.1,43.6],[61.1,44.0],[63.7,42.6],[64.4,42.5],[66.2,42.6],[82.6,42.5],[28.2,46.9],[29.7,45.1],[31.5,45.9],[33.1,45.3],[34.7,45.1],[36.8,46.9],[38.9,45.6],[39.6,45.0],[42.2,45.3],[43.9,46.2],[44.7,45.8],[47.1,46.6],[48.5,45.9],[49.7,46.9],[51.0,45.8],[53.2,45.5],[54.9,45.6],[56.1,45.9],[57.8,45.6],[59.3,45.1],[61.2,45.1],[62.9,45.9],[64.8,46.9],[28.5,48.0],[29.6,49.2],[31.2,47.8],[32.9,48.9],[34.6,49.5],[36.7,47.8],[38.7,49.4],[39.6,48.1],[41.5,48.6],[42.8,49.4],[45.5,48.0],[46.5,49.2],[47.9,49.4],[50.4,49.1],[51.7,47.6],[53.5,48.7],[55.1,48.3],[56.5,48.1],[58.3,48.0],[60.1,49.4],[61.5,49.2],[63.2,48.9],[64.2,49.4],[27.1,52.0],[28.1,52.2],[30.7,51.3],[31.4,51.9],[33.3,52.2],[35.2,51.6],[37.1,50.9],[38.2,52.2],[40.3,51.9],[41.9,51.4],[43.5,51.3],[45.5,51.3],[47.0,52.0],[48.6,51.3],[50.5,50.6],[51.9,50.6],[52.7,50.8],[55.0,50.6],[56.4,51.7],[58.5,52.0],[59.7,50.3],[61.7,51.4],[62.5,51.6],[28.7,53.8],[29.7,54.4],[31.4,53.9],[33.3,54.5],[34.9,53.0],[36.8,54.1],[38.2,54.7],[39.6,54.1],[41.5,53.8],[43.7,53.0],[44.7,53.4],[46.8,53.3],[48.2,53.1],[50.2,54.9],[51.3,53.0],[53.8,53.1],[54.3,54.9],[56.9,54.7],[58.7,53.3],[60.3,54.1],[61.3,53.8],[63.6,53.3],[28.5,56.0],[30.7,56.9],[31.9,56.0],[32.9,56.4],[35.0,56.4],[36.9,56.0],[38.7,57.4],[39.8,57.2],[42.0,56.3],[43.1,56.3],[45.2,56.3],[46.0,57.1],[48.6,55.8],[50.3,56.9],[51.3,57.1],[52.9,56.6],[54.6,57.4],[56.9,56.0],[58.4,56.3],[60.3,56.0],[61.5,56.0],[29.0,58.5],[29.7,60.0],[32.1,58.6],[33.6,60.0],[34.9,60.2],[36.8,58.9],[38.0,59.6],[40.1,59.1],[41.9,58.6],[43.2,59.7],[45.2,60.2],[46.0,59.4],[48.4,58.6],[50.2,58.8],[51.9,59.1],[53.1,58.6],[55.3,60.0],[57.0,58.6],[58.4,59.6],[28.6,61.9],[30.1,62.5],[31.9,62.2],[33.3,61.0],[34.7,62.2],[36.5,61.6],[38.9,62.7],[39.4,62.9],[42.2,62.2],[43.1,61.6],[44.9,61.1],[46.7,62.1],[48.2,62.4],[49.6,61.0],[52.1,62.9],[53.3,61.0],[54.6,61.6],[56.6,61.4],[29.0,64.1],[29.9,65.5],[32.2,64.1],[33.0,65.0],[34.5,64.7],[36.3,64.9],[38.8,63.9],[39.9,64.3],[41.9,64.3],[43.7,63.8],[44.6,64.1],[46.9,64.4],[48.3,65.0],[49.7,65.5],[51.6,64.9],[53.2,63.8],[29.5,67.2],[32.1,66.5],[33.0,67.9],[35.4,67.4],[36.6,66.3],[38.7,66.6],[40.5,66.5],[42.1,66.3],[43.5,67.9],[45.4,67.6],[46.0,66.5],[48.5,68.0],[49.8,67.6],[51.5,66.9],[52.6,66.6],[30.4,69.1],[31.7,69.9],[33.5,69.6],[34.6,70.2],[36.6,69.9],[38.6,69.9],[39.7,70.7],[41.3,69.9],[43.5,69.4],[45.1,70.2],[46.3,69.3],[47.9,69.4],[50.4,69.0],[51.8,69.0],[30.1,72.1],[31.3,72.4],[32.8,72.6],[35.5,71.8],[36.2,72.6],[38.8,72.3],[39.4,71.6],[41.6,72.3],[42.8,71.9],[45.5,73.2],[46.3,71.8],[31.3,74.6],[33.6,76.0],[35.0,76.0],[36.1,76.2],[38.3,74.8],[39.9,75.9],[41.2,75.4],[43.5,74.8],[32.3,78.8],[33.5,77.9],[35.1,77.6],[36.6,77.6],[37.9,78.2],[40.1,78.1],[41.7,77.1],[30.7,80.4],[31.6,80.3],[33.3,80.4],[35.2,80.7],[36.5,81.2],[38.7,81.3],[31.9,83.5],[33.1,82.6],[35.5,84.0],[36.3,82.6],[38.3,82.3],[33.4,86.1],[35.0,86.8],[36.8,86.4],[38.2,85.7],[33.4,88.7],[35.5,87.8],[36.2,87.9],[38.4,89.3],[33.9,90.8]]' data-pf-rise>
+          <div class="pf-aws-grid">
+            <div class="pf-aws-panel al-corner al-border al-corner-all-12 al-border-1">
+              <div class="pf-aws-head">
+                <h3>Station network</h3>
+                <div class="pf-aws-params" role="group" aria-label="Reading" data-pf-aws-param>
+                  <button type="button"><i class="bi bi-thermometer-half" aria-hidden="true"></i>Temperature</button>
+                  <button type="button"><i class="bi bi-cloud-rain" aria-hidden="true"></i>Rainfall</button>
+                  <button type="button"><i class="bi bi-droplet" aria-hidden="true"></i>Humidity</button>
+                  <button type="button"><i class="bi bi-wind" aria-hidden="true"></i>Wind</button>
+                </div>
+              </div>
+              <div class="pf-aws-map al-corner al-border al-corner-all-8 al-border-1" data-pf-aws-map>
+                <img src="img/mahavedh-network-map.webp" width="1030" height="638" loading="lazy" alt="">
+                <canvas data-pf-aws-canvas role="img" aria-label="Weather stations on the map, coloured by the reading picked"></canvas>
+                <span class="pf-aws-legend">Each dot: one ATWS &middot; pick one</span>
+              </div>
+            </div>
+
+            <div class="pf-aws-panel al-corner al-border al-corner-all-12 al-border-1">
+              <div class="pf-aws-station"><i class="bi bi-broadcast-pin" aria-hidden="true"></i><div><b data-pf-aws-name>Pimpri</b><small data-pf-aws-id>ATWS-20000</small></div></div>
+              <ul class="pf-aws-read" data-pf-aws-read aria-live="polite"></ul>
+              <ul class="pf-aws-days" data-pf-aws-days></ul>
+              <div class="pf-aws-uses" role="group" aria-label="Who uses it" data-pf-aws-use>
+                <button type="button">Farmer</button><button type="button">Logistics</button><button type="button">Insurer</button><button type="button">API</button>
+              </div>
+              <div class="pf-aws-use al-corner al-border al-corner-all-8 al-border-1"><b data-pf-aws-use-title>Crop advisory</b><p data-pf-aws-use-text></p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end mahavedh -->
+
+    <!-- start screens: pinned by portfolio.js, one screen per scroll step -->
+    <section id="screens" class="pf-tour" data-pf-tour aria-label="Screens">
+      <div class="pf-tour-stage" data-pf-stage>
+        <div class="container-xxl px-4 px-lg-5 w-100">
+          <div class="pf-tour-grid">
+
+            <div class="pf-tour-copy">
+              <span class="pf-eyebrow d-none d-lg-inline-flex">19 key screens &middot; 2 parts</span>
+              <div class="pf-tour-tabs">
+                <button type="button" class="pf-tour-tab pf-role-skymet al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="skymet"><span class="pf-tour-tab-name">Skymet</span><span class="pf-ticks" data-pf-ticks></span></button>
+                <button type="button" class="pf-tour-tab pf-role-mahavedh al-corner al-border al-corner-all-6 al-border-1 al-border-white-10" data-pf-jump="mahavedh"><span class="pf-tour-tab-name">Mahavedh</span><span class="pf-ticks" data-pf-ticks></span></button>
+              </div>
+
+              <ol class="pf-tour-caps" aria-live="polite">
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="skymet" data-pf-title="Skymet &amp; Mahavedh · Skymet · Home"><h3>The front page</h3><p>Today&rsquo;s weather where you are, then the news, maps and stories, in one long scroll.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="skymet" data-pf-title="Skymet &amp; Mahavedh · Skymet · Blue"><h3>Clear sky</h3><p>The same page in the blue theme.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="skymet" data-pf-title="Skymet &amp; Mahavedh · Skymet · Purple"><h3>Dusk</h3><p>The purple theme.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="skymet" data-pf-title="Skymet &amp; Mahavedh · Skymet · Dark"><h3>Night</h3><p>And the dark theme, easy on the eyes after sunset.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="skymet" data-pf-title="Skymet &amp; Mahavedh · Skymet · Hourly"><h3>Hour by hour</h3><p>Temperature, rain chance, wind and humidity for each hour of the day.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="skymet" data-pf-title="Skymet &amp; Mahavedh · Skymet · Hourly dark"><h3>Hourly, at night</h3><p>The hourly forecast in the dark theme.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="skymet" data-pf-title="Skymet &amp; Mahavedh · Skymet · 7 days"><h3>The week ahead</h3><p>Seven days at a glance, each one opening to its detail.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="skymet" data-pf-title="Skymet &amp; Mahavedh · Skymet · 7 days dark"><h3>The week, at night</h3><p>The week in the dark theme.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="skymet" data-pf-title="Skymet &amp; Mahavedh · Skymet · Monthly"><h3>The month</h3><p>A calendar of the month&rsquo;s highs, lows and rain.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="skymet" data-pf-title="Skymet &amp; Mahavedh · Skymet · Monthly dark"><h3>The month, at night</h3><p>The monthly calendar in the dark theme.</p></li>
+
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="mahavedh" data-pf-title="Skymet &amp; Mahavedh · Mahavedh · Landing"><h3>Weather data, at the source</h3><p>What Mahavedh offers, who it serves and the API, on one page.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="mahavedh" data-pf-title="Skymet &amp; Mahavedh · Mahavedh · Sign in"><h3>Sign in</h3><p>Farmers, companies and researchers each have an account.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="mahavedh" data-pf-title="Skymet &amp; Mahavedh · Mahavedh · Password"><h3>Forgot password</h3><p>Back in with a code.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="mahavedh" data-pf-title="Skymet &amp; Mahavedh · Mahavedh · Dashboard"><h3>The dashboard</h3><p>The stations you follow, their latest readings and the trends.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="mahavedh" data-pf-title="Skymet &amp; Mahavedh · Mahavedh · Explore"><h3>Explore the network</h3><p>Every station on the map; pick one for its reading.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="mahavedh" data-pf-title="Skymet &amp; Mahavedh · Mahavedh · Station"><h3>One station</h3><p>A station&rsquo;s live reading and where it stands.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="mahavedh" data-pf-title="Skymet &amp; Mahavedh · Mahavedh · Current"><h3>Current data</h3><p>Every parameter a station reads, as it reads it.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="mahavedh" data-pf-title="Skymet &amp; Mahavedh · Mahavedh · History"><h3>Historical data</h3><p>Past readings by range, as charts and tables, ready to download.</p></li>
+                <li class="pf-tour-cap" data-pf-cap data-pf-role="mahavedh" data-pf-title="Skymet &amp; Mahavedh · Mahavedh · Rainfall"><h3>Rainfall</h3><p>Rain by day and by season, against the normal.</p></li>
+              </ol>
+
+              <div class="pf-tour-meta">
+                <span><b data-pf-count>01</b> / 19</span>
+                <span class="pf-tour-bar"><i data-pf-bar></i></span>
+              </div>
+            </div>
+
+            <div class="pf-tour-view">
+              <div class="pf-frame pf-frame-web al-corner al-border al-corner-all-12 al-border-1 al-border-white-10">
+                <div class="pf-frame-bar">
+                  <span class="pf-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-frame-title>Skymet &middot; Home</span></span>
+                </div>
+                <div class="pf-screen" data-pf-zoom>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -82.7%; --d: 18.4s;">
+                    <img class="pf-shot-img" src="img/skymet-home.webp" width="1366" height="4428" alt="Skymet home page, sunrise theme">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -82.7%; --d: 18.4s;">
+                    <img class="pf-shot-img" src="img/skymet-home-blue.webp" width="1366" height="4428" loading="lazy" alt="Skymet home page, blue theme">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -82.7%; --d: 18.4s;">
+                    <img class="pf-shot-img" src="img/skymet-home-purple.webp" width="1366" height="4428" loading="lazy" alt="Skymet home page, purple theme">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -82.7%; --d: 18.4s;">
+                    <img class="pf-shot-img" src="img/skymet-home-dark.webp" width="1366" height="4428" loading="lazy" alt="Skymet home page, dark theme">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -79.8%; --d: 15.9s;">
+                    <img class="pf-shot-img" src="img/skymet-hourly.webp" width="1366" height="3807" loading="lazy" alt="Skymet hourly forecast">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -79.8%; --d: 15.9s;">
+                    <img class="pf-shot-img" src="img/skymet-hourly-dark.webp" width="1366" height="3807" loading="lazy" alt="Skymet hourly forecast, dark theme">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -73.9%; --d: 12.3s;">
+                    <img class="pf-shot-img" src="img/skymet-7-days.webp" width="1366" height="2942" loading="lazy" alt="Skymet 7-day forecast">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -73.9%; --d: 12.3s;">
+                    <img class="pf-shot-img" src="img/skymet-7-days-dark.webp" width="1366" height="2942" loading="lazy" alt="Skymet 7-day forecast, dark theme">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -78.8%; --d: 15.1s;">
+                    <img class="pf-shot-img" src="img/skymet-monthly.webp" width="1366" height="3625" loading="lazy" alt="Skymet monthly forecast">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -78.8%; --d: 15.1s;">
+                    <img class="pf-shot-img" src="img/skymet-monthly-dark.webp" width="1366" height="3625" loading="lazy" alt="Skymet monthly forecast, dark theme">
+                  </figure>
+
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -77.8%; --d: 14.4s;">
+                    <img class="pf-shot-img" src="img/mahavedh-landing-page.webp" width="1366" height="3464" loading="lazy" alt="Mahavedh landing page">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/mahavedh-sign-in.webp" width="1366" height="768" loading="lazy" alt="Mahavedh sign in">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/mahavedh-forgot-password.webp" width="1366" height="768" loading="lazy" alt="Mahavedh forgot password">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -62.1%; --d: 8.4s;">
+                    <img class="pf-shot-img" src="img/mahavedh-dashboard.webp" width="1366" height="2026" loading="lazy" alt="Mahavedh dashboard">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/mahavedh-explore-map.webp" width="1366" height="768" loading="lazy" alt="Mahavedh station map">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/mahavedh-aws-station.webp" width="1366" height="768" loading="lazy" alt="Mahavedh station detail">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -41.9%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/mahavedh-current-data.webp" width="1366" height="1321" loading="lazy" alt="Mahavedh current data">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -49.7%; --d: 6.4s;">
+                    <img class="pf-shot-img" src="img/mahavedh-historical-data.webp" width="1366" height="1527" loading="lazy" alt="Mahavedh historical data">
+                  </figure>
+                  <figure class="pf-shot is-long" data-pf-shot style="--pan: -43.1%; --d: 6.0s;">
+                    <img class="pf-shot-img" src="img/mahavedh-rainfall.webp" width="1366" height="1350" loading="lazy" alt="Mahavedh rainfall">
+                  </figure>
+
+                  <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
+                </div>
+              </div>
+
+              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end screens -->
+
+    <!-- start closing call to action -->
+    <section class="pf-section">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="pf-end pf-card al-corner al-border al-corner-all-24 al-border-1 al-border-primary-25" data-pf-glow data-pf-rise>
+          <canvas class="pf-end-flow" data-pf-flow="drops" aria-hidden="true"></canvas>
+          <div>
+            <span class="pf-eyebrow">Next</span>
+            <h2 class="pf-h2 mb-0">More company work</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../beDigital/" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-credit-card-2-front"></i>beDigital</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+            <div class="position-relative d-inline-flex">
+                <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
+                <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
+                <a href="../../" class="btn bg-white bg-opacity-25 w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glow">
+                  <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-white fw-medium"><i class="bi bi-arrow-left"></i>All work</span>
+                </a>
+                <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-primary position-absolute bottom-0 start-50 translate-middle-x"></span>
+                <span class="position-absolute z-1 bottom-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-top-0 pe-none"></span>
+                <span class="position-absolute z-1 bottom-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-top-0 pe-none"></span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end closing call to action -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="pf-footer border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; Company project</span>
+            <a href="../../disclosure.html">Disclosures</a>
+            <a href="mailto:iazad@outlook.com">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">&copy; 2026 Mohammad Azad</div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="pf-tabbar pf-chrome d-lg-none position-fixed start-0 end-0 z-3 px-3" aria-label="Page sections">
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-4 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#overview" data-pf-nav>
+          <i class="bi bi-compass al-fs-16" aria-hidden="true"></i>Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#skymet" data-pf-nav>
+          <i class="bi bi-cloud-sun al-fs-16" aria-hidden="true"></i>Skymet
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#mahavedh" data-pf-nav>
+          <i class="bi bi-broadcast al-fs-16" aria-hidden="true"></i>Mahavedh
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 al-py-6 al-fs-10 lh-1 text-nowrap" href="#screens" data-pf-nav>
+          <i class="bi bi-layers al-fs-16" aria-hidden="true"></i>Screens
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="pf-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!-- case study js (shared by every project) -->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/portfolio.js"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

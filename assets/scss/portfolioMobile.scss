@@ -1,0 +1,1029 @@
+// ==========================================================================
+// Portfolio case studies - MOBILE format (phone screens in a device frame)
+// Compiled to assets/dist/css/portfolioMobile.css; shared parts live in portfolio/_base.scss
+// Motion is driven by assets/dist/js/portfolio.js (GSAP + ScrollTrigger)
+// ==========================================================================
+
+@use 'portfolio/base';
+@use 'portfolio/social';
+@use 'portfolio/delivery';
+@use 'portfolio/food';
+
+$pf-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+// -------------------------
+// Phone: a slim bezel sized from the phone's own width (container units), so one frame works at any size.
+// Round on purpose: it's the device, not the site's UI. --pf-phone-w sets the width
+// -------------------------
+.pf-phone {
+  container-type: inline-size;
+  position: relative;
+  flex: none;
+  width: var(--pf-phone-w, 300px);
+  margin: 0;
+}
+
+.pf-phone-body {
+  position: relative;
+  padding: 3cqi;
+  border-radius: 15cqi;
+  background: linear-gradient(155deg, #3a4370, #10152c 35%, #0a0e20 65%, #2b3360);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.5),
+    0 50px 90px -40px rgba(0, 0, 0, 0.85),
+    0 0 60px -24px rgba(var(--pf-accent-rgb), 0.35);
+  transition: box-shadow 0.5s;
+
+  // side buttons
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 1.1cqi;
+    border-radius: 1cqi;
+    background: linear-gradient(90deg, #2b3360, #4a5488);
+  }
+
+  &::before {
+    top: 20%;
+    left: -0.8cqi;
+    height: 13%;
+  }
+
+  &::after {
+    top: 27%;
+    right: -0.8cqi;
+    height: 10%;
+  }
+}
+
+// the island over the status bar
+.pf-phone-island {
+  position: absolute;
+  top: 5.4cqi;
+  left: 50%;
+  z-index: 3;
+  width: 25cqi;
+  height: 7cqi;
+  border-radius: 7cqi;
+  background: #000;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pf-phone .pf-screen {
+  aspect-ratio: 440 / 956;
+  border-radius: 12cqi;
+  isolation: isolate;
+}
+
+.pf-phone .pf-shot {
+  height: 100%;
+}
+
+.pf-phone .pf-shot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+// classic phones, for screens designed at 375 x 667 (set on <body>): a forehead with a speaker, a chin with the
+// home button, and a screen with nearly square corners
+.pf-phones-classic {
+  .pf-phone .pf-screen {
+    aspect-ratio: 375 / 667;
+    border-radius: 1.6cqi;
+  }
+
+  .pf-phone-body {
+    padding: 15cqi 3.6cqi 17cqi;
+    border-radius: 13cqi;
+  }
+
+  .pf-phone-island {
+    top: 6.6cqi;
+    width: 15cqi;
+    height: 1.8cqi;
+    border-radius: 2cqi;
+    background: #05070f;
+    box-shadow: inset 0 0 0 0.4cqi rgba(255, 255, 255, 0.08);
+  }
+
+  // the home button
+  .pf-phone::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 3.4cqi;
+    width: 10.5cqi;
+    height: 10.5cqi;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 0.5cqi rgba(255, 255, 255, 0.16);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+}
+
+// a screen taller than the phone scrolls through itself while it's the current one
+.pf-phone.is-long .pf-shot-img {
+  transition: object-position 4s ease-in-out 0.8s;
+}
+
+.pf-phone.is-long.is-active .pf-shot-img {
+  object-position: 50% 100%;
+}
+
+// -------------------------
+// Hero: three phones in 3D. The tilt and fan come from the base stack (--rx/--ry/--fan); the side phones
+// sit behind the middle one and spread as you hover or scroll
+// -------------------------
+.pf-hero-stage {
+  padding: 2% 0 5%;
+
+  @media (min-width: 992px) {
+    margin-right: 0;
+  }
+
+  @media (max-width: 991.98px) {
+    padding: 6% 0 12%;
+  }
+}
+
+.pf-phones {
+  --rx: 4deg;
+  --ry: -8deg;
+  --pf-phone-w: clamp(210px, 20vw, 310px);
+  display: grid;
+  place-items: center;
+
+  > .pf-phone {
+    grid-area: 1 / 1;
+    transition: transform 0.9s $pf-ease, opacity 0.6s;
+  }
+
+  > .is-front {
+    z-index: 1;
+  }
+
+  > .is-left,
+  > .is-right {
+    opacity: 0.75;
+  }
+
+  > .is-left {
+    transform: translate3d(calc(-64% * var(--fan)), 6%, calc(-150px * var(--fan))) rotateY(16deg);
+  }
+
+  > .is-right {
+    transform: translate3d(calc(64% * var(--fan)), 6%, calc(-150px * var(--fan))) rotateY(-16deg);
+  }
+
+  .pf-hero-stage:hover & > .is-left,
+  .pf-hero-stage:hover & > .is-right {
+    opacity: 1;
+  }
+
+  @media (max-width: 991.98px) {
+    --rx: 3deg;
+    --ry: -5deg;
+    --pf-phone-w: clamp(190px, 46vw, 280px);
+  }
+
+  // the glass cards hang off the middle phone
+  .pf-glass.is-a {
+    top: 18%;
+    right: auto;
+    left: calc(50% + var(--pf-phone-w) * 0.34);
+    width: 210px;
+  }
+
+  .pf-glass.is-b {
+    left: auto;
+    right: calc(50% + var(--pf-phone-w) * 0.3);
+    bottom: 12%;
+  }
+
+  @media (max-width: 575.98px) {
+    .pf-glass.is-b {
+      right: auto;
+      left: 0;
+      bottom: 4%;
+    }
+  }
+}
+
+// working hours, as the ring on the home screen
+.pf-hours-ring {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: conic-gradient(var(--pf-accent) 0 83%, rgba(255, 255, 255, 0.12) 0);
+  -webkit-mask: radial-gradient(circle, transparent 56%, #000 57%);
+  mask: radial-gradient(circle, transparent 56%, #000 57%);
+
+  @media (max-width: 575.98px) {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+// -------------------------
+// Screen tour on phones: a carousel. Pinned (portfolio.js), the current screen stands in the middle and its
+// neighbours wait at the sides; without JS it's a row you swipe
+// -------------------------
+.pf-rail {
+  --pf-phone-w: min(280px, 64vw);
+  display: flex;
+  gap: 24px;
+  padding: 8px 4px 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > .pf-phone {
+    scroll-snap-align: center;
+  }
+}
+
+.pf-tour-ready .pf-rail {
+  --pf-phone-w: clamp(170px, calc((var(--pf-stage-h) - 150px) / 2.1), 330px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  overflow: hidden;
+  overflow: clip;
+  perspective: 1600px;
+  // the far phones fade into the page
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+
+  > .pf-phone {
+    grid-area: 1 / 1;
+    cursor: pointer;
+    will-change: transform, opacity;
+  }
+
+  > .pf-phone.is-active {
+    cursor: zoom-in;
+
+    .pf-phone-body {
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+        inset 0 0 0 2px rgba(0, 0, 0, 0.5),
+        0 50px 90px -40px rgba(0, 0, 0, 0.85),
+        0 0 90px -20px rgba(var(--pf-accent-rgb), 0.6);
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    --pf-phone-w: clamp(150px, calc((var(--pf-stage-h) - 290px) / 2.1), 280px);
+  }
+}
+
+// under the carousel: the theme switch and a hint
+.pf-rail-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 20px;
+  margin-top: 18px;
+}
+
+.pf-rail-hint {
+  font-family: var(--bs-font-monospace);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+
+  @media (max-width: 575.98px) {
+    display: none;
+  }
+}
+
+// -------------------------
+// Dark / Light: a two-way switch with a sliding plate. Every switch on the page shows the same state
+// (portfolio.js puts .pf-screens-light on <body> and swaps every img[data-pf-light])
+// -------------------------
+.pf-theme {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  @include base.pf-cut(8px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    background: linear-gradient(120deg, var(--pf-accent), var(--pf-accent-2));
+    transition: transform 0.5s $pf-ease;
+    @include base.pf-cut(6px);
+  }
+
+  .pf-screens-light &::before {
+    transform: translateX(100%);
+  }
+
+  button {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border: 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    background: none;
+    transition: color 0.3s;
+
+    &:hover {
+      color: #fff;
+    }
+
+    &[aria-pressed='true'] {
+      font-weight: 600;
+      color: var(--pf-on-accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: -2px;
+    }
+  }
+}
+
+// the theme switch wipes the new screens in from the button (View Transitions; portfolio.js sets the origin)
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: pf-theme-wipe 0.8s $pf-ease;
+}
+
+@keyframes pf-theme-wipe {
+  from {
+    clip-path: circle(0 at var(--pf-vt-x, 50%) var(--pf-vt-y, 50%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--pf-vt-x, 50%) var(--pf-vt-y, 50%));
+  }
+}
+
+// -------------------------
+// Themes: the same screen in dark and light, split by a handle you drag (portfolio.js sets --pf-pos).
+// Beside it, an inspector magnifies one spot on both designs (portfolio.js sets --pf-ix/--pf-iy and the loupes),
+// and a strip of screens picks what is compared
+// -------------------------
+.pf-duo {
+  // as big as the screen allows, so the whole phone is in view (the screen strip is sized from it too)
+  --pf-phone-w: clamp(220px, min(24vw, calc((100svh - 200px) / 2.1)), 320px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 540px) minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    '. phone rail'
+    'copy phone rail'
+    'inspect phone rail'
+    '. phone rail';
+  gap: 24px clamp(28px, 4vw, 64px);
+  margin-top: 48px;
+  padding: clamp(20px, 3vw, 48px);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    base.$pf-card;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: 'copy' 'phone' 'rail' 'inspect';
+  }
+}
+
+.pf-duo-copy {
+  grid-area: copy;
+
+  .pf-card-title {
+    margin-bottom: 14px;
+  }
+
+  p {
+    margin: 0;
+    color: base.$pf-muted;
+  }
+}
+
+// the inspector: two loupes over the same spot, the verdict between them, and the colour roles it tours
+.pf-inspect {
+  grid-area: inspect;
+  padding: clamp(14px, 1.6vw, 20px);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.pf-inspect-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-family: var(--bs-font-monospace);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  code {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.pf-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pf-accent);
+  box-shadow: 0 0 0 0 rgba(var(--pf-accent-rgb), 0.6);
+  animation: pf-live 1.8s ease-out infinite;
+}
+
+@keyframes pf-live {
+  to {
+    box-shadow: 0 0 0 8px rgba(var(--pf-accent-rgb), 0);
+  }
+}
+
+.pf-inspect-loupes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.pf-loupe {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+
+    i {
+      width: 11px;
+      height: 11px;
+      flex: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    }
+
+    code {
+      margin-left: auto;
+      font-size: 11px;
+      color: #fff;
+    }
+  }
+}
+
+// the magnified spot: the design as a background, moved by portfolio.js; a cross marks the centre
+.pf-loupe-view {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  max-height: 170px;
+  background-color: #0a0d22;
+  background-repeat: no-repeat;
+  @include base.pf-cut(10px);
+  @include base.pf-cut-border(10px, 1px, rgba(255, 255, 255, 0.16), before);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    background:
+      linear-gradient(#fff, #fff) center / 2px 100% no-repeat,
+      linear-gradient(#fff, #fff) center / 100% 2px no-repeat;
+    mix-blend-mode: difference;
+  }
+}
+
+// same, tuned (same hue, new tone) or flipped (dark to light), with a line through to both loupes
+.pf-verdict {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  height: 100%;
+  max-height: 170px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -12px;
+    right: -12px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.22);
+  }
+
+  b {
+    position: relative;
+    padding: 5px 9px;
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+    background: rgba(var(--pf-accent-rgb), 0.85);
+    transition: background-color 0.3s, color 0.3s;
+    @include base.pf-cut(5px);
+  }
+
+  &[data-pf-verdict='same'] b {
+    color: #04261a;
+    background: #2fe38c;
+  }
+
+  &[data-pf-verdict='tuned'] b {
+    color: #241047;
+    background: var(--pf-accent-2);
+  }
+}
+
+.pf-tokens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+// a colour role: its dark and light colour as one swatch (portfolio.js reads them from the screen), and its verdict.
+// The role on show gets a bar that runs out before the tour moves on
+.pf-token {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  overflow: hidden;
+  font-size: 13px;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.04);
+  transition: color 0.25s, background-color 0.25s;
+  @include base.pf-cut(6px);
+
+  i {
+    width: 18px;
+    height: 18px;
+    position: relative;
+    background: linear-gradient(135deg, var(--d, #080c17) 50%, var(--l, #e8ecff) 50%);
+    @include base.pf-cut(4px);
+    @include base.pf-cut-border(4px, 1px, rgba(255, 255, 255, 0.3));
+  }
+
+  b {
+    overflow: hidden;
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  small {
+    font-family: var(--bs-font-monospace);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0;
+    background: var(--pf-accent);
+  }
+
+  &:hover,
+  &:focus-visible,
+  &.is-active {
+    color: #fff;
+    background: rgba(var(--pf-accent-rgb), 0.18);
+
+    small {
+      color: var(--pf-accent-2);
+    }
+  }
+
+  &.is-timing::after {
+    animation: pf-token-time var(--pf-tour-ms, 2800ms) linear forwards;
+  }
+}
+
+@keyframes pf-token-time {
+  to {
+    width: 100%;
+  }
+}
+
+.pf-compare {
+  --pf-pos: 50%;
+  --pf-ix: 50%;
+  --pf-iy: 50%;
+  grid-area: phone;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+
+  // the theme split carries on behind the phone as a glow: brand light on the dark side, daylight on the light one
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: calc(var(--pf-phone-w) * 1.9);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(90deg,
+      rgba(var(--pf-accent-rgb), 0.75) calc(50% + (var(--pf-pos) - 50%) / 1.9),
+      rgba(226, 231, 255, 0.6) calc(50% + (var(--pf-pos) - 50%) / 1.9));
+    -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent);
+    mask-image: radial-gradient(closest-side, #000 25%, transparent);
+    filter: blur(34px);
+    opacity: 0.7;
+    transform: translate(-50%, -50%);
+  }
+
+  // an orbit behind the phone
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: calc(var(--pf-phone-w) * 1.6);
+    aspect-ratio: 1;
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: pf-orbit 60s linear infinite;
+  }
+
+  .pf-screen {
+    cursor: ew-resize;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+@keyframes pf-orbit {
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+
+// where the inspector is looking: crosshair lines across the screen (inverted, so they show on both designs)
+// and a bracket at the spot. A mouse on the screen is its own bracket (the site cursor), so the bracket steps back
+.pf-crosshair {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0.55;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+  }
+
+  &::before {
+    top: 0;
+    bottom: 0;
+    left: var(--pf-ix);
+    border-left: 1px dashed #fff;
+  }
+
+  &::after {
+    left: 0;
+    right: 0;
+    top: var(--pf-iy);
+    border-top: 1px dashed #fff;
+  }
+}
+
+.pf-reticle {
+  --c: #fff;
+  position: absolute;
+  top: var(--pf-iy);
+  left: var(--pf-ix);
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / 9px 2px,
+    linear-gradient(var(--c), var(--c)) 0 0 / 2px 9px,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 9px 2px,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 2px 9px,
+    linear-gradient(var(--c), var(--c)) 0 100% / 9px 2px,
+    linear-gradient(var(--c), var(--c)) 0 100% / 2px 9px,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 9px 2px,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 2px 9px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 3px rgba(var(--pf-accent-rgb), 1));
+  transition: opacity 0.3s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
+    background: var(--pf-accent);
+  }
+
+  .pf-compare.is-pointing & {
+    opacity: 0;
+  }
+}
+
+// the screen strip: each screen half dark, half light, cut on the diagonal
+.pf-duo-rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+
+  @media (max-width: 991.98px) {
+    flex-direction: row;
+    gap: 18px;
+  }
+}
+
+.pf-duo-thumb {
+  --w: calc(var(--pf-phone-w) * 0.2);
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  color: rgba(255, 255, 255, 0.5);
+  background: none;
+  transition: color 0.25s;
+
+  @media (max-width: 991.98px) {
+    --w: 54px;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &[aria-pressed='true'] {
+    color: #fff;
+  }
+
+  &:hover .pf-duo-thumb-screen {
+    transform: translateY(-3px);
+  }
+
+  &[aria-pressed='true'] .pf-duo-thumb-screen {
+    box-shadow: 0 0 0 2px var(--pf-accent), 0 0 0 6px rgba(var(--pf-accent-rgb), 0.16), 0 12px 28px rgba(var(--pf-accent-rgb), 0.35);
+  }
+}
+
+.pf-duo-thumb-screen {
+  position: relative;
+  display: block;
+  width: var(--w);
+  aspect-ratio: 440 / 956;
+  overflow: hidden;
+  border-radius: 18% / 8.3%;
+  background: #0a0d22;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 8px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s base.$pf-ease, box-shadow 0.35s;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  img + img {
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+}
+
+.pf-duo-thumb-label {
+  font-family: var(--bs-font-monospace);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  small {
+    margin-right: 4px;
+    font-size: inherit;
+    opacity: 0.5;
+  }
+}
+
+// the light design over the dark one, cut at the handle
+.pf-compare-light {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--pf-pos));
+}
+
+.pf-compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pf-pos);
+  z-index: 2;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 14px rgba(var(--pf-accent-rgb), 0.9);
+  pointer-events: none;
+
+  > span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 44px;
+    height: 34px;
+    font-size: 12px;
+    color: var(--pf-accent); // the knob is always white, so not the on-accent colour
+    background: #fff;
+    transform: translate(-50%, -50%);
+    @include base.pf-cut(7px);
+  }
+}
+
+.pf-compare:focus-within .pf-compare-handle > span {
+  background: var(--pf-accent);
+}
+
+.pf-compare-tag {
+  position: absolute;
+  bottom: 7%;
+  z-index: 2;
+  padding: 3px 8px;
+  font-family: var(--bs-font-monospace);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+  @include base.pf-cut(4px);
+
+  &.is-dark {
+    left: 7%;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  &.is-light {
+    right: 7%;
+    color: #1a1f66;
+    background: rgba(255, 255, 255, 0.8);
+  }
+}
+
+// the slider for keyboards: off screen, the handle shows its focus
+.pf-compare-range {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+// -------------------------
+// Lightbox: phone screens are tall, so they fit the height on every screen (no sideways pan)
+// -------------------------
+.pf-lightbox-body img {
+  border-radius: 22px;
+}
+
+@media (max-width: 767.98px) {
+  .pf-lightbox-body {
+    place-items: center;
+
+    img {
+      width: auto;
+      max-width: 100%;
+      max-height: calc(100svh - 190px);
+    }
+  }
+}
+
+// the screen in its phone: the frame fits the height between the buttons and the caption; a screen taller than
+// the phone scrolls inside it
+.pf-lb-phone {
+  --pf-phone-w: min(calc((100svh - 190px) / 2.1), 420px, 86vw);
+
+  .pf-lb-screen {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--pf-tint);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .pf-lightbox-body & .pf-lb-screen img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-phone.is-long .pf-shot-img {
+    transition: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  .pf-live,
+  .pf-compare::after {
+    animation: none;
+  }
+}
+
+// small phones: the verdict goes under the role's name, so the name has room
+@media (max-width: 575.98px) {
+  .pf-token {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 1px;
+    padding: 8px 10px;
+
+    i {
+      grid-row: span 2;
+    }
+  }
+}

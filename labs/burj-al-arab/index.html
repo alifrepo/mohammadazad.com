@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="bj-preload">
+<head>
+    <meta charset="UTF-8">
+    <!-- theme: apply the saved light/dark choice before paint -->
+    <script>(function(){try{if(sessionStorage.getItem("ma-theme")==="light"){document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";}}catch(e){}})();</script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- ===== SEO: search results ===== -->
+    <title>Inside the Burj Al Arab – Interactive 3D Scroll Story Case Study | Mohammad Azad</title>
+    <meta name="description" content="Case study: Inside the Burj Al Arab, a scroll-driven three.js story that flies from a globe to Dubai, around the sail, through the atrium and the Royal Suite to the helipad. 43 stops, no 3D model files, Classic and Cyber modes, English and Arabic.">
+    <meta name="keywords" content="Burj Al Arab, برج العرب, three.js case study, scroll storytelling, interactive 3D website, WebGL, procedural 3D model, GSAP, scroll-driven camera, Cyber mode, Arabic RTL website, Mohammad Azad">
+    <meta name="author" content="Mohammad Azad">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://mohammadazad.com/labs/burj-al-arab/">
+    <link rel="alternate" hreflang="en" href="https://mohammadazad.com/labs/burj-al-arab/">
+    <link rel="alternate" hreflang="x-default" href="https://mohammadazad.com/labs/burj-al-arab/">
+    <link rel="alternate" type="text/markdown" href="https://mohammadazad.com/labs/burj-al-arab/index.html.md" title="Inside the Burj Al Arab (Markdown)">
+    <meta name="theme-color" content="#000e23">
+    <meta name="color-scheme" content="dark">
+
+    <!-- ===== Social previews (Facebook, LinkedIn, WhatsApp, Slack, X) ===== -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Mohammad Azad Portfolio">
+    <meta property="og:title" content="Inside the Burj Al Arab – a building told in one scroll">
+    <meta property="og:description" content="A scroll-driven three.js story of Dubai's sail-shaped hotel: 43 camera stops from orbit to the helipad, built in code with no 3D model files.">
+    <meta property="og:url" content="https://mohammadazad.com/labs/burj-al-arab/">
+    <meta property="og:image" content="https://mohammadazad.com/labs/burj-al-arab/img/burj-al-arab-og.jpg">
+    <meta property="og:image:secure_url" content="https://mohammadazad.com/labs/burj-al-arab/img/burj-al-arab-og.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Burj Al Arab rendered in three.js on its island in the Gulf at golden hour">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Inside the Burj Al Arab – Interactive 3D Scroll Story">
+    <meta name="twitter:description" content="43 camera stops from orbit to the helipad, built in three.js with no 3D model files. Classic and Cyber modes, English and Arabic.">
+    <meta name="twitter:image" content="https://mohammadazad.com/labs/burj-al-arab/img/burj-al-arab-og.jpg">
+    <meta name="twitter:image:alt" content="The Burj Al Arab rendered in three.js on its island in the Gulf at golden hour">
+
+    <!-- ===== AI assistants and answer engines (same convention as the rest of the site) ===== -->
+    <meta name="ai-summary" content="Inside the Burj Al Arab is an interactive, scroll-driven 3D story built by Mohammad Azad as a personal showcase (not a product, not affiliated with Jumeirah). Inspired by Google Arts & Culture's Meroë story, it opens on a turning globe, zooms to Dubai and flies one camera through 43 scroll stops: the sail, the island and its 230 foundation piles, the exoskeleton and helipad, the lobby, atrium and planted aquariums, Al Mahara, the Royal Suite, the Gulf at golden hour and a helicopter landing on the helipad. The hotel and its interiors are generated in code with three.js 0.170 (createBurjAlArab in a 972-line module), so there is no 3D model file; it can still export a .glb. It is a static site in plain JavaScript with Bootstrap 5.3 and Alfuix, Classic and Cyber visual modes, an Arabic right-to-left edition generated from the English page, a narrated guided tour, a free Explore in 3D mode, and 13 automated model tests.">
+    <meta name="ai-intent" content="case study, interactive 3D showcase, three.js, scroll storytelling, WebGL, designer portfolio">
+    <meta name="ai-brand" content="Inside the Burj Al Arab, a showcase by Mohammad Azad">
+
+    <!-- ===== Structured data: page, case study, person, breadcrumb ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://mohammadazad.com/labs/burj-al-arab/#webpage",
+          "url": "https://mohammadazad.com/labs/burj-al-arab/",
+          "name": "Inside the Burj Al Arab – Interactive 3D Scroll Story Case Study",
+          "description": "Case study of a scroll-driven three.js story of the Burj Al Arab: 43 camera stops from orbit to the helipad, built in code with no 3D model files.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://mohammadazad.com/#website",
+            "name": "Mohammad Azad",
+            "url": "https://mohammadazad.com"
+          },
+          "about": {
+            "@id": "https://mohammadazad.com/labs/burj-al-arab/#work"
+          },
+          "mainEntity": {
+            "@id": "https://mohammadazad.com/labs/burj-al-arab/#work"
+          },
+          "author": {
+            "@id": "https://mohammadazad.com/#person"
+          },
+          "breadcrumb": {
+            "@id": "https://mohammadazad.com/labs/burj-al-arab/#breadcrumb"
+          },
+          "primaryImageOfPage": "https://mohammadazad.com/labs/burj-al-arab/img/burj-al-arab-cover.webp"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://mohammadazad.com/labs/burj-al-arab/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://mohammadazad.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Labs",
+              "item": "https://mohammadazad.com/#pills-labs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Inside the Burj Al Arab",
+              "item": "https://mohammadazad.com/labs/burj-al-arab/"
+            }
+          ]
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://mohammadazad.com/labs/burj-al-arab/#work",
+          "name": "Inside the Burj Al Arab",
+          "alternateName": "برج العرب",
+          "genre": "Interactive 3D scroll story",
+          "description": "A scroll-driven 3D story of the Burj Al Arab built with three.js: a globe zoom to Dubai, the hotel explained part by part, a walk through the atrium, Al Mahara and the Royal Suite, and a helicopter landing on the helipad. Classic and Cyber modes, English and Arabic editions.",
+          "inLanguage": [
+            "en",
+            "ar"
+          ],
+          "dateCreated": "2026",
+          "keywords": "three.js, WebGL, scroll storytelling, procedural modelling, Arabic RTL",
+          "image": [
+            "https://mohammadazad.com/labs/burj-al-arab/img/burj-al-arab-cover.webp",
+            "https://mohammadazad.com/labs/burj-al-arab/img/chapter-globe.webp",
+            "https://mohammadazad.com/labs/burj-al-arab/img/chapter-sail.webp",
+            "https://mohammadazad.com/labs/burj-al-arab/img/chapter-atrium.webp",
+            "https://mohammadazad.com/labs/burj-al-arab/img/chapter-royal-suite.webp",
+            "https://mohammadazad.com/labs/burj-al-arab/img/mode-cyber-exterior.webp"
+          ],
+          "author": {
+            "@id": "https://mohammadazad.com/#person"
+          },
+          "creator": {
+            "@id": "https://mohammadazad.com/#person"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://mohammadazad.com/#person",
+          "name": "Mohammad Azad",
+          "url": "https://mohammadazad.com",
+          "jobTitle": [
+            "Senior UI/UX Designer",
+            "Senior Product Designer",
+            "Senior UI Developer",
+            "Senior UI Engineer"
+          ],
+          "sameAs": [
+            "https://www.linkedin.com/in/mohammad-azad",
+            "https://dribbble.com/mohammad-azad",
+            "https://www.behance.net/iazad",
+            "https://cssbattle.dev/player/mohammad_azad"
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- hero is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
+    <script>
+      setTimeout(function () { document.documentElement.classList.remove('bj-preload'); }, 3000);
+      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
+    </script>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="../../assets/img/mohammad-azad-logo-black.svg">
+
+    <!-- arabic calligraphy for the name (the story's own title font) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap">
+
+    <!-- three.js for the particle sail, fetched while the page loads -->
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap.css">
+
+    <!-- alfuix -->
+    <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
+
+    <!-- alif -->
+    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+
+    <!-- burj al arab case study page -->
+    <!-- ?v= busts browser caches; bump it whenever burjAlArab.css changes -->
+    <link rel="stylesheet" href="../../assets/dist/css/burjAlArab.css?v=7">
+    <link rel="stylesheet" href="../../assets/dist/css/awards.css">
+
+    <!-- bootstrap icons -->
+    <link rel="stylesheet" href="../../assets/dist/css/bootstrap/bootstrap-icons.css">
+    <!-- site side nav -->
+    <link rel="stylesheet" href="../../assets/dist/css/side-nav.css">
+    <link rel="stylesheet" href="../../assets/dist/css/light-pages.css">
+    <!-- seo, sharing and AI summary (site-wide set) -->
+    <meta name="ai-topic" content="Burj Al Arab, برج العرب, three.js case study, scroll storytelling, interactive 3D website, WebGL, procedural 3D model, GSAP, scroll-driven camera, Cyber mode, Arabic RTL website, Mohammad Azad">
+    <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
+    <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
+    <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+</head>
+<body class="overflow-x-hidden bj-has-tabbar">
+
+  <!-- the hotel as a line glyph (mast, sail, arch, helipad), used like an icon font via <use> -->
+  <svg width="0" height="0" class="position-absolute" aria-hidden="true" focusable="false">
+    <symbol id="bj-i-sail" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 1.5v20M3 21.5h18M4.5 7.5H8" />
+        <path d="M8 4.5c5.4 1.7 8.4 7.5 8.4 17" />
+        <path d="M8 3c6.8 1.3 10.9 8.4 10.9 18.5" />
+        <path d="M8 10.5h5.6M8 15.5h7.6" />
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- start loader (same as index.html; styles in style.css, hidden by burjAlArab.js) -->
+  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="fui-hud-loader">
+      <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Inner Tech Ring -->
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+
+        <!-- Central Hexagon Core -->
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+
+        <!-- Center Burj Al Arab mark: the sail glyph from the header (Pulsing Core) -->
+        <g class="fui-pulse-core">
+          <g transform="translate(50, 50) scale(1.2) translate(-12, -11.5)" fill="none" stroke="#59ffc0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 1.5v20M3 21.5h18M4.5 7.5H8" />
+            <path d="M8 4.5c5.4 1.7 8.4 7.5 8.4 17" />
+            <path d="M8 3c6.8 1.3 10.9 8.4 10.9 18.5" />
+            <path d="M8 10.5h5.6M8 15.5h7.6" />
+          </g>
+        </g>
+
+        <!-- Static HUD crosshairs -->
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+      </svg>
+
+      <!-- Progress Bar -->
+      <div class="fui-small-track">
+        <div class="fui-small-fill"></div>
+      </div>
+
+      <!-- Status Text -->
+      <div class="fui-status-text">burj al arab loading</div>
+    </div>
+    <!-- bg pattern -->
+    <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+  </div>
+  <!-- end loader -->
+
+  <!-- the particle field: one fixed WebGL canvas behind the whole page. Its sand forms the sail, the globe or the Gulf
+       to match the section on screen (data-bj-scene); the pointer blows through it and a click sends a ripple -->
+  <canvas class="bj-field" aria-hidden="true" data-bj-field></canvas>
+
+  <!-- the sail's height, drawn beside it like the story's hand-drawn notes (placed by JS from the 3D model) -->
+  <div class="bj-annot" aria-hidden="true" data-bj-annot>
+    <span class="bj-annot-line"></span>
+    <span class="bj-annot-label font-monospace"><strong>321 m</strong><span>spire tip</span></span>
+  </div>
+
+  <!-- start header -->
+  <header class="bj-chrome position-sticky top-0 z-3 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-3">
+      <div class="row align-items-center g-3">
+        <div class="col">
+          <div class="d-flex align-items-center gap-3">
+            <a href="../../" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32 theme-dark-only" /><span class="lp-logo al-corner al-corner-all-7 al-size-32 theme-light-only" role="img" aria-label="Mohammad Azad Logo"></span>
+            </a>
+            <span class="opacity-25">/</span>
+            <a href="#top" class="d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
+              <svg class="bj-glyph al-size-24 text-primary" aria-hidden="true"><use href="#bj-i-sail" /></svg>
+              <span class="al-fs-15 fw-semibold">Burj Al Arab</span>
+              <span class="bj-ar al-fs-17 text-primary lh-1 d-none d-sm-inline d-lg-none d-xl-inline" lang="ar">برج العرب</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- start page navs -->
+        <div class="col-auto d-none d-lg-block">
+          <nav class="bj-nav al-corner al-border al-corner-all-8 al-border-1 al-border-primary-25 al-p-8" aria-label="Page sections">
+            <ul class="nav nav-pills flex-nowrap">
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#brief" data-bj-nav><i class="bi bi-compass" aria-hidden="true"></i>Brief</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#journey" data-bj-nav><i class="bi bi-camera-video" aria-hidden="true"></i>Journey</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#build" data-bj-nav><i class="bi bi-code-slash" aria-hidden="true"></i>Build</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#modes" data-bj-nav><i class="bi bi-brightness-alt-high" aria-hidden="true"></i>Modes</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#lessons" data-bj-nav><i class="bi bi-lightning-charge" aria-hidden="true"></i>Lessons</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#maker" data-bj-nav><i class="bi bi-person" aria-hidden="true"></i>Maker</a></li>
+              <li class="nav-item"><a class="nav-link d-inline-flex align-items-center gap-2 al-corner al-corner-all-6 al-fs-13" href="#awards" data-bj-nav><i class="bi bi-award" aria-hidden="true"></i>Awards</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- end page navs -->
+
+        <!-- start theme switch -->
+        <div class="col-auto">
+          <button type="button" class="lp-theme-btn btn p-0 border-0 bg-transparent" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false">
+            <span class="d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Switch to light mode" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-sun al-fs-12" data-theme-icon aria-hidden="true"></i>
+            </span>
+          </button>
+        </div>
+        <!-- end theme switch -->
+
+        <div class="col-auto">
+          <!-- the live story: a static site in labs/burj-al-arab/demo/ -->
+          <a href="demo/" target="_blank" rel="noopener" data-bj-cursor="Fly in" class="bj-btn bj-btn-primary al-corner al-corner-all-8 bj-header-btn al-fs-13">
+            <i class="bi bi-play-fill"></i>
+            <span class="d-none d-sm-inline">Launch the story</span>
+            <span class="d-sm-none">Launch</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll progress -->
+    <span class="bj-progress" data-bj-progress></span>
+  </header>
+  <!-- end header -->
+
+  <!-- start main content -->
+  <main id="top">
+
+    <!-- start hero: the copy on the left; on the right the particle sail forms out of blowing sand -->
+    <section class="bj-hero container-xxl px-4 px-lg-5 position-relative" data-bj-hero-section data-bj-scene="sail">
+      <div class="bj-hero-sun" aria-hidden="true" data-bj-sun></div>
+
+      <div class="row g-5 align-items-center flex-grow-1">
+        <div class="col-lg-7 col-xl-6" data-bj-hero-copy>
+          <ul class="bj-badges list-unstyled d-flex flex-wrap align-items-center al-fs-12 mb-4" data-bj-hero>
+            <li class="text-primary fw-semibold"><span class="bj-beacon" aria-hidden="true"></span> Case study</li>
+            <li>Interactive 3D showcase</li>
+            <li class="d-none d-sm-inline-flex">Not a product</li>
+          </ul>
+
+          <h1 class="bj-display fw-bold mb-3">
+            <span class="bj-line"><span class="d-block" data-bj-rise>Inside the</span></span>
+            <span class="bj-line"><span class="d-block bj-gradient" data-bj-rise>Burj Al Arab.</span></span>
+          </h1>
+          <!-- written right to left, so it is revealed right to left -->
+          <p class="bj-ar bj-ar-title mb-2" lang="ar" dir="rtl" data-bj-ar>برج العرب</p>
+
+          <p class="bj-lead bj-measure mb-0" data-bj-hero>
+            A scroll-driven 3D story of Dubai&rsquo;s sail-shaped hotel. One camera flies from a turning globe down to the Gulf, around the sail, through the atrium and the Royal Suite, and out to a helicopter landing on the helipad. Every wall, fish and dolphin is built in code: <strong class="text-white">there is no 3D model file.</strong>
+          </p>
+
+          <!-- start call to action buttons -->
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-5" data-bj-hero>
+            <a href="demo/" target="_blank" rel="noopener" data-bj-cursor="Fly in" class="bj-btn bj-btn-primary al-corner al-corner-all-8 bj-btn-lg">
+              <i class="bi bi-play-fill"></i>
+              <span>Launch the 3D story</span>
+            </a>
+            <a href="#brief" data-bj-cursor="Read" class="bj-btn bj-btn-ghost bj-btn-lg al-corner al-corner-all-8 al-border al-border-1 al-border-white-25">
+              <i class="bi bi-arrow-down"></i>
+              <span>Read the case study</span>
+            </a>
+          </div>
+          <!-- end call to action buttons -->
+        </div>
+      </div>
+
+      <!-- start hero band: the project in four numbers you can play with (they count in like an altimeter first):
+           scrub the 43 stops, watch the hotel build from code, switch the page to Cyber, read the tile in Arabic -->
+      <div class="bj-band" data-bj-hero>
+        <!-- 43: each tick is a stop, coloured by the part of the story it's in. Hover or drag along them (or use the
+             arrow keys) to read each stop's title from the story; leaving puts the total back -->
+        <div class="bj-stat bj-tile al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-stops>
+          <div class="bj-stat-num font-monospace" data-bj-count data-bj-stops-num>43</div>
+          <div class="bj-stat-label" data-bj-stops-label>Camera stops, globe to helipad</div>
+          <div class="bj-tile-play">
+            <div class="bj-ticks" aria-hidden="true" data-bj-ticks></div>
+            <input type="range" class="bj-ticks-range" min="1" max="43" value="43" aria-label="Scrub through the 43 camera stops" aria-valuetext="All 43 stops" data-bj-cursor="Scrub" data-bj-stops-range>
+          </div>
+        </div>
+
+        <!-- 0: press (or hover) to watch the hotel come together from code, part by part (the model's own part names) -->
+        <button type="button" class="bj-stat bj-tile bj-tile-btn al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-cursor="Build" data-bj-build>
+          <span class="bj-stat-num font-monospace text-primary" data-bj-count>0</span>
+          <span class="bj-stat-label">3D model files: the hotel is code<span class="visually-hidden"> (press to watch it build)</span></span>
+          <span class="bj-tile-play bj-build font-monospace" aria-hidden="true">
+            <span class="bj-build-log" data-bj-build-log>createBurjAlArab()</span>
+            <span class="bj-build-bar" data-bj-build-bar></span>
+          </span>
+        </button>
+
+        <!-- 2 modes: this switch flips the whole page, like the one in the Modes section -->
+        <div class="bj-stat bj-tile al-corner al-corner-all-12 al-border al-border-1 al-border-white-10">
+          <div class="bj-stat-num font-monospace bj-text-gulf" data-bj-count>2</div>
+          <div class="bj-stat-label">Modes: Classic and Cyber</div>
+          <div class="bj-tile-play">
+            <button type="button" class="bj-switch bj-switch-sm al-corner al-corner-all-6 al-border al-border-1 al-border-white-10" role="switch" aria-checked="false" aria-label="Cyber mode for this page" data-bj-cyber-switch>
+              <span class="bj-switch-opt">Classic</span>
+              <span class="bj-switch-opt">Cyber</span>
+              <span class="bj-switch-thumb al-corner al-corner-all-4" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2 languages: the tile itself turns Arabic and mirrors right to left -->
+        <div class="bj-stat bj-tile al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-lang>
+          <div class="bj-stat-num font-monospace" data-bj-count data-bj-lang-num>2</div>
+          <div class="bj-stat-label" data-bj-lang-label>Languages: English and <span class="bj-ar" lang="ar">العربية</span></div>
+          <div class="bj-tile-play">
+            <div class="bj-lang al-corner al-corner-all-6 al-border al-border-1 al-border-white-10" role="group" aria-label="Show this tile in">
+              <button type="button" class="al-corner al-corner-all-4" aria-pressed="true" data-bj-lang-btn="en">EN</button>
+              <button type="button" class="al-corner al-corner-all-4" aria-pressed="false" lang="ar" data-bj-lang-btn="ar">عربي</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end hero band -->
+    </section>
+    <!-- end hero -->
+
+    <!-- start brief: the case in three cards, the facts beside it -->
+    <section id="brief" class="bj-section bj-py" data-bj-scene="globe">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-7">
+            <p class="bj-eyebrow al-ff-jura text-primary mb-3" data-bj-reveal>01 &mdash; The brief</p>
+            <h2 class="bj-heading fw-bold mb-4" data-bj-reveal>A building, told in <span class="bj-gradient">one scroll.</span></h2>
+            <p class="bj-lead bj-measure mb-0" data-bj-reveal>
+              I wanted to see whether a single web page could do what a documentary does: start in space, land on a building and walk you through it, with the scroll bar as the only control. The reference was Google Arts &amp; Culture&rsquo;s <em>Meroë</em> story. The subject was the Burj Al Arab, because its sail is one of the most recognisable shapes on Earth.
+            </p>
+          </div>
+
+          <div class="col-lg-5">
+            <dl class="bj-card bj-facts al-fs-14 mb-0 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-bj-reveal>
+              <div><dt>Role</dt><dd>Concept, design &amp; front-end</dd></div>
+              <div><dt>Type</dt><dd>Personal showcase, not a product</dd></div>
+              <div><dt>Built with</dt><dd>three.js 0.170, plain JavaScript, Bootstrap 5.3, Alfuix</dd></div>
+              <div><dt>Runs on</dt><dd>Any WebGL browser, phone to 4K</dd></div>
+              <div><dt>Year</dt><dd class="font-monospace">2026</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4 bj-mt-xl" data-bj-stagger>
+          <div class="col">
+            <article class="bj-card bj-case h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-glow>
+              <span class="bj-case-tag al-corner al-corner-all-4 al-border al-border-1 al-border-primary-25"><i class="bi bi-flag" aria-hidden="true"></i> Challenge</span>
+              <h3 class="al-fs-18 fw-bold mb-3">A documentary in a web page</h3>
+              <p class="al-fs-14 opacity-75 mb-0">Go from orbit to a single room without a cut, keep the subject clear of the text on a phone and on a 4K screen, and load no 3D files.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="bj-card bj-case h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-glow>
+              <span class="bj-case-tag al-corner al-corner-all-4 al-border al-border-1 al-border-primary-25"><i class="bi bi-diagram-3" aria-hidden="true"></i> Approach</span>
+              <h3 class="al-fs-18 fw-bold mb-3">Build it all in code</h3>
+              <p class="al-fs-14 opacity-75 mb-0">The hotel, its interiors, the coast and the wildlife are made from three.js primitives, and the scroll position drives one camera through 43 hand-placed shots.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="bj-card bj-case h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-glow>
+              <span class="bj-case-tag al-corner al-corner-all-4 al-border al-border-1 al-border-primary-25"><i class="bi bi-check2-circle" aria-hidden="true"></i> Outcome</span>
+              <h3 class="al-fs-18 fw-bold mb-3">A static site that flies</h3>
+              <p class="al-fs-14 opacity-75 mb-0">Just HTML, CSS and JavaScript, with Classic and Cyber modes, an Arabic edition, a narrated tour, free 3D exploration and a <span class="font-monospace">.glb</span> export.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end brief -->
+
+    <!-- start journey: the steps scroll past a sticky frame that shows each part of the story (frames are real renders
+         from the story; on phones each step shows its own) -->
+    <section id="journey" class="bj-section bj-py bj-section-alt" data-bj-scene="sea">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <p class="bj-eyebrow al-ff-jura text-primary mb-3" data-bj-reveal>02 &mdash; The journey</p>
+            <h2 class="bj-heading fw-bold mb-3" data-bj-reveal>Forty-three stops, <span class="bj-gradient">orbit to helipad.</span></h2>
+            <p class="opacity-50 al-fs-17 bj-measure mb-0" data-bj-reveal>Each stop is a camera shot that rests while you read its text, then glides to the next as you scroll. These are the six parts of the flight, rendered straight from the story.</p>
+          </div>
+        </div>
+
+        <div class="bj-journey bj-mt-xl" data-bj-journey>
+          <div class="bj-frame d-none d-lg-block al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" aria-hidden="true" data-bj-frame>
+            <img class="bj-shot is-active" src="img/chapter-globe.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot />
+            <img class="bj-shot" src="img/chapter-sail.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot />
+            <img class="bj-shot" src="img/chapter-structure.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot />
+            <img class="bj-shot" src="img/chapter-atrium.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot />
+            <img class="bj-shot" src="img/chapter-royal-suite.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot />
+            <img class="bj-shot" src="img/chapter-golden-hour.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot />
+
+            <!-- where this part sits in the 43 stops -->
+            <div class="bj-frame-hud font-monospace al-fs-12 al-corner al-corner-all-8 al-border al-border-1 al-border-white-10">
+              <span><i class="bi bi-record-circle text-primary"></i> <span data-bj-frame-stops>Stops 01&ndash;04</span> <span class="opacity-50">of 43</span></span>
+              <span class="bj-frame-bar"><span class="bj-frame-fill" data-bj-frame-fill></span></span>
+            </div>
+          </div>
+
+          <ol class="bj-steps list-unstyled mb-0" data-bj-steps>
+            <li class="bj-step is-active" data-bj-step data-bj-stops="1-4">
+              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-globe.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The story's globe turning to show the Arabian Peninsula, with the UAE outlined" />
+              <span class="bj-step-num font-monospace">01</span>
+              <h3 class="bj-step-title fw-bold mb-2">From orbit to the Gulf</h3>
+              <p class="al-fs-15 opacity-75 mb-3">A turning Earth, then the UAE, Dubai and the coast. The camera is solved so each place lands exactly below the text, and the last zoom closes in on its target without swinging across the globe.</p>
+              <p class="bj-step-spec font-monospace al-fs-12 mb-0">uae &middot; dubai &middot; jumeirah &middot; dubaicoast</p>
+            </li>
+            <li class="bj-step" data-bj-step data-bj-stops="5-7">
+              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-sail.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Aerial render of the Burj Al Arab on its island, the bridge running to the beach" />
+              <span class="bj-step-num font-monospace">02</span>
+              <h3 class="bj-step-title fw-bold mb-2">The sail on the Gulf</h3>
+              <p class="al-fs-15 opacity-75 mb-3">321 metres of sail on its own island, framed to fill the space the text leaves free, whatever the shape of the screen.</p>
+              <p class="bj-step-spec font-monospace al-fs-12 mb-0">overview &middot; explore3d &middot; design</p>
+            </li>
+            <li class="bj-step" data-bj-step data-bj-stops="8-17">
+              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-structure.webp" width="1440" height="900" loading="lazy" decoding="async" alt="X-ray render of the tower showing the exoskeleton while the rest of the building fades" />
+              <span class="bj-step-num font-monospace">03</span>
+              <h3 class="bj-step-title fw-bold mb-2">The building, x-rayed</h3>
+              <p class="al-fs-15 opacity-75 mb-3">The island and its 230 foundation piles, the spine, the exoskeleton, the sail and the helipad, each brought forward while the rest of the model ghosts away.</p>
+              <p class="bj-step-spec font-monospace al-fs-12 mb-0">island &middot; foundation &middot; exoskeleton &middot; helipad &middot; +6</p>
+            </li>
+            <li class="bj-step" data-bj-step data-bj-stops="18-31">
+              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-atrium.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Looking up the atrium: gold columns and blue and white balconies rising to the roof" />
+              <span class="bj-step-num font-monospace">04</span>
+              <h3 class="bj-step-title fw-bold mb-2">Lobby, atrium &amp; Al Mahara</h3>
+              <p class="al-fs-15 opacity-75 mb-3">In through the entrance, past the reception and the lifts to the fountain and the atrium, then down a gold passage to the restaurant&rsquo;s aquarium, where tetras school through planted tanks.</p>
+              <p class="bj-step-spec font-monospace al-fs-12 mb-0">lobby &middot; reception &middot; aquariums &middot; atrium &middot; mahara &middot; +9</p>
+            </li>
+            <li class="bj-step" data-bj-step data-bj-stops="32-40">
+              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-royal-suite.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Royal Suite's entrance hall: red walls, the private lift and a sweeping staircase" />
+              <span class="bj-step-num font-monospace">05</span>
+              <h3 class="bj-step-title fw-bold mb-2">The Royal Suite</h3>
+              <p class="al-fs-15 opacity-75 mb-3">Red, gold and brown rooms with doors that swing open as you scroll: the majlis with a live web page on its TV, the dining room, the bedroom and the bath, then out through the window.</p>
+              <p class="bj-step-spec font-monospace al-fs-12 mb-0">suiteDoor &middot; royal &middot; suiteMajlis &middot; suiteTV &middot; +5</p>
+            </li>
+            <li class="bj-step" data-bj-step data-bj-stops="41-43">
+              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-golden-hour.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The hotel from the sea at golden hour, The World islands on the horizon" />
+              <span class="bj-step-num font-monospace">06</span>
+              <h3 class="bj-step-title fw-bold mb-2">Golden hour &amp; the helipad</h3>
+              <p class="al-fs-15 opacity-75 mb-3">Out over the Gulf with gulls and dolphins, a golden-hour turn back to the whole hotel, and a helicopter that lands on the helipad as the story ends.</p>
+              <p class="bj-step-spec font-monospace al-fs-12 mb-0">gulfView &middot; finale &middot; setting</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- end journey -->
+
+    <!-- start build: real code from the story, and a live version of the scroll-to-camera easing -->
+    <section id="build" class="bj-section bj-py" data-bj-scene="sail-far">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <p class="bj-eyebrow al-ff-jura text-primary mb-3" data-bj-reveal>03 &mdash; Under the hood</p>
+            <h2 class="bj-heading fw-bold mb-3" data-bj-reveal>No model files. <span class="bj-gradient">The hotel is code.</span></h2>
+            <p class="opacity-50 al-fs-17 bj-measure mb-0" data-bj-reveal>One 972-line module builds the hotel. One object places the 43 cameras. One small function turns the scroll position into a camera move.</p>
+          </div>
+        </div>
+
+        <div class="row g-4 bj-mt-xl">
+          <!-- code: three real excerpts, one per tab -->
+          <div class="col-lg-7">
+            <div class="bj-card bj-code h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-bj-reveal>
+              <div class="bj-code-tabs" role="tablist" aria-label="Code from the story" data-bj-tabs>
+                <button type="button" class="bj-code-tab al-corner al-ts-8 al-te-8" role="tab" id="bj-code-tab-1" aria-controls="bj-code-1" aria-selected="true">burjAlArab.js</button>
+                <button type="button" class="bj-code-tab al-corner al-ts-8 al-te-8" role="tab" id="bj-code-tab-2" aria-controls="bj-code-2" aria-selected="false" tabindex="-1">chapters.js</button>
+                <button type="button" class="bj-code-tab al-corner al-ts-8 al-te-8" role="tab" id="bj-code-tab-3" aria-controls="bj-code-3" aria-selected="false" tabindex="-1">scroll-story.js</button>
+              </div>
+<pre class="bj-code-panel" role="tabpanel" id="bj-code-1" aria-labelledby="bj-code-tab-1" tabindex="0"><code><span class="c">// the whole hotel, in metres, +Y up</span>
+<span class="k">const</span> hotel = <span class="f">createBurjAlArab</span>({
+  mastTop: <span class="n">321</span>,      <span class="c">// spire tip above the sea</span>
+  roofHeight: <span class="n">195</span>,   <span class="c">// top of the glass walls</span>
+  sailPanels: <span class="n">13</span>,    <span class="c">// tensioned fabric bays</span>
+  props: <span class="k">false</span>,      <span class="c">// no palms or loungers</span>
+});
+scene.<span class="f">add</span>(hotel); <span class="c">// a THREE.Group of named parts</span></code></pre>
+<pre class="bj-code-panel" role="tabpanel" id="bj-code-2" aria-labelledby="bj-code-tab-2" tabindex="0" hidden><code><span class="c">// one entry per &lt;section id&gt;: where the camera rests</span>
+overview: { bg: <span class="s">'sky'</span>, layout: <span class="s">'center'</span>,
+  cam: { target: <span class="f">V</span>(<span class="n">0</span>, <span class="n">60</span>, <span class="n">10</span>),
+         dir: <span class="f">V</span>(<span class="n">0.42</span>, <span class="n">0.62</span>, <span class="n">0.66</span>), dist: <span class="n">980</span> } },
+
+<span class="c">// indoors the camera walks in a straight line</span>
+lobbyHall: { space: <span class="s">'atrium'</span>, walk: <span class="k">true</span>,
+  cam: { target: <span class="f">V</span>(<span class="n">-10</span>, <span class="n">3.0</span>, <span class="n">30</span>), <span class="c">/* … */</span> } },</code></pre>
+<pre class="bj-code-panel" role="tabpanel" id="bj-code-3" aria-labelledby="bj-code-tab-3" tabindex="0" hidden><code><span class="k">function</span> <span class="f">storyState</span>() {
+  <span class="k">const</span> mid = scrollY + innerHeight / <span class="n">2</span>;
+  <span class="c">// i: the stop above mid, t: 0 → 1 to the next</span>
+  <span class="c">/* … */</span>
+  <span class="c">// rest for the first and last quarter</span>
+  <span class="k">const</span> e = <span class="f">smooth</span>((t - <span class="n">0.25</span>) / <span class="n">0.5</span>);
+  <span class="k">return</span> { i, e, t };
+}</code></pre>
+              <ul class="bj-code-foot list-unstyled font-monospace al-fs-12 mb-0">
+                <li><i class="bi bi-file-earmark-code" aria-hidden="true"></i> 972 lines for the model</li>
+                <li><i class="bi bi-check2-circle" aria-hidden="true"></i> 13 tests passing</li>
+                <li><i class="bi bi-box" aria-hidden="true"></i> three.js 0.170</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- the easing, live: drag t and watch the camera rest, glide, then rest again -->
+          <div class="col-lg-5">
+            <div class="bj-card bj-plateau h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-bj-plateau data-bj-reveal>
+              <p class="bj-label mb-2">Try it: scroll between two stops</p>
+              <svg class="bj-plateau-plot" viewBox="0 0 300 150" aria-hidden="true">
+                <rect class="bj-plateau-rest" x="20" y="10" width="65" height="120" />
+                <rect class="bj-plateau-rest" x="215" y="10" width="65" height="120" />
+                <path class="bj-plateau-axis" d="M20 130H280M20 10V130" />
+                <path class="bj-plateau-curve" d="" data-bj-plateau-curve />
+                <line class="bj-plateau-guide" x1="20" y1="130" x2="20" y2="130" data-bj-plateau-guide />
+                <circle class="bj-plateau-dot" cx="20" cy="130" r="5" data-bj-plateau-dot />
+                <text x="52" y="146" text-anchor="middle">rest</text>
+                <text x="150" y="146" text-anchor="middle">glide</text>
+                <text x="248" y="146" text-anchor="middle">rest</text>
+              </svg>
+
+              <div class="bj-plateau-track" aria-hidden="true">
+                <span class="bj-plateau-pin">A</span>
+                <span class="bj-plateau-cam" data-bj-plateau-cam><i class="bi bi-camera-video-fill"></i></span>
+                <span class="bj-plateau-pin">B</span>
+              </div>
+
+              <label class="visually-hidden" for="bj-plateau-t">Scroll position between two stops</label>
+              <input type="range" class="bj-range" id="bj-plateau-t" min="0" max="100" value="0" data-bj-plateau-input>
+              <p class="font-monospace al-fs-13 mb-2 mt-2"><span class="opacity-50">t</span> <span data-bj-plateau-t>0.00</span> <span class="opacity-25 mx-1">&rarr;</span> <span class="opacity-50">camera</span> <span class="text-primary" data-bj-plateau-e>0.00</span></p>
+              <p class="al-fs-13 opacity-50 mb-0">For the first and last quarter of the scroll the camera holds still, so the text card is steady while you read it.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- the systems that make it work on any screen -->
+        <div class="row row-cols-1 row-cols-md-3 g-4 mt-1" data-bj-stagger>
+          <div class="col">
+            <article class="bj-card bj-sys h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-glow>
+              <i class="bi bi-layers bj-sys-icon" aria-hidden="true"></i>
+              <h3 class="al-fs-17 fw-bold mb-2">One canvas, 43 shots</h3>
+              <p class="al-fs-14 opacity-75 mb-0">The text sections are transparent over one fixed WebGL canvas. Only the current space (globe, outside, atrium, Al Mahara, suite) is drawn.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="bj-card bj-sys h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-glow>
+              <i class="bi bi-aspect-ratio bj-sys-icon" aria-hidden="true"></i>
+              <h3 class="al-fs-17 fw-bold mb-2">Framed for any screen</h3>
+              <p class="al-fs-14 opacity-75 mb-0">Each shot knows how big its subject is and moves the camera so it fills the space beside or above the text, from a phone to a 4K monitor.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="bj-card bj-sys h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-glow>
+              <i class="bi bi-check2-square bj-sys-icon" aria-hidden="true"></i>
+              <h3 class="al-fs-17 fw-bold mb-2">Tested like a product</h3>
+              <p class="al-fs-14 opacity-75 mb-0">13 automated tests check the model against references (roof about 200 m, arches meeting about 266 m, spire 321 m), its draw calls and its clean-up.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end build -->
+
+    <!-- start modes: drag across the same shot in Classic and Cyber, or switch this page to Cyber -->
+    <section id="modes" class="bj-section bj-py bj-section-alt" data-bj-scene="sail-side">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <p class="bj-eyebrow al-ff-jura text-primary mb-3" data-bj-reveal>04 &mdash; Classic | Cyber</p>
+            <h2 class="bj-heading fw-bold mb-3" data-bj-reveal>One story, <span class="bj-gradient">two moods.</span></h2>
+            <p class="opacity-50 al-fs-17 bj-measure mb-0" data-bj-reveal>Cyber mode turns the hotel, rooms and globe into solid dark shapes with a thin neon rim, shows a telemetry HUD, and swaps the sea for a field of slow particles.</p>
+          </div>
+        </div>
+
+        <!-- xxl+: the compare and the two cards beside it end level (the compare fills its column). Below that the
+             compare runs full width and the cards sit side by side under it -->
+        <div class="row g-4 g-xl-5 bj-mt-xl">
+          <div class="col-xxl-8" data-bj-reveal>
+            <div class="bj-compare al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" style="--bj-split: 50%" data-bj-compare>
+              <img class="bj-compare-img" src="img/mode-classic-exterior.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Classic mode: the hotel in daylight on a turquoise sea" data-bj-compare-classic />
+              <img class="bj-compare-img bj-compare-top" src="img/mode-cyber-exterior.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Cyber mode: the same view as dark shapes with neon rims over a deep blue particle ocean" data-bj-compare-cyber />
+              <span class="bj-compare-tag bj-compare-tag-start font-monospace al-fs-11 al-corner al-corner-all-4">Classic</span>
+              <span class="bj-compare-tag bj-compare-tag-end font-monospace al-fs-11 al-corner al-corner-all-4">Cyber</span>
+              <span class="bj-compare-handle" aria-hidden="true"><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span>
+              <input type="range" class="bj-compare-range" min="0" max="100" value="50" aria-label="Drag to compare Classic and Cyber mode" data-bj-cursor="Drag" data-bj-compare-range>
+            </div>
+          </div>
+
+          <!-- two cards: each has an icon header, its content, and a footer held at the bottom -->
+          <div class="col-xxl-4">
+            <div class="bj-mode-side">
+            <!-- what changes between the modes; the column for the mode this page is in is lit -->
+            <div class="bj-card bj-mode-card d-flex flex-column flex-fill al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-glow data-bj-reveal>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="d-inline-flex al-flex-center al-size-40 al-corner al-corner-all-8 bg-primary bg-opacity-10 text-primary flex-shrink-0" aria-hidden="true"><i class="bi bi-brightness-alt-high al-fs-18"></i></span>
+                <div>
+                  <p class="bj-label mb-1">Try it here</p>
+                  <h3 class="al-fs-17 fw-bold mb-0">Switch this page to Cyber</h3>
+                </div>
+              </div>
+
+              <table class="bj-modes-table al-fs-13 mb-4">
+                <caption class="visually-hidden">What changes between Classic and Cyber mode</caption>
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="visually-hidden">Part</span></th>
+                    <th scope="col" class="is-classic"><span class="bj-swatch bj-swatch-classic" aria-hidden="true"></span>Classic</th>
+                    <th scope="col" class="is-cyber"><span class="bj-swatch bj-swatch-cyber" aria-hidden="true"></span>Cyber</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Hotel</th><td class="is-classic">White &amp; blue</td><td class="is-cyber">Neon rim</td></tr>
+                  <tr><th scope="row">Sea</th><td class="is-classic">Turquoise</td><td class="is-cyber">Particles</td></tr>
+                  <tr><th scope="row">Screen</th><td class="is-classic">Story cards</td><td class="is-cyber">+ HUD</td></tr>
+                </tbody>
+              </table>
+
+              <div class="d-flex flex-wrap align-items-center gap-3 mt-auto">
+                <button type="button" class="bj-switch al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" role="switch" aria-checked="false" aria-label="Cyber mode for this page" data-bj-cyber-switch>
+                  <span class="bj-switch-opt">Classic</span>
+                  <span class="bj-switch-opt">Cyber</span>
+                  <span class="bj-switch-thumb al-corner al-corner-all-6" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- the same title read both ways, then the edition's numbers -->
+            <div class="bj-card bj-mode-card d-flex flex-column flex-fill al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-glow data-bj-reveal>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="d-inline-flex al-flex-center al-size-40 al-corner al-corner-all-8 bg-primary bg-opacity-10 text-primary flex-shrink-0" aria-hidden="true"><i class="bi bi-translate al-fs-18"></i></span>
+                <div>
+                  <p class="bj-label mb-1">And in Arabic</p>
+                  <h3 class="al-fs-17 fw-bold mb-0">A mirrored edition, built not typed</h3>
+                </div>
+              </div>
+
+              <div class="bj-dir mb-4">
+                <p class="bj-dir-row al-corner al-corner-all-6 mb-0" dir="ltr"><span class="bj-dir-tag font-monospace">EN</span><span class="bj-dir-text">Inside the Burj Al Arab</span><i class="bi bi-arrow-right" aria-hidden="true"></i></p>
+                <p class="bj-dir-row al-corner al-corner-all-6 mb-0" dir="rtl" lang="ar"><span class="bj-dir-tag font-monospace" lang="en">AR</span><span class="bj-dir-text bj-ar">داخل برج العرب</span><i class="bi bi-arrow-left" aria-hidden="true"></i></p>
+              </div>
+              <div class="mt-auto">
+                <ul class="bj-mini-stats list-unstyled mb-3">
+                  <li class="al-corner al-corner-all-6"><strong class="font-monospace">283</strong><span>page strings</span></li>
+                  <li class="al-corner al-corner-all-6"><strong class="font-monospace">1</strong><span>build script</span></li>
+                  <li class="al-corner al-corner-all-6"><strong class="font-monospace">0</strong><span>hand edits</span></li>
+                </ul>
+                <a href="demo/ar.html" target="_blank" rel="noopener" data-bj-cursor="عربي" class="bj-text-link al-fs-13">Open the Arabic edition <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end modes -->
+
+    <!-- start lessons: four problems from the build; each card turns over to its fix -->
+    <section id="lessons" class="bj-section bj-py" data-bj-scene="globe-far">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <p class="bj-eyebrow al-ff-jura text-primary mb-3" data-bj-reveal>05 &mdash; What I learned</p>
+            <h2 class="bj-heading fw-bold mb-3" data-bj-reveal>Four problems, <span class="bj-gradient">four fixes.</span></h2>
+            <p class="opacity-50 al-fs-17 bj-measure mb-0" data-bj-reveal>Turn a card over to see what solved it.</p>
+          </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 bj-mt-xl" data-bj-stagger>
+          <div class="col">
+            <article class="bj-card bj-lesson h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-lesson>
+              <div class="bj-lesson-inner">
+                <div class="bj-lesson-face" data-bj-lesson-face="problem">
+                  <span class="bj-lesson-tag"><i class="bi bi-bug" aria-hidden="true"></i> Problem</span>
+                  <h3 class="al-fs-18 fw-bold mb-2">The camera swung through walls</h3>
+                  <p class="al-fs-14 opacity-75 mb-0">Blending aim, direction and distance separately made indoor moves arc out through the walls, and a canopy over the doors filled the screen.</p>
+                </div>
+                <div class="bj-lesson-face bj-lesson-fix" data-bj-lesson-face="fix">
+                  <span class="bj-lesson-tag"><i class="bi bi-wrench" aria-hidden="true"></i> Fix</span>
+                  <p class="al-fs-15 mb-2">Indoors the camera walks in a straight line with its aim trailing, and between rooms the aim turns early, so it looks where it&rsquo;s going.</p>
+                  <code class="al-fs-12 al-corner al-corner-all-4">walk: true · walk: 'lead'</code>
+                </div>
+              </div>
+              <button type="button" class="bj-lesson-btn al-corner al-corner-all-6 al-border al-border-1 al-border-white-10" data-bj-lesson-btn><span data-bj-lesson-label>Show the fix</span> <i class="bi bi-arrow-repeat" aria-hidden="true"></i></button>
+            </article>
+          </div>
+          <div class="col">
+            <article class="bj-card bj-lesson h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-lesson>
+              <div class="bj-lesson-inner">
+                <div class="bj-lesson-face" data-bj-lesson-face="problem">
+                  <span class="bj-lesson-tag"><i class="bi bi-bug" aria-hidden="true"></i> Problem</span>
+                  <h3 class="al-fs-18 fw-bold mb-2">Cyber mode washed out</h3>
+                  <p class="al-fs-14 opacity-75 mb-0">Glowing wireframes with a bloom pass looked exciting for a second, then blurred into a haze that hid the building.</p>
+                </div>
+                <div class="bj-lesson-face bj-lesson-fix" data-bj-lesson-face="fix">
+                  <span class="bj-lesson-tag"><i class="bi bi-wrench" aria-hidden="true"></i> Fix</span>
+                  <p class="al-fs-15 mb-2">Solid dark bodies with a thin fresnel rim and faint edge lines, and no bloom at all. The shape reads first, the glow second.</p>
+                  <code class="al-fs-12 al-corner al-corner-all-4">onBeforeCompile · EdgesGeometry</code>
+                </div>
+              </div>
+              <button type="button" class="bj-lesson-btn al-corner al-corner-all-6 al-border al-border-1 al-border-white-10" data-bj-lesson-btn><span data-bj-lesson-label>Show the fix</span> <i class="bi bi-arrow-repeat" aria-hidden="true"></i></button>
+            </article>
+          </div>
+          <div class="col">
+            <article class="bj-card bj-lesson h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-lesson>
+              <div class="bj-lesson-inner">
+                <div class="bj-lesson-face" data-bj-lesson-face="problem">
+                  <span class="bj-lesson-tag"><i class="bi bi-bug" aria-hidden="true"></i> Problem</span>
+                  <h3 class="al-fs-18 fw-bold mb-2">The loader froze</h3>
+                  <p class="al-fs-14 opacity-75 mb-0">Building the scene held the main thread for over a second, so the loading animation stopped as a few dots, right when people were waiting.</p>
+                </div>
+                <div class="bj-lesson-face bj-lesson-fix" data-bj-lesson-face="fix">
+                  <span class="bj-lesson-tag"><i class="bi bi-wrench" aria-hidden="true"></i> Fix</span>
+                  <p class="al-fs-15 mb-2">The build pauses for a frame between big blocks, and the loader animates only transform and opacity, which the browser runs off the main thread.</p>
+                  <code class="al-fs-12 al-corner al-corner-all-4">await nextFrame() · transform + opacity</code>
+                </div>
+              </div>
+              <button type="button" class="bj-lesson-btn al-corner al-corner-all-6 al-border al-border-1 al-border-white-10" data-bj-lesson-btn><span data-bj-lesson-label>Show the fix</span> <i class="bi bi-arrow-repeat" aria-hidden="true"></i></button>
+            </article>
+          </div>
+          <div class="col">
+            <article class="bj-card bj-lesson h-100 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" data-bj-lesson>
+              <div class="bj-lesson-inner">
+                <div class="bj-lesson-face" data-bj-lesson-face="problem">
+                  <span class="bj-lesson-tag"><i class="bi bi-bug" aria-hidden="true"></i> Problem</span>
+                  <h3 class="al-fs-18 fw-bold mb-2">Arabic fell apart</h3>
+                  <p class="al-fs-14 opacity-75 mb-0">The design&rsquo;s wide letter-spacing broke the joins between Arabic letters, so every word came out in loose pieces.</p>
+                </div>
+                <div class="bj-lesson-face bj-lesson-fix" data-bj-lesson-face="fix">
+                  <span class="bj-lesson-tag"><i class="bi bi-wrench" aria-hidden="true"></i> Fix</span>
+                  <p class="al-fs-15 mb-2">Letter-spacing is 0 everywhere on the Arabic page, and tracking stays only on text marked as English, like the brand line and coordinates.</p>
+                  <code class="al-fs-12 al-corner al-corner-all-4">letter-spacing: 0 · [lang="en"]</code>
+                </div>
+              </div>
+              <button type="button" class="bj-lesson-btn al-corner al-corner-all-6 al-border al-border-1 al-border-white-10" data-bj-lesson-btn><span data-bj-lesson-label>Show the fix</span> <i class="bi bi-arrow-repeat" aria-hidden="true"></i></button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end lessons -->
+
+    <!-- start launch: the sail forms again beside the call to action -->
+    <section id="launch" class="bj-section bj-py bj-section-alt" data-bj-scene="sail">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="bj-portal al-corner al-corner-all-24 al-border al-border-1 al-border-primary-25" data-bj-portal>
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <svg class="bj-portal-glyph text-primary mb-4" aria-hidden="true" data-bj-draw><use href="#bj-i-sail" /></svg>
+              <h2 class="bj-heading fw-bold mb-3">Fly in <span class="bj-gradient">yourself.</span></h2>
+              <p class="opacity-50 al-fs-17 bj-measure mb-4">Scroll from orbit to the helipad, take the narrated tour, or explore the model freely. Best on a laptop or desktop; it works on phones too.</p>
+
+              <ul class="bj-portal-meta list-unstyled d-flex flex-wrap al-fs-13 mb-5">
+                <li><span class="opacity-50">Runs in</span> <strong>Any WebGL browser</strong></li>
+                <li><span class="opacity-50">Made of</span> <strong>HTML, CSS, JS</strong></li>
+                <li><span class="opacity-50">Exports</span> <strong class="text-primary">.glb model</strong></li>
+              </ul>
+
+              <div class="d-flex flex-wrap gap-3">
+                <a href="demo/" target="_blank" rel="noopener" data-bj-cursor="Fly in" class="bj-btn bj-btn-primary al-corner al-corner-all-8 bj-btn-lg">
+                  <i class="bi bi-play-fill"></i>
+                  <span>Launch the 3D story</span>
+                </a>
+                <a href="demo/ar.html" target="_blank" rel="noopener" lang="ar" data-bj-cursor="عربي" class="bj-btn bj-btn-ghost bj-btn-lg al-corner al-corner-all-8 al-border al-border-1 al-border-white-25">
+                  <i class="bi bi-translate"></i>
+                  <span class="bj-ar al-fs-17">النسخة العربية</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <p class="al-fs-12 opacity-50 mt-5 mb-0">Independent educational project, not affiliated with Jumeirah or the Burj Al Arab. All images on this page are renders from the 3D story.</p>
+        </div>
+      </div>
+    </section>
+    <!-- end launch -->
+
+    <!-- start maker (last screen): about me, one person in four roles. Each role's tab says what it did on the story;
+         they play through like stories, and the role in the signature types itself to match. Without JS every
+         role shows -->
+    <section id="maker" class="bj-section bj-py" data-bj-scene="sail-far">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <p class="bj-eyebrow al-ff-jura text-primary mb-3" data-bj-reveal>06 &mdash; Meet the maker</p>
+            <h2 class="bj-heading fw-bold mb-0" data-bj-reveal>Who made <span class="bj-gradient">the story.</span></h2>
+          </div>
+        </div>
+
+        <div class="bj-card bj-about bj-mt-xl al-corner al-corner-all-16 al-border al-border-1 al-border-primary-25" data-bj-about data-bj-glow data-bj-reveal>
+          <div class="bj-about-id">
+            <div class="bj-about-who">
+              <span class="bj-about-badge al-ff-jura" aria-hidden="true"><span>MA</span></span>
+              <div>
+                <p class="bj-label mb-1">About me</p>
+                <p class="bj-about-name mb-0">
+                  <strong>Mohammad Azad</strong> <span class="opacity-50">&middot;</span> Senior
+                  <span class="bj-typer fw-semibold text-primary">
+                    <span class="visually-hidden">UI/UX Designer, Product Designer, UI Developer and UI Engineer</span>
+                    <span class="bj-typer-size" aria-hidden="true">UI/UX Designer</span>
+                    <span class="bj-typer-size" aria-hidden="true">Product Designer</span>
+                    <span class="bj-typer-size" aria-hidden="true">UI Developer</span>
+                    <span class="bj-typer-size" aria-hidden="true">UI Engineer</span>
+                    <span class="bj-typer-text" aria-hidden="true" data-bj-about-typed>UI/UX Designer</span>
+                  </span>
+                </p>
+              </div>
+            </div>
+            <h3 class="bj-about-title fw-bold">One designer. <span class="bj-gradient">Globe to helipad.</span></h3>
+            <p class="opacity-75 al-fs-15 mb-0">I designed and built Inside the Burj Al Arab end to end: the storyboard of 43 shots, the look of both modes, the hotel modelled in code and the page that carries it. It&rsquo;s the work I enjoy most, where a design decision and an engineering decision are the same decision.</p>
+          </div>
+
+          <div class="bj-about-roles">
+            <p class="bj-label mb-3">One person, four roles</p>
+            <div class="bj-about-tabs" role="tablist" aria-label="My roles on the Burj Al Arab story" data-bj-about-tabs>
+              <button type="button" class="bj-about-tab al-corner al-corner-all-10 al-border al-border-1 al-border-white-10" role="tab" id="bj-role-tab-1" aria-controls="bj-role-1" aria-selected="true" data-bj-about-tab data-bj-about-role="UI/UX Designer"><i class="bi bi-vector-pen" aria-hidden="true"></i><span>UI/UX Designer</span><span class="bj-about-bar" aria-hidden="true" data-bj-about-bar></span></button>
+              <button type="button" class="bj-about-tab al-corner al-corner-all-10 al-border al-border-1 al-border-white-10" role="tab" id="bj-role-tab-2" aria-controls="bj-role-2" aria-selected="false" tabindex="-1" data-bj-about-tab data-bj-about-role="Product Designer"><i class="bi bi-lightbulb" aria-hidden="true"></i><span>Product Designer</span><span class="bj-about-bar" aria-hidden="true" data-bj-about-bar></span></button>
+              <button type="button" class="bj-about-tab al-corner al-corner-all-10 al-border al-border-1 al-border-white-10" role="tab" id="bj-role-tab-3" aria-controls="bj-role-3" aria-selected="false" tabindex="-1" data-bj-about-tab data-bj-about-role="UI Developer"><i class="bi bi-code-slash" aria-hidden="true"></i><span>UI Developer</span><span class="bj-about-bar" aria-hidden="true" data-bj-about-bar></span></button>
+              <button type="button" class="bj-about-tab al-corner al-corner-all-10 al-border al-border-1 al-border-white-10" role="tab" id="bj-role-tab-4" aria-controls="bj-role-4" aria-selected="false" tabindex="-1" data-bj-about-tab data-bj-about-role="UI Engineer"><i class="bi bi-cpu" aria-hidden="true"></i><span>UI Engineer</span><span class="bj-about-bar" aria-hidden="true" data-bj-about-bar></span></button>
+            </div>
+            <div class="bj-about-panel al-corner al-corner-all-12 al-border al-border-1 al-border-primary-25" role="tabpanel" id="bj-role-1" aria-labelledby="bj-role-tab-1" tabindex="0">
+              <p class="bj-about-lead">As the UI/UX designer, I&hellip;</p>
+              <ul class="bj-about-list list-unstyled mb-0">
+                <li><i class="bi bi-check2" aria-hidden="true"></i>drew the page around the 3D: cut-corner text cards, the section rail and the Classic | Cyber switch</li>
+                <li><i class="bi bi-check2" aria-hidden="true"></i>designed Cyber mode&rsquo;s HUD: telemetry, controls and a status bar</li>
+                <li><i class="bi bi-check2" aria-hidden="true"></i>mirrored every layout right to left for the Arabic edition</li>
+              </ul>
+            </div>
+            <div class="bj-about-panel al-corner al-corner-all-12 al-border al-border-1 al-border-primary-25" role="tabpanel" id="bj-role-2" aria-labelledby="bj-role-tab-2" tabindex="0">
+              <p class="bj-about-lead">As the product designer, I&hellip;</p>
+              <ul class="bj-about-list list-unstyled mb-0">
+                <li><i class="bi bi-check2" aria-hidden="true"></i>storyboarded 43 stops, from a turning globe to the helipad</li>
+                <li><i class="bi bi-check2" aria-hidden="true"></i>held one rule: no 3D files, everything built in code</li>
+                <li><i class="bi bi-check2" aria-hidden="true"></i>added a narrated tour and a free Explore in 3D mode for people who&rsquo;d rather not scroll</li>
+              </ul>
+            </div>
+            <div class="bj-about-panel al-corner al-corner-all-12 al-border al-border-1 al-border-primary-25" role="tabpanel" id="bj-role-3" aria-labelledby="bj-role-tab-3" tabindex="0">
+              <p class="bj-about-lead">As the UI developer, I&hellip;</p>
+              <ul class="bj-about-list list-unstyled mb-0">
+                <li><i class="bi bi-check2" aria-hidden="true"></i>built the page in plain HTML, CSS and JavaScript with Bootstrap and Alfuix</li>
+                <li><i class="bi bi-check2" aria-hidden="true"></i>generated the Arabic page from the English one with a small build script</li>
+                <li><i class="bi bi-check2" aria-hidden="true"></i>folded the story cards to short hints on phones, so the 3D stays in view</li>
+              </ul>
+            </div>
+            <div class="bj-about-panel al-corner al-corner-all-12 al-border al-border-1 al-border-primary-25" role="tabpanel" id="bj-role-4" aria-labelledby="bj-role-tab-4" tabindex="0">
+              <p class="bj-about-lead">As the UI engineer, I&hellip;</p>
+              <ul class="bj-about-list list-unstyled mb-0">
+                <li><i class="bi bi-check2" aria-hidden="true"></i>modelled the hotel and its rooms in three.js, part by part</li>
+                <li><i class="bi bi-check2" aria-hidden="true"></i>wrote the scroll-to-camera system that fits each shot to any screen</li>
+                <li><i class="bi bi-check2" aria-hidden="true"></i>covered the model with 13 automated tests, and added a .glb export</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- references: what the story is built on, the two looks it was drawn after, and where its facts come from -->
+        <div class="bj-mt-xl" data-bj-reveal>
+          <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+            <h3 class="bj-label mb-0">References &amp; credits</h3>
+            <p class="al-fs-12 opacity-50 mb-0">Personal showcase, not a product, and not affiliated with Jumeirah. Every image on this page is a capture from the story. The full list of sources is <a href="demo/#credits" class="text-reset">at the end of the story</a>.</p>
+          </div>
+          <ul class="bj-refs list-unstyled mb-0" data-bj-stagger>
+            <li><a class="bj-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://threejs.org/" target="_blank" rel="noopener" data-bj-cursor="Open"><strong>three.js 0.170</strong><span>The 3D library the story runs on</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="bj-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://github.com/apache/echarts" target="_blank" rel="noopener" data-bj-cursor="Open"><strong>ECharts world map</strong><span>Country outlines on the turning globe</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="bj-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://github.com/dgreenheck/tidewater" target="_blank" rel="noopener" data-bj-cursor="Open"><strong>Tidewater</strong><span>By dgreenheck, the look of the sky and the clear sea</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="bj-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://cyber-ocean.vercel.app/" target="_blank" rel="noopener" data-bj-cursor="Open"><strong>Cyber Ocean</strong><span>The look of Cyber mode&rsquo;s sea and holograms</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="bj-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://en.wikipedia.org/wiki/Burj_Al_Arab" target="_blank" rel="noopener" data-bj-cursor="Open"><strong>Wikipedia</strong><span>The hotel&rsquo;s facts and figures</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="bj-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://www.designingbuildings.co.uk/wiki/Burj_al_Arab,_Dubai" target="_blank" rel="noopener" data-bj-cursor="Open"><strong>Designing Buildings Wiki</strong><span>How the hotel was designed and built</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="bj-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="../../product/alfuix/" data-bj-cursor="Open"><strong>Alfuix</strong><span>My own CSS toolkit, for the cut corners</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+            <li><a class="bj-ref al-corner al-corner-all-8 al-border al-border-1 al-border-white-10" href="https://gsap.com/" target="_blank" rel="noopener" data-bj-cursor="Open"><strong>GSAP</strong><span>This page&rsquo;s scroll motion</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- end maker -->
+
+    <!-- start awards -->
+    <section id="awards" class="bj-section bj-py bj-section-alt">
+      <div class="container-xxl px-4 px-lg-5">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <p class="bj-eyebrow al-ff-jura text-primary mb-3" data-bj-reveal>07 &mdash; Recognition</p>
+            <h2 class="bj-heading fw-bold mb-3" data-bj-reveal>Awards for <span class="bj-gradient">this project.</span></h2>
+            <p class="opacity-50 al-fs-17 bj-measure mb-0" data-bj-reveal>Recognised by the Web Guru Awards. More may follow as other entries are judged.</p>
+          </div>
+        </div>
+        <div class="lab-awards-grid row row-cols-1 row-cols-xl-2 g-4" data-bj-stagger>
+          <div class="col">
+            <article class="am-award am-spot position-relative h-100 d-flex flex-column flex-sm-row gap-4 p-3 p-sm-4 al-corner al-corner-all-16 al-border al-border-1 al-border-warning-25 bg-body bg-opacity-50 am-blur-1" data-am-spot data-am-award>
+              <span class="am-award-shine" aria-hidden="true"></span>
+              <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
+              <a href="../../assets/certificate/GURU-OF-THE-DAY-Inside-the-Burj-Al-Arab-Interactive-3D-Journey.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden" aria-label="Open the Guru of the Day certificate for Inside the Burj Al Arab &ndash; Interactive 3D Journey (PDF)">
+                <img src="../../assets/certificate/GOTD_transparent.png" alt="Web Guru Awards Guru of the Day certificate for Inside the Burj Al Arab &ndash; Interactive 3D Journey" width="560" height="793" loading="lazy" class="d-block w-75 h-auto" />
+                <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-arrows-angle-expand"></i> View</span>
+              </a>
+              <div class="d-flex flex-column flex-fill position-relative">
+                <span class="d-inline-flex align-items-center gap-2 al-ff-jura al-fs-12 text-uppercase text-warning mb-2"><img src="../../assets/certificate/web-guru-awards-logo.webp" alt="" width="20" height="20" class="am-award-logo" aria-hidden="true" /> Web Guru Awards</span>
+                <strong class="am-award-title d-block fs-4 lh-1 mb-2">Guru of the Day</strong>
+                <span class="al-fs-15 mb-3">Inside the Burj Al Arab &ndash; Interactive 3D Journey</span>
+                <dl class="am-award-meta d-flex flex-wrap gap-3 al-fs-12">
+                  <a href="https://www.webguruawards.com/sites/inside-the-burj-al-arab-interactive-3d-journey" target="_blank" rel="noopener" class="am-award-link d-inline-flex align-items-center gap-2 px-3 py-2 al-fs-13 al-corner al-corner-all-6 al-border al-border-1 al-border-white-10 text-white text-decoration-none">See the award <i class="bi bi-box-arrow-up-right al-fs-12"></i></a>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="am-award am-spot position-relative h-100 d-flex flex-column flex-sm-row gap-4 p-3 p-sm-4 al-corner al-corner-all-16 al-border al-border-1 al-border-warning-25 bg-body bg-opacity-50 am-blur-1" data-am-spot data-am-award>
+              <span class="am-award-shine" aria-hidden="true"></span>
+              <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
+              <a href="../../assets/certificate/astonishing-awards_certificate-Inside-the-Burj-Al-Arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the Astonishing Awards Site of the Day page for Inside the Burj Al Arab">
+                <img src="../../assets/certificate/astonishing-awards.svg" alt="Astonishing Awards Site of the Day badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
+              </a>
+              <div class="d-flex flex-column flex-fill position-relative">
+                <span class="d-inline-flex align-items-center gap-2 al-ff-jura al-fs-12 text-uppercase text-warning mb-2"><img src="../../assets/certificate/astonishing-logo.svg" alt="" width="20" height="20" class="am-award-logo" aria-hidden="true" /> Astonishing Awards</span>
+                <strong class="am-award-title d-block fs-4 lh-1 mb-2">Site of the Day</strong>
+                <span class="al-fs-15 mb-3">Inside the Burj Al Arab &ndash; Interactive 3D Journey</span>
+                <dl class="am-award-meta d-flex flex-wrap gap-3 al-fs-12">
+                  <a href="https://astonishingawards.com/nominee/inside-the-burj-al-arab/" target="_blank" rel="noopener" class="am-award-link d-inline-flex align-items-center gap-2 px-3 py-2 al-fs-13 al-corner al-corner-all-6 al-border al-border-1 al-border-white-10 text-white text-decoration-none">See the award <i class="bi bi-box-arrow-up-right al-fs-12"></i></a>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="am-award am-spot position-relative d-flex flex-column flex-sm-row gap-4 p-3 p-sm-4 al-corner al-corner-all-16 al-border al-border-1 al-border-warning-25 bg-body bg-opacity-50 am-blur-1" data-am-spot data-am-award>
+              <span class="am-award-shine" aria-hidden="true"></span>
+              <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
+              <a href="../../assets/certificate/cssda-special-kudos.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS Design Awards Special Kudos certificate for Inside the Burj Al Arab">
+                <img src="../../assets/certificate/cssda-special-kudos-yellow-mohammad-azad.svg" alt="CSS Design Awards Special Kudos badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
+              </a>
+              <div class="d-flex flex-column flex-fill position-relative">
+                <span class="d-inline-flex align-items-center gap-2 al-ff-jura al-fs-12 text-uppercase text-warning mb-2"><img src="../../assets/certificate/cssdesignawards.png" alt="" width="20" height="20" class="am-award-logo" aria-hidden="true" /> CSS Design Awards</span>
+                <strong class="am-award-title d-block fs-4 lh-1 mb-2">Special Kudos</strong>
+                <span class="al-fs-15 mb-3">Inside the Burj Al Arab &ndash; Interactive 3D Journey</span>
+                <dl class="am-award-meta d-flex flex-wrap gap-3 al-fs-12">
+                  <a href="https://www.cssdesignawards.com/sites/inside-the-burj-al-arab/50746/" target="_blank" rel="noopener" class="am-award-link d-inline-flex align-items-center gap-2 px-3 py-2 al-fs-13 al-corner al-corner-all-6 al-border al-border-1 al-border-white-10 text-white text-decoration-none">See the award <i class="bi bi-box-arrow-up-right al-fs-12"></i></a>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="am-award am-spot position-relative d-flex flex-column flex-sm-row gap-4 p-3 p-sm-4 al-corner al-corner-all-16 al-border al-border-1 al-border-warning-25 bg-body bg-opacity-50 am-blur-1" data-am-spot data-am-award>
+              <span class="am-award-shine" aria-hidden="true"></span>
+              <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
+              <a href="../../assets/certificate/cssda-ui-Inside-the-Burj-Al-Arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS Design Awards Best UI Design certificate for Inside the Burj Al Arab">
+                <img src="../../assets/certificate/cssda-best-ui-purple-mohammad-azad.svg" alt="CSS Design Awards Best UI Design badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
+              </a>
+              <div class="d-flex flex-column flex-fill position-relative">
+                <span class="d-inline-flex align-items-center gap-2 al-ff-jura al-fs-12 text-uppercase text-warning mb-2"><img src="../../assets/certificate/cssdesignawards.png" alt="" width="20" height="20" class="am-award-logo" aria-hidden="true" /> CSS Design Awards</span>
+                <strong class="am-award-title d-block fs-4 lh-1 mb-2">Best UI Design</strong>
+                <span class="al-fs-15 mb-3">Inside the Burj Al Arab &ndash; Interactive 3D Journey</span>
+                <dl class="am-award-meta d-flex flex-wrap gap-3 al-fs-12">
+                  <a href="https://www.cssdesignawards.com/sites/inside-the-burj-al-arab/50746/" target="_blank" rel="noopener" class="am-award-link d-inline-flex align-items-center gap-2 px-3 py-2 al-fs-13 al-corner al-corner-all-6 al-border al-border-1 al-border-white-10 text-white text-decoration-none">See the award <i class="bi bi-box-arrow-up-right al-fs-12"></i></a>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="am-award am-spot position-relative d-flex flex-column flex-sm-row gap-4 p-3 p-sm-4 al-corner al-corner-all-16 al-border al-border-1 al-border-warning-25 bg-body bg-opacity-50 am-blur-1" data-am-spot data-am-award>
+              <span class="am-award-shine" aria-hidden="true"></span>
+              <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
+              <a href="../../assets/certificate/cssda-ux-Inside-the-Burj-Al-Arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS Design Awards Best UX Design certificate for Inside the Burj Al Arab">
+                <img src="../../assets/certificate/cssda-best-ux-orange-mohammad-azad.svg" alt="CSS Design Awards Best UX Design badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
+              </a>
+              <div class="d-flex flex-column flex-fill position-relative">
+                <span class="d-inline-flex align-items-center gap-2 al-ff-jura al-fs-12 text-uppercase text-warning mb-2"><img src="../../assets/certificate/cssdesignawards.png" alt="" width="20" height="20" class="am-award-logo" aria-hidden="true" /> CSS Design Awards</span>
+                <strong class="am-award-title d-block fs-4 lh-1 mb-2">Best UX Design</strong>
+                <span class="al-fs-15 mb-3">Inside the Burj Al Arab &ndash; Interactive 3D Journey</span>
+                <dl class="am-award-meta d-flex flex-wrap gap-3 al-fs-12">
+                  <a href="https://www.cssdesignawards.com/sites/inside-the-burj-al-arab/50746/" target="_blank" rel="noopener" class="am-award-link d-inline-flex align-items-center gap-2 px-3 py-2 al-fs-13 al-corner al-corner-all-6 al-border al-border-1 al-border-white-10 text-white text-decoration-none">See the award <i class="bi bi-box-arrow-up-right al-fs-12"></i></a>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="am-award am-spot position-relative d-flex flex-column flex-sm-row gap-4 p-3 p-sm-4 al-corner al-corner-all-16 al-border al-border-1 al-border-warning-25 bg-body bg-opacity-50 am-blur-1" data-am-spot data-am-award>
+              <span class="am-award-shine" aria-hidden="true"></span>
+              <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
+              <a href="../../assets/certificate/cssda-inn-Inside-the-Burj-Al-Arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS Design Awards Best Innovation certificate for Inside the Burj Al Arab">
+                <img src="../../assets/certificate/cssda-best-inn-green-mohammad-azad.svg" alt="CSS Design Awards Best Innovation badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
+              </a>
+              <div class="d-flex flex-column flex-fill position-relative">
+                <span class="d-inline-flex align-items-center gap-2 al-ff-jura al-fs-12 text-uppercase text-warning mb-2"><img src="../../assets/certificate/cssdesignawards.png" alt="" width="20" height="20" class="am-award-logo" aria-hidden="true" /> CSS Design Awards</span>
+                <strong class="am-award-title d-block fs-4 lh-1 mb-2">Best Innovation</strong>
+                <span class="al-fs-15 mb-3">Inside the Burj Al Arab &ndash; Interactive 3D Journey</span>
+                <dl class="am-award-meta d-flex flex-wrap gap-3 al-fs-12">
+                  <a href="https://www.cssdesignawards.com/sites/inside-the-burj-al-arab/50746/" target="_blank" rel="noopener" class="am-award-link d-inline-flex align-items-center gap-2 px-3 py-2 al-fs-13 al-corner al-corner-all-6 al-border al-border-1 al-border-white-10 text-white text-decoration-none">See the award <i class="bi bi-box-arrow-up-right al-fs-12"></i></a>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="am-award am-spot position-relative d-flex flex-column flex-sm-row gap-4 p-3 p-sm-4 al-corner al-corner-all-16 al-border al-border-1 al-border-warning-25 bg-body bg-opacity-50 am-blur-1" data-am-spot data-am-award>
+              <span class="am-award-shine" aria-hidden="true"></span>
+              <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
+              <a href="../../assets/certificate/cssw-Star-Certificate-Burj-al-arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS winner Awards CSSW STAR certificate for Inside the Burj Al Arab">
+                <img src="../../assets/certificate/csswinner-star.svg" alt="CSS Winner Awards CSSW STAR badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
+              </a>
+              <div class="d-flex flex-column flex-fill position-relative">
+                <span class="d-inline-flex align-items-center gap-2 al-ff-jura al-fs-12 text-uppercase text-warning mb-2"><img src="../../assets/certificate/css-winner-logo.svg" alt="" width="20" height="20" class="am-award-logo" aria-hidden="true" /> CSS Winner</span>
+                <strong class="am-award-title d-block fs-4 lh-1 mb-2">CSSW STAR</strong>
+                <span class="al-fs-15 mb-3">Inside the Burj Al Arab &ndash; Interactive 3D Journey</span>
+                <dl class="am-award-meta d-flex flex-wrap gap-3 al-fs-12">
+                  <a href="https://www.csswinner.com/details/inside-the-burj-al-arab/19574" target="_blank" rel="noopener" class="am-award-link d-inline-flex align-items-center gap-2 px-3 py-2 al-fs-13 al-corner al-corner-all-6 al-border al-border-1 al-border-white-10 text-white text-decoration-none">See the award <i class="bi bi-box-arrow-up-right al-fs-12"></i></a>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end awards -->
+
+  </main>
+  <!-- end main content -->
+
+  <!-- start footer -->
+  <footer class="bj-chrome border-top border-white border-opacity-10">
+    <div class="container-xxl px-4 px-lg-5 py-4">
+      <div class="row g-3 align-items-center al-fs-13">
+        <div class="col-md">
+          <a href="../../" class="d-inline-flex align-items-center gap-2 text-white text-opacity-75 text-decoration-none al-hover-text-primary">
+            <i class="bi bi-arrow-left"></i> Back to portfolio
+          </a>
+        </div>
+        <div class="col-md-auto">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <span class="opacity-50">Case study &bull; Showcase, not a product</span>
+            <a href="../../disclosure.html" class="text-white text-opacity-75 text-decoration-none al-hover-text-primary">Disclosures</a>
+            <a href="mailto:iazad@outlook.com" class="text-white text-opacity-75 text-decoration-none al-hover-text-primary">Contact</a>
+          </div>
+        </div>
+        <div class="col-md text-md-end pe-md-5 opacity-50">
+          &copy; 2026
+          <!-- names type in and out; screen readers get the full list once -->
+          <span class="bj-typer" data-bj-typer="Mohammad Azad|Abu Bilal Azad|Ubaidullah Azad">
+            <span class="visually-hidden">Mohammad Azad, Abu Bilal Azad and Ubaidullah Azad</span>
+            <span class="bj-typer-size" aria-hidden="true">Mohammad Azad</span>
+            <span class="bj-typer-size" aria-hidden="true">Abu Bilal Azad</span>
+            <span class="bj-typer-size" aria-hidden="true">Ubaidullah Azad</span>
+            <span class="bj-typer-text" aria-hidden="true" data-bj-typer-text>Mohammad Azad</span>
+          </span>
+          &middot; Burj Al Arab (<span class="bj-ar" lang="ar">برج العرب</span>)
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+  <!-- start mobile tab bar (replaces the header nav below lg) -->
+  <nav class="bj-tabbar d-lg-none position-fixed bottom-0 start-0 end-0 z-3 px-3" aria-label="Page sections" data-bj-tabbar>
+    <ul class="nav nav-pills nav-justified flex-nowrap mx-auto al-corner al-corner-all-8 al-border al-border-1 al-border-primary-25 al-p-6 bg-body bg-opacity-75 al-backdrop-blur-32">
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 py-2 al-fs-11 lh-1 text-nowrap" href="#brief" data-bj-nav>
+          <i class="bi bi-compass al-fs-18" aria-hidden="true"></i>Brief
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 py-2 al-fs-11 lh-1 text-nowrap" href="#journey" data-bj-nav>
+          <i class="bi bi-camera-video al-fs-18" aria-hidden="true"></i>Journey
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 py-2 al-fs-11 lh-1 text-nowrap" href="#build" data-bj-nav>
+          <i class="bi bi-code-slash al-fs-18" aria-hidden="true"></i>Build
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 py-2 al-fs-11 lh-1 text-nowrap" href="#modes" data-bj-nav>
+          <i class="bi bi-brightness-alt-high al-fs-18" aria-hidden="true"></i>Modes
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex flex-column align-items-center gap-1 al-corner al-corner-all-6 px-1 py-2 al-fs-11 lh-1 text-nowrap" href="#maker" data-bj-nav>
+          <i class="bi bi-person al-fs-18" aria-hidden="true"></i>Maker
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- end mobile tab bar -->
+
+  <!-- back to top (toggled by theme.js) -->
+  <span id="backToTopBtn" class="bj-to-top d-none al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer position-fixed end-0 me-4 z-3" role="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up al-fs-12"></i>
+  </span>
+
+  <!-- bg pattern -->
+  <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
+
+  <!--js & css library-->
+
+  <!-- bootstrap bundle -->
+  <script src="../../assets/dist/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- gsap + scrolltrigger 3.12.2 (self-hosted) -->
+  <script src="../../assets/dist/js/gsap.js"></script>
+  <script src="../../assets/dist/js/ScrollTrigger.min.js"></script>
+
+  <!--burj al arab js-->
+  <script src="../../assets/dist/js/theme.js"></script>
+  <script src="../../assets/dist/js/theme-switch.js"></script>
+  <script src="../../assets/dist/js/burjAlArab.js?v=5"></script>
+  <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
+  <script src="../../assets/dist/js/award-fields.js"></script>
+  <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/context-nav.js" defer></script>
+</body>
+</html>

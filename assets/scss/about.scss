@@ -1,0 +1,758 @@
+// ==========================================================================
+// About page (about.html). Compiled to assets/dist/css/about.css
+// Layout, type and colour come from Bootstrap and Alfuix utilities; this file only holds what they don't:
+// the panel stage, the particle fields, the approach and career lines, the skills globe and the pager.
+// Motion is in assets/dist/js/about.js (GSAP + ScrollTrigger). Custom classes use the am- prefix.
+//
+// Two layouts:
+//  - default (small screens): sections follow each other top to bottom
+//  - html.am-h (set by about.js on wide screens): every section is a full-screen panel in one pinned stage,
+//    and each new one slides in from the right, one section per scroll step
+// ==========================================================================
+
+$am-header-h: 73px;
+
+.am {
+  // -------------------------
+  // Panels (default: stacked sections)
+  // -------------------------
+  &-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+    scroll-margin-top: $am-header-h;
+
+    &-bg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    &-inner {
+      position: relative;
+    }
+  }
+
+  &-hero {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  // the particle field behind each section
+  &-field {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &-measure {
+    max-width: 38em;
+  }
+
+  // small uppercase label with a rule before it (same as the case study pages)
+  &-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    &::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.6;
+    }
+  }
+
+  &-display {
+    font-size: clamp(2.5rem, min(6vw, 7vh), 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  &-heading {
+    font-size: clamp(2rem, min(4vw, 6vh), 3.1rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  // header progress: how far through the page you are
+  &-progress {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(var(--bs-primary-rgb), 0.4), var(--bs-primary));
+    box-shadow: 0 0 12px rgba(var(--bs-primary-rgb), 0.6);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  // -------------------------
+  // Hero
+  // -------------------------
+  &-photo {
+    max-width: 360px;
+    padding: 1.25rem;
+
+    img {
+      display: block;
+      aspect-ratio: 4 / 5;
+      // the whole cutout, standing on the bottom edge, leaves room above the head
+      object-fit: contain;
+      object-position: 50% 100%;
+      // the cutout stands in a soft pool of light instead of a white backdrop
+      background: radial-gradient(circle at 50% 38%, rgba(var(--bs-primary-rgb), 0.16), rgba(var(--bs-primary-rgb), 0.02) 70%);
+    }
+
+    // hologram of the photo (canvas); the real photo fades in on hover (about.js adds .has-dots / .is-real)
+    &-img {
+      transition: opacity 0.6s ease;
+      // the real photo also fades out at the foot, into the light from the base
+      -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+
+      .has-dots:not(.is-real) > & {
+        opacity: 0;
+      }
+    }
+
+    &-dots {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+      pointer-events: none;
+    }
+
+    &-frame {
+      transition: background-color 0.6s ease;
+    }
+
+    // with the hologram on, the frame's tinted box steps aside for good: the photo stands in the light from
+    // its base in both states, and hovering only swaps the hologram for the real photo
+    &-frame.has-dots {
+      background-color: transparent !important;
+
+      img {
+        background: none;
+      }
+    }
+
+    &-frame.has-dots {
+      cursor: pointer;
+
+      // the hologram has its own scan band, so the CSS one is not needed
+      .am-photo-scan {
+        display: none;
+      }
+    }
+
+    &-frame {
+      z-index: 1;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    // a scan line sweeps the portrait now and then
+    &-scan {
+      position: absolute;
+      right: 8px;
+      left: 8px;
+      top: 0;
+      height: 70px;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent, rgba(var(--bs-primary-rgb), 0.22) 85%, rgba(var(--bs-primary-rgb), 0.9) 100%);
+      mix-blend-mode: screen;
+      opacity: 0;
+      animation: am-scan 6s cubic-bezier(0.45, 0, 0.55, 1) 1.5s infinite;
+    }
+
+  }
+
+  // floating labels around the portrait: pills that bob gently and drift with the pointer (about.js).
+  // Phones: a horizontal slider under the photo. Tablets and up: three short ones on the left and three
+  // longer ones on the right of the frame; where the row is too tight (992-1199px) they overlap the photo edges
+  &-float {
+    z-index: 2;
+    box-shadow: 0 12px 32px rgba(var(--bs-black-rgb), 0.45);
+    animation: am-bob 6s ease-in-out infinite;
+
+    @for $i from 2 through 6 {
+      &-#{$i} { animation-delay: -#{$i * 1.3}s; }
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    &-floats {
+      // room for the hologram base between the photo and the slider
+      margin-top: 3.25rem !important;
+      flex-wrap: nowrap !important;
+      justify-content: flex-start !important;
+      margin-inline: -1.25rem;
+      padding: 0.25rem 1.25rem 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.25rem;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      // the row fades at both ends to show it scrolls
+      mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 2.5rem), transparent);
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    &-float {
+      flex: none;
+      scroll-snap-align: start;
+      animation: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    &-floats {
+      margin: 0 !important;
+    }
+
+    &-float {
+      position: absolute;
+
+      // left side
+      &-1, &-2, &-6 { right: calc(100% - 1.75rem); }
+      &-1 { top: 10%; }
+      &-6 { top: 44%; }
+      &-2 { bottom: 14%; }
+
+      // right side
+      &-3, &-4, &-5 { left: calc(100% - 1.75rem); }
+      &-3 { top: 8%; }
+      &-4 { top: 44%; }
+      &-5 { bottom: 9%; }
+    }
+  }
+
+  // laptop widths: a slightly smaller photo, set left of centre so the labels fit on both sides
+  @media (min-width: 1200px) and (max-width: 1799.98px) {
+    &-photo {
+      max-width: 300px;
+      margin-right: 11rem !important;
+    }
+  }
+
+  // tablets in landscape: the text and photo share the row, so the labels sit over the photo edges
+  @media (min-width: 992px) and (max-width: 1199.98px) {
+    // alternate rows, left and right, so the pills never meet over the photo
+    &-float {
+      &-1, &-2, &-6 { right: auto; left: -0.75rem; bottom: auto; }
+      &-3, &-4, &-5 { left: auto; right: -0.75rem; bottom: auto; }
+      &-1 { top: 3%; }
+      &-3 { top: 19%; }
+      &-6 { top: 35%; }
+      &-4 { top: 51%; }
+      &-2 { top: 67%; }
+      &-5 { top: 83%; }
+    }
+  }
+
+  // contact: the two path cards and the social pills
+  &-path {
+    transition: border-color 0.25s ease, transform 0.25s ease;
+
+    &:hover {
+      border-color: rgba(var(--bs-primary-rgb), 0.5) !important;
+      transform: translateY(-3px);
+    }
+
+    // content sits over the hover particles
+    > :not(canvas) {
+      position: relative;
+      z-index: 1;
+    }
+
+    // particles drawn on hover (about.js "path particles")
+    &-fx {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+  }
+
+  &-social {
+    transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+
+    &:hover {
+      border-color: rgba(var(--bs-primary-rgb), 0.5) !important;
+      color: var(--bs-primary) !important;
+      transform: translateY(-2px);
+    }
+  }
+
+  // a typed word keeps the width of its longest option, so the line around it never shifts
+  &-type-box {
+    display: inline-grid;
+    vertical-align: bottom;
+
+    > * {
+      grid-area: 1 / 1;
+      white-space: nowrap;
+    }
+  }
+
+  &-type-ghost {
+    visibility: hidden;
+  }
+
+  // blinking caret after a typed word
+  &-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.12em;
+    background: var(--bs-primary);
+    animation: am-caret 1s steps(1) infinite;
+  }
+
+  // a softly pulsing "live" dot
+  &-live {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--bs-primary);
+    box-shadow: 0 0 0 0 rgba(var(--bs-primary-rgb), 0.6);
+    animation: am-pulse 2s ease-out infinite;
+  }
+
+  &-fact {
+    height: 100%;
+    border-left: 1px solid rgba(var(--bs-white-rgb), 0.08);
+  }
+
+  &-quote {
+    max-width: 24em;
+    font-size: clamp(1.6rem, min(3.4vw, 5.2vh), 2.8rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  // -------------------------
+  // Approach: each step has its own bar; the bars fill in order and the step lights up when its bar is full
+  // -------------------------
+  &-step {
+    transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+
+    &-bar {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: rgba(var(--bs-white-rgb), 0.08);
+
+      i {
+        display: block;
+        height: 100%;
+        background: var(--bs-primary);
+        box-shadow: 0 0 10px rgba(var(--bs-primary-rgb), 0.8);
+        transform: scaleX(0);
+        transform-origin: left center;
+      }
+    }
+
+    &-num {
+      color: rgba(var(--bs-primary-rgb), 0.25);
+      transition: color 0.25s ease;
+    }
+
+    &.is-on {
+      border-color: rgba(var(--bs-primary-rgb), 0.45) !important;
+      background-color: rgba(var(--bs-primary-rgb), 0.06) !important;
+      box-shadow: 0 0 32px rgba(var(--bs-primary-rgb), 0.08);
+
+      .am-step-num {
+        color: var(--bs-primary);
+      }
+    }
+  }
+
+  // -------------------------
+  // Career line: runs through the role nodes (wide screens) and fills node to node
+  // -------------------------
+  &-tl-line {
+    position: absolute;
+    top: 24px;
+    left: 0;
+    height: 1px;
+    background: rgba(var(--bs-white-rgb), 0.12);
+  }
+
+  &-tl-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--bs-primary);
+    box-shadow: 0 0 10px rgba(var(--bs-primary-rgb), 0.6);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  &-node {
+    background-color: rgb(var(--bs-body-bg-rgb));
+
+    &-on {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+      background: radial-gradient(circle, rgba(var(--bs-primary-rgb), 0.6), rgba(var(--bs-primary-rgb), 0.15) 75%);
+      opacity: 0;
+    }
+  }
+
+  &-job {
+    transition: opacity 0.3s ease, border-color 0.3s ease;
+
+    // the current role: a soft glow from the top of the card
+    &-now {
+      background-image: radial-gradient(120% 60% at 50% 0%, rgba(var(--bs-primary-rgb), 0.18), transparent 70%);
+    }
+  }
+
+  // -------------------------
+  // Skills
+  // -------------------------
+  &-skill-head {
+    @media (min-width: 576px) {
+      width: 128px;
+      padding-top: 0.2rem;
+    }
+  }
+
+  &-chip {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+
+    &:hover {
+      color: var(--bs-primary);
+      border-color: rgba(var(--bs-primary-rgb), 0.5) !important;
+      background-color: rgba(var(--bs-primary-rgb), 0.1) !important;
+    }
+  }
+
+  // the globe: drawn on the panel canvas around this box; chips are placed on it by about.js
+  &-globe {
+    width: min(100%, 520px, 62vh);
+    aspect-ratio: 1;
+    cursor: grab;
+    touch-action: pan-y;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 3;
+      transform: translate(-50%, -50%);
+    }
+
+    &-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    &-chip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      white-space: nowrap;
+      will-change: transform, opacity;
+      user-select: none;
+    }
+
+    &-hint {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+  }
+
+  // -------------------------
+  // AI projects
+  // -------------------------
+  &-ai-card {
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+
+    &:hover {
+      border-color: rgba(var(--bs-primary-rgb), 0.5) !important;
+    }
+  }
+
+  &-ai-arrow {
+    transition: transform 0.3s ease;
+
+    .am-ai-card:hover & {
+      transform: translateX(4px);
+    }
+  }
+
+  &-cta {
+    background-image: radial-gradient(60% 80% at 12% 35%, rgba(var(--bs-primary-rgb), 0.12), transparent 70%);
+  }
+
+  // cursor-following light on cards
+  &-spot {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: radial-gradient(320px circle at var(--am-x, 50%) var(--am-y, 50%), rgba(var(--bs-primary-rgb), 0.12), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+
+  // -------------------------
+  // Pager (wide screens only)
+  // -------------------------
+  &-pager {
+    display: none;
+  }
+
+  // fixed width so the pager doesn't change size with each section's name
+  &-pager-name {
+    display: inline-block;
+    width: 6.5em;
+  }
+
+  &-pager-dots i {
+    display: block;
+    width: 10px;
+    height: 3px;
+    background: rgba(var(--bs-white-rgb), 0.2);
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+
+    &.is-on {
+      width: 22px;
+      background: var(--bs-primary);
+      box-shadow: 0 0 8px rgba(var(--bs-primary-rgb), 0.7);
+    }
+  }
+}
+
+// -------------------------
+// Wide screens: one pinned stage, panels slide in from the right (class set by about.js)
+// -------------------------
+.am-h {
+  .am-header {
+    position: fixed !important;
+    right: 0;
+    left: 0;
+  }
+
+  .am-stage {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .am-panel {
+    position: absolute;
+    inset: 0;
+    padding: var(--am-head, #{$am-header-h}) 0 0;
+    background-color: var(--bs-body-bg);
+    will-change: transform;
+
+    // the leading edge of a panel as it comes in
+    & + .am-panel {
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 1px;
+        background: linear-gradient(transparent, rgba(var(--bs-primary-rgb), 0.45), transparent);
+        pointer-events: none;
+      }
+    }
+
+    &-bg {
+      display: block;
+    }
+
+    &-body {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(var(--bs-primary-rgb), 0.3) transparent;
+    }
+
+    &-inner {
+      width: 100%;
+      margin-block: auto;
+      padding-block: 1.5rem 5.5rem;
+    }
+  }
+
+  .am-photo {
+    max-width: min(340px, 44vh);
+  }
+
+  .am-pager {
+    display: flex;
+  }
+
+  #backToTopBtn {
+    display: none !important;
+  }
+}
+
+@keyframes am-scan {
+  0% { transform: translateY(-70px); opacity: 0; }
+  8% { opacity: 1; }
+  45% { transform: translateY(calc(var(--am-photo-h, 440px))); opacity: 1; }
+  52%, 100% { transform: translateY(calc(var(--am-photo-h, 440px))); opacity: 0; }
+}
+
+// the chips bob on the CSS translate property, so the pointer drift (transform) can sit on top
+@keyframes am-bob {
+  50% { translate: 0 -8px; }
+}
+
+@keyframes am-caret {
+  50% { opacity: 0; }
+}
+
+@keyframes am-pulse {
+  70% { box-shadow: 0 0 0 8px rgba(var(--bs-primary-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--bs-primary-rgb), 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-live,
+  .am-caret,
+  .am-float,
+  .am-photo-scan {
+    animation: none;
+  }
+}
+
+// -------------------------
+// Small screens: card groups become swipeable rows; the next card peeks in from the right
+// -------------------------
+@media (max-width: 991.98px) {
+  .am-swipe {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 0.75rem;
+    margin-inline: -1.5rem !important;
+    padding: 0.25rem 1.5rem 0.75rem !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.5rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > * {
+      flex: 0 0 82% !important;
+      width: 82% !important;
+      max-width: 340px;
+      margin: 0 !important;
+      padding: 0 !important;
+      scroll-snap-align: start;
+    }
+
+    // skills: each group becomes a card
+    > [data-am-skill] {
+      flex-direction: column !important;
+      padding: 1rem !important;
+      border: 1px solid rgba(var(--bs-white-rgb), 0.1) !important;
+      background: rgba(var(--bs-body-bg-rgb), 0.6);
+    }
+
+    &.am-swipe-sm > * {
+      flex-basis: 62% !important;
+      width: 62% !important;
+    }
+
+    &.am-swipe-auto {
+      gap: 0.5rem;
+
+      > * {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        padding: 0.5rem 0.75rem !important;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .border-top:has(> .am-swipe),
+  .am-swipe[data-am-skill-wrap] {
+    border-top: 0 !important;
+  }
+}
+
+// smaller resume button in the header on phones
+@media (max-width: 575.98px) {
+  .am-head-btn {
+    padding: 0 0.8rem !important;
+    line-height: 1.2;
+
+    > span {
+      padding-block: 0.45rem 0.6rem !important;
+      font-size: 0.8125rem !important;
+    }
+  }
+}
+
+// Stacked layout (small screens): every other section gets a light tint and hairline edges,
+// the same rhythm as the alt sections on alif.html, so one section reads apart from the next
+html:not(.am-h) .am-panel:nth-child(even) {
+  background-color: rgba(var(--bs-primary-rgb), 0.045);
+  border-block: 1px solid rgba(var(--bs-primary-rgb), 0.1);
+}
