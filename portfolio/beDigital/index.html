@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: beDigital's crimson (its boards, its buttons) with the sun yellow of its card themes, on a deep
      plum; --pf-tint is the app's own light grey. The boards are 1200 wide -->
@@ -187,7 +188,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -213,6 +214,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <div class="position-relative d-inline-flex">
@@ -514,11 +526,11 @@
             <h3 class="pf-card-title">User flow &amp; wireframes</h3>
             <div class="pf-duo-img">
               <div class="pf-flowimg" data-pf-zoom>
-                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/user-flow.webp" width="1200" height="1182" loading="lazy" alt="User flow: from opening the app to each feature"></figure>
+                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/user-flow.webp" width="1200" height="1182" loading="lazy" alt="User flow: from opening the app to each feature" style="aspect-ratio: 1200 / 1182;"></figure>
                 <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
               </div>
               <div class="pf-flowimg" data-pf-zoom>
-                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/wireframes.webp" width="1200" height="3570" loading="lazy" alt="Wireframes of every screen, joined by the flow"></figure>
+                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/wireframes.webp" width="1200" height="3570" loading="lazy" alt="Wireframes of every screen, joined by the flow" style="aspect-ratio: 1200 / 3570;"></figure>
                 <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
               </div>
             </div>
@@ -645,21 +657,21 @@
                     <img class="pf-shot-img" src="img/landing-dashboard.webp" width="1200" height="1045" alt="Dashboard screens: my card, view QR, handshake and notifications">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -61.8%; --d: 8.4s;">
-                    <img class="pf-shot-img" src="img/authentication.webp" width="1200" height="1765" loading="lazy" alt="Authentication screens: login, passcode, touch ID, register and security questions">
+                    <img class="pf-shot-img" src="img/authentication.webp" width="1200" height="1765" loading="lazy" alt="Authentication screens: login, passcode, touch ID, register and security questions" style="aspect-ratio: 1200 / 1765;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -44.9%; --d: 6.0s;">
-                    <img class="pf-shot-img" src="img/design-vcard.webp" width="1200" height="1224" loading="lazy" alt="Design vCard screens: theme, card, details and contact types">
+                    <img class="pf-shot-img" src="img/design-vcard.webp" width="1200" height="1224" loading="lazy" alt="Design vCard screens: theme, card, details and contact types" style="aspect-ratio: 1200 / 1224;">
                   </figure>
 
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -65.5%; --d: 9.3s;">
-                    <img class="pf-shot-img" src="img/scan-qr-settings.webp" width="1200" height="1956" loading="lazy" alt="Scan QR code and settings screens">
+                    <img class="pf-shot-img" src="img/scan-qr-settings.webp" width="1200" height="1956" loading="lazy" alt="Scan QR code and settings screens" style="aspect-ratio: 1200 / 1956;">
                   </figure>
 
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -46.1%; --d: 6.0s;">
-                    <img class="pf-shot-img" src="img/search-contact.webp" width="1200" height="1253" loading="lazy" alt="Search contact screens: categories, results, a contact and filters">
+                    <img class="pf-shot-img" src="img/search-contact.webp" width="1200" height="1253" loading="lazy" alt="Search contact screens: categories, results, a contact and filters" style="aspect-ratio: 1200 / 1253;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -76.1%; --d: 13.4s;">
-                    <img class="pf-shot-img" src="img/contact.webp" width="1200" height="2830" loading="lazy" alt="Contact screens: list, adding a contact, reminders, groups and import">
+                    <img class="pf-shot-img" src="img/contact.webp" width="1200" height="2830" loading="lazy" alt="Contact screens: list, adding a contact, reminders, groups and import" style="aspect-ratio: 1200 / 2830;">
                   </figure>
 
                   <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
@@ -785,6 +797,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

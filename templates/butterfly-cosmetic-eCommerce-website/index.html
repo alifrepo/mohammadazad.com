@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: Butterfly's rose pink (its top bar, its buttons) with the lilac of its petals, on a deep plum;
      --pf-tint is the store's own white. The pages are 1920 wide -->
@@ -183,7 +184,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -208,6 +209,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <div class="position-relative d-inline-flex">
@@ -441,14 +453,14 @@
           </div>
           <div class="pf-homes-side">
             <div class="pf-homes-picks" role="group" aria-label="Home pages">
-              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-01.webp" data-title="Home 1" data-parts="Sale hero|Categories|Best of the week|New arrivals|Autumn skincare|Featured|Latest news|Promises" aria-pressed="true"><img src="img/thumb-home-01.webp" width="240" height="240" loading="lazy" alt="">Home 1</button>
-              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-03.webp" data-title="Home 2" data-parts="Product hero|Promises|Best of the week|Offer banners|New arrivals|Autumn skincare|Latest news" aria-pressed="false"><img src="img/thumb-home-03.webp" width="240" height="240" loading="lazy" alt="">Home 2</button>
-              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-04.webp" data-title="Home 3" data-parts="Boxed hero|Collections|Best of the week|Special offer|Offer banners|More to discover" aria-pressed="false"><img src="img/thumb-home-04.webp" width="240" height="240" loading="lazy" alt="">Home 3</button>
-              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-05.webp" data-title="Home 4" data-parts="Product hero|Shop by brand|Offer banners|Popular|Categories|New arrivals|Blog" aria-pressed="false"><img src="img/thumb-home-05.webp" width="240" height="240" loading="lazy" alt="">Home 4</button>
-              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-06.webp" data-title="Home 5" data-parts="Product hero|Shop by category|New arrivals|Featured|Trending|Brands|Blog" aria-pressed="false"><img src="img/thumb-home-06.webp" width="240" height="240" loading="lazy" alt="">Home 5</button>
-              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-07.webp" data-title="Home 6" data-parts="Best in beauty|Top brands|Only at Butterfly|Featured brands|Categories in focus|Discover more" aria-pressed="false"><img src="img/thumb-home-07.webp" width="240" height="240" loading="lazy" alt="">Home 6</button>
-              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-08.webp" data-title="Home 7" data-parts="Inspired by real life|Best sellers|Best deals|Just in|Featured|Super savers|Shop by brand" aria-pressed="false"><img src="img/thumb-home-08.webp" width="240" height="240" loading="lazy" alt="">Home 7</button>
-              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-09.webp" data-title="Home 8" data-parts="Split hero|Categories|Best of the week|New arrivals|Autumn skincare|Featured|Latest news" aria-pressed="false"><img src="img/thumb-home-09.webp" width="240" height="240" loading="lazy" alt="">Home 8</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-01.webp" data-title="Home 1" data-parts="Sale hero|Categories|Best of the week|New arrivals|Autumn skincare|Featured|Latest news|Promises" aria-pressed="true"><img src="img/thumb-home-01.webp" width="240" height="240" loading="lazy" alt="" style="aspect-ratio: 240 / 240;">Home 1</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-03.webp" data-title="Home 2" data-parts="Product hero|Promises|Best of the week|Offer banners|New arrivals|Autumn skincare|Latest news" aria-pressed="false"><img src="img/thumb-home-03.webp" width="240" height="240" loading="lazy" alt="" style="aspect-ratio: 240 / 240;">Home 2</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-04.webp" data-title="Home 3" data-parts="Boxed hero|Collections|Best of the week|Special offer|Offer banners|More to discover" aria-pressed="false"><img src="img/thumb-home-04.webp" width="240" height="240" loading="lazy" alt="" style="aspect-ratio: 240 / 240;">Home 3</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-05.webp" data-title="Home 4" data-parts="Product hero|Shop by brand|Offer banners|Popular|Categories|New arrivals|Blog" aria-pressed="false"><img src="img/thumb-home-05.webp" width="240" height="240" loading="lazy" alt="" style="aspect-ratio: 240 / 240;">Home 4</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-06.webp" data-title="Home 5" data-parts="Product hero|Shop by category|New arrivals|Featured|Trending|Brands|Blog" aria-pressed="false"><img src="img/thumb-home-06.webp" width="240" height="240" loading="lazy" alt="" style="aspect-ratio: 240 / 240;">Home 5</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-07.webp" data-title="Home 6" data-parts="Best in beauty|Top brands|Only at Butterfly|Featured brands|Categories in focus|Discover more" aria-pressed="false"><img src="img/thumb-home-07.webp" width="240" height="240" loading="lazy" alt="" style="aspect-ratio: 240 / 240;">Home 6</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-08.webp" data-title="Home 7" data-parts="Inspired by real life|Best sellers|Best deals|Just in|Featured|Super savers|Shop by brand" aria-pressed="false"><img src="img/thumb-home-08.webp" width="240" height="240" loading="lazy" alt="" style="aspect-ratio: 240 / 240;">Home 7</button>
+              <button type="button" class="pf-homes-pick al-corner al-border al-corner-all-6 al-border-1" data-pf-homes-pick data-src="img/home-09.webp" data-title="Home 8" data-parts="Split hero|Categories|Best of the week|New arrivals|Autumn skincare|Featured|Latest news" aria-pressed="false"><img src="img/thumb-home-09.webp" width="240" height="240" loading="lazy" alt="" style="aspect-ratio: 240 / 240;">Home 8</button>
             </div>
             <div class="pf-homes-info al-corner al-border al-corner-all-10 al-border-1">
               <b>Built from</b>
@@ -505,30 +517,30 @@
                     <img class="pf-shot-img" src="img/home-01.webp" width="1920" height="6009" alt="Home page 1, top to bottom">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -66.7%; --d: 9.6s;">
-                    <img class="pf-shot-img" src="img/product-listing.webp" width="1920" height="3239" loading="lazy" alt="The shop with filters">
+                    <img class="pf-shot-img" src="img/product-listing.webp" width="1920" height="3239" loading="lazy" alt="The shop with filters" style="aspect-ratio: 1920 / 3239;">
                   </figure>
 
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -27.1%; --d: 6.0s;">
-                    <img class="pf-shot-img" src="img/sign-in.webp" width="1920" height="1482" loading="lazy" alt="Sign in">
+                    <img class="pf-shot-img" src="img/sign-in.webp" width="1920" height="1482" loading="lazy" alt="Sign in" style="aspect-ratio: 1920 / 1482;">
                   </figure>
 
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -73.6%; --d: 12.1s;">
-                    <img class="pf-shot-img" src="img/about.webp" width="1920" height="4089" loading="lazy" alt="About page">
+                    <img class="pf-shot-img" src="img/about.webp" width="1920" height="4089" loading="lazy" alt="About page" style="aspect-ratio: 1920 / 4089;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -72.9%; --d: 11.8s;">
-                    <img class="pf-shot-img" src="img/about-02.webp" width="1920" height="3981" loading="lazy" alt="Second about page">
+                    <img class="pf-shot-img" src="img/about-02.webp" width="1920" height="3981" loading="lazy" alt="Second about page" style="aspect-ratio: 1920 / 3981;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -48.5%; --d: 6.2s;">
-                    <img class="pf-shot-img" src="img/blog.webp" width="1920" height="2099" loading="lazy" alt="Blog">
+                    <img class="pf-shot-img" src="img/blog.webp" width="1920" height="2099" loading="lazy" alt="Blog" style="aspect-ratio: 1920 / 2099;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -50.7%; --d: 6.5s;">
-                    <img class="pf-shot-img" src="img/faqs.webp" width="1920" height="2191" loading="lazy" alt="FAQs">
+                    <img class="pf-shot-img" src="img/faqs.webp" width="1920" height="2191" loading="lazy" alt="FAQs" style="aspect-ratio: 1920 / 2191;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -52.5%; --d: 6.7s;">
-                    <img class="pf-shot-img" src="img/contact-01.webp" width="1920" height="2275" loading="lazy" alt="Contact page">
+                    <img class="pf-shot-img" src="img/contact-01.webp" width="1920" height="2275" loading="lazy" alt="Contact page" style="aspect-ratio: 1920 / 2275;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -59.9%; --d: 8.0s;">
-                    <img class="pf-shot-img" src="img/contact-02.webp" width="1920" height="2690" loading="lazy" alt="Contact page with stores and map">
+                    <img class="pf-shot-img" src="img/contact-02.webp" width="1920" height="2690" loading="lazy" alt="Contact page with stores and map" style="aspect-ratio: 1920 / 2690;">
                   </figure>
 
                   <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
@@ -649,6 +661,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

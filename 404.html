@@ -51,7 +51,8 @@
   <link rel="stylesheet" href="assets/dist/css/bootstrap/bootstrap-icons.css">
   <link rel="stylesheet" href="assets/dist/css/side-nav.css">
   <link rel="stylesheet" href="assets/dist/css/context-nav.css">
-  <link rel="stylesheet" href="assets/dist/css/light-theme.css">
+  <link rel="stylesheet" href="assets/dist/css/az-chat.css?v=2">
+  <link rel="stylesheet" href="assets/dist/css/light-theme.css?v=2">
   <link rel="stylesheet" href="assets/dist/css/error-pages.css">
 
   <script type="application/ld+json">
@@ -102,6 +103,14 @@
         </div>
         <div class="col-auto">
           <div class="d-flex align-items-center gap-1">
+            <!-- start Azad AI chat -->
+            <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+              <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+              </span>
+              <span class="azc-hbtn__dot" aria-hidden="true"></span>
+            </button>
+            <!-- end Azad AI chat -->
             <a href="about.html" class="text-decoration-none" aria-label="About me">
               <span class="d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer" title="About me" data-bs-toggle="tooltip" data-bs-placement="bottom">
                 <i class="bi bi-person al-fs-12"></i>
@@ -112,7 +121,7 @@
                 <i class="bi bi-sun al-fs-12" data-theme-icon aria-hidden="true"></i>
               </span>
             </button>
-            <a href="assets/img/Resume-Senior-ui-ux-Designer-Mohammad-Azad.pdf" target="_blank" rel="noopener" class="text-decoration-none" aria-label="Open resume (PDF)">
+            <a href="assets/img/Resume-Senior-Product-Designer-Mohammad-Azad.pdf" target="_blank" rel="noopener" class="text-decoration-none" aria-label="Open resume (PDF)">
               <span class="d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer" title="Download resume (PDF)" data-bs-toggle="tooltip" data-bs-placement="bottom">
                 <i class="bi bi-file-earmark-arrow-down al-fs-12"></i>
               </span>
@@ -184,6 +193,8 @@
   <script src="assets/dist/js/particle-cursor.js"></script>
   <script src="assets/dist/js/error-field.js"></script>
   <script src="assets/dist/js/side-nav.js" defer></script>
+  <script src="assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

@@ -204,6 +204,7 @@
     <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
     <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <body class="overflow-x-hidden or-has-tabbar">
 
@@ -259,7 +260,7 @@
   <!-- start header -->
   <header class="or-chrome position-sticky top-0 z-3 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10">
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -289,6 +290,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <!-- start theme switch -->
         <div class="col-auto">
@@ -499,7 +511,7 @@
           <div class="col">
             <article class="or-card or-mode h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-glow>
               <div class="or-mode-img al-corner al-corner-all-10">
-                <img src="img/mode-run-chomp.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Run and Escape: the Mega Shark closes in over the sunlit canyon floor, a line of yellow fish ahead of it" />
+                <img src="img/mode-run-chomp.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Run and Escape: the Mega Shark closes in over the sunlit canyon floor, a line of yellow fish ahead of it" style="aspect-ratio: 1440 / 900;" />
                 <span class="or-mode-tag font-monospace al-fs-11 al-corner al-corner-all-4">Classic</span>
               </div>
               <p class="or-label mt-4 mb-2">Solo &middot; High score</p>
@@ -511,7 +523,7 @@
           <div class="col">
             <article class="or-card or-mode h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-glow>
               <div class="or-mode-img al-corner al-corner-all-10">
-                <img src="img/mode-race-grid-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Grand Race: four neon fish side by side at the start inside the Cyber tunnel, each under a plate with its name, a neon road running ahead" />
+                <img src="img/mode-race-grid-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Grand Race: four neon fish side by side at the start inside the Cyber tunnel, each under a plate with its name, a neon road running ahead" style="aspect-ratio: 1440 / 900;" />
                 <span class="or-mode-tag or-mode-tag-cyber font-monospace al-fs-11 al-corner al-corner-all-4">Cyber</span>
               </div>
               <p class="or-label mt-4 mb-2">Solo &middot; Versus</p>
@@ -523,7 +535,7 @@
           <div class="col">
             <article class="or-card or-mode h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-glow>
               <div class="or-mode-img al-corner al-corner-all-10">
-                <img src="img/mode-duo-classic.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Two-player race: the screen split down the middle, each half with its own position, lap and speed gauge, and a shared map and race clock at the top" />
+                <img src="img/mode-duo-classic.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Two-player race: the screen split down the middle, each half with its own position, lap and speed gauge, and a shared map and race clock at the top" style="aspect-ratio: 1440 / 900;" />
                 <span class="or-mode-tag font-monospace al-fs-11 al-corner al-corner-all-4">Classic</span>
               </div>
               <p class="or-label mt-4 mb-2">Split screen &middot; Versus</p>
@@ -535,7 +547,7 @@
           <div class="col">
             <article class="or-card or-mode h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-glow>
               <div class="or-mode-img al-corner al-corner-all-10">
-                <img src="img/mode-champ-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Championship calendar in Cyber: rounds I to III won with trophies, round IV Rapid Slalom on its second try, rounds V to VIII locked, and the season's round strip below the live track map" />
+                <img src="img/mode-champ-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Championship calendar in Cyber: rounds I to III won with trophies, round IV Rapid Slalom on its second try, rounds V to VIII locked, and the season's round strip below the live track map" style="aspect-ratio: 1440 / 900;" />
                 <span class="or-mode-tag or-mode-tag-cyber font-monospace al-fs-11 al-corner al-corner-all-4">Cyber</span>
               </div>
               <p class="or-label mt-4 mb-2">Solo &middot; Season</p>
@@ -658,8 +670,8 @@
           <div class="col-lg-7 order-2 order-lg-1">
             <article class="or-card or-fishcard h-100 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" role="tabpanel" id="or-fish-panel" aria-labelledby="or-fish-tab-0" tabindex="0" style="--or-fc: #00e5ff" data-or-fish-panel data-or-reveal>
               <div class="or-fishcard-stage al-corner al-corner-all-10">
-                <img class="or-pic-classic" src="img/fish/sailfish-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="Sailfish, side view" data-or-fish-pic="classic" />
-                <img class="or-pic-cyber" src="img/fish/sailfish-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="Sailfish in neon, side view" data-or-fish-pic="cyber" />
+                <img class="or-pic-classic" src="img/fish/sailfish-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="Sailfish, side view" data-or-fish-pic="classic" style="aspect-ratio: 480 / 240;" />
+                <img class="or-pic-cyber" src="img/fish/sailfish-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="Sailfish in neon, side view" data-or-fish-pic="cyber" style="aspect-ratio: 480 / 240;" />
                 <span class="or-fishcard-no font-monospace al-fs-11" data-or-f="no">01 / 15</span>
               </div>
 
@@ -699,21 +711,21 @@
           <!-- the roster: one portrait per fish, in this page's look -->
           <div class="col-lg-5 order-1 order-lg-2">
             <div class="or-roster" role="tablist" aria-label="The fifteen fish" data-or-roster data-or-stagger>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-0" aria-controls="or-fish-panel" aria-selected="true" style="--or-fc: #00e5ff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/sailfish-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/sailfish-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Sailfish</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-1" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #3a7bff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/bluefin-tuna-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/bluefin-tuna-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Bluefin Tuna</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-2" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ff2bd6" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/mako-shark-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/mako-shark-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Mako Shark</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-3" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #b6ff00" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/barracuda-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/barracuda-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Barracuda</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-4" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #7dfff0" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/bottlenose-dolphin-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/bottlenose-dolphin-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Dolphin</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-5" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ff6a2b" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/great-white-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/great-white-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Great White</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-6" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ffc21a" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/yellowtail-amberjack-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/yellowtail-amberjack-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Amberjack</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-7" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ff3344" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/tiger-shark-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/tiger-shark-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Tiger Shark</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-8" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #8c8cff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/sturgeon-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/sturgeon-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Sturgeon</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-9" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #2bff7a" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/mahi-mahi-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/mahi-mahi-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Mahi-Mahi</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-10" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #e6f2ff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/bonefish-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/bonefish-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Bonefish</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-11" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #4fb4ff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/spanish-mackerel-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/spanish-mackerel-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Mackerel</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-12" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ff6fae" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/squid-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/squid-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Squid</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-13" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #d9a46c" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/flounder-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/flounder-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Flounder</span></button>
-              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-14" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #a64dff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/triggerfish-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><img class="or-pic-cyber" src="img/fish/triggerfish-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" /><span>Triggerfish</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-0" aria-controls="or-fish-panel" aria-selected="true" style="--or-fc: #00e5ff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/sailfish-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/sailfish-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Sailfish</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-1" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #3a7bff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/bluefin-tuna-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/bluefin-tuna-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Bluefin Tuna</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-2" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ff2bd6" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/mako-shark-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/mako-shark-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Mako Shark</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-3" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #b6ff00" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/barracuda-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/barracuda-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Barracuda</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-4" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #7dfff0" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/bottlenose-dolphin-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/bottlenose-dolphin-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Dolphin</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-5" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ff6a2b" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/great-white-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/great-white-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Great White</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-6" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ffc21a" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/yellowtail-amberjack-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/yellowtail-amberjack-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Amberjack</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-7" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ff3344" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/tiger-shark-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/tiger-shark-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Tiger Shark</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-8" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #8c8cff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/sturgeon-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/sturgeon-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Sturgeon</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-9" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #2bff7a" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/mahi-mahi-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/mahi-mahi-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Mahi-Mahi</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-10" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #e6f2ff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/bonefish-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/bonefish-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Bonefish</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-11" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #4fb4ff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/spanish-mackerel-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/spanish-mackerel-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Mackerel</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-12" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #ff6fae" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/squid-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/squid-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Squid</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-13" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #d9a46c" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/flounder-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/flounder-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Flounder</span></button>
+              <button type="button" class="or-roster-btn al-corner al-corner-all-8 al-border al-border-1" role="tab" id="or-fish-tab-14" aria-controls="or-fish-panel" aria-selected="false" tabindex="-1" style="--or-fc: #a64dff" data-or-cursor="Pick"><img class="or-pic-classic" src="img/fish/triggerfish-classic.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><img class="or-pic-cyber" src="img/fish/triggerfish-cyber.webp" width="480" height="240" loading="lazy" decoding="async" alt="" style="aspect-ratio: 480 / 240;" /><span>Triggerfish</span></button>
             </div>
           </div>
         </div>
@@ -904,8 +916,8 @@ cp: <span class="f">circuit</span>(<span class="n">7.5</span>, [
         <div class="row g-4 g-xl-5 or-mt-xl">
           <div class="col-xxl-8" data-or-reveal>
             <div class="or-compare al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" style="--or-split: 50%" data-or-compare>
-              <img class="or-compare-img" src="img/theme-classic.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Classic: the dolphin swims a sunlit canyon of rock and sand, with coral, kelp and caustics on the floor" />
-              <img class="or-compare-img or-compare-top" src="img/theme-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Cyber: the same spot as a glowing grid tunnel, the dolphin and fish drawn in neon" />
+              <img class="or-compare-img" src="img/theme-classic.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Classic: the dolphin swims a sunlit canyon of rock and sand, with coral, kelp and caustics on the floor" style="aspect-ratio: 1440 / 900;" />
+              <img class="or-compare-img or-compare-top" src="img/theme-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Cyber: the same spot as a glowing grid tunnel, the dolphin and fish drawn in neon" style="aspect-ratio: 1440 / 900;" />
               <span class="or-compare-tag or-compare-tag-start font-monospace al-fs-11 al-corner al-corner-all-4">Classic</span>
               <span class="or-compare-tag or-compare-tag-end font-monospace al-fs-11 al-corner al-corner-all-4">Cyber</span>
               <span class="or-compare-handle" aria-hidden="true"><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span>
@@ -1030,8 +1042,8 @@ g.<span class="f">setValueAtTime</span>(pk, top); g.<span class="f">linearRampTo
           <div class="col-lg-6">
             <figure class="or-card or-hud h-100 mb-0 al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" data-or-hud data-or-reveal>
               <div class="or-hud-img al-corner al-corner-all-10">
-                <img src="img/hud-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Run and Escape HUD in Cyber: level, lap, distance, time and threat top left, score, shark gap and a live minimap top right, five tools bottom left and the speed gauge at the bottom" data-or-hud-pane="0" />
-                <img src="img/hud-race-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Grand Race HUD in Cyber: the player's Mako Shark under its name plate beside a Spanish Mackerel rival under its own, a HAIRPIN LEFT sign at the top, position and minimap top right, and the speed gauge with its nitro tank and the fish's ability at the bottom" data-or-hud-pane="1" hidden />
+                <img src="img/hud-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Run and Escape HUD in Cyber: level, lap, distance, time and threat top left, score, shark gap and a live minimap top right, five tools bottom left and the speed gauge at the bottom" data-or-hud-pane="0" style="aspect-ratio: 1440 / 900;" />
+                <img src="img/hud-race-cyber.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Grand Race HUD in Cyber: the player's Mako Shark under its name plate beside a Spanish Mackerel rival under its own, a HAIRPIN LEFT sign at the top, position and minimap top right, and the speed gauge with its nitro tank and the fish's ability at the bottom" data-or-hud-pane="1" hidden style="aspect-ratio: 1440 / 900;" />
               </div>
               <figcaption class="mt-3">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
@@ -1114,8 +1126,8 @@ g.<span class="f">setValueAtTime</span>(pk, top); g.<span class="f">linearRampTo
           <div class="row g-4 g-xl-5 align-items-center">
             <div class="col-lg-7">
               <figure class="or-share-card mb-0">
-                <img class="or-pic-classic al-corner al-corner-all-10" src="img/share-card-classic.webp" width="1200" height="630" loading="lazy" decoding="async" alt="The Classic result card: Grand Race, 1st of 4, Mahi-Mahi on Manta Ridge, with the player's name, the race time, the difficulty, the track's map and the game's address" />
-                <img class="or-pic-cyber al-corner al-corner-all-10" src="img/share-card-cyber.webp" width="1200" height="630" loading="lazy" decoding="async" alt="The Cyber result card: Grand Race, 1st of 4, Mahi-Mahi on Manta Ridge, with the player's name, in neon over the grid tunnel" />
+                <img class="or-pic-classic al-corner al-corner-all-10" src="img/share-card-classic.webp" width="1200" height="630" loading="lazy" decoding="async" alt="The Classic result card: Grand Race, 1st of 4, Mahi-Mahi on Manta Ridge, with the player's name, the race time, the difficulty, the track's map and the game's address" style="aspect-ratio: 1200 / 630;" />
+                <img class="or-pic-cyber al-corner al-corner-all-10" src="img/share-card-cyber.webp" width="1200" height="630" loading="lazy" decoding="async" alt="The Cyber result card: Grand Race, 1st of 4, Mahi-Mahi on Manta Ridge, with the player's name, in neon over the grid tunnel" style="aspect-ratio: 1200 / 630;" />
               </figure>
             </div>
             <div class="col-lg-5">
@@ -1189,7 +1201,7 @@ g.<span class="f">setValueAtTime</span>(pk, top); g.<span class="f">linearRampTo
             <div class="or-sonar" data-or-sonar>
               <span class="or-sonar-sweep" aria-hidden="true" data-or-sonar-sweep></span>
               <span class="or-sonar-brg font-monospace" aria-hidden="true"><b>000</b><b>090</b><b>180</b><b>270</b></span>
-              <span class="or-sonar-me"><img src="../../assets/img/mohammad-azad-photo.jpeg" width="928" height="928" loading="lazy" decoding="async" alt="Mohammad Azad" /></span>
+              <span class="or-sonar-me"><img src="../../assets/img/mohammad-azad-photo.jpeg" width="928" height="928" loading="lazy" decoding="async" alt="Mohammad Azad" style="aspect-ratio: 928 / 928;" /></span>
               <div role="tablist" aria-label="Five hats, one contact each" data-or-sonar-tabs>
                 <button type="button" class="or-blip" role="tab" id="or-hat-tab-1" aria-controls="or-hat-1" aria-selected="true" style="--b: 38; --r: 0.74" data-or-cursor="Ping"><span class="or-blip-lock" aria-hidden="true"></span><span class="or-blip-label">Product</span></button>
                 <button type="button" class="or-blip" role="tab" id="or-hat-tab-2" aria-controls="or-hat-2" aria-selected="false" tabindex="-1" style="--b: 112; --r: 0.56" data-or-cursor="Ping"><span class="or-blip-lock" aria-hidden="true"></span><span class="or-blip-label">UI design</span></button>
@@ -1288,7 +1300,7 @@ g.<span class="f">setValueAtTime</span>(pk, top); g.<span class="f">linearRampTo
               <span class="am-award-shine" aria-hidden="true"></span>
               <canvas class="awc-fx" data-award-field="ocean" aria-hidden="true"></canvas>
               <a href="../../assets/certificate/astonishing-awards_certificate-ocean-run.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden" aria-label="Open the Astonishing Awards Site of the Day certificate for Ocean Run &ndash; Underwater Racing (PDF)">
-                <img src="../../assets/certificate/astonishing-awards.svg" alt="Astonishing Awards Site of the Day certificate for Ocean Run &ndash; Underwater Racing" width="560" height="793" loading="lazy" class="d-block w-75 h-auto" />
+                <img src="../../assets/certificate/astonishing-awards.svg" alt="Astonishing Awards Site of the Day certificate for Ocean Run &ndash; Underwater Racing" width="560" height="793" loading="lazy" class="d-block w-75 h-auto" style="aspect-ratio: 560 / 793;" />
                 <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-arrows-angle-expand"></i> View</span>
               </a>
               <div class="d-flex flex-column flex-fill position-relative">
@@ -1306,7 +1318,7 @@ g.<span class="f">setValueAtTime</span>(pk, top); g.<span class="f">linearRampTo
               <span class="am-award-shine" aria-hidden="true"></span>
               <canvas class="awc-fx" data-award-field="ocean" aria-hidden="true"></canvas>
               <a href="../../assets/certificate/GURU-OF-THE-DAY-ocean-run-underwater-racing.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden" aria-label="Open the Guru of the Day certificate for Ocean Run &ndash; Underwater Racing (PDF)">
-                <img src="../../assets/certificate/GOTD_transparent.png" alt="Web Guru Awards Guru of the Day certificate for Ocean Run &ndash; Underwater Racing" width="560" height="793" loading="lazy" class="d-block w-75 h-auto" />
+                <img src="../../assets/certificate/GOTD_transparent.png" alt="Web Guru Awards Guru of the Day certificate for Ocean Run &ndash; Underwater Racing" width="560" height="793" loading="lazy" class="d-block w-75 h-auto" style="aspect-ratio: 560 / 793;" />
                 <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-arrows-angle-expand"></i> View</span>
               </a>
               <div class="d-flex flex-column flex-fill position-relative">
@@ -1419,6 +1431,8 @@ g.<span class="f">setValueAtTime</span>(pk, top); g.<span class="f">linearRampTo
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/award-fields.js"></script>
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

@@ -58,7 +58,7 @@ Mohammad Azad works end to end, from research and UX to UI, front-end engineerin
 - [Home and portfolio](https://mohammadazad.com/): Case studies, design systems, dashboards, mobile apps and contact details.
 - Site sections: portfolio/ (company and client work), product/ (own products), templates/ (HTML templates and Figma UI kits), labs/ (personal experiments).
 - [About me](https://mohammadazad.com/about.html): Design philosophy, 8-step design approach, expertise, AI-native workflow (Antigravity, Claude Code and Design, Gemini, Figma AI), skills, career journey (Ams Softech 2013, Skymet 2021, CNS Dubai for RTA 2023, Reach Employment Service for RTA from September 2026, founder of Alfuix) and education.
-- [Résumé (PDF)](https://mohammadazad.com/assets/img/Resume-Senior-ui-ux-Designer-Mohammad-Azad.pdf): Experience, skills and roles.
+- [Résumé (PDF)](https://mohammadazad.com/assets/img/Resume-Senior-Product-Designer-Mohammad-Azad.pdf): Experience, skills and roles.
 - [Disclosure](https://mohammadazad.com/disclosure): Site disclosure.
 
 ## Profiles

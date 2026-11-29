@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: Alif's cyan (its menu, its highlights) with the gold of its accents, on its own night blue;
      --pf-tint is the live site's navy. The screens are 1920 x 989; the concept's are set on the same canvas -->
@@ -184,7 +185,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -209,6 +210,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <div class="position-relative d-inline-flex">
@@ -428,8 +440,8 @@
                 <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-wipe-title>alif-islamic.app</span></span>
               </div>
               <div class="pf-wipe-screen" data-pf-wipe-screen>
-                <img data-pf-wipe-a src="img/concept-home.webp" width="1920" height="989" loading="lazy" alt="">
-                <img class="pf-wipe-b" data-pf-wipe-b src="img/live-home.webp" width="1920" height="989" loading="lazy" alt="">
+                <img data-pf-wipe-a src="img/concept-home.webp" width="1920" height="989" loading="lazy" alt="" style="aspect-ratio: 1920 / 989;">
+                <img class="pf-wipe-b" data-pf-wipe-b src="img/live-home.webp" width="1920" height="989" loading="lazy" alt="" style="aspect-ratio: 1920 / 989;">
                 <span class="pf-wipe-tag is-a" data-pf-wipe-tag-a>Concept</span>
                 <span class="pf-wipe-tag is-b" data-pf-wipe-tag-b>Live</span>
                 <span class="pf-wipe-line" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></span>
@@ -438,22 +450,22 @@
             </div>
             <div class="pf-wipe-picks is-six" role="group" aria-label="Screens to compare">
               <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/concept-home.webp" data-pf-b="img/live-home.webp" data-pf-a-label="Concept" data-pf-b-label="Live" data-pf-title="alif-islamic.app &middot; Home" data-pf-alt="Alif Home" data-pf-notes-title="Home" data-pf-notes="The ayah of the day now leads, with its meaning and its reference|The next prayer and the Hijri date moved to the top bar|Cards below open dhikr &amp; du&rsquo;as, I am feeling and the Names of Allah|A side menu replaced the dock; the app sits on the right" aria-pressed="true">
-                <img src="img/live-home.webp" width="1920" height="989" loading="lazy" alt=""><span><b>Home</b><small>Concept &middot; live</small></span>
+                <img src="img/live-home.webp" width="1920" height="989" loading="lazy" alt="" style="aspect-ratio: 1920 / 989;"><span><b>Home</b><small>Concept &middot; live</small></span>
               </button>
               <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/concept-prayer-times.webp" data-pf-b="img/live-prayer-times.webp" data-pf-a-label="Concept" data-pf-b-label="Live" data-pf-title="alif-islamic.app &middot; Prayer times" data-pf-alt="Alif Prayer times" data-pf-notes-title="Prayer times" data-pf-notes="Five prayer cards became one list for today, with sunrise added|The next prayer is highlighted in place, its time left to the second|The month&rsquo;s timetable follows, Gregorian and Hijri side by side" aria-pressed="false">
-                <img src="img/live-prayer-times.webp" width="1920" height="989" loading="lazy" alt=""><span><b>Prayer</b><small>Concept &middot; live</small></span>
+                <img src="img/live-prayer-times.webp" width="1920" height="989" loading="lazy" alt="" style="aspect-ratio: 1920 / 989;"><span><b>Prayer</b><small>Concept &middot; live</small></span>
               </button>
               <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/concept-islamic-calendar.webp" data-pf-b="img/live-calendar.webp" data-pf-a-label="Concept" data-pf-b-label="Live" data-pf-title="alif-islamic.app &middot; Calendar" data-pf-alt="Alif Calendar" data-pf-notes-title="Calendar" data-pf-notes="Upcoming events moved from the side panel into the page, first|Each event carries both dates: Ramadan, Eid al-Fitr, Hajj, Eid al-Adha|The month switches between Gregorian and Hijri" aria-pressed="false">
-                <img src="img/live-calendar.webp" width="1920" height="989" loading="lazy" alt=""><span><b>Calendar</b><small>Concept &middot; live</small></span>
+                <img src="img/live-calendar.webp" width="1920" height="989" loading="lazy" alt="" style="aspect-ratio: 1920 / 989;"><span><b>Calendar</b><small>Concept &middot; live</small></span>
               </button>
               <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/concept-i-am-feeling-duas.webp" data-pf-b="img/live-feeling.webp" data-pf-a-label="Concept" data-pf-b-label="Live" data-pf-title="alif-islamic.app &middot; I am feeling" data-pf-alt="Alif I am feeling" data-pf-notes-title="I am feeling" data-pf-notes="Line icons became larger tiles, three to a row, easier to tap|Each feeling has its own colour|The same feelings, from angry to happy" aria-pressed="false">
-                <img src="img/live-feeling.webp" width="1920" height="989" loading="lazy" alt=""><span><b>Feeling</b><small>Concept &middot; live</small></span>
+                <img src="img/live-feeling.webp" width="1920" height="989" loading="lazy" alt="" style="aspect-ratio: 1920 / 989;"><span><b>Feeling</b><small>Concept &middot; live</small></span>
               </button>
               <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/concept-dua-and-dhikr.webp" data-pf-b="img/live-dua-dhikr.webp" data-pf-a-label="Concept" data-pf-b-label="Live" data-pf-title="alif-islamic.app &middot; Du&rsquo;a &amp; dhikr" data-pf-alt="Alif Du&rsquo;a &amp; dhikr" data-pf-notes-title="Du&rsquo;a &amp; dhikr" data-pf-notes="From times of day to moments of daily life: home, mosque, travel, food|Photographs and illustrations, together in larger tiles|Ablution, prayer and the garment, each with its own du&rsquo;as" aria-pressed="false">
-                <img src="img/live-dua-dhikr.webp" width="1920" height="989" loading="lazy" alt=""><span><b>Du&rsquo;as</b><small>Concept &middot; live</small></span>
+                <img src="img/live-dua-dhikr.webp" width="1920" height="989" loading="lazy" alt="" style="aspect-ratio: 1920 / 989;"><span><b>Du&rsquo;as</b><small>Concept &middot; live</small></span>
               </button>
               <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/concept-islamic-quiz.webp" data-pf-b="img/live-quiz.webp" data-pf-a-label="Concept" data-pf-b-label="Live" data-pf-title="alif-islamic.app &middot; Quiz" data-pf-alt="Alif Quiz" data-pf-notes-title="Quiz" data-pf-notes="From a list of topics to one question at a time|Four answers, with back and next|Topics moved into the side menu: Qur&rsquo;an, Names of Allah, the Prophet, history" aria-pressed="false">
-                <img src="img/live-quiz.webp" width="1920" height="989" loading="lazy" alt=""><span><b>Quiz</b><small>Concept &middot; live</small></span>
+                <img src="img/live-quiz.webp" width="1920" height="989" loading="lazy" alt="" style="aspect-ratio: 1920 / 989;"><span><b>Quiz</b><small>Concept &middot; live</small></span>
               </button>
             </div>
           </div>
@@ -527,68 +539,68 @@
                     <img class="pf-shot-img" src="img/live-home.webp" width="1920" height="989" alt="Alif home, live design">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/live-prayer-times.webp" width="1920" height="989" loading="lazy" alt="Prayer times, live design">
+                    <img class="pf-shot-img" src="img/live-prayer-times.webp" width="1920" height="989" loading="lazy" alt="Prayer times, live design" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/live-prayer-duas.webp" width="1920" height="989" loading="lazy" alt="Prayer du&rsquo;as, live design">
+                    <img class="pf-shot-img" src="img/live-prayer-duas.webp" width="1920" height="989" loading="lazy" alt="Prayer du&rsquo;as, live design" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/live-quran.webp" width="1920" height="989" loading="lazy" alt="The Qur&rsquo;an in four scripts, live design">
+                    <img class="pf-shot-img" src="img/live-quran.webp" width="1920" height="989" loading="lazy" alt="The Qur&rsquo;an in four scripts, live design" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/live-dua-dhikr.webp" width="1920" height="989" loading="lazy" alt="Du&rsquo;a and dhikr by moment, live design">
+                    <img class="pf-shot-img" src="img/live-dua-dhikr.webp" width="1920" height="989" loading="lazy" alt="Du&rsquo;a and dhikr by moment, live design" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/live-feeling.webp" width="1920" height="989" loading="lazy" alt="I am feeling, live design">
+                    <img class="pf-shot-img" src="img/live-feeling.webp" width="1920" height="989" loading="lazy" alt="I am feeling, live design" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/live-calendar.webp" width="1920" height="989" loading="lazy" alt="Islamic calendar, live design">
+                    <img class="pf-shot-img" src="img/live-calendar.webp" width="1920" height="989" loading="lazy" alt="Islamic calendar, live design" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/live-umrah.webp" width="1920" height="989" loading="lazy" alt="Umrah guide, live design">
+                    <img class="pf-shot-img" src="img/live-umrah.webp" width="1920" height="989" loading="lazy" alt="Umrah guide, live design" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/live-quiz.webp" width="1920" height="989" loading="lazy" alt="Islamic quiz, live design">
+                    <img class="pf-shot-img" src="img/live-quiz.webp" width="1920" height="989" loading="lazy" alt="Islamic quiz, live design" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/live-menu.webp" width="1920" height="989" loading="lazy" alt="The side menu open on the quiz">
+                    <img class="pf-shot-img" src="img/live-menu.webp" width="1920" height="989" loading="lazy" alt="The side menu open on the quiz" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/live-about.webp" width="1920" height="989" loading="lazy" alt="About Alif Islamic Dawah">
+                    <img class="pf-shot-img" src="img/live-about.webp" width="1920" height="989" loading="lazy" alt="About Alif Islamic Dawah" style="aspect-ratio: 1920 / 989;">
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/concept-home.webp" width="1920" height="989" loading="lazy" alt="Concept home">
+                    <img class="pf-shot-img" src="img/concept-home.webp" width="1920" height="989" loading="lazy" alt="Concept home" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/concept-prayer-times.webp" width="1920" height="989" loading="lazy" alt="Concept prayer times">
+                    <img class="pf-shot-img" src="img/concept-prayer-times.webp" width="1920" height="989" loading="lazy" alt="Concept prayer times" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/concept-allah-names.webp" width="1920" height="989" loading="lazy" alt="Concept 99 Names of Allah">
+                    <img class="pf-shot-img" src="img/concept-allah-names.webp" width="1920" height="989" loading="lazy" alt="Concept 99 Names of Allah" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/concept-dua-and-dhikr.webp" width="1920" height="989" loading="lazy" alt="Concept du&rsquo;a and dhikr">
+                    <img class="pf-shot-img" src="img/concept-dua-and-dhikr.webp" width="1920" height="989" loading="lazy" alt="Concept du&rsquo;a and dhikr" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/concept-i-am-feeling-duas.webp" width="1920" height="989" loading="lazy" alt="Concept I am feeling">
+                    <img class="pf-shot-img" src="img/concept-i-am-feeling-duas.webp" width="1920" height="989" loading="lazy" alt="Concept I am feeling" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/concept-islamic-calendar.webp" width="1920" height="989" loading="lazy" alt="Concept Islamic calendar">
+                    <img class="pf-shot-img" src="img/concept-islamic-calendar.webp" width="1920" height="989" loading="lazy" alt="Concept Islamic calendar" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/concept-zakat-calculator-01.webp" width="1920" height="989" loading="lazy" alt="Concept zakat calculator">
+                    <img class="pf-shot-img" src="img/concept-zakat-calculator-01.webp" width="1920" height="989" loading="lazy" alt="Concept zakat calculator" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/concept-islamic-quiz.webp" width="1920" height="989" loading="lazy" alt="Concept Islamic quiz">
+                    <img class="pf-shot-img" src="img/concept-islamic-quiz.webp" width="1920" height="989" loading="lazy" alt="Concept Islamic quiz" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/concept-login.webp" width="1920" height="989" loading="lazy" alt="Concept log in">
+                    <img class="pf-shot-img" src="img/concept-login.webp" width="1920" height="989" loading="lazy" alt="Concept log in" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/concept-sign-up.webp" width="1920" height="989" loading="lazy" alt="Concept sign up">
+                    <img class="pf-shot-img" src="img/concept-sign-up.webp" width="1920" height="989" loading="lazy" alt="Concept sign up" style="aspect-ratio: 1920 / 989;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/concept-forgot-password.webp" width="1920" height="989" loading="lazy" alt="Concept forgot password">
+                    <img class="pf-shot-img" src="img/concept-forgot-password.webp" width="1920" height="989" loading="lazy" alt="Concept forgot password" style="aspect-ratio: 1920 / 989;">
                   </figure>
 
                   <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
@@ -709,6 +721,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

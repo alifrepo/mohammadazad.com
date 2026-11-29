@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: the product's green (its rail, its responses) with the violet of its first status card, on
      a near-black like its dark theme; --pf-tint is the light theme's grey. The screens are 1600 x 1200 -->
@@ -184,7 +185,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -210,6 +211,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <div class="position-relative d-inline-flex">
@@ -471,8 +483,8 @@
               <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-wipe-title>AI Document Chat &middot; Chat</span></span>
             </div>
             <div class="pf-wipe-screen" data-pf-wipe-screen>
-              <img data-pf-wipe-a src="img/chat-light.webp" width="1600" height="1201" loading="lazy" alt="">
-              <img class="pf-wipe-b" data-pf-wipe-b src="img/chat-dark.webp" width="1600" height="1200" loading="lazy" alt="">
+              <img data-pf-wipe-a src="img/chat-light.webp" width="1600" height="1201" loading="lazy" alt="" style="aspect-ratio: 1600 / 1201;">
+              <img class="pf-wipe-b" data-pf-wipe-b src="img/chat-dark.webp" width="1600" height="1200" loading="lazy" alt="" style="aspect-ratio: 1600 / 1200;">
               <span class="pf-wipe-tag is-a" data-pf-wipe-tag-a>Light</span>
               <span class="pf-wipe-tag is-b" data-pf-wipe-tag-b>Dark</span>
               <span class="pf-wipe-line" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></span>
@@ -481,10 +493,10 @@
           </div>
           <div class="pf-wipe-picks" style="--n: 2;" role="group" aria-label="Screens to compare">
             <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/chat-light.webp" data-pf-b="img/chat-dark.webp" data-pf-a-label="Light" data-pf-b-label="Dark" data-pf-title="AI Document Chat &middot; Chat" data-pf-alt="A conversation with a document" aria-pressed="true">
-              <img src="img/chat-dark.webp" width="1600" height="1200" loading="lazy" alt=""><span><b>Chat</b><small>Light &middot; dark</small></span>
+              <img src="img/chat-dark.webp" width="1600" height="1200" loading="lazy" alt="" style="aspect-ratio: 1600 / 1200;"><span><b>Chat</b><small>Light &middot; dark</small></span>
             </button>
             <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/empty-light.webp" data-pf-b="img/empty-dark.webp" data-pf-a-label="Light" data-pf-b-label="Dark" data-pf-title="AI Document Chat &middot; Start" data-pf-alt="The start screen" aria-pressed="false">
-              <img src="img/empty-dark.webp" width="1601" height="1200" loading="lazy" alt=""><span><b>Start</b><small>Light &middot; dark</small></span>
+              <img src="img/empty-dark.webp" width="1601" height="1200" loading="lazy" alt="" style="aspect-ratio: 1601 / 1200;"><span><b>Start</b><small>Light &middot; dark</small></span>
             </button>
           </div>
         </div>
@@ -534,21 +546,21 @@
                     <button type="button" class="pf-spot" style="--x: 9%; --y: 9%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>History</b>Every document by day, with search.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/empty-dark.webp" width="1601" height="1200" loading="lazy" alt="The start screen, dark">
+                    <img class="pf-shot-img" src="img/empty-dark.webp" width="1601" height="1200" loading="lazy" alt="The start screen, dark" style="aspect-ratio: 1601 / 1200;">
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/chat-light.webp" width="1600" height="1201" loading="lazy" alt="A conversation with a document, light">
+                    <img class="pf-shot-img" src="img/chat-light.webp" width="1600" height="1201" loading="lazy" alt="A conversation with a document, light" style="aspect-ratio: 1600 / 1201;">
                     <button type="button" class="pf-spot" style="--x: 61%; --y: 59.3%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Response actions</b>Regenerate, copy, save, and a thumbs up or down.</span></button>
                     <button type="button" class="pf-spot" style="--x: 50%; --y: 90.4%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Ask anything</b>About this document, in plain language.</span></button>
                     <button type="button" class="pf-spot" style="--x: 95%; --y: 4.3%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Status</b>Each topic checked: covered, needs attention, or not yet.</span></button>
                     <button type="button" class="pf-spot" style="--x: 53.6%; --y: 3.6%;"><span>4</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Ready</b>The file, its size and its state.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/chat-dark.webp" width="1600" height="1200" loading="lazy" alt="A conversation with a document, dark">
+                    <img class="pf-shot-img" src="img/chat-dark.webp" width="1600" height="1200" loading="lazy" alt="A conversation with a document, dark" style="aspect-ratio: 1600 / 1200;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/chat-split.webp" width="1601" height="1200" loading="lazy" alt="The chat split diagonally between the light and dark themes">
+                    <img class="pf-shot-img" src="img/chat-split.webp" width="1601" height="1200" loading="lazy" alt="The chat split diagonally between the light and dark themes" style="aspect-ratio: 1601 / 1200;">
                   </figure>
 
                   <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
@@ -674,6 +686,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

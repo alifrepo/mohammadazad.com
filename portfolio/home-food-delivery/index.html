@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: Jaye's red (its brand, its boards) with the green of its wallet credits, on a deep warm
      night; --pf-tint is the brand red. The boards are 1200 x 675 -->
@@ -184,7 +185,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -210,6 +211,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <div class="position-relative d-inline-flex">
@@ -549,15 +561,15 @@
             <h3 class="pf-card-title">Wireframes, one app each</h3>
             <div class="pf-duo-img is-three">
               <div class="pf-flowimg" data-pf-zoom>
-                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/wireframes-diner.webp" width="1200" height="3575" loading="lazy" alt="Wireframes of the diner&rsquo;s app, joined by the flow"></figure>
+                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/wireframes-diner.webp" width="1200" height="3575" loading="lazy" alt="Wireframes of the diner&rsquo;s app, joined by the flow" style="aspect-ratio: 1200 / 3575;"></figure>
                 <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Diner</button>
               </div>
               <div class="pf-flowimg" data-pf-zoom>
-                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/wireframes-cook.webp" width="1200" height="2194" loading="lazy" alt="Wireframes of the cook&rsquo;s app, joined by the flow"></figure>
+                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/wireframes-cook.webp" width="1200" height="2194" loading="lazy" alt="Wireframes of the cook&rsquo;s app, joined by the flow" style="aspect-ratio: 1200 / 2194;"></figure>
                 <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Cook</button>
               </div>
               <div class="pf-flowimg" data-pf-zoom>
-                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/wireframes-rider.webp" width="850" height="1063" loading="lazy" alt="Wireframes of the rider&rsquo;s app, joined by the flow"></figure>
+                <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/wireframes-rider.webp" width="850" height="1063" loading="lazy" alt="Wireframes of the rider&rsquo;s app, joined by the flow" style="aspect-ratio: 850 / 1063;"></figure>
                 <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Rider</button>
               </div>
             </div>
@@ -577,7 +589,7 @@
           <article class="pf-card is-wide al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-glow data-pf-rise>
             <h3 class="pf-card-title">The diner&rsquo;s flow</h3>
             <div class="pf-flowimg" data-pf-zoom>
-              <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/diner-flow.webp" width="1200" height="675" loading="lazy" alt="The diner&rsquo;s flow: log in, search or browse, refine with filters, open a dish, add to cart, check out"></figure>
+              <figure class="pf-shot" data-pf-shot><img class="pf-shot-img" src="img/diner-flow.webp" width="1200" height="675" loading="lazy" alt="The diner&rsquo;s flow: log in, search or browse, refine with filters, open a dish, add to cart, check out" style="aspect-ratio: 1200 / 675;"></figure>
               <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
             </div>
           </article>
@@ -690,42 +702,42 @@
                     <img class="pf-shot-img" src="img/customer-sign-in.webp" width="1200" height="675" alt="The diner&rsquo;s onboarding, phone number and OTP">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/customer-home.webp" width="1200" height="675" loading="lazy" alt="Home, the cooks nearby and a cook&rsquo;s menu">
+                    <img class="pf-shot-img" src="img/customer-home.webp" width="1200" height="675" loading="lazy" alt="Home, the cooks nearby and a cook&rsquo;s menu" style="aspect-ratio: 1200 / 675;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/customer-food.webp" width="1200" height="675" loading="lazy" alt="Meals by course, a dish, search and favourites">
+                    <img class="pf-shot-img" src="img/customer-food.webp" width="1200" height="675" loading="lazy" alt="Meals by course, a dish, search and favourites" style="aspect-ratio: 1200 / 675;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/customer-cart.webp" width="1200" height="675" loading="lazy" alt="Cart, checkout and my orders">
+                    <img class="pf-shot-img" src="img/customer-cart.webp" width="1200" height="675" loading="lazy" alt="Cart, checkout and my orders" style="aspect-ratio: 1200 / 675;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/customer-track.webp" width="1200" height="675" loading="lazy" alt="Order details, the rider on the map and my account">
+                    <img class="pf-shot-img" src="img/customer-track.webp" width="1200" height="675" loading="lazy" alt="Order details, the rider on the map and my account" style="aspect-ratio: 1200 / 675;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/customer-wallet.webp" width="1200" height="675" loading="lazy" alt="Wallet, transactions, withdraw and add funds">
-                  </figure>
-
-                  <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/cook-orders.webp" width="1200" height="675" loading="lazy" alt="The cook&rsquo;s dashboard, new and on-going orders, and an order">
-                  </figure>
-                  <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/cook-track.webp" width="1200" height="675" loading="lazy" alt="Order status, tracking the rider and order history">
-                  </figure>
-                  <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/cook-menu.webp" width="1200" height="675" loading="lazy" alt="Menu, items and adding an item">
-                  </figure>
-                  <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/cook-wallet.webp" width="1200" height="675" loading="lazy" alt="The cook&rsquo;s wallet, transactions, withdraw and account">
+                    <img class="pf-shot-img" src="img/customer-wallet.webp" width="1200" height="675" loading="lazy" alt="Wallet, transactions, withdraw and add funds" style="aspect-ratio: 1200 / 675;">
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/driver-orders.webp" width="1200" height="675" loading="lazy" alt="The rider&rsquo;s dashboard, orders, route and confirm">
+                    <img class="pf-shot-img" src="img/cook-orders.webp" width="1200" height="675" loading="lazy" alt="The cook&rsquo;s dashboard, new and on-going orders, and an order" style="aspect-ratio: 1200 / 675;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/driver-history.webp" width="1200" height="675" loading="lazy" alt="Order history, date filter and account">
+                    <img class="pf-shot-img" src="img/cook-track.webp" width="1200" height="675" loading="lazy" alt="Order status, tracking the rider and order history" style="aspect-ratio: 1200 / 675;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/driver-wallet.webp" width="1200" height="675" loading="lazy" alt="The rider&rsquo;s wallet, transactions, withdraw and add funds">
+                    <img class="pf-shot-img" src="img/cook-menu.webp" width="1200" height="675" loading="lazy" alt="Menu, items and adding an item" style="aspect-ratio: 1200 / 675;">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/cook-wallet.webp" width="1200" height="675" loading="lazy" alt="The cook&rsquo;s wallet, transactions, withdraw and account" style="aspect-ratio: 1200 / 675;">
+                  </figure>
+
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/driver-orders.webp" width="1200" height="675" loading="lazy" alt="The rider&rsquo;s dashboard, orders, route and confirm" style="aspect-ratio: 1200 / 675;">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/driver-history.webp" width="1200" height="675" loading="lazy" alt="Order history, date filter and account" style="aspect-ratio: 1200 / 675;">
+                  </figure>
+                  <figure class="pf-shot" data-pf-shot>
+                    <img class="pf-shot-img" src="img/driver-wallet.webp" width="1200" height="675" loading="lazy" alt="The rider&rsquo;s wallet, transactions, withdraw and add funds" style="aspect-ratio: 1200 / 675;">
                   </figure>
 
                   <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
@@ -851,6 +863,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

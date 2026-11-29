@@ -192,6 +192,7 @@
     <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
     <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <body class="overflow-x-hidden bj-has-tabbar">
 
@@ -257,7 +258,7 @@
   <!-- start header -->
   <header class="bj-chrome position-sticky top-0 z-3 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10">
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -287,6 +288,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <!-- start theme switch -->
         <div class="col-auto">
@@ -472,12 +484,12 @@
 
         <div class="bj-journey bj-mt-xl" data-bj-journey>
           <div class="bj-frame d-none d-lg-block al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" aria-hidden="true" data-bj-frame>
-            <img class="bj-shot is-active" src="img/chapter-globe.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot />
-            <img class="bj-shot" src="img/chapter-sail.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot />
-            <img class="bj-shot" src="img/chapter-structure.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot />
-            <img class="bj-shot" src="img/chapter-atrium.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot />
-            <img class="bj-shot" src="img/chapter-royal-suite.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot />
-            <img class="bj-shot" src="img/chapter-golden-hour.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot />
+            <img class="bj-shot is-active" src="img/chapter-globe.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot style="aspect-ratio: 1440 / 900;" />
+            <img class="bj-shot" src="img/chapter-sail.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot style="aspect-ratio: 1440 / 900;" />
+            <img class="bj-shot" src="img/chapter-structure.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot style="aspect-ratio: 1440 / 900;" />
+            <img class="bj-shot" src="img/chapter-atrium.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot style="aspect-ratio: 1440 / 900;" />
+            <img class="bj-shot" src="img/chapter-royal-suite.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot style="aspect-ratio: 1440 / 900;" />
+            <img class="bj-shot" src="img/chapter-golden-hour.webp" width="1440" height="900" loading="lazy" decoding="async" alt="" data-bj-shot style="aspect-ratio: 1440 / 900;" />
 
             <!-- where this part sits in the 43 stops -->
             <div class="bj-frame-hud font-monospace al-fs-12 al-corner al-corner-all-8 al-border al-border-1 al-border-white-10">
@@ -488,42 +500,42 @@
 
           <ol class="bj-steps list-unstyled mb-0" data-bj-steps>
             <li class="bj-step is-active" data-bj-step data-bj-stops="1-4">
-              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-globe.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The story's globe turning to show the Arabian Peninsula, with the UAE outlined" />
+              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-globe.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The story's globe turning to show the Arabian Peninsula, with the UAE outlined" style="aspect-ratio: 1440 / 900;" />
               <span class="bj-step-num font-monospace">01</span>
               <h3 class="bj-step-title fw-bold mb-2">From orbit to the Gulf</h3>
               <p class="al-fs-15 opacity-75 mb-3">A turning Earth, then the UAE, Dubai and the coast. The camera is solved so each place lands exactly below the text, and the last zoom closes in on its target without swinging across the globe.</p>
               <p class="bj-step-spec font-monospace al-fs-12 mb-0">uae &middot; dubai &middot; jumeirah &middot; dubaicoast</p>
             </li>
             <li class="bj-step" data-bj-step data-bj-stops="5-7">
-              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-sail.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Aerial render of the Burj Al Arab on its island, the bridge running to the beach" />
+              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-sail.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Aerial render of the Burj Al Arab on its island, the bridge running to the beach" style="aspect-ratio: 1440 / 900;" />
               <span class="bj-step-num font-monospace">02</span>
               <h3 class="bj-step-title fw-bold mb-2">The sail on the Gulf</h3>
               <p class="al-fs-15 opacity-75 mb-3">321 metres of sail on its own island, framed to fill the space the text leaves free, whatever the shape of the screen.</p>
               <p class="bj-step-spec font-monospace al-fs-12 mb-0">overview &middot; explore3d &middot; design</p>
             </li>
             <li class="bj-step" data-bj-step data-bj-stops="8-17">
-              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-structure.webp" width="1440" height="900" loading="lazy" decoding="async" alt="X-ray render of the tower showing the exoskeleton while the rest of the building fades" />
+              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-structure.webp" width="1440" height="900" loading="lazy" decoding="async" alt="X-ray render of the tower showing the exoskeleton while the rest of the building fades" style="aspect-ratio: 1440 / 900;" />
               <span class="bj-step-num font-monospace">03</span>
               <h3 class="bj-step-title fw-bold mb-2">The building, x-rayed</h3>
               <p class="al-fs-15 opacity-75 mb-3">The island and its 230 foundation piles, the spine, the exoskeleton, the sail and the helipad, each brought forward while the rest of the model ghosts away.</p>
               <p class="bj-step-spec font-monospace al-fs-12 mb-0">island &middot; foundation &middot; exoskeleton &middot; helipad &middot; +6</p>
             </li>
             <li class="bj-step" data-bj-step data-bj-stops="18-31">
-              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-atrium.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Looking up the atrium: gold columns and blue and white balconies rising to the roof" />
+              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-atrium.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Looking up the atrium: gold columns and blue and white balconies rising to the roof" style="aspect-ratio: 1440 / 900;" />
               <span class="bj-step-num font-monospace">04</span>
               <h3 class="bj-step-title fw-bold mb-2">Lobby, atrium &amp; Al Mahara</h3>
               <p class="al-fs-15 opacity-75 mb-3">In through the entrance, past the reception and the lifts to the fountain and the atrium, then down a gold passage to the restaurant&rsquo;s aquarium, where tetras school through planted tanks.</p>
               <p class="bj-step-spec font-monospace al-fs-12 mb-0">lobby &middot; reception &middot; aquariums &middot; atrium &middot; mahara &middot; +9</p>
             </li>
             <li class="bj-step" data-bj-step data-bj-stops="32-40">
-              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-royal-suite.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Royal Suite's entrance hall: red walls, the private lift and a sweeping staircase" />
+              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-royal-suite.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Royal Suite's entrance hall: red walls, the private lift and a sweeping staircase" style="aspect-ratio: 1440 / 900;" />
               <span class="bj-step-num font-monospace">05</span>
               <h3 class="bj-step-title fw-bold mb-2">The Royal Suite</h3>
               <p class="al-fs-15 opacity-75 mb-3">Red, gold and brown rooms with doors that swing open as you scroll: the majlis with a live web page on its TV, the dining room, the bedroom and the bath, then out through the window.</p>
               <p class="bj-step-spec font-monospace al-fs-12 mb-0">suiteDoor &middot; royal &middot; suiteMajlis &middot; suiteTV &middot; +5</p>
             </li>
             <li class="bj-step" data-bj-step data-bj-stops="41-43">
-              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-golden-hour.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The hotel from the sea at golden hour, The World islands on the horizon" />
+              <img class="bj-step-img d-lg-none al-corner al-corner-all-12" src="img/chapter-golden-hour.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The hotel from the sea at golden hour, The World islands on the horizon" style="aspect-ratio: 1440 / 900;" />
               <span class="bj-step-num font-monospace">06</span>
               <h3 class="bj-step-title fw-bold mb-2">Golden hour &amp; the helipad</h3>
               <p class="al-fs-15 opacity-75 mb-3">Out over the Gulf with gulls and dolphins, a golden-hour turn back to the whole hotel, and a helicopter that lands on the helipad as the story ends.</p>
@@ -661,8 +673,8 @@ lobbyHall: { space: <span class="s">'atrium'</span>, walk: <span class="k">true<
         <div class="row g-4 g-xl-5 bj-mt-xl">
           <div class="col-xxl-8" data-bj-reveal>
             <div class="bj-compare al-corner al-corner-all-16 al-border al-border-1 al-border-white-10" style="--bj-split: 50%" data-bj-compare>
-              <img class="bj-compare-img" src="img/mode-classic-exterior.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Classic mode: the hotel in daylight on a turquoise sea" data-bj-compare-classic />
-              <img class="bj-compare-img bj-compare-top" src="img/mode-cyber-exterior.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Cyber mode: the same view as dark shapes with neon rims over a deep blue particle ocean" data-bj-compare-cyber />
+              <img class="bj-compare-img" src="img/mode-classic-exterior.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Classic mode: the hotel in daylight on a turquoise sea" data-bj-compare-classic style="aspect-ratio: 1440 / 900;" />
+              <img class="bj-compare-img bj-compare-top" src="img/mode-cyber-exterior.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Cyber mode: the same view as dark shapes with neon rims over a deep blue particle ocean" data-bj-compare-cyber style="aspect-ratio: 1440 / 900;" />
               <span class="bj-compare-tag bj-compare-tag-start font-monospace al-fs-11 al-corner al-corner-all-4">Classic</span>
               <span class="bj-compare-tag bj-compare-tag-end font-monospace al-fs-11 al-corner al-corner-all-4">Cyber</span>
               <span class="bj-compare-handle" aria-hidden="true"><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span>
@@ -972,7 +984,7 @@ lobbyHall: { space: <span class="s">'atrium'</span>, walk: <span class="k">true<
               <span class="am-award-shine" aria-hidden="true"></span>
               <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
               <a href="../../assets/certificate/GURU-OF-THE-DAY-Inside-the-Burj-Al-Arab-Interactive-3D-Journey.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden" aria-label="Open the Guru of the Day certificate for Inside the Burj Al Arab &ndash; Interactive 3D Journey (PDF)">
-                <img src="../../assets/certificate/GOTD_transparent.png" alt="Web Guru Awards Guru of the Day certificate for Inside the Burj Al Arab &ndash; Interactive 3D Journey" width="560" height="793" loading="lazy" class="d-block w-75 h-auto" />
+                <img src="../../assets/certificate/GOTD_transparent.png" alt="Web Guru Awards Guru of the Day certificate for Inside the Burj Al Arab &ndash; Interactive 3D Journey" width="560" height="793" loading="lazy" class="d-block w-75 h-auto" style="aspect-ratio: 560 / 793;" />
                 <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-arrows-angle-expand"></i> View</span>
               </a>
               <div class="d-flex flex-column flex-fill position-relative">
@@ -990,7 +1002,7 @@ lobbyHall: { space: <span class="s">'atrium'</span>, walk: <span class="k">true<
               <span class="am-award-shine" aria-hidden="true"></span>
               <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
               <a href="../../assets/certificate/astonishing-awards_certificate-Inside-the-Burj-Al-Arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the Astonishing Awards Site of the Day page for Inside the Burj Al Arab">
-                <img src="../../assets/certificate/astonishing-awards.svg" alt="Astonishing Awards Site of the Day badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                <img src="../../assets/certificate/astonishing-awards.svg" alt="Astonishing Awards Site of the Day badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" style="aspect-ratio: 150 / 150;" />
                 <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
               </a>
               <div class="d-flex flex-column flex-fill position-relative">
@@ -1008,7 +1020,7 @@ lobbyHall: { space: <span class="s">'atrium'</span>, walk: <span class="k">true<
               <span class="am-award-shine" aria-hidden="true"></span>
               <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
               <a href="../../assets/certificate/cssda-special-kudos.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS Design Awards Special Kudos certificate for Inside the Burj Al Arab">
-                <img src="../../assets/certificate/cssda-special-kudos-yellow-mohammad-azad.svg" alt="CSS Design Awards Special Kudos badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                <img src="../../assets/certificate/cssda-special-kudos-yellow-mohammad-azad.svg" alt="CSS Design Awards Special Kudos badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" style="aspect-ratio: 150 / 150;" />
                 <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
               </a>
               <div class="d-flex flex-column flex-fill position-relative">
@@ -1026,7 +1038,7 @@ lobbyHall: { space: <span class="s">'atrium'</span>, walk: <span class="k">true<
               <span class="am-award-shine" aria-hidden="true"></span>
               <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
               <a href="../../assets/certificate/cssda-ui-Inside-the-Burj-Al-Arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS Design Awards Best UI Design certificate for Inside the Burj Al Arab">
-                <img src="../../assets/certificate/cssda-best-ui-purple-mohammad-azad.svg" alt="CSS Design Awards Best UI Design badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                <img src="../../assets/certificate/cssda-best-ui-purple-mohammad-azad.svg" alt="CSS Design Awards Best UI Design badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" style="aspect-ratio: 150 / 150;" />
                 <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
               </a>
               <div class="d-flex flex-column flex-fill position-relative">
@@ -1044,7 +1056,7 @@ lobbyHall: { space: <span class="s">'atrium'</span>, walk: <span class="k">true<
               <span class="am-award-shine" aria-hidden="true"></span>
               <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
               <a href="../../assets/certificate/cssda-ux-Inside-the-Burj-Al-Arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS Design Awards Best UX Design certificate for Inside the Burj Al Arab">
-                <img src="../../assets/certificate/cssda-best-ux-orange-mohammad-azad.svg" alt="CSS Design Awards Best UX Design badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                <img src="../../assets/certificate/cssda-best-ux-orange-mohammad-azad.svg" alt="CSS Design Awards Best UX Design badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" style="aspect-ratio: 150 / 150;" />
                 <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
               </a>
               <div class="d-flex flex-column flex-fill position-relative">
@@ -1062,7 +1074,7 @@ lobbyHall: { space: <span class="s">'atrium'</span>, walk: <span class="k">true<
               <span class="am-award-shine" aria-hidden="true"></span>
               <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
               <a href="../../assets/certificate/cssda-inn-Inside-the-Burj-Al-Arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS Design Awards Best Innovation certificate for Inside the Burj Al Arab">
-                <img src="../../assets/certificate/cssda-best-inn-green-mohammad-azad.svg" alt="CSS Design Awards Best Innovation badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                <img src="../../assets/certificate/cssda-best-inn-green-mohammad-azad.svg" alt="CSS Design Awards Best Innovation badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" style="aspect-ratio: 150 / 150;" />
                 <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
               </a>
               <div class="d-flex flex-column flex-fill position-relative">
@@ -1080,7 +1092,7 @@ lobbyHall: { space: <span class="s">'atrium'</span>, walk: <span class="k">true<
               <span class="am-award-shine" aria-hidden="true"></span>
               <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
               <a href="../../assets/certificate/cssw-Star-Certificate-Burj-al-arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS winner Awards CSSW STAR certificate for Inside the Burj Al Arab">
-                <img src="../../assets/certificate/csswinner-star.svg" alt="CSS Winner Awards CSSW STAR badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                <img src="../../assets/certificate/csswinner-star.svg" alt="CSS Winner Awards CSSW STAR badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" style="aspect-ratio: 150 / 150;" />
                 <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
               </a>
               <div class="d-flex flex-column flex-fill position-relative">
@@ -1190,6 +1202,8 @@ lobbyHall: { space: <span class="s">'atrium'</span>, walk: <span class="k">true<
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/award-fields.js"></script>
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

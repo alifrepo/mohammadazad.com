@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: the violet of Projects' active states with the blue of its buttons, on a deep ink; --pf-tint
      is the product's own pale canvas. The screens are 1920 x 1082 -->
@@ -184,7 +185,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -210,6 +211,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <div class="position-relative d-inline-flex">
@@ -508,8 +520,8 @@
               <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-wipe-title>Projects &middot; Dashboard</span></span>
             </div>
             <div class="pf-wipe-screen" data-pf-wipe-screen>
-              <img data-pf-wipe-a src="img/Home.png" width="1920" height="1082" loading="lazy" alt="">
-              <img class="pf-wipe-b" data-pf-wipe-b src="img/Home-dark.png" width="1920" height="1082" loading="lazy" alt="">
+              <img data-pf-wipe-a src="img/Home.png" width="1920" height="1082" loading="lazy" alt="" style="aspect-ratio: 1920 / 1082;">
+              <img class="pf-wipe-b" data-pf-wipe-b src="img/Home-dark.png" width="1920" height="1082" loading="lazy" alt="" style="aspect-ratio: 1920 / 1082;">
               <span class="pf-wipe-tag is-a" data-pf-wipe-tag-a>Light</span>
               <span class="pf-wipe-tag is-b" data-pf-wipe-tag-b>Dark</span>
               <span class="pf-wipe-line" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></span>
@@ -518,10 +530,10 @@
           </div>
           <div class="pf-wipe-picks" style="--n: 2;" role="group" aria-label="Screens to compare">
             <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/Home.png" data-pf-b="img/Home-dark.png" data-pf-a-label="Light" data-pf-b-label="Dark" data-pf-title="Projects · Dashboard" data-pf-alt="The dashboard" aria-pressed="true">
-              <img src="img/Home-dark.png" width="1920" height="1082" loading="lazy" alt=""><span><b>Dashboard</b><small>Light &middot; dark</small></span>
+              <img src="img/Home-dark.png" width="1920" height="1082" loading="lazy" alt="" style="aspect-ratio: 1920 / 1082;"><span><b>Dashboard</b><small>Light &middot; dark</small></span>
             </button>
             <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/My%20Task%20-%20Overview.png" data-pf-b="img/My%20Task%20-%20Overview%20-%20Dark.png" data-pf-a-label="Light" data-pf-b-label="Dark" data-pf-title="Projects · My tasks" data-pf-alt="My tasks, the overview" aria-pressed="false">
-              <img src="img/My%20Task%20-%20Overview%20-%20Dark.png" width="1920" height="1082" loading="lazy" alt=""><span><b>My tasks</b><small>Light &middot; dark</small></span>
+              <img src="img/My%20Task%20-%20Overview%20-%20Dark.png" width="1920" height="1082" loading="lazy" alt="" style="aspect-ratio: 1920 / 1082;"><span><b>My tasks</b><small>Light &middot; dark</small></span>
             </button>
           </div>
         </div>
@@ -596,126 +608,126 @@
                     <button type="button" class="pf-spot" style="--x: 10%; --y: 80.6%;"><span>4</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Language and theme</b>English or Arabic, light or dark.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/My%20Task%20-%20Overview.png" width="1920" height="1082" loading="lazy" alt="My tasks overview: counts, priority breakdown, status overview and time worked">
+                    <img class="pf-shot-img" src="img/My%20Task%20-%20Overview.png" width="1920" height="1082" loading="lazy" alt="My tasks overview: counts, priority breakdown, status overview and time worked" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 18%; --y: 18.7%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Four views</b>Overview, list, board and calendar.</span></button>
                     <button type="button" class="pf-spot" style="--x: 38.5%; --y: 55%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>By priority</b>Month by month.</span></button>
                     <button type="button" class="pf-spot" style="--x: 87.5%; --y: 61%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>By status</b>To do, in progress, done.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/My%20Task%20-%20Board.png" width="1920" height="1082" loading="lazy" alt="My tasks as a board: backlog, committed, in progress, in review and closed">
+                    <img class="pf-shot-img" src="img/My%20Task%20-%20Board.png" width="1920" height="1082" loading="lazy" alt="My tasks as a board: backlog, committed, in progress, in review and closed" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 21%; --y: 26%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Estimates</b>Hours per column, against capacity.</span></button>
                     <button type="button" class="pf-spot" style="--x: 55%; --y: 37%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Subtasks</b>Progress on the card.</span></button>
                     <button type="button" class="pf-spot" style="--x: 96.9%; --y: 25.9%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Closed</b>Locked once done.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/My%20Task%20-%20Lists.png" width="1920" height="1082" loading="lazy" alt="My tasks as lists grouped by status">
+                    <img class="pf-shot-img" src="img/My%20Task%20-%20Lists.png" width="1920" height="1082" loading="lazy" alt="My tasks as lists grouped by status" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/My%20Task%20-%20Calendar.png" width="1920" height="1082" loading="lazy" alt="My tasks on a week calendar">
+                    <img class="pf-shot-img" src="img/My%20Task%20-%20Calendar.png" width="1920" height="1082" loading="lazy" alt="My tasks on a week calendar" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 24.0%;">
-                    <img class="pf-shot-backdrop" src="img/Home.png" width="1920" height="1082" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/Home.png" width="1920" height="1082" loading="lazy" alt="" style="aspect-ratio: 1920 / 1082;">
                     <div class="pf-shot-pop">
-                      <img src="img/Notification.png" width="342" height="517" loading="lazy" alt="What changed: New projects, rejected completions, mentions: each with who and when">
+                      <img src="img/Notification.png" width="342" height="517" loading="lazy" alt="What changed: New projects, rejected completions, mentions: each with who and when" style="aspect-ratio: 342 / 517;">
                     </div>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 30.0%;">
-                    <img class="pf-shot-backdrop" src="img/Home.png" width="1920" height="1082" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/Home.png" width="1920" height="1082" loading="lazy" alt="" style="aspect-ratio: 1920 / 1082;">
                     <div class="pf-shot-pop">
-                      <img src="img/Creative%20assistant.png" width="512" height="670" loading="lazy" alt="The workspace copilot: Notes, tasks and teammates turned into a plan or an update">
+                      <img src="img/Creative%20assistant.png" width="512" height="670" loading="lazy" alt="The workspace copilot: Notes, tasks and teammates turned into a plan or an update" style="aspect-ratio: 512 / 670;">
                     </div>
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/My%20Project.png" width="1920" height="1082" loading="lazy" alt="My projects as cards with role, hours, duration and progress">
+                    <img class="pf-shot-img" src="img/My%20Project.png" width="1920" height="1082" loading="lazy" alt="My projects as cards with role, hours, duration and progress" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 19.8%; --y: 20%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>A project</b>With its client and team.</span></button>
                     <button type="button" class="pf-spot" style="--x: 28%; --y: 21%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Progress</b>Tasks done of total.</span></button>
                     <button type="button" class="pf-spot" style="--x: 71%; --y: 12.4%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>My portfolio</b>Projects, hours logged, sprint target.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details.png" width="1920" height="1082" loading="lazy" alt="A project overview: counts, summary, health, schedule, team and milestones">
+                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details.png" width="1920" height="1082" loading="lazy" alt="A project overview: counts, summary, health, schedule, team and milestones" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 46%; --y: 18.7%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Nine tabs</b>Tasks to activity.</span></button>
                     <button type="button" class="pf-spot" style="--x: 83%; --y: 51%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Health</b>Scope, risks, on schedule.</span></button>
                     <button type="button" class="pf-spot" style="--x: 31%; --y: 73%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Schedule</b>Start, target, progress.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details%20-%20Tasks.png" width="1920" height="1082" loading="lazy" alt="The project&rsquo;s task list with workload by status">
+                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details%20-%20Tasks.png" width="1920" height="1082" loading="lazy" alt="The project&rsquo;s task list with workload by status" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details%20-%20Gantt.png" width="1920" height="1082" loading="lazy" alt="The project Gantt with task bars, upcoming and project status">
+                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details%20-%20Gantt.png" width="1920" height="1082" loading="lazy" alt="The project Gantt with task bars, upcoming and project status" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 44.6%; --y: 18.9%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Gantt tab</b>One of nine views.</span></button>
                     <button type="button" class="pf-spot" style="--x: 54%; --y: 76%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Bars</b>Owner, progress, dates.</span></button>
                     <button type="button" class="pf-spot" style="--x: 87.5%; --y: 32%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Critical tasks</b>And how many are at risk.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details%20-%20Milestones.png" width="1920" height="1082" loading="lazy" alt="Milestones with deliverables and critical dates">
+                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details%20-%20Milestones.png" width="1920" height="1082" loading="lazy" alt="Milestones with deliverables and critical dates" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 70%; --y: 56%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Deliverables</b>Done of total.</span></button>
                     <button type="button" class="pf-spot" style="--x: 88.5%; --y: 53%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Critical dates</b>What can&rsquo;t slip.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details%20-%20Timesheets.png" width="1920" height="1082" loading="lazy" alt="Timesheets with approvals and logged hours by day">
+                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details%20-%20Timesheets.png" width="1920" height="1082" loading="lazy" alt="Timesheets with approvals and logged hours by day" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 72%; --y: 56%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Approval</b>Approved or pending.</span></button>
                     <button type="button" class="pf-spot" style="--x: 83%; --y: 34%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Utilisation</b>Logged against capacity.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details%20-%20Files.png" width="1920" height="1082" loading="lazy" alt="Project files with storage and folders">
+                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details%20-%20Files.png" width="1920" height="1082" loading="lazy" alt="Project files with storage and folders" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details%20-%20Discussions.png" width="1920" height="1082" loading="lazy" alt="Project discussions with topics and decisions">
+                    <img class="pf-shot-img" src="img/My%20Project%20-%20Details%20-%20Discussions.png" width="1920" height="1082" loading="lazy" alt="Project discussions with topics and decisions" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 30.0%;">
-                    <img class="pf-shot-backdrop" src="img/My%20Project%20-%20Details.png" width="1920" height="1082" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/My%20Project%20-%20Details.png" width="1920" height="1082" loading="lazy" alt="" style="aspect-ratio: 1920 / 1082;">
                     <div class="pf-shot-pop">
-                      <img src="img/Invite%20new%20member.png" width="600" height="499" loading="lazy" alt="Invite a member: Search people and add them to the project">
+                      <img src="img/Invite%20new%20member.png" width="600" height="499" loading="lazy" alt="Invite a member: Search people and add them to the project" style="aspect-ratio: 600 / 499;">
                     </div>
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Time%20Tracking.png" width="1920" height="1082" loading="lazy" alt="Time tracking: the timer, daily hours, weekly hours, entries and allocation">
+                    <img class="pf-shot-img" src="img/Time%20Tracking.png" width="1920" height="1082" loading="lazy" alt="Time tracking: the timer, daily hours, weekly hours, entries and allocation" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 29.7%; --y: 30.5%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>The timer</b>On a task, in a project.</span></button>
                     <button type="button" class="pf-spot" style="--x: 83%; --y: 27.7%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Weekly target</b>Hours against the week.</span></button>
                     <button type="button" class="pf-spot" style="--x: 70%; --y: 59%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Entry status</b>Approved, running, submitted, draft.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Team%20Space.png" width="1920" height="1082" loading="lazy" alt="Team space: members with capacity and status, absences and departments">
+                    <img class="pf-shot-img" src="img/Team%20Space.png" width="1920" height="1082" loading="lazy" alt="Team space: members with capacity and status, absences and departments" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 39.6%; --y: 26.8%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Capacity</b>And who is over 90%.</span></button>
                     <button type="button" class="pf-spot" style="--x: 55%; --y: 55.5%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Per person</b>Available, at capacity, limited.</span></button>
                     <button type="button" class="pf-spot" style="--x: 86%; --y: 45%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Absences</b>The next fourteen days.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Operational%20Reports.png" width="1920" height="1082" loading="lazy" alt="Operational reports: KPIs, the delivery trend, plan versus actual and risks">
+                    <img class="pf-shot-img" src="img/Operational%20Reports.png" width="1920" height="1082" loading="lazy" alt="Operational reports: KPIs, the delivery trend, plan versus actual and risks" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 17.7%; --y: 27%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Health</b>Four numbers, each against its target.</span></button>
                     <button type="button" class="pf-spot" style="--x: 47%; --y: 53%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Delivery trend</b>Completed against planned, weekly.</span></button>
                     <button type="button" class="pf-spot" style="--x: 88.5%; --y: 85%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Risks</b>Budget, slipping milestones.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Settings.png" width="1920" height="1082" loading="lazy" alt="Settings: profile, notifications, workspace and integrations">
+                    <img class="pf-shot-img" src="img/Settings.png" width="1920" height="1082" loading="lazy" alt="Settings: profile, notifications, workspace and integrations" style="aspect-ratio: 1920 / 1082;">
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Support%20-%20Home.png" width="1920" height="1082" loading="lazy" alt="The support dashboard with its own menu">
+                    <img class="pf-shot-img" src="img/Support%20-%20Home.png" width="1920" height="1082" loading="lazy" alt="The support dashboard with its own menu" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 5.4%; --y: 22%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Its own menu</b>Tickets, knowledge base, customers, team.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Support%20-%20Tickets-List.png" width="1920" height="1082" loading="lazy" alt="The ticket queue with filters">
+                    <img class="pf-shot-img" src="img/Support%20-%20Tickets-List.png" width="1920" height="1082" loading="lazy" alt="The ticket queue with filters" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 35%; --y: 18.5%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Filters</b>Status, priority, category, assignee, date.</span></button>
                     <button type="button" class="pf-spot" style="--x: 59%; --y: 39%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Priority</b>Low to critical.</span></button>
                     <button type="button" class="pf-spot" style="--x: 83%; --y: 45%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Status</b>Open to resolved.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Support%20-%20Ticket-Detail.png" width="1920" height="1082" loading="lazy" alt="A ticket: the thread, properties, SLA and customer profile">
+                    <img class="pf-shot-img" src="img/Support%20-%20Ticket-Detail.png" width="1920" height="1082" loading="lazy" alt="A ticket: the thread, properties, SLA and customer profile" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 93.8%; --y: 46.8%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>SLA</b>Time remaining.</span></button>
                     <button type="button" class="pf-spot" style="--x: 85%; --y: 56%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Customer</b>Company, tickets, satisfaction.</span></button>
                     <button type="button" class="pf-spot" style="--x: 25%; --y: 77.8%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Reply or note</b>To the customer, or internal.</span></button>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 34.0%;">
-                    <img class="pf-shot-backdrop" src="img/Support%20-%20Tickets-List.png" width="1920" height="1082" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/Support%20-%20Tickets-List.png" width="1920" height="1082" loading="lazy" alt="" style="aspect-ratio: 1920 / 1082;">
                     <div class="pf-shot-pop">
-                      <img src="img/Task%20Details%20-%20Todo.png" width="800" height="1012" loading="lazy" alt="Open a ticket: For a customer, with priority, category and who it&rsquo;s assigned to">
+                      <img src="img/Task%20Details%20-%20Todo.png" width="800" height="1012" loading="lazy" alt="Open a ticket: For a customer, with priority, category and who it&rsquo;s assigned to" style="aspect-ratio: 800 / 1012;">
                     </div>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Help%20Center.png" width="1920" height="1082" loading="lazy" alt="The help center with categories and popular articles">
+                    <img class="pf-shot-img" src="img/Help%20Center.png" width="1920" height="1082" loading="lazy" alt="The help center with categories and popular articles" style="aspect-ratio: 1920 / 1082;">
                   </figure>
 
                   <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
@@ -841,6 +853,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

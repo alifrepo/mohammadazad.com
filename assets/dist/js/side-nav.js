@@ -26,6 +26,8 @@
 
   const ITEMS = [
     ['home', 'bi-house', 'Home', (root || './')],
+    // Azad AI chat (az-chat.js): opens in place; where the chat isn't loaded, the home page opens it (#ask-azad)
+    ['chat', 'bi-chat-square-dots', 'Ask Azad AI', (root || './') + '#ask-azad'],
     ['about', 'bi-person', 'About me', root + 'about.html'],
     ['work', 'bi-columns-gap', 'Work', (root || './') + '#pills-my-work'],
     ['products', 'bi-box', 'Products', (root || './') + '#pills-products'],
@@ -38,7 +40,7 @@
   const item = ([key, icon, label, href]) => {
     const on = key === current;
     return `<li>
-        <a href="${href}" class="sn-link d-flex align-items-center gap-3 al-fs-14 text-decoration-none ${on ? 'text-primary' : 'text-white al-hover-text-primary'}"${on ? ' aria-current="page"' : ''}>
+        <a href="${href}"${key === 'chat' ? ' data-azc-open aria-controls="azc-panel"' : ''} class="sn-link d-flex align-items-center gap-3 al-fs-14 text-decoration-none ${on ? 'text-primary' : 'text-white al-hover-text-primary'}"${on ? ' aria-current="page"' : ''}>
           <span class="d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 ${on ? 'al-inlay-bg-primary al-hexa-border al-border-2 al-border-primary text-dark' : 'al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary'} flex-shrink-0">
             <i class="bi ${icon} position-relative"></i>
           </span>
@@ -77,6 +79,8 @@
   };
   set(false);
   btn.addEventListener('click', () => set(!nav.classList.contains('is-open')));
+  // the chat opens over the page, so fold the menu away first
+  nav.addEventListener('click', (e) => { if (e.target.closest('[data-azc-open]')) set(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) {
       set(false);

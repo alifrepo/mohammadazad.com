@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: shield sky blue to indigo on the portfolio's navy; --pf-tint is the product's own canvas -->
 <body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #38bdf8; --pf-accent-rgb: 56, 189, 248; --pf-accent-2: #818cf8; --pf-on-accent: #03202e; --pf-tint: #eef0fb; --pf-screen-ratio: 1920 / 969; --pf-screen-aspect: 1.981;">
@@ -184,7 +185,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -210,6 +211,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <div class="position-relative d-inline-flex">
@@ -565,88 +577,88 @@
                     <img class="pf-shot-img" src="img/framework/library-cards.png" width="1920" height="969" alt="Framework library as cards">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/framework/detail.png" width="1920" height="969" loading="lazy" alt="Framework detail with functions, controls and version history">
+                    <img class="pf-shot-img" src="img/framework/detail.png" width="1920" height="969" loading="lazy" alt="Framework detail with functions, controls and version history" style="aspect-ratio: 1920 / 969;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/framework/compare-versions.png" width="1920" height="969" loading="lazy" alt="Two framework versions compared">
+                    <img class="pf-shot-img" src="img/framework/compare-versions.png" width="1920" height="969" loading="lazy" alt="Two framework versions compared" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 13%; --y: 28%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>What changed</b>Added, removed, modified, reweighted.</span></button>
                     <button type="button" class="pf-spot" style="--x: 50%; --y: 59%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Row by row</b>Old and new value side by side.</span></button>
                   </figure>
 
                   <!-- campaign set-up wizard -->
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/campaign/wizard-1-framework.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 1: framework selection">
+                    <img class="pf-shot-img" src="img/campaign/wizard-1-framework.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 1: framework selection" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 30%; --y: 16%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Six steps</b>Saved as a draft as you go.</span></button>
                     <button type="button" class="pf-spot" style="--x: 89%; --y: 14%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Preview</b>The framework's functions before you pick.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/campaign/wizard-2-targeting.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 2: targeting">
+                    <img class="pf-shot-img" src="img/campaign/wizard-2-targeting.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 2: targeting" style="aspect-ratio: 1920 / 969;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/campaign/wizard-3-scope.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 3: scope per department">
+                    <img class="pf-shot-img" src="img/campaign/wizard-3-scope.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 3: scope per department" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 86%; --y: 66%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Per-department scope</b>A control can be off for one department only.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/campaign/wizard-4-schedule.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 4: schedule and SLA">
+                    <img class="pf-shot-img" src="img/campaign/wizard-4-schedule.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 4: schedule and SLA" style="aspect-ratio: 1920 / 969;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/campaign/wizard-5-assignment.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 5: assignment">
+                    <img class="pf-shot-img" src="img/campaign/wizard-5-assignment.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 5: assignment" style="aspect-ratio: 1920 / 969;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/campaign/wizard-6-review.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 6: review and publish">
+                    <img class="pf-shot-img" src="img/campaign/wizard-6-review.png" width="1920" height="969" loading="lazy" alt="Campaign wizard, step 6: review and publish" style="aspect-ratio: 1920 / 969;">
                   </figure>
 
                   <!-- campaigns -->
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/campaign/listing-cards.png" width="1920" height="969" loading="lazy" alt="Campaigns as cards">
+                    <img class="pf-shot-img" src="img/campaign/listing-cards.png" width="1920" height="969" loading="lazy" alt="Campaigns as cards" style="aspect-ratio: 1920 / 969;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/campaign/detail.png" width="1920" height="969" loading="lazy" alt="Campaign detail with each department's phase">
+                    <img class="pf-shot-img" src="img/campaign/detail.png" width="1920" height="969" loading="lazy" alt="Campaign detail with each department's phase" style="aspect-ratio: 1920 / 969;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/campaign/detail-sla.png" width="1920" height="969" loading="lazy" alt="SLA tracking with a timeline per department">
+                    <img class="pf-shot-img" src="img/campaign/detail-sla.png" width="1920" height="969" loading="lazy" alt="SLA tracking with a timeline per department" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 27%; --y: 73%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>SLA timeline</b>Today's line against every deadline.</span></button>
                     <button type="button" class="pf-spot" style="--x: 88%; --y: 50%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Where everyone is</b>Departments at each of the nine steps.</span></button>
                   </figure>
 
                   <!-- answer -->
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/spoc/self-assessment.png" width="1920" height="969" loading="lazy" alt="Self-assessment by function">
+                    <img class="pf-shot-img" src="img/spoc/self-assessment.png" width="1920" height="969" loading="lazy" alt="Self-assessment by function" style="aspect-ratio: 1920 / 969;">
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot>
-                    <img class="pf-shot-backdrop" src="img/spoc/self-assessment.png" width="1920" height="969" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/spoc/self-assessment.png" width="1920" height="969" loading="lazy" alt="" style="aspect-ratio: 1920 / 969;">
                     <div class="pf-shot-pop">
-                      <img src="img/spoc/add-response.png" width="1140" height="801" loading="lazy" alt="Answer a control: score, evidence and audit log">
+                      <img src="img/spoc/add-response.png" width="1140" height="801" loading="lazy" alt="Answer a control: score, evidence and audit log" style="aspect-ratio: 1140 / 801;">
                       <button type="button" class="pf-spot" style="--x: 46%; --y: 64%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>0 to 5</b>Or N/A, where the domain allows it.</span></button>
                       <button type="button" class="pf-spot" style="--x: 72%; --y: 10%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>The thread</b>Every message, kept with the control.</span></button>
                     </div>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/spoc/evidence.png" width="1920" height="969" loading="lazy" alt="Evidence files linked to controls">
+                    <img class="pf-shot-img" src="img/spoc/evidence.png" width="1920" height="969" loading="lazy" alt="Evidence files linked to controls" style="aspect-ratio: 1920 / 969;">
                   </figure>
 
                   <!-- validate -->
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/validation-queue/queue.png" width="1920" height="969" loading="lazy" alt="Validation queue">
+                    <img class="pf-shot-img" src="img/validation-queue/queue.png" width="1920" height="969" loading="lazy" alt="Validation queue" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 27%; --y: 28%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Status first</b>Pending, validated or returned.</span></button>
                     <button type="button" class="pf-spot" style="--x: 88%; --y: 41%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>The auditor's day</b>Validated today, average time, send-back rate.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/validation-queue/details.png" width="1920" height="969" loading="lazy" alt="Validation detail for one submission">
+                    <img class="pf-shot-img" src="img/validation-queue/details.png" width="1920" height="969" loading="lazy" alt="Validation detail for one submission" style="aspect-ratio: 1920 / 969;">
                   </figure>
 
                   <!-- score and report -->
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/scoring/by-campaign.png" width="1920" height="969" loading="lazy" alt="Scoring overview by campaign">
+                    <img class="pf-shot-img" src="img/scoring/by-campaign.png" width="1920" height="969" loading="lazy" alt="Scoring overview by campaign" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 64%; --y: 52%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Validated, disputed, pending</b>Per campaign, from one calculation.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/reports/center.png" width="1920" height="969" loading="lazy" alt="Reports center with four templates">
+                    <img class="pf-shot-img" src="img/reports/center.png" width="1920" height="969" loading="lazy" alt="Reports center with four templates" style="aspect-ratio: 1920 / 969;">
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot>
-                    <img class="pf-shot-backdrop" src="img/reports/center.png" width="1920" height="969" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/reports/center.png" width="1920" height="969" loading="lazy" alt="" style="aspect-ratio: 1920 / 969;">
                     <div class="pf-shot-pop">
-                      <img src="img/reports/generate-1.png" width="1140" height="801" loading="lazy" alt="Generate a report, step 1 of 3: pick a template">
+                      <img src="img/reports/generate-1.png" width="1140" height="801" loading="lazy" alt="Generate a report, step 1 of 3: pick a template" style="aspect-ratio: 1140 / 801;">
                     </div>
                   </figure>
 
@@ -697,7 +709,7 @@
                 <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-roleview-title>SMA &middot; Admin</span></span>
               </div>
               <div class="pf-screen" data-pf-zoom>
-                <img class="pf-shot-img" data-pf-shot data-pf-roleview-img src="img/dashboard/admin.png" width="1920" height="969" loading="lazy" alt="Admin dashboard">
+                <img class="pf-shot-img" data-pf-shot data-pf-roleview-img src="img/dashboard/admin.png" width="1920" height="969" loading="lazy" alt="Admin dashboard" style="aspect-ratio: 1920 / 969;">
                 <span class="pf-roleview-scan" aria-hidden="true"></span>
               </div>
             </div>
@@ -896,6 +908,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

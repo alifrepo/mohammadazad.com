@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: the neon yellow of Security Risk's lifecycle arrows with the indigo of its dashboards; red is
      kept for risk. --pf-tint is the product's own indigo. The screens are 1920 x 969 -->
@@ -184,7 +185,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -210,6 +211,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <div class="position-relative d-inline-flex">
@@ -492,8 +504,8 @@
               <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-wipe-title>Security risks</span></span>
             </div>
             <div class="pf-wipe-screen" data-pf-wipe-screen>
-              <img data-pf-wipe-a src="img/SRM-Dashboard%20-%20LTR-1.png" width="1920" height="969" loading="lazy" alt="">
-              <img class="pf-wipe-b" data-pf-wipe-b src="img/SRM-Dashboard%20-%20RTL.png" width="1920" height="969" loading="lazy" alt="">
+              <img data-pf-wipe-a src="img/SRM-Dashboard%20-%20LTR-1.png" width="1920" height="969" loading="lazy" alt="" style="aspect-ratio: 1920 / 969;">
+              <img class="pf-wipe-b" data-pf-wipe-b src="img/SRM-Dashboard%20-%20RTL.png" width="1920" height="969" loading="lazy" alt="" style="aspect-ratio: 1920 / 969;">
               <span class="pf-wipe-tag is-a" data-pf-wipe-tag-a>English</span>
               <span class="pf-wipe-tag is-b" data-pf-wipe-tag-b>Arabic</span>
               <span class="pf-wipe-line" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></span>
@@ -502,13 +514,13 @@
           </div>
           <div class="pf-wipe-picks" style="--n: 3;" role="group" aria-label="Versions to compare">
             <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/SRM-Dashboard%20-%20LTR-1.png" data-pf-b="img/SRM-Dashboard%20-%20RTL.png" data-pf-a-label="English" data-pf-b-label="Arabic" data-pf-title="Security risks · English and Arabic" data-pf-alt="Security risk management" aria-pressed="true">
-              <img src="img/SRM-Dashboard%20-%20RTL.png" width="1920" height="969" loading="lazy" alt=""><span><b>Left to right</b><small>English &middot; Arabic</small></span>
+              <img src="img/SRM-Dashboard%20-%20RTL.png" width="1920" height="969" loading="lazy" alt="" style="aspect-ratio: 1920 / 969;"><span><b>Left to right</b><small>English &middot; Arabic</small></span>
             </button>
             <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/SFM%20-%20Dashboard%20-%20LTR.png" data-pf-b="img/SFM%20-%20Dashboard%20-%20LTR%20-%20Black-1.png" data-pf-a-label="Blue" data-pf-b-label="Black" data-pf-title="Security findings · blue and black" data-pf-alt="Security findings" aria-pressed="false">
-              <img src="img/SFM%20-%20Dashboard%20-%20LTR%20-%20Black-1.png" width="1920" height="969" loading="lazy" alt=""><span><b>Night shift</b><small>Blue &middot; black</small></span>
+              <img src="img/SFM%20-%20Dashboard%20-%20LTR%20-%20Black-1.png" width="1920" height="969" loading="lazy" alt="" style="aspect-ratio: 1920 / 969;"><span><b>Night shift</b><small>Blue &middot; black</small></span>
             </button>
             <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/SFM%20-%20Dashboard%20%20-%20RTL.png" data-pf-b="img/SFM%20-%20Dashboard%20-%20Light%20-%20RTL.png" data-pf-a-label="Blue" data-pf-b-label="Light" data-pf-title="Security findings · blue and light" data-pf-alt="Security findings in Arabic" aria-pressed="false">
-              <img src="img/SFM%20-%20Dashboard%20-%20Light%20-%20RTL.png" width="1920" height="969" loading="lazy" alt=""><span><b>Office</b><small>Blue &middot; light</small></span>
+              <img src="img/SFM%20-%20Dashboard%20-%20Light%20-%20RTL.png" width="1920" height="969" loading="lazy" alt="" style="aspect-ratio: 1920 / 969;"><span><b>Office</b><small>Blue &middot; light</small></span>
             </button>
           </div>
         </div>
@@ -571,30 +583,30 @@
                     <button type="button" class="pf-spot" style="--x: 4.2%; --y: 93.5%;"><span>5</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Alerts</b>A ticker of what just happened.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/SRM-Dashboard%20-%20LTR-1.png" width="1920" height="969" loading="lazy" alt="Security risks on the day map, with revised and residual risks and the share overdue">
+                    <img class="pf-shot-img" src="img/SRM-Dashboard%20-%20LTR-1.png" width="1920" height="969" loading="lazy" alt="Security risks on the day map, with revised and residual risks and the share overdue" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 6.3%; --y: 16.5%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Revised and residual</b>Risks after review, and what remains.</span></button>
                     <button type="button" class="pf-spot" style="--x: 17.7%; --y: 29%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Overdue</b>Half of them, here.</span></button>
                     <button type="button" class="pf-spot" style="--x: 31%; --y: 76%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>By risk group</b>Assessments and reviews.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/SRM-Dashboard%20-%20LTR%20-%20Black-1.png" width="1920" height="969" loading="lazy" alt="Security risks in black: sector scores, cumulative risks by year and breakdown by risk group">
+                    <img class="pf-shot-img" src="img/SRM-Dashboard%20-%20LTR%20-%20Black-1.png" width="1920" height="969" loading="lazy" alt="Security risks in black: sector scores, cumulative risks by year and breakdown by risk group" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 34%; --y: 3.3%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Sector scores</b>Across the top, as a ticker.</span></button>
                     <button type="button" class="pf-spot" style="--x: 76.5%; --y: 44.6%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Cumulative risks</b>Year by year, by agency.</span></button>
                     <button type="button" class="pf-spot" style="--x: 66.7%; --y: 73.5%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>By assessment</b>Third party, cloud, access.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/SRM-Dashboard%20-%20RTL.png" width="1920" height="969" loading="lazy" alt="Security risks in Arabic, right to left">
+                    <img class="pf-shot-img" src="img/SRM-Dashboard%20-%20RTL.png" width="1920" height="969" loading="lazy" alt="Security risks in Arabic, right to left" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 11%; --y: 15.7%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Risk aging</b>Now on the left.</span></button>
                     <button type="button" class="pf-spot" style="--x: 52%; --y: 79.8%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Lifecycle</b>Reads right to left.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/CyberDash%20v9.png" width="1920" height="969" loading="lazy" alt="The security risk heatmap: agencies as bubbles by risk and growth">
+                    <img class="pf-shot-img" src="img/CyberDash%20v9.png" width="1920" height="969" loading="lazy" alt="The security risk heatmap: agencies as bubbles by risk and growth" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 48.6%; --y: 43.8%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>An agency</b>Its total risk.</span></button>
                     <button type="button" class="pf-spot" style="--x: 14.6%; --y: 25%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Risk aging</b>By agency.</span></button>
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/SFM%20-%20Dashboard%20-%20LTR.png" width="1920" height="969" loading="lazy" alt="Security findings: counts, the city map, overdue, lifecycle, findings by source and aging">
+                    <img class="pf-shot-img" src="img/SFM%20-%20Dashboard%20-%20LTR.png" width="1920" height="969" loading="lazy" alt="Security findings: counts, the city map, overdue, lifecycle, findings by source and aging" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 6.8%; --y: 18.6%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Four counts</b>Closed, total, internal, external.</span></button>
                     <button type="button" class="pf-spot" style="--x: 31%; --y: 77.4%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Overdue</b>The share past its date.</span></button>
                     <button type="button" class="pf-spot" style="--x: 58%; --y: 80.5%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Lifecycle</b>Open to closed.</span></button>
@@ -602,48 +614,48 @@
                     <button type="button" class="pf-spot" style="--x: 88.5%; --y: 18.6%;"><span>5</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Finding aging</b>By agency.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/SFM%20-%20Dashboard%20-%20LTR%20-%20Black.png" width="1920" height="969" loading="lazy" alt="Security findings in black: totals split internal and external, time to resolve by severity">
+                    <img class="pf-shot-img" src="img/SFM%20-%20Dashboard%20-%20LTR%20-%20Black.png" width="1920" height="969" loading="lazy" alt="Security findings in black: totals split internal and external, time to resolve by severity" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 10.4%; --y: 24%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Open and closed</b>Internal and external.</span></button>
                     <button type="button" class="pf-spot" style="--x: 10.4%; --y: 57%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>By severity</b>Major, minor, observation, improvement.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/E%20Findings%20Dash%20V1.png" width="1920" height="969" loading="lazy" alt="Findings by audit: totals, open findings and open findings by type">
+                    <img class="pf-shot-img" src="img/E%20Findings%20Dash%20V1.png" width="1920" height="969" loading="lazy" alt="Findings by audit: totals, open findings and open findings by type" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 21%; --y: 44.6%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>By audit</b>External and internal, ISO and ISR.</span></button>
                     <button type="button" class="pf-spot" style="--x: 62.5%; --y: 26%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>External, internal</b>Closed and open.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/E%20Findings%20Dash%20V2.png" width="1920" height="969" loading="lazy" alt="Internal and external findings either side of the world attack map">
+                    <img class="pf-shot-img" src="img/E%20Findings%20Dash%20V2.png" width="1920" height="969" loading="lazy" alt="Internal and external findings either side of the world attack map" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 60%; --y: 60%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>The map</b>Attacks by country this year.</span></button>
                     <button type="button" class="pf-spot" style="--x: 4.7%; --y: 12.4%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>External</b>From outside audits.</span></button>
                     <button type="button" class="pf-spot" style="--x: 78.4%; --y: 12.4%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Internal</b>From our own.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/E%20Findings%20Dash%20V2-1.png" width="1920" height="969" loading="lazy" alt="Findings totals across internal and external, over the world map">
+                    <img class="pf-shot-img" src="img/E%20Findings%20Dash%20V2-1.png" width="1920" height="969" loading="lazy" alt="Findings totals across internal and external, over the world map" style="aspect-ratio: 1920 / 969;">
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/CyberDash%20v1.png" width="1920" height="969" loading="lazy" alt="Attacks by country on a globe, types of attack, and the top five countries per type">
+                    <img class="pf-shot-img" src="img/CyberDash%20v1.png" width="1920" height="969" loading="lazy" alt="Attacks by country on a globe, types of attack, and the top five countries per type" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 50%; --y: 39%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>The globe</b>Shaded by attacks.</span></button>
                     <button type="button" class="pf-spot" style="--x: 10.4%; --y: 20.7%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Top ten</b>Countries, by volume.</span></button>
                     <button type="button" class="pf-spot" style="--x: 88.5%; --y: 45%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>By type</b>Injection, breaches, anomalies, DoS.</span></button>
                     <button type="button" class="pf-spot" style="--x: 50%; --y: 91%;"><span>4</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Top five</b>For each kind of attack.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Cybersecurity%20Alerts.webp" width="1920" height="969" loading="lazy" alt="Cybersecurity alerts by severity, category, state and source, with resolve times">
+                    <img class="pf-shot-img" src="img/Cybersecurity%20Alerts.webp" width="1920" height="969" loading="lazy" alt="Cybersecurity alerts by severity, category, state and source, with resolve times" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 20%; --y: 34.7%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>By severity</b>High, medium, low.</span></button>
                     <button type="button" class="pf-spot" style="--x: 50.5%; --y: 37.5%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>State</b>Triggered, actioned, in progress, open.</span></button>
                     <button type="button" class="pf-spot" style="--x: 46%; --y: 73.7%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>By source</b>The tools that raised them.</span></button>
                     <button type="button" class="pf-spot" style="--x: 75.5%; --y: 62%;"><span>4</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Time to resolve</b>Mean and max, last five days.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Server%20Security%20Information.webp" width="1920" height="969" loading="lazy" alt="Threat intelligence: groups and motives, indicators, targeted sectors and alerts">
+                    <img class="pf-shot-img" src="img/Server%20Security%20Information.webp" width="1920" height="969" loading="lazy" alt="Threat intelligence: groups and motives, indicators, targeted sectors and alerts" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 39%; --y: 31%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Threat groups</b>With where they&rsquo;re from and why.</span></button>
                     <button type="button" class="pf-spot" style="--x: 15%; --y: 48.5%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Indicators</b>Servers, domains, certificates.</span></button>
                     <button type="button" class="pf-spot" style="--x: 73%; --y: 41%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Sectors targeted</b>Share by sector.</span></button>
                     <button type="button" class="pf-spot" style="--x: 41%; --y: 82%;"><span>4</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Alerts</b>By severity.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Cybersecurity%20Coverage.webp" width="1920" height="969" loading="lazy" alt="Cybersecurity coverage: applications by classification and assets protected">
+                    <img class="pf-shot-img" src="img/Cybersecurity%20Coverage.webp" width="1920" height="969" loading="lazy" alt="Cybersecurity coverage: applications by classification and assets protected" style="aspect-ratio: 1920 / 969;">
                     <button type="button" class="pf-spot" style="--x: 68%; --y: 8%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>By agency</b>One tab each.</span></button>
                     <button type="button" class="pf-spot" style="--x: 20%; --y: 57%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Applications</b>Critical to not classified.</span></button>
                     <button type="button" class="pf-spot" style="--x: 65.6%; --y: 36%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Assets</b>Endpoints to firewalls.</span></button>
@@ -772,6 +784,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

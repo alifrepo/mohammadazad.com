@@ -279,6 +279,7 @@
     <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
     <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <body class="overflow-x-hidden mz-has-tabbar">
 
@@ -339,7 +340,7 @@
   <!-- start header -->
   <header class="mz-chrome position-sticky top-0 z-3 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10">
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -380,6 +381,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <a href="#download" data-mz-cursor="Get it" class="mz-btn mz-btn-primary mz-header-btn al-fs-13">
@@ -481,16 +493,16 @@
                       <img src="img/Wallet.png" width="1080" height="1956" fetchpriority="high" decoding="async" alt="Mizan Wallets tab: total net balance with income $12,910.9, expenses $2,081.17 and loans $5,000; Add Income, Add Expense and Give Loan; and recent transactions such as an Internet bill and a personal loan" />
                     </div>
                     <div class="mz-screen" id="mz-screen-plan" role="tabpanel" aria-labelledby="mz-tab-plan" tabindex="0" data-mz-screen="plan" hidden>
-                      <img src="img/Plan.png" width="1080" height="1956" loading="lazy" decoding="async" alt="Mizan Plan Manager tab: a project portfolio of $56,100 of $93,000 allocated (60% committed), event and business budgets, and a Grand Autumn Wedding &amp; Reception budget with 25 days left" />
+                      <img src="img/Plan.png" width="1080" height="1956" loading="lazy" decoding="async" alt="Mizan Plan Manager tab: a project portfolio of $56,100 of $93,000 allocated (60% committed), event and business budgets, and a Grand Autumn Wedding &amp; Reception budget with 25 days left" style="aspect-ratio: 1080 / 1956;" />
                     </div>
                     <div class="mz-screen" id="mz-screen-guard" role="tabpanel" aria-labelledby="mz-tab-guard" tabindex="0" data-mz-screen="guard" hidden>
-                      <img src="img/Expanse%20Guard.png" width="1080" height="1956" loading="lazy" decoding="async" alt="Mizan Expense Guard tab: total money kept and saved, ghost subscriptions per month and per year, and active versus cancelled and saved items, linked with Wallets" />
+                      <img src="img/Expanse%20Guard.png" width="1080" height="1956" loading="lazy" decoding="async" alt="Mizan Expense Guard tab: total money kept and saved, ghost subscriptions per month and per year, and active versus cancelled and saved items, linked with Wallets" style="aspect-ratio: 1080 / 1956;" />
                     </div>
                     <div class="mz-screen" id="mz-screen-save" role="tabpanel" aria-labelledby="mz-tab-save" tabindex="0" data-mz-screen="save" hidden>
-                      <img src="img/Save.png" width="1080" height="1956" loading="lazy" decoding="async" alt="Mizan Save Goals tab: Gullak total saved $20,000 of a $150,000 target, and an Education goal 10% complete" />
+                      <img src="img/Save.png" width="1080" height="1956" loading="lazy" decoding="async" alt="Mizan Save Goals tab: Gullak total saved $20,000 of a $150,000 target, and an Education goal 10% complete" style="aspect-ratio: 1080 / 1956;" />
                     </div>
                     <div class="mz-screen" id="mz-screen-zakat" role="tabpanel" aria-labelledby="mz-tab-zakat" tabindex="0" data-mz-screen="zakat" hidden>
-                      <img src="img/Zakat.png" width="1080" height="1956" loading="lazy" decoding="async" alt="Mizan Zakat Manager tab: total Zakat due $702.82 (gold $683, silver $20), and a Gold Zakat profile of 116.28 g against an 85 g Nisab with the Hawl complete" />
+                      <img src="img/Zakat.png" width="1080" height="1956" loading="lazy" decoding="async" alt="Mizan Zakat Manager tab: total Zakat due $702.82 (gold $683, silver $20), and a Gold Zakat profile of 116.28 g against an 85 g Nisab with the Hawl complete" style="aspect-ratio: 1080 / 1956;" />
                     </div>
                   </div>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
@@ -797,7 +809,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Intro-01.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 1 of 20: 100% offline & private security" /></span>
+                  <span class="mz-handset-view"><img src="img/Intro-01.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 1 of 20: 100% offline & private security" style="aspect-ratio: 1080 / 2136;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -809,7 +821,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Intro-02.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 2 of 20: Wallets & real-time cashflow" /></span>
+                  <span class="mz-handset-view"><img src="img/Intro-02.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 2 of 20: Wallets & real-time cashflow" style="aspect-ratio: 1080 / 2136;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -821,7 +833,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Intro-03.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 3 of 20: Project plan & Expense Guard" /></span>
+                  <span class="mz-handset-view"><img src="img/Intro-03.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 3 of 20: Project plan & Expense Guard" style="aspect-ratio: 1080 / 2136;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -833,7 +845,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Intro-04.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 4 of 20: Save with Gullak discipline" /></span>
+                  <span class="mz-handset-view"><img src="img/Intro-04.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 4 of 20: Save with Gullak discipline" style="aspect-ratio: 1080 / 2136;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -845,7 +857,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Intro-05.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 5 of 20: Halal Zakat & Nisab manager" /></span>
+                  <span class="mz-handset-view"><img src="img/Intro-05.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 5 of 20: Halal Zakat & Nisab manager" style="aspect-ratio: 1080 / 2136;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -857,7 +869,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Login.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 6 of 20: Master PIN unlock" /></span>
+                  <span class="mz-handset-view"><img src="img/Login.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 6 of 20: Master PIN unlock" style="aspect-ratio: 1080 / 2136;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -869,7 +881,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/App%20tour%20guide.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 7 of 20: Guided app tour" /></span>
+                  <span class="mz-handset-view"><img src="img/App%20tour%20guide.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 7 of 20: Guided app tour" style="aspect-ratio: 1080 / 1956;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -881,7 +893,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Wallet-add-new-transaction.png" width="1080" height="2265" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 8 of 20: Add a transaction" /></span>
+                  <span class="mz-handset-view"><img src="img/Wallet-add-new-transaction.png" width="1080" height="2265" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 8 of 20: Add a transaction" style="aspect-ratio: 1080 / 2265;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -893,7 +905,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Wallet-Transaction-details.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 9 of 20: Transaction details" /></span>
+                  <span class="mz-handset-view"><img src="img/Wallet-Transaction-details.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 9 of 20: Transaction details" style="aspect-ratio: 1080 / 2136;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -905,7 +917,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Wallet-Monthly-Budget-Burn.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 10 of 20: Monthly budget burn" /></span>
+                  <span class="mz-handset-view"><img src="img/Wallet-Monthly-Budget-Burn.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 10 of 20: Monthly budget burn" style="aspect-ratio: 1080 / 1956;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -917,7 +929,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Wallet-reports.png" width="1080" height="2265" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 11 of 20: Financial reports" /></span>
+                  <span class="mz-handset-view"><img src="img/Wallet-reports.png" width="1080" height="2265" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 11 of 20: Financial reports" style="aspect-ratio: 1080 / 2265;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -929,7 +941,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Crete-saving-goal.png" width="1080" height="2265" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 12 of 20: Create a saving goal" /></span>
+                  <span class="mz-handset-view"><img src="img/Crete-saving-goal.png" width="1080" height="2265" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 12 of 20: Create a saving goal" style="aspect-ratio: 1080 / 2265;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -941,7 +953,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Add-zakat.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 13 of 20: Add a Zakat type" /></span>
+                  <span class="mz-handset-view"><img src="img/Add-zakat.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 13 of 20: Add a Zakat type" style="aspect-ratio: 1080 / 2136;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -953,7 +965,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Zakat-details.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 14 of 20: Gold Zakat details" /></span>
+                  <span class="mz-handset-view"><img src="img/Zakat-details.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 14 of 20: Gold Zakat details" style="aspect-ratio: 1080 / 2136;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -965,7 +977,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Recovery-kit.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 15 of 20: Emergency recovery kit" /></span>
+                  <span class="mz-handset-view"><img src="img/Recovery-kit.png" width="1080" height="2136" loading="lazy" decoding="async" draggable="false" alt="Mizan screen 15 of 20: Emergency recovery kit" style="aspect-ratio: 1080 / 2136;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -977,7 +989,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Settings-01.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 16 of 20: Profile, theme & language" /></span>
+                  <span class="mz-handset-view"><img src="img/Settings-01.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 16 of 20: Profile, theme & language" style="aspect-ratio: 1080 / 1956;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -989,7 +1001,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Settings-02.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 17 of 20: Security preferences" /></span>
+                  <span class="mz-handset-view"><img src="img/Settings-02.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 17 of 20: Security preferences" style="aspect-ratio: 1080 / 1956;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -1001,7 +1013,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Settings-03.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 18 of 20: Security engine diagnostics" /></span>
+                  <span class="mz-handset-view"><img src="img/Settings-03.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 18 of 20: Security engine diagnostics" style="aspect-ratio: 1080 / 1956;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -1013,7 +1025,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Settings-04.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 19 of 20: Backup & optional cloud sync" /></span>
+                  <span class="mz-handset-view"><img src="img/Settings-04.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 19 of 20: Backup & optional cloud sync" style="aspect-ratio: 1080 / 1956;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -1025,7 +1037,7 @@
                 <span class="mz-handset-screen">
                   <span class="mz-handset-status" aria-hidden="true"><span class="font-monospace">9:41</span><span class="d-inline-flex gap-1"><i class="bi bi-wifi-off"></i><i class="bi bi-battery-full"></i></span></span>
                   <span class="mz-handset-cam" aria-hidden="true"></span>
-                  <span class="mz-handset-view"><img src="img/Settings-05.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 20 of 20: Notifications & daily alerts" /></span>
+                  <span class="mz-handset-view"><img src="img/Settings-05.png" width="1080" height="1956" loading="lazy" decoding="async" draggable="false" class="is-short" alt="Mizan screen 20 of 20: Notifications & daily alerts" style="aspect-ratio: 1080 / 1956;" /></span>
                   <span class="mz-handset-gesture" aria-hidden="true"></span>
                 </span>
               </span>
@@ -1283,19 +1295,19 @@
               <form class="mz-zb-add" id="mz-zb-add" data-mz-zb-add hidden>
                 <label class="mz-zb-field">
                   <span class="mz-label">Name</span>
-                  <input type="text" maxlength="24" placeholder="e.g. Gold bangles" required data-mz-zb-add-name>
+                  <input type="text" maxlength="24" placeholder="e.g. Gold bangles" required name="mz-zb-name" data-mz-zb-add-name>
                 </label>
                 <label class="mz-zb-field">
                   <span class="mz-label">Type</span>
-                  <select data-mz-zb-add-type><option value="gold">Gold</option><option value="silver">Silver</option></select>
+                  <select name="mz-zb-type" data-mz-zb-add-type><option value="gold">Gold</option><option value="silver">Silver</option></select>
                 </label>
                 <label class="mz-zb-field">
                   <span class="mz-label">Whose</span>
-                  <select data-mz-zb-add-owner><option>Me</option><option>Wife</option><option>Son</option><option>Daughter</option></select>
+                  <select name="mz-zb-owner" data-mz-zb-add-owner><option>Me</option><option>Wife</option><option>Son</option><option>Daughter</option></select>
                 </label>
                 <label class="mz-zb-field">
                   <span class="mz-label">Weight (g)</span>
-                  <input type="number" min="1" max="5000" step="1" value="100" required data-mz-zb-add-grams>
+                  <input type="number" min="1" max="5000" step="1" value="100" required name="mz-zb-grams" data-mz-zb-add-grams>
                 </label>
                 <div class="mz-zb-add-go">
                   <button type="submit" class="mz-btn mz-btn-primary mz-btn-sm" data-mz-cursor="Add"><i class="bi bi-check2"></i>Add &amp; track</button>
@@ -2001,6 +2013,8 @@
   <script src="../../assets/dist/js/mizan.js?v=16"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

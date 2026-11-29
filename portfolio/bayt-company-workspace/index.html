@@ -142,6 +142,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: Bayt's own violet (its active states and actions) to its royal blue (the app rail), on the
      portfolio's navy; --pf-tint is the product's pale canvas. The screens are 1920 x 1082 -->
@@ -184,7 +185,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -210,6 +211,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <div class="position-relative d-inline-flex">
@@ -394,7 +406,7 @@
               </div>
               <!-- light and dark, the same screen cut on the diagonal -->
               <div class="pf-stat">
-                <div class="pf-viz pf-viz-modes" aria-hidden="true"><img src="img/My%20Space.png" width="1920" height="1080" loading="lazy" alt=""><img src="img/My%20Space%20-%20Dark.png" width="1920" height="1080" loading="lazy" alt=""></div>
+                <div class="pf-viz pf-viz-modes" aria-hidden="true"><img src="img/My%20Space.png" width="1920" height="1080" loading="lazy" alt="" style="aspect-ratio: 1920 / 1080;"><img src="img/My%20Space%20-%20Dark.png" width="1920" height="1080" loading="lazy" alt="" style="aspect-ratio: 1920 / 1080;"></div>
                 <b data-pf-countup="8">8</b><span>Themes, in light and dark</span>
               </div>
             </div>
@@ -545,62 +557,62 @@
                     <button type="button" class="pf-spot" style="--x: 4%; --y: 86%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>The app switcher</b>Me, my team and the company apps, one click from anywhere.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/My%20Space%20-%20Dark.png" width="1920" height="1082" loading="lazy" alt="My Space in the dark theme">
+                    <img class="pf-shot-img" src="img/My%20Space%20-%20Dark.png" width="1920" height="1082" loading="lazy" alt="My Space in the dark theme" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Majlis.png" width="1920" height="1082" loading="lazy" alt="Majlis: the Corporate Security section space with its team, posts, poll and announcements">
+                    <img class="pf-shot-img" src="img/Majlis.png" width="1920" height="1082" loading="lazy" alt="Majlis: the Corporate Security section space with its team, posts, poll and announcements" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Post%20List.png" width="1920" height="1082" loading="lazy" alt="My posts, as a list with category, visibility and status">
+                    <img class="pf-shot-img" src="img/Post%20List.png" width="1920" height="1082" loading="lazy" alt="My posts, as a list with category, visibility and status" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Post%20Details.png" width="1920" height="1082" loading="lazy" alt="A post with its cover image, article and latest posts">
+                    <img class="pf-shot-img" src="img/Post%20Details.png" width="1920" height="1082" loading="lazy" alt="A post with its cover image, article and latest posts" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Create%20Post.png" width="1920" height="1082" loading="lazy" alt="Create a post with the editor, settings, categories, tags and featured image">
+                    <img class="pf-shot-img" src="img/Create%20Post.png" width="1920" height="1082" loading="lazy" alt="Create a post with the editor, settings, categories, tags and featured image" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 77%; --y: 27%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Who sees it</b>Only me, my team or everyone.</span></button>
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Page%20List.png" width="1920" height="1082" loading="lazy" alt="My pages as a list: title, author, last modified and status">
+                    <img class="pf-shot-img" src="img/Page%20List.png" width="1920" height="1082" loading="lazy" alt="My pages as a list: title, author, last modified and status" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Create%20Page.png" width="1920" height="1082" loading="lazy" alt="Create a new page with the editor and page settings">
+                    <img class="pf-shot-img" src="img/Create%20Page.png" width="1920" height="1082" loading="lazy" alt="Create a new page with the editor and page settings" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Page%20Buider.png" width="1920" height="1082" loading="lazy" alt="Page builder: sections and modules on the canvas, the module list on the left">
+                    <img class="pf-shot-img" src="img/Page%20Buider.png" width="1920" height="1082" loading="lazy" alt="Page builder: sections and modules on the canvas, the module list on the left" style="aspect-ratio: 1920 / 1082;">
                     <button type="button" class="pf-spot" style="--x: 9%; --y: 30%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Modules</b>Headings, text, images, tabs, FAQs and more.</span></button>
                     <button type="button" class="pf-spot" style="--x: 50%; --y: 50%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>The canvas</b>What you see is what gets published.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Page%20Buider%20-%20Modules.png" width="1920" height="1082" loading="lazy" alt="The module picker over the page builder">
+                    <img class="pf-shot-img" src="img/Page%20Buider%20-%20Modules.png" width="1920" height="1082" loading="lazy" alt="The module picker over the page builder" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Page%20Buider%20-%20Module%20Settings%20-%20Content.png" width="1920" height="1082" loading="lazy" alt="Accordion module settings, content tab">
+                    <img class="pf-shot-img" src="img/Page%20Buider%20-%20Module%20Settings%20-%20Content.png" width="1920" height="1082" loading="lazy" alt="Accordion module settings, content tab" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Page%20Buider%20-%20Module%20Settings%20-%20Design.png" width="1920" height="1082" loading="lazy" alt="Accordion module settings, design tab">
+                    <img class="pf-shot-img" src="img/Page%20Buider%20-%20Module%20Settings%20-%20Design.png" width="1920" height="1082" loading="lazy" alt="Accordion module settings, design tab" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Page%20Buider%20-%20Add%20new%20section.png" width="1920" height="1082" loading="lazy" alt="Insert section: a grid of column layouts">
+                    <img class="pf-shot-img" src="img/Page%20Buider%20-%20Add%20new%20section.png" width="1920" height="1082" loading="lazy" alt="Insert section: a grid of column layouts" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Menu%20Builder.png" width="1920" height="1082" loading="lazy" alt="Menu builder: pages, links and categories into the menu structure">
+                    <img class="pf-shot-img" src="img/Menu%20Builder.png" width="1920" height="1082" loading="lazy" alt="Menu builder: pages, links and categories into the menu structure" style="aspect-ratio: 1920 / 1082;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Page%20Details.png" width="1920" height="1082" loading="lazy" alt="A published personal page: about me, my approach, FAQs and contact">
+                    <img class="pf-shot-img" src="img/Page%20Details.png" width="1920" height="1082" loading="lazy" alt="A published personal page: about me, my approach, FAQs and contact" style="aspect-ratio: 1920 / 1082;">
                   </figure>
 
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 26.7%;">
-                    <img class="pf-shot-backdrop" src="img/My%20Space.png" width="1920" height="1082" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/My%20Space.png" width="1920" height="1082" loading="lazy" alt="" style="aspect-ratio: 1920 / 1082;">
                     <div class="pf-shot-pop">
-                      <img src="img/Moalwin%20-%20chat.png" width="512" height="716" loading="lazy" alt="Moalwin, the workspace copilot: Turns notes into a plan, drafts team updates and says what needs you today">
+                      <img src="img/Moalwin%20-%20chat.png" width="512" height="716" loading="lazy" alt="Moalwin, the workspace copilot: Turns notes into a plan, drafts team updates and says what needs you today" style="aspect-ratio: 512 / 716;">
                     </div>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 17.8%;">
-                    <img class="pf-shot-backdrop" src="img/My%20Space.png" width="1920" height="1082" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/My%20Space.png" width="1920" height="1082" loading="lazy" alt="" style="aspect-ratio: 1920 / 1082;">
                     <div class="pf-shot-pop">
-                      <img src="img/Notification.png" width="342" height="521" loading="lazy" alt="Notifications: What happened across the company apps, as it happens">
+                      <img src="img/Notification.png" width="342" height="521" loading="lazy" alt="Notifications: What happened across the company apps, as it happens" style="aspect-ratio: 342 / 521;">
                     </div>
                   </figure>
 
@@ -655,14 +667,14 @@
             <div class="pf-wb-group is-themes">
               <small>Theme <b data-pf-theme-name>Aurora</b></small>
               <ul class="pf-wb-themes" role="group" aria-label="Theme">
-              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Blue%20-%20Default.png" data-pf-theme-name="Aurora" data-pf-theme-color="#a78bfa" aria-pressed="true"><img src="img/geometric-decoration-blue%201.png" width="311" height="267" loading="lazy" alt=""><span>Aurora</span></button></li>
-              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue.png" data-pf-theme-name="Sky" data-pf-theme-color="#38bdf8" aria-pressed="false"><img src="img/geometric-decoration-light-blue%201.png" width="311" height="267" loading="lazy" alt=""><span>Sky</span></button></li>
-              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue-1.png" data-pf-theme-name="Violet" data-pf-theme-color="#8b5cf6" aria-pressed="false"><img src="img/geometric-decoration-purple%201.png" width="311" height="267" loading="lazy" alt=""><span>Violet</span></button></li>
-              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue-5.png" data-pf-theme-name="Lagoon" data-pf-theme-color="#2dd4bf" aria-pressed="false"><img src="img/geometric-decoration-teal%201.png" width="311" height="267" loading="lazy" alt=""><span>Lagoon</span></button></li>
-              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue-3.png" data-pf-theme-name="Emerald" data-pf-theme-color="#34d399" aria-pressed="false"><img src="img/geometric-decoration-green%201.png" width="311" height="267" loading="lazy" alt=""><span>Emerald</span></button></li>
-              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue-4.png" data-pf-theme-name="Amber" data-pf-theme-color="#fbbf24" aria-pressed="false"><img src="img/geometric-decoration-amber%201.png" width="311" height="267" loading="lazy" alt=""><span>Amber</span></button></li>
-              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue-2.png" data-pf-theme-name="Ruby" data-pf-theme-color="#f87171" aria-pressed="false"><img src="img/geometric-decoration-red%201.png" width="311" height="267" loading="lazy" alt=""><span>Ruby</span></button></li>
-              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue-6.png" data-pf-theme-name="Charcoal" data-pf-theme-color="#94a3b8" aria-pressed="false"><img src="img/geometric-decoration-charcoal%201.png" width="311" height="267" loading="lazy" alt=""><span>Charcoal</span></button></li>
+              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Blue%20-%20Default.png" data-pf-theme-name="Aurora" data-pf-theme-color="#a78bfa" aria-pressed="true"><img src="img/geometric-decoration-blue%201.png" width="311" height="267" loading="lazy" alt="" style="aspect-ratio: 311 / 267;"><span>Aurora</span></button></li>
+              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue.png" data-pf-theme-name="Sky" data-pf-theme-color="#38bdf8" aria-pressed="false"><img src="img/geometric-decoration-light-blue%201.png" width="311" height="267" loading="lazy" alt="" style="aspect-ratio: 311 / 267;"><span>Sky</span></button></li>
+              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue-1.png" data-pf-theme-name="Violet" data-pf-theme-color="#8b5cf6" aria-pressed="false"><img src="img/geometric-decoration-purple%201.png" width="311" height="267" loading="lazy" alt="" style="aspect-ratio: 311 / 267;"><span>Violet</span></button></li>
+              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue-5.png" data-pf-theme-name="Lagoon" data-pf-theme-color="#2dd4bf" aria-pressed="false"><img src="img/geometric-decoration-teal%201.png" width="311" height="267" loading="lazy" alt="" style="aspect-ratio: 311 / 267;"><span>Lagoon</span></button></li>
+              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue-3.png" data-pf-theme-name="Emerald" data-pf-theme-color="#34d399" aria-pressed="false"><img src="img/geometric-decoration-green%201.png" width="311" height="267" loading="lazy" alt="" style="aspect-ratio: 311 / 267;"><span>Emerald</span></button></li>
+              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue-4.png" data-pf-theme-name="Amber" data-pf-theme-color="#fbbf24" aria-pressed="false"><img src="img/geometric-decoration-amber%201.png" width="311" height="267" loading="lazy" alt="" style="aspect-ratio: 311 / 267;"><span>Amber</span></button></li>
+              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue-2.png" data-pf-theme-name="Ruby" data-pf-theme-color="#f87171" aria-pressed="false"><img src="img/geometric-decoration-red%201.png" width="311" height="267" loading="lazy" alt="" style="aspect-ratio: 311 / 267;"><span>Ruby</span></button></li>
+              <li><button type="button" class="pf-swatch al-corner al-border al-corner-all-8 al-border-1" data-pf-theme-pick data-pf-theme-src="img/Profile-Banner-Wrapper%20-%20Light%20Blue-6.png" data-pf-theme-name="Charcoal" data-pf-theme-color="#94a3b8" aria-pressed="false"><img src="img/geometric-decoration-charcoal%201.png" width="311" height="267" loading="lazy" alt="" style="aspect-ratio: 311 / 267;"><span>Charcoal</span></button></li>
               </ul>
             </div>
             <button type="button" class="pf-wbx-go" data-pf-wbx-go="steps"><span>Next: build a full page</span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
@@ -679,7 +691,7 @@
               <span class="pf-wb-seg" role="group" aria-label="Mode"><button type="button" data-pf-wb-mode="edit" aria-pressed="true"><i class="bi bi-pencil-square"></i>Edit</button><button type="button" data-pf-wb-mode="preview" aria-pressed="false"><i class="bi bi-eye"></i>Preview</button></span>
             </div>
             <div class="pf-wb-page">
-              <img class="pf-wb-banner" data-pf-theme-layer src="img/Profile-Banner-Wrapper%20-%20Blue%20-%20Default.png" width="1616" height="204" loading="lazy" alt="Profile banner in the Aurora theme">
+              <img class="pf-wb-banner" data-pf-theme-layer src="img/Profile-Banner-Wrapper%20-%20Blue%20-%20Default.png" width="1616" height="204" loading="lazy" alt="Profile banner in the Aurora theme" style="aspect-ratio: 1616 / 204;">
               <div class="pf-wb-grid" data-pf-wb-grid data-cols="3" data-pf-wb-start="team,post,poll,news,faq">
                 <p class="pf-wb-empty"><i class="bi bi-plus-square-dotted"></i>Drop a widget here</p>
               </div>
@@ -765,7 +777,7 @@
                 <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-roleview-title>Bayt &middot; Page builder &middot; Add a section</span></span>
               </div>
               <div class="pf-screen" data-pf-zoom>
-                <img class="pf-shot-img" data-pf-shot data-pf-roleview-img src="img/Page%20Buider%20-%20Add%20new%20section.png" width="1920" height="1081" loading="lazy" alt="Page builder, add a section">
+                <img class="pf-shot-img" data-pf-shot data-pf-roleview-img src="img/Page%20Buider%20-%20Add%20new%20section.png" width="1920" height="1081" loading="lazy" alt="Page builder, add a section" style="aspect-ratio: 1920 / 1081;">
                 <span class="pf-roleview-scan" aria-hidden="true"></span>
               </div>
             </div>
@@ -888,6 +900,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

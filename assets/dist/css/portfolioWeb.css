@@ -13975,7 +13975,7 @@ button:hover .pf-sla-hex {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-.pf-trip-fields label {
+.pf-trip-fields .pf-trip-field {
   display: grid;
   gap: 5px;
   min-width: 0;

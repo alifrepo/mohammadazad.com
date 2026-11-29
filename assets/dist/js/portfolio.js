@@ -119,6 +119,8 @@
       src: img ? img.getAttribute('src') : '',
       light: img ? img.dataset.pfLight || '' : '', // the light design, for projects made in both themes
       alt: img ? img.alt : '',
+      w: img ? +img.getAttribute('width') || 0 : 0, // the screen's size, so lazy thumbnails reserve their space
+      h: img ? +img.getAttribute('height') || 0 : 0,
       title: cap ? ($('h3', cap) || cap).textContent.trim() : '',
       role: cap ? cap.dataset.pfRole : '',
     };
@@ -289,7 +291,8 @@
       b.type = 'button';
       b.className = 'pf-thumb al-corner al-border al-corner-all-6 al-border-1 pf-role-' + g.role;
       b.setAttribute('aria-label', 'Screen ' + (i + 1) + ': ' + g.title);
-      b.innerHTML = '<img src="' + g.src + '" alt="" loading="lazy">';
+      const size = g.w && g.h ? ' width="' + g.w + '" height="' + g.h + '" style="aspect-ratio: ' + g.w + ' / ' + g.h + ';"' : '';
+      b.innerHTML = '<img src="' + g.src + '" alt="" loading="' + (size ? 'lazy' : 'eager') + '"' + size + '>';
       b.addEventListener('click', () => goToScreen(i));
       strip.appendChild(b);
       thumbs.push(b);
@@ -9359,7 +9362,7 @@
     function render() {
       const k = K[kind];
       tabs.forEach((b, i) => b.setAttribute('aria-selected', String(i === kind)));
-      fields.innerHTML = k.f.map((f) => '<label><span>' + f[0] + '</span><b class="al-corner al-border al-corner-all-6 al-border-1">' + f[1] + '</b></label>').join('');
+      fields.innerHTML = k.f.map((f) => '<div class="pf-trip-field"><span>' + f[0] + '</span><b class="al-corner al-border al-corner-all-6 al-border-1">' + f[1] + '</b></div>').join('');
       if (range) {
         range.max = k.max;
         if (Number(range.value) > k.max || !range.dataset.touched) range.value = k.max;

@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: Tickly's sky blue (its inbox folder) with the pink of its create button, on a deep navy;
      --pf-tint is the product's own pale blue. The screens are 1905 x 957 -->
@@ -183,7 +184,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -208,6 +209,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <div class="position-relative d-inline-flex">
@@ -518,49 +530,49 @@
                     <button type="button" class="pf-spot" style="--x: 7.2%; --y: 93.5%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Create ticket</b>Always one click away.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/ticket-listing-list-view.webp" width="1905" height="957" loading="lazy" alt="The inbox as a list">
+                    <img class="pf-shot-img" src="img/ticket-listing-list-view.webp" width="1905" height="957" loading="lazy" alt="The inbox as a list" style="aspect-ratio: 1905 / 957;">
                     <button type="button" class="pf-spot" style="--x: 68.5%; --y: 7%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Switch view</b>Cards or list.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/empty-state.webp" width="1905" height="957" loading="lazy" alt="An empty folder">
+                    <img class="pf-shot-img" src="img/empty-state.webp" width="1905" height="957" loading="lazy" alt="An empty folder" style="aspect-ratio: 1905 / 957;">
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/ticket-create-01.webp" width="1905" height="957" loading="lazy" alt="Creating a ticket: categories">
+                    <img class="pf-shot-img" src="img/ticket-create-01.webp" width="1905" height="957" loading="lazy" alt="Creating a ticket: categories" style="aspect-ratio: 1905 / 957;">
                     <button type="button" class="pf-spot" style="--x: 39.5%; --y: 25.5%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Category</b>Network, access control, applications, IT services, CCTV.</span></button>
                     <button type="button" class="pf-spot" style="--x: 62.3%; --y: 19%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Three steps</b>The dots show where you are.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/ticket-create-02.webp" width="1905" height="957" loading="lazy" alt="Creating a ticket: sub category">
+                    <img class="pf-shot-img" src="img/ticket-create-02.webp" width="1905" height="957" loading="lazy" alt="Creating a ticket: sub category" style="aspect-ratio: 1905 / 957;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/ticket-create-03.webp" width="1905" height="957" loading="lazy" alt="Creating a ticket: building and floor">
+                    <img class="pf-shot-img" src="img/ticket-create-03.webp" width="1905" height="957" loading="lazy" alt="Creating a ticket: building and floor" style="aspect-ratio: 1905 / 957;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/ticket-create-04.webp" width="1905" height="957" loading="lazy" alt="Creating a ticket: floor">
+                    <img class="pf-shot-img" src="img/ticket-create-04.webp" width="1905" height="957" loading="lazy" alt="Creating a ticket: floor" style="aspect-ratio: 1905 / 957;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/ticket-create-05.webp" width="1905" height="957" loading="lazy" alt="Creating a ticket: date, details and attachments">
+                    <img class="pf-shot-img" src="img/ticket-create-05.webp" width="1905" height="957" loading="lazy" alt="Creating a ticket: date, details and attachments" style="aspect-ratio: 1905 / 957;">
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/ticket-details.webp" width="1905" height="957" loading="lazy" alt="A ticket&rsquo;s details">
+                    <img class="pf-shot-img" src="img/ticket-details.webp" width="1905" height="957" loading="lazy" alt="A ticket&rsquo;s details" style="aspect-ratio: 1905 / 957;">
                     <button type="button" class="pf-spot" style="--x: 57.5%; --y: 91%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Complete or forward</b>The two ways it moves on.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/ticket-details-transaction.webp" width="1905" height="957" loading="lazy" alt="A ticket&rsquo;s transactions">
+                    <img class="pf-shot-img" src="img/ticket-details-transaction.webp" width="1905" height="957" loading="lazy" alt="A ticket&rsquo;s transactions" style="aspect-ratio: 1905 / 957;">
                     <button type="button" class="pf-spot" style="--x: 62.5%; --y: 9.5%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Details</b>Back to the ticket.</span></button>
                     <button type="button" class="pf-spot" style="--x: 62.9%; --y: 20%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Closed</b>With the date and time.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/ticket-forward.webp" width="1905" height="957" loading="lazy" alt="Forwarding a ticket">
+                    <img class="pf-shot-img" src="img/ticket-forward.webp" width="1905" height="957" loading="lazy" alt="Forwarding a ticket" style="aspect-ratio: 1905 / 957;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/ticket-confirm-completion.webp" width="1905" height="957" loading="lazy" alt="Confirming completion">
+                    <img class="pf-shot-img" src="img/ticket-confirm-completion.webp" width="1905" height="957" loading="lazy" alt="Confirming completion" style="aspect-ratio: 1905 / 957;">
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/team-activity.webp" width="1905" height="957" loading="lazy" alt="Team activity">
+                    <img class="pf-shot-img" src="img/team-activity.webp" width="1905" height="957" loading="lazy" alt="Team activity" style="aspect-ratio: 1905 / 957;">
                   </figure>
 
                   <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
@@ -681,6 +693,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

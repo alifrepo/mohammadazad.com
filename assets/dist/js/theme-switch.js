@@ -39,7 +39,7 @@
       }
     });
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", isDark ? "#000e23" : "#f5fffb");
+    if (meta) meta.setAttribute("content", isDark ? "#000e23" : "#e9fef6");
   }
 
   function applyTheme(theme) {

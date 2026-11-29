@@ -90,7 +90,8 @@ $bad: '255, 84, 104';
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  label {
+  // read-only mock fields (no inputs), so they are divs, not labels
+  .pf-trip-field {
     display: grid;
     gap: 5px;
     min-width: 0;

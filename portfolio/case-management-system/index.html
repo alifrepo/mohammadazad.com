@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: the product's azure (its rail runs #00b2ff to #017ef7) to the deeper blue of its active states,
      on the portfolio's navy; --pf-tint is the product's pale blue canvas. The screens are 1920 x 965 -->
@@ -183,7 +184,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -208,6 +209,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <div class="position-relative d-inline-flex">
@@ -580,102 +592,102 @@
                     <button type="button" class="pf-spot" style="--x: 97.4%; --y: 17%;"><span>4</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Inbox, outbox, archive</b>The same three boxes for every role.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/admin/Admin%20-%20Outbox.png" width="1920" height="965" loading="lazy" alt="The outbox: case cards sent on, each with its status and SLA">
+                    <img class="pf-shot-img" src="img/admin/Admin%20-%20Outbox.png" width="1920" height="965" loading="lazy" alt="The outbox: case cards sent on, each with its status and SLA" style="aspect-ratio: 1920 / 965;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/admin/Add%20Report.png" width="1920" height="965" loading="lazy" alt="Add a report: classification, sensitivity, importance, source, the reporters, the reported and attachments">
+                    <img class="pf-shot-img" src="img/admin/Add%20Report.png" width="1920" height="965" loading="lazy" alt="Add a report: classification, sensitivity, importance, source, the reporters, the reported and attachments" style="aspect-ratio: 1920 / 965;">
                     <button type="button" class="pf-spot" style="--x: 8.9%; --y: 9.7%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Classify it</b>Corruption, abuse of office, policy breaches and more.</span></button>
                     <button type="button" class="pf-spot" style="--x: 63%; --y: 46%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Both sides</b>Who reported it and who it is about, internal or external.</span></button>
                     <button type="button" class="pf-spot" style="--x: 89.5%; --y: 89.7%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Send it on</b>Straight to the section manager, or saved as a draft.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/admin/Report%20Details.png" width="1920" height="965" loading="lazy" alt="A case: its details, the report, attachments, the reporters and the reported">
+                    <img class="pf-shot-img" src="img/admin/Report%20Details.png" width="1920" height="965" loading="lazy" alt="A case: its details, the report, attachments, the reporters and the reported" style="aspect-ratio: 1920 / 965;">
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 30%;">
-                    <img class="pf-shot-backdrop" src="img/admin/Admin%20-%20Report%20Details%20-%20with%20interviews%20&amp;%20add%20recommendation.png" width="1920" height="965" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/admin/Admin%20-%20Report%20Details%20-%20with%20interviews%20&amp;%20add%20recommendation.png" width="1920" height="965" loading="lazy" alt="" style="aspect-ratio: 1920 / 965;">
                     <div class="pf-shot-pop">
-                      <img src="img/admin/Add%20recommendations%20-%20Modal.png" width="775" height="717" loading="lazy" alt="Add a recommendation: After the decision: what should change, with files">
+                      <img src="img/admin/Add%20recommendations%20-%20Modal.png" width="775" height="717" loading="lazy" alt="Add a recommendation: After the decision: what should change, with files" style="aspect-ratio: 775 / 717;">
                     </div>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/admin/Admin%20-%20Report%20Details%20-%20with%20interviews%20&amp;%20recommendation.png" width="1920" height="965" loading="lazy" alt="A closed case with its recommendations, ready to archive or re-open">
+                    <img class="pf-shot-img" src="img/admin/Admin%20-%20Report%20Details%20-%20with%20interviews%20&amp;%20recommendation.png" width="1920" height="965" loading="lazy" alt="A closed case with its recommendations, ready to archive or re-open" style="aspect-ratio: 1920 / 965;">
                     <button type="button" class="pf-spot" style="--x: 51%; --y: 17.2%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Closed</b>The status and the dates it was sent, closed and approved.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/admin/Admin%20-%20Archived.png" width="1920" height="965" loading="lazy" alt="The archive: closed case cards">
+                    <img class="pf-shot-img" src="img/admin/Admin%20-%20Archived.png" width="1920" height="965" loading="lazy" alt="The archive: closed case cards" style="aspect-ratio: 1920 / 965;">
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/manager/Manger%20-%20Inbox.png" width="1920" height="965" loading="lazy" alt="The section manager inbox">
+                    <img class="pf-shot-img" src="img/manager/Manger%20-%20Inbox.png" width="1920" height="965" loading="lazy" alt="The section manager inbox" style="aspect-ratio: 1920 / 965;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/manager/Manager%20-%20Report%20Details%20-%20without%20interviews-1.png" width="1920" height="965" loading="lazy" alt="Assigning a case: the start and end dates, the SLA days, teams and instructions">
+                    <img class="pf-shot-img" src="img/manager/Manager%20-%20Report%20Details%20-%20without%20interviews-1.png" width="1920" height="965" loading="lazy" alt="Assigning a case: the start and end dates, the SLA days, teams and instructions" style="aspect-ratio: 1920 / 965;">
                     <button type="button" class="pf-spot" style="--x: 73%; --y: 45%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Add a team</b>One or more teams, each with its leader.</span></button>
                     <button type="button" class="pf-spot" style="--x: 66%; --y: 95.5%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Return or close</b>Even before it starts, with a note.</span></button>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 46%;">
-                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20without%20interviews-1.png" width="1920" height="965" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20without%20interviews-1.png" width="1920" height="965" loading="lazy" alt="" style="aspect-ratio: 1920 / 965;">
                     <div class="pf-shot-pop">
-                      <img src="img/manager/Manager%20-%20Add%20Team%20-%20Modal.png" width="1124" height="900" loading="lazy" alt="Build a team: Pick members, mark the leader and see how many cases each already holds">
+                      <img src="img/manager/Manager%20-%20Add%20Team%20-%20Modal.png" width="1124" height="900" loading="lazy" alt="Build a team: Pick members, mark the leader and see how many cases each already holds" style="aspect-ratio: 1124 / 900;">
                     </div>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 30%;">
-                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20without%20interviews-2.png" width="1920" height="965" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20without%20interviews-2.png" width="1920" height="965" loading="lazy" alt="" style="aspect-ratio: 1920 / 965;">
                     <div class="pf-shot-pop">
-                      <img src="img/manager/Team%20Member%20List%20modal.png" width="656" height="571" loading="lazy" alt="Who is on it: The team’s members and their open cases, the leader starred">
+                      <img src="img/manager/Team%20Member%20List%20modal.png" width="656" height="571" loading="lazy" alt="Who is on it: The team’s members and their open cases, the leader starred" style="aspect-ratio: 656 / 571;">
                     </div>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews.png" width="1920" height="965" loading="lazy" alt="A case with the final report and the action log, and the close, return and reassign actions">
+                    <img class="pf-shot-img" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews.png" width="1920" height="965" loading="lazy" alt="A case with the final report and the action log, and the close, return and reassign actions" style="aspect-ratio: 1920 / 965;">
                     <button type="button" class="pf-spot" style="--x: 89.6%; --y: 9.5%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Action log</b>Every step, with who and when.</span></button>
                     <button type="button" class="pf-spot" style="--x: 53%; --y: 58.4%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>SLA</b>Turns red when the team runs late.</span></button>
                     <button type="button" class="pf-spot" style="--x: 83%; --y: 95.5%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Decide</b>Reassign, close or return.</span></button>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 31%;">
-                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews.png" width="1920" height="965" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews.png" width="1920" height="965" loading="lazy" alt="" style="aspect-ratio: 1920 / 965;">
                     <div class="pf-shot-pop">
-                      <img src="img/manager/Manager%20-%20Team%20Report%20Details%20-%20Modal.png" width="1124" height="1556" loading="lazy" alt="Read the team’s report: Actions, searches, field visits, reports and interviews, in one view">
+                      <img src="img/manager/Manager%20-%20Team%20Report%20Details%20-%20Modal.png" width="1124" height="1556" loading="lazy" alt="Read the team’s report: Actions, searches, field visits, reports and interviews, in one view" style="aspect-ratio: 1124 / 1556;">
                     </div>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 30%;">
-                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews.png" width="1920" height="965" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews.png" width="1920" height="965" loading="lazy" alt="" style="aspect-ratio: 1920 / 965;">
                     <div class="pf-shot-pop">
-                      <img src="img/manager/Return%20Report%20modal.png" width="656" height="571" loading="lazy" alt="Return it, with a note: Back to the team, saying what is missing">
+                      <img src="img/manager/Return%20Report%20modal.png" width="656" height="571" loading="lazy" alt="Return it, with a note: Back to the team, saying what is missing" style="aspect-ratio: 656 / 571;">
                     </div>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 30%;">
-                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews.png" width="1920" height="965" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews.png" width="1920" height="965" loading="lazy" alt="" style="aspect-ratio: 1920 / 965;">
                     <div class="pf-shot-pop">
-                      <img src="img/manager/Close%20Report%20modal.png" width="656" height="571" loading="lazy" alt="Close it, with a reason: A reason and the recommendations that go with it">
+                      <img src="img/manager/Close%20Report%20modal.png" width="656" height="571" loading="lazy" alt="Close it, with a reason: A reason and the recommendations that go with it" style="aspect-ratio: 656 / 571;">
                     </div>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews%20-%20Re-Open.png" width="1920" height="965" loading="lazy" alt="A re-opened case with its earlier report and log">
+                    <img class="pf-shot-img" src="img/manager/Manager%20-%20Report%20Details%20-%20with%20interviews%20-%20Re-Open.png" width="1920" height="965" loading="lazy" alt="A re-opened case with its earlier report and log" style="aspect-ratio: 1920 / 965;">
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/team/Team%20-%20Inbox.png" width="1920" height="965" loading="lazy" alt="The investigation team inbox">
+                    <img class="pf-shot-img" src="img/team/Team%20-%20Inbox.png" width="1920" height="965" loading="lazy" alt="The investigation team inbox" style="aspect-ratio: 1920 / 965;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/team/Team%20-%20Report%20Updates.png" width="1920" height="965" loading="lazy" alt="The team working a case: actions, digital search, field visits, uploaded reports and the investigation">
+                    <img class="pf-shot-img" src="img/team/Team%20-%20Report%20Updates.png" width="1920" height="965" loading="lazy" alt="The team working a case: actions, digital search, field visits, uploaded reports and the investigation" style="aspect-ratio: 1920 / 965;">
                     <button type="button" class="pf-spot" style="--x: 90.6%; --y: 31%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Searches and visits</b>Counted, with their files.</span></button>
                     <button type="button" class="pf-spot" style="--x: 73%; --y: 68%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Interviews</b>One per person, both sides.</span></button>
                     <button type="button" class="pf-spot" style="--x: 88.5%; --y: 95.5%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Report up</b>To the section manager.</span></button>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 36%;">
-                    <img class="pf-shot-backdrop" src="img/team/Team%20-%20Report%20Updates.png" width="1920" height="965" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/team/Team%20-%20Report%20Updates.png" width="1920" height="965" loading="lazy" alt="" style="aspect-ratio: 1920 / 965;">
                     <div class="pf-shot-pop">
-                      <img src="img/team/Team%20-%20Add%20Interview%20-%20Modal.png" width="1124" height="1271" loading="lazy" alt="Interview both sides: Internal or external, question by question, with files">
+                      <img src="img/team/Team%20-%20Add%20Interview%20-%20Modal.png" width="1124" height="1271" loading="lazy" alt="Interview both sides: Internal or external, question by question, with files" style="aspect-ratio: 1124 / 1271;">
                     </div>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 31%;">
-                    <img class="pf-shot-backdrop" src="img/team/Team%20-%20Team%20-%20Report%20Details.png" width="1920" height="965" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/team/Team%20-%20Team%20-%20Report%20Details.png" width="1920" height="965" loading="lazy" alt="" style="aspect-ratio: 1920 / 965;">
                     <div class="pf-shot-pop">
-                      <img src="img/team/Team%20-%20Interview%20Details%20-%20Modal.png" width="1124" height="1556" loading="lazy" alt="An interview, on record: Who was heard, why, every answer and the files">
+                      <img src="img/team/Team%20-%20Interview%20Details%20-%20Modal.png" width="1124" height="1556" loading="lazy" alt="An interview, on record: Who was heard, why, every answer and the files" style="aspect-ratio: 1124 / 1556;">
                     </div>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/team/Team%20-%20Team%20-%20Report%20Details.png" width="1920" height="965" loading="lazy" alt="The team report as submitted: actions, searches, visits, uploaded reports and interviews">
+                    <img class="pf-shot-img" src="img/team/Team%20-%20Team%20-%20Report%20Details.png" width="1920" height="965" loading="lazy" alt="The team report as submitted: actions, searches, visits, uploaded reports and interviews" style="aspect-ratio: 1920 / 965;">
                   </figure>
 
                   <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
@@ -797,6 +809,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: iRecord blue to violet on the portfolio's navy; --pf-tint is the product's own canvas -->
 <body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #3d8bff; --pf-accent-rgb: 61, 139, 255; --pf-accent-2: #9d8cff; --pf-on-accent: #021431; --pf-tint: #c9d4f3;">
@@ -183,7 +184,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -208,6 +209,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <!-- the full shot set lives on Dribbble -->
@@ -483,89 +495,89 @@
                     <button type="button" class="pf-spot" style="--x: 46.9%; --y: 15.2%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Their numbers only</b>Requests, assets and renewals.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/requester-products.png" width="1920" height="920" loading="lazy" alt="Product cards with status filters">
+                    <img class="pf-shot-img" src="img/requester-products.png" width="1920" height="920" loading="lazy" alt="Product cards with status filters" style="aspect-ratio: 1920 / 920;">
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot>
-                    <img class="pf-shot-backdrop" src="img/requester-requests.png" width="1920" height="920" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/requester-requests.png" width="1920" height="920" loading="lazy" alt="" style="aspect-ratio: 1920 / 920;">
                     <div class="pf-shot-pop">
-                      <img src="img/add-request.png" width="1374" height="848" loading="lazy" alt="New request pop-up">
+                      <img src="img/add-request.png" width="1374" height="848" loading="lazy" alt="New request pop-up" style="aspect-ratio: 1374 / 848;">
                       <button type="button" class="pf-spot" style="--x: 63.5%; --y: 24.8%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>From &rarr; To</b>Where the items move.</span></button>
                       <button type="button" class="pf-spot" style="--x: 61.9%; --y: 70.8%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Asset list</b>Tag, serial and condition.</span></button>
                     </div>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/requester-requests.png" width="1920" height="920" loading="lazy" alt="Request cards marked new, approved or rejected">
+                    <img class="pf-shot-img" src="img/requester-requests.png" width="1920" height="920" loading="lazy" alt="Request cards marked new, approved or rejected" style="aspect-ratio: 1920 / 920;">
                   </figure>
 
                   <!-- approver -->
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/requests.png" width="1920" height="920" loading="lazy" alt="Request queue">
+                    <img class="pf-shot-img" src="img/requests.png" width="1920" height="920" loading="lazy" alt="Request queue" style="aspect-ratio: 1920 / 920;">
                     <button type="button" class="pf-spot" style="--x: 45.3%; --y: 9.2%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Live counts</b>Filter by status in one click.</span></button>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot>
-                    <img class="pf-shot-backdrop" src="img/requests.png" width="1920" height="920" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/requests.png" width="1920" height="920" loading="lazy" alt="" style="aspect-ratio: 1920 / 920;">
                     <div class="pf-shot-pop">
-                      <img src="img/request-details.png" width="1374" height="848" loading="lazy" alt="Request details with reject, return and approve">
+                      <img src="img/request-details.png" width="1374" height="848" loading="lazy" alt="Request details with reject, return and approve" style="aspect-ratio: 1374 / 848;">
                       <button type="button" class="pf-spot" style="--x: 15%; --y: 93.4%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Three outcomes</b>Reject, return, approve.</span></button>
                       <button type="button" class="pf-spot" style="--x: 63.3%; --y: 75.5%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Transaction log</b>Who did what, and when.</span></button>
                     </div>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot>
-                    <img class="pf-shot-backdrop" src="img/requests.png" width="1920" height="920" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/requests.png" width="1920" height="920" loading="lazy" alt="" style="aspect-ratio: 1920 / 920;">
                     <div class="pf-shot-pop" style="--pf-pop-w: 41.2%;">
-                      <img src="img/add-comments.png" width="791" height="564" loading="lazy" alt="Add comments pop-up">
+                      <img src="img/add-comments.png" width="791" height="564" loading="lazy" alt="Add comments pop-up" style="aspect-ratio: 791 / 564;">
                       <button type="button" class="pf-spot" style="--x: 19.2%; --y: 90.2%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Cut-out tab</b>The shape is pure CSS.</span></button>
                     </div>
                   </figure>
 
                   <!-- store keeper -->
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/store-keeper-dashboard.png" width="1920" height="920" loading="lazy" alt="Store keeper dashboard">
+                    <img class="pf-shot-img" src="img/store-keeper-dashboard.png" width="1920" height="920" loading="lazy" alt="Store keeper dashboard" style="aspect-ratio: 1920 / 920;">
                     <button type="button" class="pf-spot" style="--x: 84.4%; --y: 81.5%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>SLA</b>Within or crossed, at a glance.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/store-keeper-requests.png" width="1920" height="920" loading="lazy" alt="Requests for the store">
+                    <img class="pf-shot-img" src="img/store-keeper-requests.png" width="1920" height="920" loading="lazy" alt="Requests for the store" style="aspect-ratio: 1920 / 920;">
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot>
-                    <img class="pf-shot-backdrop" src="img/store-keeper-requests.png" width="1920" height="920" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/store-keeper-requests.png" width="1920" height="920" loading="lazy" alt="" style="aspect-ratio: 1920 / 920;">
                     <div class="pf-shot-pop">
-                      <img src="img/store-keeper-request-details.png" width="1374" height="848" loading="lazy" alt="Request details with return and complete">
+                      <img src="img/store-keeper-request-details.png" width="1374" height="848" loading="lazy" alt="Request details with return and complete" style="aspect-ratio: 1374 / 848;">
                       <button type="button" class="pf-spot" style="--x: 15%; --y: 93.4%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Close the loop</b>Return or complete.</span></button>
                     </div>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/store-keeper-products.png" width="1920" height="920" loading="lazy" alt="Stock filtered by status">
+                    <img class="pf-shot-img" src="img/store-keeper-products.png" width="1920" height="920" loading="lazy" alt="Stock filtered by status" style="aspect-ratio: 1920 / 920;">
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot>
-                    <img class="pf-shot-backdrop" src="img/store-keeper-products.png" width="1920" height="920" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/store-keeper-products.png" width="1920" height="920" loading="lazy" alt="" style="aspect-ratio: 1920 / 920;">
                     <div class="pf-shot-pop">
-                      <img src="img/store-keeper-product-details.png" width="1374" height="848" loading="lazy" alt="Read-only product details">
+                      <img src="img/store-keeper-product-details.png" width="1374" height="848" loading="lazy" alt="Read-only product details" style="aspect-ratio: 1374 / 848;">
                       <button type="button" class="pf-spot" style="--x: 63.3%; --y: 59%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Read-only</b>Health without edit rights.</span></button>
                     </div>
                   </figure>
 
                   <!-- admin -->
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/dashboard.png" width="1920" height="920" loading="lazy" alt="Admin dashboard">
+                    <img class="pf-shot-img" src="img/dashboard.png" width="1920" height="920" loading="lazy" alt="Admin dashboard" style="aspect-ratio: 1920 / 920;">
                     <button type="button" class="pf-spot" style="--x: 31.8%; --y: 16.3%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Criticality</b>Risk as bars, read in a second.</span></button>
                     <button type="button" class="pf-spot" style="--x: 28.5%; --y: 78%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Health</b>Stock condition as one reading.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/products.png" width="1920" height="920" loading="lazy" alt="All products with status">
+                    <img class="pf-shot-img" src="img/products.png" width="1920" height="920" loading="lazy" alt="All products with status" style="aspect-ratio: 1920 / 920;">
                     <button type="button" class="pf-spot" style="--x: 21.2%; --y: 22.6%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Status chips</b>In store, in use, damaged, expired.</span></button>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot>
-                    <img class="pf-shot-backdrop" src="img/products.png" width="1920" height="920" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/products.png" width="1920" height="920" loading="lazy" alt="" style="aspect-ratio: 1920 / 920;">
                     <div class="pf-shot-pop">
-                      <img src="img/add-product.png" width="1374" height="848" loading="lazy" alt="Add product pop-up">
+                      <img src="img/add-product.png" width="1374" height="848" loading="lazy" alt="Add product pop-up" style="aspect-ratio: 1374 / 848;">
                       <button type="button" class="pf-spot" style="--x: 16.5%; --y: 17.9%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Type switch</b>Hardware, software, contract.</span></button>
                       <button type="button" class="pf-spot" style="--x: 62.6%; --y: 51.9%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Unit rows</b>One row per serial number.</span></button>
                     </div>
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot>
-                    <img class="pf-shot-backdrop" src="img/products.png" width="1920" height="920" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/products.png" width="1920" height="920" loading="lazy" alt="" style="aspect-ratio: 1920 / 920;">
                     <div class="pf-shot-pop">
-                      <img src="img/product-details.png" width="1374" height="848" loading="lazy" alt="Product details with edit and delete">
+                      <img src="img/product-details.png" width="1374" height="848" loading="lazy" alt="Product details with edit and delete" style="aspect-ratio: 1374 / 848;">
                       <button type="button" class="pf-spot" style="--x: 63.3%; --y: 59%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Unit health</b>Status, condition, life span.</span></button>
                       <button type="button" class="pf-spot" style="--x: 21.8%; --y: 93.4%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Admin only</b>Edit and delete.</span></button>
                     </div>
@@ -748,6 +760,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

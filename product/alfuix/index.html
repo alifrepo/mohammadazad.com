@@ -263,6 +263,7 @@
     <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
     <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <body class="overflow-x-hidden ax-has-tabbar">
 
@@ -305,7 +306,7 @@
   <!-- start header -->
   <header class="ax-chrome position-sticky top-0 z-3 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10">
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -347,6 +348,17 @@
         <!-- end page navs -->
 
         <!-- same clip button as the hero CTA (corner brackets, bottom tab, volt trapezoid) -->
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
+
         <div class="col-auto">
           <div class="ax-header-cta position-relative d-inline-flex">
             <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
@@ -1454,7 +1466,7 @@
 
             <div class="d-flex align-items-center gap-3 mb-4" data-ax-cut>
               <span class="ax-maker-photo al-w-75 al-hexa-alt al-hexa-alt-border al-border-2 al-border-primary-50 flex-shrink-0">
-                <img src="../../assets/img/mohammad-azad-photo.jpeg" alt="Mohammad Azad" width="75" height="87" loading="lazy" />
+                <img src="../../assets/img/mohammad-azad-photo.jpeg" alt="Mohammad Azad" width="75" height="87" loading="lazy" style="aspect-ratio: 75 / 87;" />
               </span>
               <div>
                 <strong class="d-block al-fs-18">Mohammad Azad</strong>
@@ -1731,6 +1743,8 @@
   <script src="../../assets/dist/js/alfuix.js?v=3"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

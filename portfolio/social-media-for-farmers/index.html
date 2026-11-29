@@ -142,6 +142,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: crop green to wheat gold on the portfolio's navy; --pf-tint is the app's own light canvas.
      pf-phones-classic: the screens were designed at 375 x 667, so the phones have a forehead and a home button -->
@@ -185,7 +186,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -210,6 +211,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <!-- back to the rest of the work -->
@@ -485,33 +497,33 @@
             <div class="pf-tour-view">
               <div class="pf-rail" data-pf-rail data-pf-zoom>
                 <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/splash.png" width="375" height="667" alt="Splash: the Mahavedh logo over weather icons, weather and crop information on your fingertips"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/select-language.png" width="375" height="667" loading="lazy" alt="Select language: English, Hindi or Marathi"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/login.png" width="375" height="667" loading="lazy" alt="Sign in with a mobile number and an OTP"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/feed-interests.png" width="375" height="667" loading="lazy" alt="Pick interests: crops and topics for the feed"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/select-language.png" width="375" height="667" loading="lazy" alt="Select language: English, Hindi or Marathi" style="aspect-ratio: 375 / 667;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/login.png" width="375" height="667" loading="lazy" alt="Sign in with a mobile number and an OTP" style="aspect-ratio: 375 / 667;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/feed-interests.png" width="375" height="667" loading="lazy" alt="Pick interests: crops and topics for the feed" style="aspect-ratio: 375 / 667;"></div></div></figure>
 
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/dashboard.png" width="375" height="1294" loading="lazy" alt="Home feed with posts, photos, likes, comments and reposts"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/post-details.png" width="375" height="1224" loading="lazy" alt="A post with its likes, comments and replies; the author is marked"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/profile.png" width="375" height="902" loading="lazy" alt="A farmer's profile with followers, posts and a follow button"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/network.png" width="375" height="667" loading="lazy" alt="My network: following and followers"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/dashboard.png" width="375" height="1294" loading="lazy" alt="Home feed with posts, photos, likes, comments and reposts" style="aspect-ratio: 375 / 1294;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/post-details.png" width="375" height="1224" loading="lazy" alt="A post with its likes, comments and replies; the author is marked" style="aspect-ratio: 375 / 1224;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/profile.png" width="375" height="902" loading="lazy" alt="A farmer's profile with followers, posts and a follow button" style="aspect-ratio: 375 / 902;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/network.png" width="375" height="667" loading="lazy" alt="My network: following and followers" style="aspect-ratio: 375 / 667;"></div></div></figure>
 
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/mandi-live.png" width="375" height="667" loading="lazy" alt="Mandi live: price per quintal and its change for each crop"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/mandi-filter.png" width="375" height="667" loading="lazy" alt="Mandi filter: state, district, market and crop"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/mandi-live.png" width="375" height="667" loading="lazy" alt="Mandi live: price per quintal and its change for each crop" style="aspect-ratio: 375 / 667;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/mandi-filter.png" width="375" height="667" loading="lazy" alt="Mandi filter: state, district, market and crop" style="aspect-ratio: 375 / 667;"></div></div></figure>
 
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/farms.png" width="375" height="667" loading="lazy" alt="My farms, each with its crop, and add farm"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/add-farm-2-map.png" width="375" height="667" loading="lazy" alt="Add farm, step 2: mark the farm's edge on a satellite map"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/weather-details.png" width="375" height="667" loading="lazy" alt="Weather details for the day with wind, humidity and rain"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/aws-map.png" width="375" height="667" loading="lazy" alt="Automatic weather stations on a map of the state"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/farms.png" width="375" height="667" loading="lazy" alt="My farms, each with its crop, and add farm" style="aspect-ratio: 375 / 667;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/add-farm-2-map.png" width="375" height="667" loading="lazy" alt="Add farm, step 2: mark the farm's edge on a satellite map" style="aspect-ratio: 375 / 667;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/weather-details.png" width="375" height="667" loading="lazy" alt="Weather details for the day with wind, humidity and rain" style="aspect-ratio: 375 / 667;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/aws-map.png" width="375" height="667" loading="lazy" alt="Automatic weather stations on a map of the state" style="aspect-ratio: 375 / 667;"></div></div></figure>
 
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/advisory.png" width="375" height="667" loading="lazy" alt="Crop advisory list, crop by crop with date and place"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/advisory-details.png" width="375" height="1213" loading="lazy" alt="Advisory details with questions and answers from crop experts"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/nutrition-calculator.png" width="375" height="667" loading="lazy" alt="Nutrition calculator: crop, phase and land area, then the fertiliser doses"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/advisory.png" width="375" height="667" loading="lazy" alt="Crop advisory list, crop by crop with date and place" style="aspect-ratio: 375 / 667;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/advisory-details.png" width="375" height="1213" loading="lazy" alt="Advisory details with questions and answers from crop experts" style="aspect-ratio: 375 / 1213;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/nutrition-calculator.png" width="375" height="667" loading="lazy" alt="Nutrition calculator: crop, phase and land area, then the fertiliser doses" style="aspect-ratio: 375 / 667;"></div></div></figure>
 
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/schemes.png" width="375" height="1177" loading="lazy" alt="Government schemes, each to share or apply for"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/scheme-details.png" width="375" height="667" loading="lazy" alt="Scheme details with check eligibility, rules and apply"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/loans.png" width="375" height="1177" loading="lazy" alt="Crop loans list"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/schemes.png" width="375" height="1177" loading="lazy" alt="Government schemes, each to share or apply for" style="aspect-ratio: 375 / 1177;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/scheme-details.png" width="375" height="667" loading="lazy" alt="Scheme details with check eligibility, rules and apply" style="aspect-ratio: 375 / 667;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/loans.png" width="375" height="1177" loading="lazy" alt="Crop loans list" style="aspect-ratio: 375 / 1177;"></div></div></figure>
 
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/customize-3.png" width="375" height="667" loading="lazy" alt="Customise your dashboard: switch each part of the home on or off"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/account.png" width="375" height="667" loading="lazy" alt="My account: interests, network, SMS alerts, dark mode and language"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/customize-3.png" width="375" height="667" loading="lazy" alt="Customise your dashboard: switch each part of the home on or off" style="aspect-ratio: 375 / 667;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/account.png" width="375" height="667" loading="lazy" alt="My account: interests, network, SMS alerts, dark mode and language" style="aspect-ratio: 375 / 667;"></div></div></figure>
               </div>
 
               <div class="pf-rail-bar">
@@ -731,6 +743,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

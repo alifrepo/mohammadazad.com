@@ -3,6 +3,7 @@
  * listing the site's main destinations. The card follows the current theme (light card in the light theme,
  * dark card in the dark theme) and carries the same animated, clipped primary border as the theme popup.
  * Links are worked out from this script's own path, so one file serves every page.
+ * "Ask Azad AI" opens the chat (az-chat.js) in place, or on the home page via #ask-azad where the chat isn't loaded.
  *
  * Add to a page: <link rel="stylesheet" href="…/assets/dist/css/context-nav.css"> in the head and
  * <script src="…/assets/dist/js/context-nav.js" defer></script> before </body>.
@@ -30,11 +31,13 @@
     ["home", "bi-house", "Home", home],
     ["work", "bi-columns-gap", "Work", home + "#pills-my-work"],
     ["about", "bi-person", "About", root + "about.html"],
+    // Azad AI chat: opens in place where az-chat.js is loaded, otherwise goes to the home page and opens it there (#ask-azad)
+    ["chat", "bi-chat-square-dots", "Ask Azad AI", home + "#ask-azad"],
     ["contact", "bi-chat-dots", "Get in touch", "mailto:iazad@outlook.com"]
   ];
   // below the divider
   var BELOW = [
-    ["resume", "bi-file-earmark-text", "Résumé", root + "assets/img/Resume-Senior-ui-ux-Designer-Mohammad-Azad.pdf"]
+    ["resume", "bi-file-earmark-text", "Résumé", root + "assets/img/Resume-Senior-Product-Designer-Mohammad-Azad.pdf"]
   ];
 
   var row = function (key, icon, label, href) {
@@ -95,5 +98,10 @@
   window.addEventListener("blur", hide);
   window.addEventListener("scroll", hide, { passive: true });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
-  menu.addEventListener("click", function (e) { if (e.target.closest(".cx-link")) hide(); });
+  menu.addEventListener("click", function (e) {
+    var link = e.target.closest(".cx-link");
+    if (!link) return;
+    if (/#ask-azad$/.test(link.getAttribute("href")) && window.AZChat) { e.preventDefault(); window.AZChat.open(); }
+    hide();
+  });
 })();

@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: Skymet's sunrise orange with Mahavedh's field green, on a deep night blue.
      The screens are 1366 wide; most are long pages that pan in the frame -->
@@ -184,7 +185,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -210,6 +211,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <div class="position-relative d-inline-flex">
@@ -411,8 +423,8 @@
               <span class="pf-frame-url"><i class="bi bi-lock-fill" aria-hidden="true"></i><span data-pf-wipe-title>skymetweather.com</span></span>
             </div>
             <div class="pf-wipe-screen" data-pf-wipe-screen>
-              <img data-pf-wipe-a src="img/skymet-home.webp" width="1366" height="4428" loading="lazy" alt="">
-              <img class="pf-wipe-b" data-pf-wipe-b src="img/skymet-home-dark.webp" width="1366" height="4428" loading="lazy" alt="">
+              <img data-pf-wipe-a src="img/skymet-home.webp" width="1366" height="4428" loading="lazy" alt="" style="aspect-ratio: 1366 / 4428;">
+              <img class="pf-wipe-b" data-pf-wipe-b src="img/skymet-home-dark.webp" width="1366" height="4428" loading="lazy" alt="" style="aspect-ratio: 1366 / 4428;">
               <span class="pf-wipe-tag is-a" data-pf-wipe-tag-a>Orange</span>
               <span class="pf-wipe-tag is-b" data-pf-wipe-tag-b>Dark</span>
               <span class="pf-wipe-line" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></span>
@@ -421,16 +433,16 @@
           </div>
           <div class="pf-wipe-picks" style="--n: 4;" role="group" aria-label="Themes to compare">
             <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/skymet-home.webp" data-pf-b="img/skymet-home-dark.webp" data-pf-a-label="Orange" data-pf-b-label="Dark" data-pf-title="skymetweather.com · Home" data-pf-alt="Skymet home" aria-pressed="true">
-              <img src="img/skymet-home-dark.webp" width="1366" height="4428" loading="lazy" alt=""><span><b>Home</b><small>Orange &middot; dark</small></span>
+              <img src="img/skymet-home-dark.webp" width="1366" height="4428" loading="lazy" alt="" style="aspect-ratio: 1366 / 4428;"><span><b>Home</b><small>Orange &middot; dark</small></span>
             </button>
             <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/skymet-home.webp" data-pf-b="img/skymet-home-blue.webp" data-pf-a-label="Orange" data-pf-b-label="Blue" data-pf-title="skymetweather.com · Home" data-pf-alt="Skymet home" aria-pressed="false">
-              <img src="img/skymet-home-blue.webp" width="1366" height="4428" loading="lazy" alt=""><span><b>Home</b><small>Orange &middot; blue</small></span>
+              <img src="img/skymet-home-blue.webp" width="1366" height="4428" loading="lazy" alt="" style="aspect-ratio: 1366 / 4428;"><span><b>Home</b><small>Orange &middot; blue</small></span>
             </button>
             <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/skymet-home-blue.webp" data-pf-b="img/skymet-home-purple.webp" data-pf-a-label="Blue" data-pf-b-label="Purple" data-pf-title="skymetweather.com · Home" data-pf-alt="Skymet home" aria-pressed="false">
-              <img src="img/skymet-home-purple.webp" width="1366" height="4428" loading="lazy" alt=""><span><b>Home</b><small>Blue &middot; purple</small></span>
+              <img src="img/skymet-home-purple.webp" width="1366" height="4428" loading="lazy" alt="" style="aspect-ratio: 1366 / 4428;"><span><b>Home</b><small>Blue &middot; purple</small></span>
             </button>
             <button type="button" class="pf-wipe-pick al-corner al-border al-corner-all-8 al-border-1" data-pf-wipe-pick data-pf-a="img/skymet-hourly.webp" data-pf-b="img/skymet-hourly-dark.webp" data-pf-a-label="Light" data-pf-b-label="Dark" data-pf-title="skymetweather.com · Hourly forecast" data-pf-alt="Skymet hourly forecast" aria-pressed="false">
-              <img src="img/skymet-hourly-dark.webp" width="1366" height="3807" loading="lazy" alt=""><span><b>Hourly</b><small>Light &middot; dark</small></span>
+              <img src="img/skymet-hourly-dark.webp" width="1366" height="3807" loading="lazy" alt="" style="aspect-ratio: 1366 / 3807;"><span><b>Hourly</b><small>Light &middot; dark</small></span>
             </button>
           </div>
         </div>
@@ -460,7 +472,7 @@
                 </div>
               </div>
               <div class="pf-aws-map al-corner al-border al-corner-all-8 al-border-1" data-pf-aws-map>
-                <img src="img/mahavedh-network-map.webp" width="1030" height="638" loading="lazy" alt="">
+                <img src="img/mahavedh-network-map.webp" width="1030" height="638" loading="lazy" alt="" style="aspect-ratio: 1030 / 638;">
                 <canvas data-pf-aws-canvas role="img" aria-label="Weather stations on the map, coloured by the reading picked"></canvas>
                 <span class="pf-aws-legend">Each dot: one ATWS &middot; pick one</span>
               </div>
@@ -534,59 +546,59 @@
                     <img class="pf-shot-img" src="img/skymet-home.webp" width="1366" height="4428" alt="Skymet home page, sunrise theme">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -82.7%; --d: 18.4s;">
-                    <img class="pf-shot-img" src="img/skymet-home-blue.webp" width="1366" height="4428" loading="lazy" alt="Skymet home page, blue theme">
+                    <img class="pf-shot-img" src="img/skymet-home-blue.webp" width="1366" height="4428" loading="lazy" alt="Skymet home page, blue theme" style="aspect-ratio: 1366 / 4428;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -82.7%; --d: 18.4s;">
-                    <img class="pf-shot-img" src="img/skymet-home-purple.webp" width="1366" height="4428" loading="lazy" alt="Skymet home page, purple theme">
+                    <img class="pf-shot-img" src="img/skymet-home-purple.webp" width="1366" height="4428" loading="lazy" alt="Skymet home page, purple theme" style="aspect-ratio: 1366 / 4428;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -82.7%; --d: 18.4s;">
-                    <img class="pf-shot-img" src="img/skymet-home-dark.webp" width="1366" height="4428" loading="lazy" alt="Skymet home page, dark theme">
+                    <img class="pf-shot-img" src="img/skymet-home-dark.webp" width="1366" height="4428" loading="lazy" alt="Skymet home page, dark theme" style="aspect-ratio: 1366 / 4428;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -79.8%; --d: 15.9s;">
-                    <img class="pf-shot-img" src="img/skymet-hourly.webp" width="1366" height="3807" loading="lazy" alt="Skymet hourly forecast">
+                    <img class="pf-shot-img" src="img/skymet-hourly.webp" width="1366" height="3807" loading="lazy" alt="Skymet hourly forecast" style="aspect-ratio: 1366 / 3807;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -79.8%; --d: 15.9s;">
-                    <img class="pf-shot-img" src="img/skymet-hourly-dark.webp" width="1366" height="3807" loading="lazy" alt="Skymet hourly forecast, dark theme">
+                    <img class="pf-shot-img" src="img/skymet-hourly-dark.webp" width="1366" height="3807" loading="lazy" alt="Skymet hourly forecast, dark theme" style="aspect-ratio: 1366 / 3807;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -73.9%; --d: 12.3s;">
-                    <img class="pf-shot-img" src="img/skymet-7-days.webp" width="1366" height="2942" loading="lazy" alt="Skymet 7-day forecast">
+                    <img class="pf-shot-img" src="img/skymet-7-days.webp" width="1366" height="2942" loading="lazy" alt="Skymet 7-day forecast" style="aspect-ratio: 1366 / 2942;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -73.9%; --d: 12.3s;">
-                    <img class="pf-shot-img" src="img/skymet-7-days-dark.webp" width="1366" height="2942" loading="lazy" alt="Skymet 7-day forecast, dark theme">
+                    <img class="pf-shot-img" src="img/skymet-7-days-dark.webp" width="1366" height="2942" loading="lazy" alt="Skymet 7-day forecast, dark theme" style="aspect-ratio: 1366 / 2942;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -78.8%; --d: 15.1s;">
-                    <img class="pf-shot-img" src="img/skymet-monthly.webp" width="1366" height="3625" loading="lazy" alt="Skymet monthly forecast">
+                    <img class="pf-shot-img" src="img/skymet-monthly.webp" width="1366" height="3625" loading="lazy" alt="Skymet monthly forecast" style="aspect-ratio: 1366 / 3625;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -78.8%; --d: 15.1s;">
-                    <img class="pf-shot-img" src="img/skymet-monthly-dark.webp" width="1366" height="3625" loading="lazy" alt="Skymet monthly forecast, dark theme">
+                    <img class="pf-shot-img" src="img/skymet-monthly-dark.webp" width="1366" height="3625" loading="lazy" alt="Skymet monthly forecast, dark theme" style="aspect-ratio: 1366 / 3625;">
                   </figure>
 
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -77.8%; --d: 14.4s;">
-                    <img class="pf-shot-img" src="img/mahavedh-landing-page.webp" width="1366" height="3464" loading="lazy" alt="Mahavedh landing page">
+                    <img class="pf-shot-img" src="img/mahavedh-landing-page.webp" width="1366" height="3464" loading="lazy" alt="Mahavedh landing page" style="aspect-ratio: 1366 / 3464;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/mahavedh-sign-in.webp" width="1366" height="768" loading="lazy" alt="Mahavedh sign in">
+                    <img class="pf-shot-img" src="img/mahavedh-sign-in.webp" width="1366" height="768" loading="lazy" alt="Mahavedh sign in" style="aspect-ratio: 1366 / 768;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/mahavedh-forgot-password.webp" width="1366" height="768" loading="lazy" alt="Mahavedh forgot password">
+                    <img class="pf-shot-img" src="img/mahavedh-forgot-password.webp" width="1366" height="768" loading="lazy" alt="Mahavedh forgot password" style="aspect-ratio: 1366 / 768;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -62.1%; --d: 8.4s;">
-                    <img class="pf-shot-img" src="img/mahavedh-dashboard.webp" width="1366" height="2026" loading="lazy" alt="Mahavedh dashboard">
+                    <img class="pf-shot-img" src="img/mahavedh-dashboard.webp" width="1366" height="2026" loading="lazy" alt="Mahavedh dashboard" style="aspect-ratio: 1366 / 2026;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/mahavedh-explore-map.webp" width="1366" height="768" loading="lazy" alt="Mahavedh station map">
+                    <img class="pf-shot-img" src="img/mahavedh-explore-map.webp" width="1366" height="768" loading="lazy" alt="Mahavedh station map" style="aspect-ratio: 1366 / 768;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/mahavedh-aws-station.webp" width="1366" height="768" loading="lazy" alt="Mahavedh station detail">
+                    <img class="pf-shot-img" src="img/mahavedh-aws-station.webp" width="1366" height="768" loading="lazy" alt="Mahavedh station detail" style="aspect-ratio: 1366 / 768;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -41.9%; --d: 6.0s;">
-                    <img class="pf-shot-img" src="img/mahavedh-current-data.webp" width="1366" height="1321" loading="lazy" alt="Mahavedh current data">
+                    <img class="pf-shot-img" src="img/mahavedh-current-data.webp" width="1366" height="1321" loading="lazy" alt="Mahavedh current data" style="aspect-ratio: 1366 / 1321;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -49.7%; --d: 6.4s;">
-                    <img class="pf-shot-img" src="img/mahavedh-historical-data.webp" width="1366" height="1527" loading="lazy" alt="Mahavedh historical data">
+                    <img class="pf-shot-img" src="img/mahavedh-historical-data.webp" width="1366" height="1527" loading="lazy" alt="Mahavedh historical data" style="aspect-ratio: 1366 / 1527;">
                   </figure>
                   <figure class="pf-shot is-long" data-pf-shot style="--pan: -43.1%; --d: 6.0s;">
-                    <img class="pf-shot-img" src="img/mahavedh-rainfall.webp" width="1366" height="1350" loading="lazy" alt="Mahavedh rainfall">
+                    <img class="pf-shot-img" src="img/mahavedh-rainfall.webp" width="1366" height="1350" loading="lazy" alt="Mahavedh rainfall" style="aspect-ratio: 1366 / 1350;">
                   </figure>
 
                   <button type="button" class="pf-zoom-btn" data-pf-zoom-btn><i class="bi bi-arrows-angle-expand"></i>Full size</button>
@@ -712,6 +724,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

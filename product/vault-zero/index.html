@@ -335,6 +335,7 @@
     <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
     <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <body class="overflow-x-hidden ab-has-tabbar">
 
@@ -380,7 +381,7 @@
   <!-- start header -->
   <header class="position-sticky top-0 z-3 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10">
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -426,6 +427,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <a href="https://play.google.com/store/apps/details?id=io.vaultzero.app&amp;hl=en" data-ab-cursor="Install" target="_blank" rel="noopener" class="d-inline-flex al-flex-center gap-2 ab-header-btn al-corner al-corner-all-8 px-3 bg-primary text-dark al-fs-13 fw-medium text-decoration-none al-hover-glass-shine">
@@ -829,7 +841,7 @@
                 <li class="px-3 py-1 al-fs-12 al-corner al-corner-all-6 al-border al-border-1 al-border-primary-25">No email or phone</li>
                 <li class="px-3 py-1 al-fs-12 al-corner al-corner-all-6 al-border al-border-1 al-border-primary-25">Works fully offline</li>
               </ul>
-              <img class="ab-chapter-shot ab-shot-bottom d-lg-none mt-4 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" src="img/mobile-app/mobile-onboarding-zero-cloud.webp" alt="Onboarding screen: Zero-Cloud, Absolute Privacy" loading="lazy" />
+              <img class="ab-chapter-shot ab-shot-bottom d-lg-none mt-4 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" src="img/mobile-app/mobile-onboarding-zero-cloud.webp" alt="Onboarding screen: Zero-Cloud, Absolute Privacy" loading="lazy" width="540" height="1120" style="aspect-ratio: 540 / 1120;" />
             </article>
 
             <article class="ab-chapter" data-ab-chapter>
@@ -841,7 +853,7 @@
                 <li class="px-3 py-1 al-fs-12 al-corner al-corner-all-6 al-border al-border-1 al-border-primary-25">PBKDF2 &times; 100,000</li>
                 <li class="px-3 py-1 al-fs-12 al-corner al-corner-all-6 al-border al-border-1 al-border-primary-25">Keys derived on-device</li>
               </ul>
-              <img class="ab-chapter-shot d-lg-none mt-4 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" src="img/mobile-app/mobile-encryption-engine.webp" alt="WebCrypto engine settings: AES-256-GCM, PBKDF2-SHA256 with 100,000 rounds, local SQLite storage" loading="lazy" />
+              <img class="ab-chapter-shot d-lg-none mt-4 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" src="img/mobile-app/mobile-encryption-engine.webp" alt="WebCrypto engine settings: AES-256-GCM, PBKDF2-SHA256 with 100,000 rounds, local SQLite storage" loading="lazy" width="540" height="1020" style="aspect-ratio: 540 / 1020;" />
             </article>
 
             <article class="ab-chapter" data-ab-chapter>
@@ -853,7 +865,7 @@
                 <li class="px-3 py-1 al-fs-12 al-corner al-corner-all-6 al-border al-border-1 al-border-primary-25">Smart auto-save</li>
                 <li class="px-3 py-1 al-fs-12 al-corner al-corner-all-6 al-border al-border-1 al-border-primary-25">Biometric gate</li>
               </ul>
-              <img class="ab-chapter-shot ab-shot-bottom d-lg-none mt-4 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" src="img/mobile-app/mobile-onboarding-autofill.webp" alt="Onboarding screen: Keyboard Autofill and Auto-Save, 100% offline" loading="lazy" />
+              <img class="ab-chapter-shot ab-shot-bottom d-lg-none mt-4 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" src="img/mobile-app/mobile-onboarding-autofill.webp" alt="Onboarding screen: Keyboard Autofill and Auto-Save, 100% offline" loading="lazy" width="540" height="1120" style="aspect-ratio: 540 / 1120;" />
             </article>
 
             <article class="ab-chapter" data-ab-chapter>
@@ -876,7 +888,7 @@
                 <div class="ab-gen-meter mt-3"><span data-ab-gen-meter></span></div>
               </div>
 
-              <img class="ab-chapter-shot d-lg-none mt-4 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" src="img/mobile-app/mobile-generator.webp" alt="Password generator with strength, crack time and character options" loading="lazy" />
+              <img class="ab-chapter-shot d-lg-none mt-4 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" src="img/mobile-app/mobile-generator.webp" alt="Password generator with strength, crack time and character options" loading="lazy" width="540" height="1020" style="aspect-ratio: 540 / 1020;" />
             </article>
 
             <article class="ab-chapter" data-ab-chapter>
@@ -888,7 +900,7 @@
                 <li class="px-3 py-1 al-fs-12 al-corner al-corner-all-6 al-border al-border-1 al-border-primary-25">Sensitive patterns</li>
                 <li class="px-3 py-1 al-fs-12 al-corner al-corner-all-6 al-border al-border-1 al-border-primary-25">Smart memory recall</li>
               </ul>
-              <img class="ab-chapter-shot d-lg-none mt-4 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" src="img/mobile-app/mobile-app-tour.webp" alt="In-app tour tip: save partial characters or a hint instead of your full password" loading="lazy" />
+              <img class="ab-chapter-shot d-lg-none mt-4 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" src="img/mobile-app/mobile-app-tour.webp" alt="In-app tour tip: save partial characters or a hint instead of your full password" loading="lazy" width="540" height="1020" style="aspect-ratio: 540 / 1020;" />
             </article>
 
             <article class="ab-chapter" data-ab-chapter>
@@ -900,7 +912,7 @@
                 <li class="px-3 py-1 al-fs-12 al-corner al-corner-all-6 al-border al-border-1 al-border-primary-25">Password-protected</li>
                 <li class="px-3 py-1 al-fs-12 al-corner al-corner-all-6 al-border al-border-1 al-border-primary-25">PC, USB or SD card</li>
               </ul>
-              <img class="ab-chapter-shot d-lg-none mt-4 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" src="img/mobile-app/mobile-backup.webp" alt="Encrypted Backup and Restore: set a password and export an encrypted .vault file" loading="lazy" />
+              <img class="ab-chapter-shot d-lg-none mt-4 al-corner al-corner-all-12 al-border al-border-1 al-border-white-10" src="img/mobile-app/mobile-backup.webp" alt="Encrypted Backup and Restore: set a password and export an encrypted .vault file" loading="lazy" width="540" height="1020" style="aspect-ratio: 540 / 1020;" />
             </article>
           </div>
 
@@ -912,11 +924,11 @@
                 <span class="ab-orbit ab-orbit-inner"></span>
                 <div class="ab-device-screen al-corner al-corner-all-12 al-border al-border-1 al-border-primary-50">
                   <img class="ab-shot-bottom" data-ab-screen src="img/mobile-app/mobile-onboarding-zero-cloud.webp" alt="Onboarding screen: Zero-Cloud, Absolute Privacy" />
-                  <img data-ab-screen src="img/mobile-app/mobile-encryption-engine.webp" alt="WebCrypto engine settings: AES-256-GCM, PBKDF2-SHA256 with 100,000 rounds, local SQLite storage" loading="lazy" />
-                  <img class="ab-shot-bottom" data-ab-screen src="img/mobile-app/mobile-onboarding-autofill.webp" alt="Onboarding screen: Keyboard Autofill and Auto-Save, 100% offline" loading="lazy" />
-                  <img data-ab-screen src="img/mobile-app/mobile-generator.webp" alt="Password generator with strength, crack time and character options" loading="lazy" />
-                  <img data-ab-screen src="img/mobile-app/mobile-app-tour.webp" alt="In-app tour tip: save partial characters or a hint instead of your full password" loading="lazy" />
-                  <img data-ab-screen src="img/mobile-app/mobile-backup.webp" alt="Encrypted Backup and Restore: set a password and export an encrypted .vault file" loading="lazy" />
+                  <img data-ab-screen src="img/mobile-app/mobile-encryption-engine.webp" alt="WebCrypto engine settings: AES-256-GCM, PBKDF2-SHA256 with 100,000 rounds, local SQLite storage" loading="lazy" width="540" height="1020" style="aspect-ratio: 540 / 1020;" />
+                  <img class="ab-shot-bottom" data-ab-screen src="img/mobile-app/mobile-onboarding-autofill.webp" alt="Onboarding screen: Keyboard Autofill and Auto-Save, 100% offline" loading="lazy" width="540" height="1120" style="aspect-ratio: 540 / 1120;" />
+                  <img data-ab-screen src="img/mobile-app/mobile-generator.webp" alt="Password generator with strength, crack time and character options" loading="lazy" width="540" height="1020" style="aspect-ratio: 540 / 1020;" />
+                  <img data-ab-screen src="img/mobile-app/mobile-app-tour.webp" alt="In-app tour tip: save partial characters or a hint instead of your full password" loading="lazy" width="540" height="1020" style="aspect-ratio: 540 / 1020;" />
+                  <img data-ab-screen src="img/mobile-app/mobile-backup.webp" alt="Encrypted Backup and Restore: set a password and export an encrypted .vault file" loading="lazy" width="540" height="1020" style="aspect-ratio: 540 / 1020;" />
                 </div>
               </div>
 
@@ -1019,12 +1031,12 @@
 
             <div class="ab-desk-window al-corner al-corner-all-16 al-border al-border-1 al-border-primary-25" data-ab-desk-window>
               <img class="ab-desk-shot is-active" src="img/desktop-app/desktop-unlock.webp" width="1444" height="1018" alt="Vault Zero for Windows unlock screen: enter your PIN to open the encrypted vault" data-ab-desk-shot />
-              <img class="ab-desk-shot" src="img/desktop-app/desktop-vault.webp" width="1444" height="1018" alt="Vault Zero desktop vault with categories, item list and password details" loading="lazy" data-ab-desk-shot />
-              <img class="ab-desk-shot" src="img/desktop-app/desktop-quick-capture.webp" width="1444" height="1018" alt="Quick Capture Login dialog opened with the Ctrl+Shift+S hotkey" loading="lazy" data-ab-desk-shot />
-              <img class="ab-desk-shot" src="img/desktop-app/desktop-generator.webp" width="1444" height="1018" alt="Desktop password generator with length and character options" loading="lazy" data-ab-desk-shot />
-              <img class="ab-desk-shot" src="img/desktop-app/desktop-share-code.webp" width="1444" height="1018" alt="Encrypted transfer code and 4-digit PIN for sharing a password" loading="lazy" data-ab-desk-shot />
-              <img class="ab-desk-shot" src="img/desktop-app/desktop-security.webp" width="1444" height="1018" alt="Security and protection settings: Windows Hello, auto-lock, clipboard clear and screenshot blocking" loading="lazy" data-ab-desk-shot />
-              <img class="ab-desk-shot" src="img/desktop-app/desktop-recovery-kit.webp" width="1444" height="1018" alt="Emergency Recovery Kit with a 16-character recovery key saved as PDF" loading="lazy" data-ab-desk-shot />
+              <img class="ab-desk-shot" src="img/desktop-app/desktop-vault.webp" width="1444" height="1018" alt="Vault Zero desktop vault with categories, item list and password details" loading="lazy" data-ab-desk-shot style="aspect-ratio: 1444 / 1018;" />
+              <img class="ab-desk-shot" src="img/desktop-app/desktop-quick-capture.webp" width="1444" height="1018" alt="Quick Capture Login dialog opened with the Ctrl+Shift+S hotkey" loading="lazy" data-ab-desk-shot style="aspect-ratio: 1444 / 1018;" />
+              <img class="ab-desk-shot" src="img/desktop-app/desktop-generator.webp" width="1444" height="1018" alt="Desktop password generator with length and character options" loading="lazy" data-ab-desk-shot style="aspect-ratio: 1444 / 1018;" />
+              <img class="ab-desk-shot" src="img/desktop-app/desktop-share-code.webp" width="1444" height="1018" alt="Encrypted transfer code and 4-digit PIN for sharing a password" loading="lazy" data-ab-desk-shot style="aspect-ratio: 1444 / 1018;" />
+              <img class="ab-desk-shot" src="img/desktop-app/desktop-security.webp" width="1444" height="1018" alt="Security and protection settings: Windows Hello, auto-lock, clipboard clear and screenshot blocking" loading="lazy" data-ab-desk-shot style="aspect-ratio: 1444 / 1018;" />
+              <img class="ab-desk-shot" src="img/desktop-app/desktop-recovery-kit.webp" width="1444" height="1018" alt="Emergency Recovery Kit with a 16-character recovery key saved as PDF" loading="lazy" data-ab-desk-shot style="aspect-ratio: 1444 / 1018;" />
               <span class="ab-desk-sheen" aria-hidden="true"></span>
             </div>
 
@@ -1128,7 +1140,7 @@
             <!-- phone -->
             <div class="ab-sync-node ab-sync-node-phone" data-ab-sync-phone>
               <div class="ab-sync-phone al-corner al-corner-all-12 al-border al-border-1 al-border-white-10">
-                <img src="img/mobile-app/mobile-sync-scan-qr.webp" alt="Vault Zero on Android scanning the desktop QR code" loading="lazy" />
+                <img src="img/mobile-app/mobile-sync-scan-qr.webp" alt="Vault Zero on Android scanning the desktop QR code" loading="lazy" width="540" height="1120" style="aspect-ratio: 540 / 1120;" />
                 <span class="ab-sync-recv" aria-hidden="true" data-ab-sync-recv></span>
                 <span class="ab-sync-ok d-inline-flex al-flex-center gap-1 al-fs-11 fw-semibold" aria-hidden="true" data-ab-sync-ok><i class="bi bi-check2-circle"></i> Synced</span>
               </div>
@@ -1155,8 +1167,8 @@
             <!-- pc -->
             <div class="ab-sync-node ab-sync-node-pc" data-ab-sync-pc>
               <div class="ab-sync-pc al-corner al-corner-all-12 al-border al-border-1 al-border-white-10">
-                <img class="ab-sync-pc-shot is-active" src="img/desktop-app/desktop-p2p-sync.webp" width="1444" height="1018" alt="Vault Zero desktop P2P Sync window showing a pairing QR code on a private network" loading="lazy" data-ab-sync-shot="private" />
-                <img class="ab-sync-pc-shot" src="img/desktop-app/desktop-p2p-public-blocked.webp" width="1444" height="1018" alt="Vault Zero desktop blocking P2P Sync on a public network" loading="lazy" data-ab-sync-shot="public" />
+                <img class="ab-sync-pc-shot is-active" src="img/desktop-app/desktop-p2p-sync.webp" width="1444" height="1018" alt="Vault Zero desktop P2P Sync window showing a pairing QR code on a private network" loading="lazy" data-ab-sync-shot="private" style="aspect-ratio: 1444 / 1018;" />
+                <img class="ab-sync-pc-shot" src="img/desktop-app/desktop-p2p-public-blocked.webp" width="1444" height="1018" alt="Vault Zero desktop blocking P2P Sync on a public network" loading="lazy" data-ab-sync-shot="public" style="aspect-ratio: 1444 / 1018;" />
                 <!-- scanner frame over the QR code in the screenshot -->
                 <span class="ab-sync-qr" aria-hidden="true" data-ab-sync-qr><span class="ab-sync-qr-line" data-ab-sync-qr-line></span></span>
                 <span class="ab-sync-ok d-inline-flex al-flex-center gap-1 al-fs-11 fw-semibold" aria-hidden="true" data-ab-sync-ok><i class="bi bi-check2-circle"></i> Synced</span>
@@ -1254,12 +1266,12 @@
                 <span class="ab-orbit ab-orbit-inner" aria-hidden="true"></span>
                 <div class="ab-guide-phone al-corner al-corner-all-12 al-border al-border-1 al-border-primary-50">
                   <img class="ab-guide-shot is-active" src="img/mobile-app/mobile-sync-settings.webp" width="540" height="1120" alt="Linked Devices and Desktop Sync turned on in Vault Zero settings" data-ab-guide-shot />
-                  <img class="ab-guide-shot" src="img/mobile-app/mobile-sync-guide-1-network.webp" width="540" height="1120" alt="Sync guide step 1: same Wi-Fi network or mobile hotspot" loading="lazy" data-ab-guide-shot />
-                  <img class="ab-guide-shot" src="img/mobile-app/mobile-sync-guide-2-firewall.webp" width="540" height="1120" alt="Sync guide step 2: allow Vault Zero in Windows Firewall" loading="lazy" data-ab-guide-shot />
-                  <img class="ab-guide-shot" src="img/mobile-app/mobile-sync-guide-3-scan-qr.webp" width="540" height="1120" alt="Sync guide step 3: scan the desktop QR code with the phone" loading="lazy" data-ab-guide-shot />
-                  <img class="ab-guide-shot" src="img/mobile-app/mobile-sync-guide-4-verify.webp" width="540" height="1120" alt="Sync guide step 4: cross-verify 6-digit codes on phone and PC" loading="lazy" data-ab-guide-shot />
-                  <img class="ab-guide-shot" src="img/mobile-app/mobile-sync-guide-5-transfer.webp" width="540" height="1120" alt="Sync guide step 5: encrypted transfer with duplicate handling" loading="lazy" data-ab-guide-shot />
-                  <img class="ab-guide-shot" src="img/mobile-app/mobile-sync-guide-6-session.webp" width="540" height="1120" alt="Sync guide step 6: active session with auto-disconnect timer" loading="lazy" data-ab-guide-shot />
+                  <img class="ab-guide-shot" src="img/mobile-app/mobile-sync-guide-1-network.webp" width="540" height="1120" alt="Sync guide step 1: same Wi-Fi network or mobile hotspot" loading="lazy" data-ab-guide-shot style="aspect-ratio: 540 / 1120;" />
+                  <img class="ab-guide-shot" src="img/mobile-app/mobile-sync-guide-2-firewall.webp" width="540" height="1120" alt="Sync guide step 2: allow Vault Zero in Windows Firewall" loading="lazy" data-ab-guide-shot style="aspect-ratio: 540 / 1120;" />
+                  <img class="ab-guide-shot" src="img/mobile-app/mobile-sync-guide-3-scan-qr.webp" width="540" height="1120" alt="Sync guide step 3: scan the desktop QR code with the phone" loading="lazy" data-ab-guide-shot style="aspect-ratio: 540 / 1120;" />
+                  <img class="ab-guide-shot" src="img/mobile-app/mobile-sync-guide-4-verify.webp" width="540" height="1120" alt="Sync guide step 4: cross-verify 6-digit codes on phone and PC" loading="lazy" data-ab-guide-shot style="aspect-ratio: 540 / 1120;" />
+                  <img class="ab-guide-shot" src="img/mobile-app/mobile-sync-guide-5-transfer.webp" width="540" height="1120" alt="Sync guide step 5: encrypted transfer with duplicate handling" loading="lazy" data-ab-guide-shot style="aspect-ratio: 540 / 1120;" />
+                  <img class="ab-guide-shot" src="img/mobile-app/mobile-sync-guide-6-session.webp" width="540" height="1120" alt="Sync guide step 6: active session with auto-disconnect timer" loading="lazy" data-ab-guide-shot style="aspect-ratio: 540 / 1120;" />
                 </div>
                 <span class="ab-guide-count d-inline-flex align-items-center gap-2 al-ff-jura al-fs-12 mt-4"><span class="text-primary" data-ab-guide-count>00</span><span class="opacity-50">/ 06</span></span>
               </div>
@@ -1949,6 +1961,8 @@
   <script src="../../assets/dist/js/vaultZero.js?v=5"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

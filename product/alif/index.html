@@ -288,6 +288,7 @@
     <link rel="alternate" type="text/plain" href="https://mohammadazad.com/llms.txt" title="LLM-readable site summary">
     <link rel="apple-touch-icon" href="../../assets/img/mohammad-azad-logo.png">
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <body class="overflow-x-hidden af-has-tabbar">
 
@@ -336,7 +337,7 @@
   <!-- start header -->
   <header class="position-sticky top-0 z-3 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10">
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -380,6 +381,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <a href="https://play.google.com/store/apps/details?id=alif.amssoftech.com&amp;hl=en" data-af-cursor="Install" target="_blank" rel="noopener" class="af-btn af-btn-primary af-header-btn al-fs-13">
@@ -801,28 +813,28 @@
       <div class="af-flow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Alif app screenshots" data-af-flow data-af-cursor="Drag">
           <ul class="af-flow-track list-unstyled m-0" data-af-flow-track>
             <li class="af-flow-item" data-af-flow-item data-title="Become a better Muslim" data-desc="Alif app helps you to become a better Muslim.">
-              <img src="img/screen-home.webp" width="720" height="1280" alt="Alif home screen in Dubai with Fajr time, shortcuts and the headline “Alif app help you to become better Muslim”" loading="lazy" draggable="false" />
+              <img src="img/screen-home.webp" width="720" height="1280" alt="Alif home screen in Dubai with Fajr time, shortcuts and the headline “Alif app help you to become better Muslim”" loading="lazy" draggable="false" style="aspect-ratio: 720 / 1280;" />
             </li>
             <li class="af-flow-item" data-af-flow-item data-title="Closer to Allah" data-desc="Bringing you closer to Allah: Umrah and Hajj guides, 99 Names of Allah, Tasbih counter, Qibla direction and more.">
-              <img src="img/screen-features-menu.webp" width="720" height="1280" alt="Alif feature menu: Umrah Guide, Hajj Guide, 99 Names of Allah, Tasbih Counter, Qibla Direction, Prayer Guide and more, with the headline “Bringing you closer to Allah”" loading="lazy" draggable="false" />
+              <img src="img/screen-features-menu.webp" width="720" height="1280" alt="Alif feature menu: Umrah Guide, Hajj Guide, 99 Names of Allah, Tasbih Counter, Qibla Direction, Prayer Guide and more, with the headline “Bringing you closer to Allah”" loading="lazy" draggable="false" style="aspect-ratio: 720 / 1280;" />
             </li>
             <li class="af-flow-item" data-af-flow-item data-title="Prayer times" data-desc="We use apps for everything in life, why not one app to remind us to pray?">
-              <img src="img/screen-prayer-times.webp" width="720" height="1280" alt="Alif prayer times screens with a countdown to the next prayer and Suhoor and Iftaar times" loading="lazy" draggable="false" />
+              <img src="img/screen-prayer-times.webp" width="720" height="1280" alt="Alif prayer times screens with a countdown to the next prayer and Suhoor and Iftaar times" loading="lazy" draggable="false" style="aspect-ratio: 720 / 1280;" />
             </li>
             <li class="af-flow-item" data-af-flow-item data-title="Al Quran" data-desc="Recite and listen to the authentic Quran with translation.">
-              <img src="img/screen-quran.webp" width="720" height="1280" alt="Alif Quran reader showing Surah Ta-Ha with the verse being recited highlighted" loading="lazy" draggable="false" />
+              <img src="img/screen-quran.webp" width="720" height="1280" alt="Alif Quran reader showing Surah Ta-Ha with the verse being recited highlighted" loading="lazy" draggable="false" style="aspect-ratio: 720 / 1280;" />
             </li>
             <li class="af-flow-item" data-af-flow-item data-title="Dhikr &amp; Du&rsquo;as" data-desc="Choose between a collection of dhikr and du&rsquo;as for you to read daily and on key occasions.">
-              <img src="img/screen-duas.webp" width="720" height="1280" alt="Alif Dua and Dhikr categories: sleeping, toilet, ablution, mosque, prayer and home" loading="lazy" draggable="false" />
+              <img src="img/screen-duas.webp" width="720" height="1280" alt="Alif Dua and Dhikr categories: sleeping, toilet, ablution, mosque, prayer and home" loading="lazy" draggable="false" style="aspect-ratio: 720 / 1280;" />
             </li>
             <li class="af-flow-item" data-af-flow-item data-title="Hajj &amp; Umrah guide" data-desc="Perform Hajj and Umrah the Sunnah way, with knowledge and devotion.">
-              <img src="img/screen-hajj-umrah.webp" width="720" height="1280" alt="Alif Hajj guide day by day and Umrah guide steps" loading="lazy" draggable="false" />
+              <img src="img/screen-hajj-umrah.webp" width="720" height="1280" alt="Alif Hajj guide day by day and Umrah guide steps" loading="lazy" draggable="false" style="aspect-ratio: 720 / 1280;" />
             </li>
             <li class="af-flow-item" data-af-flow-item data-title="Hijri calendar" data-desc="Get precise and reliable Islamic dates at your fingertips.">
-              <img src="img/screen-hijri-calendar.webp" width="720" height="1280" alt="Alif Hijri calendar listing Sha’ban 1446 dates beside February 2025" loading="lazy" draggable="false" />
+              <img src="img/screen-hijri-calendar.webp" width="720" height="1280" alt="Alif Hijri calendar listing Sha’ban 1446 dates beside February 2025" loading="lazy" draggable="false" style="aspect-ratio: 720 / 1280;" />
             </li>
             <li class="af-flow-item" data-af-flow-item data-title="Islamic quiz" data-desc="Test your knowledge, strengthen your faith, and win rewards!">
-              <img src="img/screen-quiz.webp" width="720" height="1280" alt="Alif Islamic quiz result: score 67 out of 100 and a quiz badge" loading="lazy" draggable="false" />
+              <img src="img/screen-quiz.webp" width="720" height="1280" alt="Alif Islamic quiz result: score 67 out of 100 and a quiz badge" loading="lazy" draggable="false" style="aspect-ratio: 720 / 1280;" />
             </li>
           </ul>
       </div>
@@ -1447,6 +1459,8 @@
   <script src="../../assets/dist/js/alif.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

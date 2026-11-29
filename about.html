@@ -110,8 +110,9 @@
     <link rel="stylesheet" href="assets/dist/css/about.css">
     <link rel="stylesheet" href="assets/dist/css/side-nav.css">
     <link rel="stylesheet" href="assets/dist/css/bootstrap/bootstrap-icons.css">
-    <link rel="stylesheet" href="assets/dist/css/light-theme.css">
+    <link rel="stylesheet" href="assets/dist/css/light-theme.css?v=2">
     <link rel="stylesheet" href="assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="assets/dist/css/az-chat.css?v=3">
 </head>
 <body class="overflow-x-hidden">
 
@@ -142,7 +143,7 @@
   <!-- start header -->
   <header data-am-header class="am-header position-sticky top-0 z-3 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10">
     <div class="container-xxl px-4 px-lg-5 py-2 py-lg-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col">
           <div class="d-flex align-items-center gap-3">
             <a href="./" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -184,6 +185,17 @@
         </div>
         <!-- end page navs -->
 
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
+
         <!-- start theme switch -->
         <div class="col-auto">
           <button type="button" class="btn p-0 border-0 bg-transparent lh-1" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false">
@@ -194,12 +206,22 @@
         </div>
         <!-- end theme switch -->
 
-        <!-- start resume download (same button as "All work" on the case study pages) -->
-        <div class="col-auto">
+        <!-- start resume icon (phones): the same hexagon icon as the home page, beside the chat and theme icons -->
+        <div class="col-auto d-sm-none">
+          <a href="assets/img/Resume-Senior-Product-Designer-Mohammad-Azad.pdf" target="_blank" rel="noopener" class="d-inline-flex text-decoration-none lh-1" aria-label="Open resume (PDF) in a new tab">
+            <span class="d-inline-flex al-flex-center al-w-40 am-head-theme al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-white al-cursor-pointer" title="Download resume (PDF)" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-file-earmark-arrow-down al-fs-12" aria-hidden="true"></i>
+            </span>
+          </a>
+        </div>
+        <!-- end resume icon -->
+
+        <!-- start resume download (same button as "All work" on the case study pages; from 576px up) -->
+        <div class="col-auto d-none d-sm-block">
           <div class="position-relative d-inline-flex">
             <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
             <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
-            <a href="assets/img/Resume-Senior-ui-ux-Designer-Mohammad-Azad.pdf" target="_blank" rel="noopener" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 am-head-btn fw-bold px-3 al-py-6 al-hover-glass-shine" aria-label="Open resume (PDF) in a new tab">
+            <a href="assets/img/Resume-Senior-Product-Designer-Mohammad-Azad.pdf" target="_blank" rel="noopener" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 am-head-btn fw-bold px-3 al-py-6 al-hover-glass-shine" aria-label="Open resume (PDF) in a new tab">
               <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-file-earmark-arrow-down"></i> Resume</span>
             </a>
             <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
@@ -710,7 +732,7 @@
                   <span class="am-award-shine" aria-hidden="true"></span>
                   <canvas class="awc-fx" data-award-field="hologram" data-award-img="assets/img/mohammad-azad-photo-cutout-transparent-bg.webp" aria-hidden="true"></canvas>
                   <a href="assets/certificate/GURU-OF-THE-DAY-Mohammad-Azad_UI_UX-Portfolio.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden" aria-label="Open the Guru of the Day certificate for Mohammad Azad | UI/UX Portfolio (PDF)">
-                    <img src="assets/certificate/GOTD_transparent.png" alt="Web Guru Awards Guru of the Day page for Mohammad Azad | UI/UX Portfolio" width="150" height="150" loading="lazy" class="d-block w-75 h-auto" />
+                    <img src="assets/certificate/GOTD_transparent.png" alt="Web Guru Awards Guru of the Day page for Mohammad Azad | UI/UX Portfolio" width="150" height="150" loading="lazy" class="d-block w-75 h-auto" style="aspect-ratio: 150 / 150;" />
                     <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-arrows-angle-expand"></i> View</span>
                   </a>
                   <div class="d-flex flex-column flex-fill position-relative">
@@ -728,7 +750,7 @@
                   <span class="am-award-shine" aria-hidden="true"></span>
                   <canvas class="awc-fx" data-award-field="hologram" data-award-img="assets/img/mohammad-azad-photo-cutout-transparent-bg.webp" aria-hidden="true"></canvas>
                   <a href="assets/certificate/astonishing-awards_certificate-Mohammad-Azad_Portfolio.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden" aria-label="Open the Astonishing Awards certificate for Mohammad Azad | UI/UX Portfolio (PDF)">
-                    <img src="assets/certificate/astonishing-awards.svg" alt="Astonishing Awards Site of the Day badge for Mohammad Azad | UI/UX Portfolio" width="150" height="150" loading="lazy" class="d-block w-75 h-auto" />
+                    <img src="assets/certificate/astonishing-awards.svg" alt="Astonishing Awards Site of the Day badge for Mohammad Azad | UI/UX Portfolio" width="150" height="150" loading="lazy" class="d-block w-75 h-auto" style="aspect-ratio: 150 / 150;" />
                     <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-arrows-angle-expand"></i> View</span>
                   </a>
                   <div class="d-flex flex-column flex-fill position-relative">
@@ -746,7 +768,7 @@
                   <span class="am-award-shine" aria-hidden="true"></span>
                   <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
                   <a href="assets/certificate/GURU-OF-THE-DAY-Inside-the-Burj-Al-Arab-Interactive-3D-Journey.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden" aria-label="Open the Guru of the Day certificate for Inside the Burj Al Arab &ndash; Interactive 3D Journey (PDF)">
-                    <img src="assets/certificate/GOTD_transparent.png" alt="Web Guru Awards Guru of the Day certificate for Inside the Burj Al Arab &ndash; Interactive 3D Journey" width="150" height="150" loading="lazy" class="d-block w-75 h-auto" />
+                    <img src="assets/certificate/GOTD_transparent.png" alt="Web Guru Awards Guru of the Day certificate for Inside the Burj Al Arab &ndash; Interactive 3D Journey" width="150" height="150" loading="lazy" class="d-block w-75 h-auto" style="aspect-ratio: 150 / 150;" />
                     <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-arrows-angle-expand"></i> View</span>
                   </a>
                   <div class="d-flex flex-column flex-fill position-relative">
@@ -764,7 +786,7 @@
                   <span class="am-award-shine" aria-hidden="true"></span>
                   <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
                   <a href="assets/certificate/astonishing-awards_certificate-Inside-the-Burj-Al-Arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the Astonishing Awards Site of the Day page for Inside the Burj Al Arab">
-                    <img src="assets/certificate/astonishing-awards.svg" alt="Astonishing Awards Site of the Day badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                    <img src="assets/certificate/astonishing-awards.svg" alt="Astonishing Awards Site of the Day badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" style="aspect-ratio: 150 / 150;" />
                     <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
                   </a>
                   <div class="d-flex flex-column flex-fill position-relative">
@@ -782,7 +804,7 @@
                   <span class="am-award-shine" aria-hidden="true"></span>
                   <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
                   <a href="assets/certificate/cssda-special-kudos.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS Design Awards Special Kudos certificate for Inside the Burj Al Arab">
-                    <img src="assets/certificate/cssda-special-kudos-yellow-mohammad-azad.svg" alt="CSS Design Awards Special Kudos badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                    <img src="assets/certificate/cssda-special-kudos-yellow-mohammad-azad.svg" alt="CSS Design Awards Special Kudos badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" style="aspect-ratio: 150 / 150;" />
                     <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
                   </a>
                   <div class="d-flex flex-column flex-fill position-relative">
@@ -800,7 +822,7 @@
                   <span class="am-award-shine" aria-hidden="true"></span>
                   <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
                   <a href="assets/certificate/cssda-ui-Inside-the-Burj-Al-Arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS Design Awards Best UI Design certificate for Inside the Burj Al Arab">
-                    <img src="assets/certificate/cssda-best-ui-purple-mohammad-azad.svg" alt="CSS Design Awards Best UI Design badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                    <img src="assets/certificate/cssda-best-ui-purple-mohammad-azad.svg" alt="CSS Design Awards Best UI Design badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" style="aspect-ratio: 150 / 150;" />
                     <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
                   </a>
                   <div class="d-flex flex-column flex-fill position-relative">
@@ -818,7 +840,7 @@
                   <span class="am-award-shine" aria-hidden="true"></span>
                   <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
                   <a href="assets/certificate/cssda-ux-Inside-the-Burj-Al-Arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS Design Awards Best UX Design certificate for Inside the Burj Al Arab">
-                    <img src="assets/certificate/cssda-best-ux-orange-mohammad-azad.svg" alt="CSS Design Awards Best UX Design badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                    <img src="assets/certificate/cssda-best-ux-orange-mohammad-azad.svg" alt="CSS Design Awards Best UX Design badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" style="aspect-ratio: 150 / 150;" />
                     <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
                   </a>
                   <div class="d-flex flex-column flex-fill position-relative">
@@ -836,7 +858,7 @@
                   <span class="am-award-shine" aria-hidden="true"></span>
                   <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
                   <a href="assets/certificate/cssda-inn-Inside-the-Burj-Al-Arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS Design Awards Best Innovation certificate for Inside the Burj Al Arab">
-                    <img src="assets/certificate/cssda-best-inn-green-mohammad-azad.svg" alt="CSS Design Awards Best Innovation Design badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                    <img src="assets/certificate/cssda-best-inn-green-mohammad-azad.svg" alt="CSS Design Awards Best Innovation Design badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" style="aspect-ratio: 150 / 150;" />
                     <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
                   </a>
                   <div class="d-flex flex-column flex-fill position-relative">
@@ -854,7 +876,7 @@
                   <span class="am-award-shine" aria-hidden="true"></span>
                   <canvas class="awc-fx" data-award-field="burj" aria-hidden="true"></canvas>
                   <a href="assets/certificate/cssw-Star-Certificate-Burj-al-arab.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden al-flex-center" aria-label="Open the CSS winner Awards CSSW STAR certificate for Inside the Burj Al Arab">
-                    <img src="assets/certificate/csswinner-star.svg" alt="CSS Winner Awards CSSW STAR badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" />
+                    <img src="assets/certificate/csswinner-star.svg" alt="CSS Winner Awards CSSW STAR badge for Inside the Burj Al Arab" width="150" height="150" loading="lazy" class="d-block" style="aspect-ratio: 150 / 150;" />
                     <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-box-arrow-up-right"></i> View</span>
                   </a>
                   <div class="d-flex flex-column flex-fill position-relative">
@@ -872,7 +894,7 @@
                   <span class="am-award-shine" aria-hidden="true"></span>
                   <canvas class="awc-fx" data-award-field="ocean" aria-hidden="true"></canvas>
                   <a href="assets/certificate/GURU-OF-THE-DAY-ocean-run-underwater-racing.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden" aria-label="Open the Guru of the Day certificate for Ocean Run &ndash; Underwater Racing (PDF)">
-                    <img src="assets/certificate/GOTD_transparent.png" alt="Web Guru Awards Guru of the Day certificate for Ocean Run &ndash; Underwater Racing" width="150" height="150" loading="lazy" class="d-block w-75 h-auto" />
+                    <img src="assets/certificate/GOTD_transparent.png" alt="Web Guru Awards Guru of the Day certificate for Ocean Run &ndash; Underwater Racing" width="150" height="150" loading="lazy" class="d-block w-75 h-auto" style="aspect-ratio: 150 / 150;" />
                     <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-arrows-angle-expand"></i> View</span>
                   </a>
                   <div class="d-flex flex-column flex-fill position-relative">
@@ -890,7 +912,7 @@
                   <span class="am-award-shine" aria-hidden="true"></span>
                   <canvas class="awc-fx" data-award-field="ocean" aria-hidden="true"></canvas>
                   <a href="assets/certificate/astonishing-awards_certificate-ocean-run.pdf" target="_blank" rel="noopener" class="am-award-cert am-award-cert-badge flex-shrink-0 position-relative d-flex al-corner al-corner-all-10 overflow-hidden" aria-label="Open the Astonishing Awards Site of the Day certificate for Ocean Run &ndash; Underwater Racing (PDF)">
-                    <img src="assets/certificate/astonishing-awards.svg" alt="Astonishing Awards Site of the Day certificate for Ocean Run &ndash; Underwater Racing" width="150" height="150" loading="lazy" class="d-block w-75 h-auto" />
+                    <img src="assets/certificate/astonishing-awards.svg" alt="Astonishing Awards Site of the Day certificate for Ocean Run &ndash; Underwater Racing" width="150" height="150" loading="lazy" class="d-block w-75 h-auto" style="aspect-ratio: 150 / 150;" />
                     <span class="am-award-zoom d-inline-flex al-flex-center gap-1 al-fs-12"><i class="bi bi-arrows-angle-expand"></i> View</span>
                   </a>
                   <div class="d-flex flex-column flex-fill position-relative">
@@ -948,7 +970,7 @@
                         <span class="mt-auto position-relative"><div class="position-relative d-inline-flex">
                 <span class="position-absolute z-1 top-0 start-0 al-size-8 border border-4 border-secondary border-end-0 border-bottom-0 pe-none"></span>
                 <span class="position-absolute z-1 top-0 end-0 al-size-8 border border-4 border-secondary border-start-0 border-bottom-0 pe-none"></span>
-                <a href="assets/img/Resume-Senior-ui-ux-Designer-Mohammad-Azad.pdf" target="_blank" rel="noopener" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
+                <a href="assets/img/Resume-Senior-Product-Designer-Mohammad-Azad.pdf" target="_blank" rel="noopener" class="btn bg-primary w-100 border-0 rounded-0 al-clip al-b-clip-x al-extend-b-35 al-b-6 fw-bold px-4 al-py-10 al-hover-glass-shine">
                   <span class="d-inline-flex align-items-center gap-2 pb-2 al-fs-14 text-dark fw-medium"><i class="bi bi-file-earmark-arrow-down"></i> Download resume</span>
                 </a>
                 <span class="al-trapezoid-t-4 al-trapezoid-w-64px text-white position-absolute bottom-0 start-50 translate-middle-x"></span>
@@ -1029,6 +1051,8 @@
   <script src="assets/dist/js/award-fields.js"></script>
   <script src="assets/dist/js/philosophy-fields.js"></script>
   <script src="assets/dist/js/side-nav.js" defer></script>
+  <script src="assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="assets/dist/js/context-nav.js" defer></script>
   <!-- page loader: hide once the page has loaded (same behaviour as the other pages' main.js) -->
   <script>

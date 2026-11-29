@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: Food on Wheel's red (its log-in, its hand before it's raised) with its yellow (the offer, the
      raised hand), on the portfolio's navy; --pf-tint is the app's white. The screens are 530 x 1152 -->
@@ -185,7 +186,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -211,6 +212,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <!-- back to the rest of the work -->
@@ -527,23 +539,23 @@
             <div class="pf-tour-view">
               <div class="pf-rail" data-pf-rail data-pf-zoom>
                 <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Login.png" width="530" height="1152" alt="Log in with username and password, or create an account"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Home.png" width="530" height="1152" loading="lazy" alt="Home: location, search, categories, an offer, breakfast and vegetables near you"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Home-1.png" width="530" height="1152" loading="lazy" alt="Home in the dark theme"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Categories.png" width="530" height="1152" loading="lazy" alt="Categories: breakfast, lunch, dinner, vegetables, fruits, tea, coffee, biryani, juice, ice cream, cake and others"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Items.png" width="530" height="1152" loading="lazy" alt="Vegetables: tomato, beans, broccoli, onion, potato and ladyfinger"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Home.png" width="530" height="1152" loading="lazy" alt="Home: location, search, categories, an offer, breakfast and vegetables near you" style="aspect-ratio: 530 / 1152;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Home-1.png" width="530" height="1152" loading="lazy" alt="Home in the dark theme" style="aspect-ratio: 530 / 1152;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Categories.png" width="530" height="1152" loading="lazy" alt="Categories: breakfast, lunch, dinner, vegetables, fruits, tea, coffee, biryani, juice, ice cream, cake and others" style="aspect-ratio: 530 / 1152;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Items.png" width="530" height="1152" loading="lazy" alt="Vegetables: tomato, beans, broccoli, onion, potato and ladyfinger" style="aspect-ratio: 530 / 1152;"></div></div></figure>
 
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Locations.png" width="530" height="1152" loading="lazy" alt="The map: trucks near your location with rating and distance"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Truck%20-%20Trolley%20Listing.png" width="530" height="1152" loading="lazy" alt="Truck listing: burgers, fish and chips, tacos, street food and more, nearest first"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20listing-%20who%20sell%20the%20particular%20item.png" width="530" height="1152" loading="lazy" alt="Broccoli, and the karts that sell it with price, rating and distance"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details.png" width="530" height="1152" loading="lazy" alt="Veg Farmer: items with prices, the favourite and hand buttons"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details-1.png" width="530" height="1152" loading="lazy" alt="Veg Farmer in the dark theme with the hand raised"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Locations.png" width="530" height="1152" loading="lazy" alt="The map: trucks near your location with rating and distance" style="aspect-ratio: 530 / 1152;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Truck%20-%20Trolley%20Listing.png" width="530" height="1152" loading="lazy" alt="Truck listing: burgers, fish and chips, tacos, street food and more, nearest first" style="aspect-ratio: 530 / 1152;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20listing-%20who%20sell%20the%20particular%20item.png" width="530" height="1152" loading="lazy" alt="Broccoli, and the karts that sell it with price, rating and distance" style="aspect-ratio: 530 / 1152;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details.png" width="530" height="1152" loading="lazy" alt="Veg Farmer: items with prices, the favourite and hand buttons" style="aspect-ratio: 530 / 1152;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details-1.png" width="530" height="1152" loading="lazy" alt="Veg Farmer in the dark theme with the hand raised" style="aspect-ratio: 530 / 1152;"></div></div></figure>
 
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details%20-%20Schedule.png" width="530" height="1152" loading="lazy" alt="Schedule: the route on the map and the stops with their times"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details%20-%20Schedule-1.png" width="530" height="1152" loading="lazy" alt="Schedule in the dark theme"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details%20-%20Review.png" width="530" height="1152" loading="lazy" alt="Reviews of Veg Farmer with star ratings"></div></div></figure>
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details%20-%20Review-1.png" width="530" height="1152" loading="lazy" alt="Reviews in the dark theme"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details%20-%20Schedule.png" width="530" height="1152" loading="lazy" alt="Schedule: the route on the map and the stops with their times" style="aspect-ratio: 530 / 1152;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details%20-%20Schedule-1.png" width="530" height="1152" loading="lazy" alt="Schedule in the dark theme" style="aspect-ratio: 530 / 1152;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details%20-%20Review.png" width="530" height="1152" loading="lazy" alt="Reviews of Veg Farmer with star ratings" style="aspect-ratio: 530 / 1152;"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/Trolley%20Details%20-%20Review-1.png" width="530" height="1152" loading="lazy" alt="Reviews in the dark theme" style="aspect-ratio: 530 / 1152;"></div></div></figure>
 
-                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/My%20Account.png" width="530" height="1152" loading="lazy" alt="My account: favourites, offers, notifications, reviews, settings, help and log out"></div></div></figure>
+                <figure class="pf-phone pf-shot" data-pf-shot><div class="pf-phone-body"><span class="pf-phone-island"></span><div class="pf-screen"><img class="pf-shot-img" src="img/My%20Account.png" width="530" height="1152" loading="lazy" alt="My account: favourites, offers, notifications, reviews, settings, help and log out" style="aspect-ratio: 530 / 1152;"></div></div></figure>
               </div>
 
               <div class="pf-rail-bar">
@@ -604,8 +616,8 @@
               <div class="pf-phone-body">
                 <span class="pf-phone-island"></span>
                 <div class="pf-screen" data-pf-cursor="Drag">
-                  <img class="pf-shot-img" data-pf-compare-dark src="img/Home-1.png" width="530" height="1152" loading="lazy" alt="Home, dark theme">
-                  <img class="pf-shot-img pf-compare-light" data-pf-compare-light src="img/Home.png" width="530" height="1152" loading="lazy" alt="Home, light theme">
+                  <img class="pf-shot-img" data-pf-compare-dark src="img/Home-1.png" width="530" height="1152" loading="lazy" alt="Home, dark theme" style="aspect-ratio: 530 / 1152;">
+                  <img class="pf-shot-img pf-compare-light" data-pf-compare-light src="img/Home.png" width="530" height="1152" loading="lazy" alt="Home, light theme" style="aspect-ratio: 530 / 1152;">
                   <span class="pf-crosshair" aria-hidden="true"></span>
                   <span class="pf-reticle" aria-hidden="true"></span>
                   <span class="pf-compare-handle" aria-hidden="true"><span><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span></span>
@@ -620,19 +632,19 @@
           <!-- the screen to compare; data-pf-spots places the four colour roles on it (x,y in % of the screen) -->
           <div class="pf-duo-rail" role="group" aria-label="Screen to compare">
             <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/Home-1.png" data-pf-light-src="img/Home.png" data-pf-alt="Home" data-pf-spots="50.0,95.5;50.0,53.3;57.9,27.8;10.0,97.1" aria-pressed="true">
-              <span class="pf-duo-thumb-screen"><img src="img/Home-1.png" width="530" height="1152" loading="lazy" alt=""><img src="img/Home.png" width="530" height="1152" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-screen"><img src="img/Home-1.png" width="530" height="1152" loading="lazy" alt="" style="aspect-ratio: 530 / 1152;"><img src="img/Home.png" width="530" height="1152" loading="lazy" alt="" style="aspect-ratio: 530 / 1152;"></span>
               <span class="pf-duo-thumb-label"><small>01</small>Home</span>
             </button>
             <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/Trolley%20Details-1.png" data-pf-light-src="img/Trolley%20Details.png" data-pf-alt="A vendor" data-pf-spots="50.0,95.5;50.0,49.7;50.0,34.8;17.4,34.7" aria-pressed="false">
-              <span class="pf-duo-thumb-screen"><img src="img/Trolley%20Details-1.png" width="530" height="1152" loading="lazy" alt=""><img src="img/Trolley%20Details.png" width="530" height="1152" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-screen"><img src="img/Trolley%20Details-1.png" width="530" height="1152" loading="lazy" alt="" style="aspect-ratio: 530 / 1152;"><img src="img/Trolley%20Details.png" width="530" height="1152" loading="lazy" alt="" style="aspect-ratio: 530 / 1152;"></span>
               <span class="pf-duo-thumb-label"><small>02</small>A vendor</span>
             </button>
             <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/Trolley%20Details%20-%20Schedule-1.png" data-pf-light-src="img/Trolley%20Details%20-%20Schedule.png" data-pf-alt="Schedule" data-pf-spots="50.0,95.4;50.0,66.6;40.0,11.8;70.4,31.5" aria-pressed="false">
-              <span class="pf-duo-thumb-screen"><img src="img/Trolley%20Details%20-%20Schedule-1.png" width="530" height="1152" loading="lazy" alt=""><img src="img/Trolley%20Details%20-%20Schedule.png" width="530" height="1152" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-screen"><img src="img/Trolley%20Details%20-%20Schedule-1.png" width="530" height="1152" loading="lazy" alt="" style="aspect-ratio: 530 / 1152;"><img src="img/Trolley%20Details%20-%20Schedule.png" width="530" height="1152" loading="lazy" alt="" style="aspect-ratio: 530 / 1152;"></span>
               <span class="pf-duo-thumb-label"><small>03</small>Schedule</span>
             </button>
             <button type="button" class="pf-duo-thumb" data-pf-compare-pick data-pf-dark-src="img/Trolley%20Details%20-%20Review-1.png" data-pf-light-src="img/Trolley%20Details%20-%20Review.png" data-pf-alt="Reviews" data-pf-spots="50.0,95.5;50.0,50.0;42.3,35.1;10.0,97.1" aria-pressed="false">
-              <span class="pf-duo-thumb-screen"><img src="img/Trolley%20Details%20-%20Review-1.png" width="530" height="1152" loading="lazy" alt=""><img src="img/Trolley%20Details%20-%20Review.png" width="530" height="1152" loading="lazy" alt=""></span>
+              <span class="pf-duo-thumb-screen"><img src="img/Trolley%20Details%20-%20Review-1.png" width="530" height="1152" loading="lazy" alt="" style="aspect-ratio: 530 / 1152;"><img src="img/Trolley%20Details%20-%20Review.png" width="530" height="1152" loading="lazy" alt="" style="aspect-ratio: 530 / 1152;"></span>
               <span class="pf-duo-thumb-label"><small>04</small>Reviews</span>
             </button>
           </div>
@@ -751,6 +763,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>

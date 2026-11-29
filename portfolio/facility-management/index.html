@@ -141,6 +141,7 @@
     }
     </script>
     <link rel="stylesheet" href="../../assets/dist/css/context-nav.css">
+  <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: iTracker's own orange (its logo and landing, #f29c4f) with the blue of its actions (#0196e8),
      on the portfolio's navy; --pf-tint is the product's pale glass. The screens are 1920 x 920 -->
@@ -184,7 +185,7 @@
   <!-- start header -->
   <header class="pf-header pf-chrome position-sticky top-0 bg-body bg-opacity-75 al-backdrop-blur-32 border-bottom border-white border-opacity-10" data-pf-header>
     <div class="container-xxl px-4 px-lg-5 py-3">
-      <div class="row align-items-center g-3">
+      <div class="row align-items-center g-2">
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
@@ -209,6 +210,17 @@
           </nav>
         </div>
         <!-- end page navs -->
+
+        <!-- start Azad AI chat -->
+        <div class="col-auto">
+          <button type="button" class="azc-hbtn btn p-0 border-0 bg-transparent lh-1" data-azc-open aria-controls="azc-panel" aria-expanded="false" aria-label="Ask Azad AI, my digital twin">
+            <span class="azc-hbtn__hex d-inline-flex al-flex-center al-w-40 al-hexa al-hexa-inlay al-inlay-5 al-inlay-bg-primary-25 al-hexa-border al-border-2 al-border-primary-25 text-primary al-cursor-pointer" title="Ask Azad AI" data-bs-toggle="tooltip" data-bs-placement="bottom">
+              <i class="bi bi-chat-square-dots al-fs-12" aria-hidden="true"></i>
+            </span>
+            <span class="azc-hbtn__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- end Azad AI chat -->
 
         <div class="col-auto">
           <div class="position-relative d-inline-flex">
@@ -587,60 +599,60 @@
                     <button type="button" class="pf-spot" style="--x: 13%; --y: 96%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Assets or skip</b>Straight to the facilities.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Landing%20-%202.png" width="1920" height="965" loading="lazy" alt="The landing in daylight, over the city">
+                    <img class="pf-shot-img" src="img/Landing%20-%202.png" width="1920" height="965" loading="lazy" alt="The landing in daylight, over the city" style="aspect-ratio: 1920 / 965;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Home%20-%20Location%20List.png" width="1920" height="920" loading="lazy" alt="The facilities of an asset, one card each, with the selected one large on the left">
+                    <img class="pf-shot-img" src="img/Home%20-%20Location%20List.png" width="1920" height="920" loading="lazy" alt="The facilities of an asset, one card each, with the selected one large on the left" style="aspect-ratio: 1920 / 920;">
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/User%20access%20list.png" width="1920" height="920" loading="lazy" alt="The access list of a facility, with filters and the grant access button">
+                    <img class="pf-shot-img" src="img/User%20access%20list.png" width="1920" height="920" loading="lazy" alt="The access list of a facility, with filters and the grant access button" style="aspect-ratio: 1920 / 920;">
                     <button type="button" class="pf-spot" style="--x: 17%; --y: 19.5%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Each person</b>Name, mobile, from and to, and who gave access.</span></button>
                     <button type="button" class="pf-spot" style="--x: 34%; --y: 94.5%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Staff, contractors, visitors</b>Filter the list by who they are.</span></button>
                     <button type="button" class="pf-spot" style="--x: 95.5%; --y: 94.5%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Grant access</b>Add someone to this facility.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Add%20Staff%20-%20search%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Grant access: enter the staff ID">
+                    <img class="pf-shot-img" src="img/Add%20Staff%20-%20search%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Grant access: enter the staff ID" style="aspect-ratio: 1920 / 920;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Add%20Staff%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Grant access to a staff member: their details, dates, times and rules">
+                    <img class="pf-shot-img" src="img/Add%20Staff%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Grant access to a staff member: their details, dates, times and rules" style="aspect-ratio: 1920 / 920;">
                     <button type="button" class="pf-spot" style="--x: 69%; --y: 39%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Till end of contract</b>Or set an end date.</span></button>
                     <button type="button" class="pf-spot" style="--x: 70%; --y: 59.3%;"><span>2</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>The rules</b>Weekends, one time only, and more.</span></button>
                     <button type="button" class="pf-spot" style="--x: 64.6%; --y: 84%;"><span>3</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>Authorize</b>The gate checks it from now.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Add%20Visitor%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Grant access to a visitor: attached IDs with their expiry dates, then dates, times and rules">
+                    <img class="pf-shot-img" src="img/Add%20Visitor%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Grant access to a visitor: attached IDs with their expiry dates, then dates, times and rules" style="aspect-ratio: 1920 / 920;">
                     <button type="button" class="pf-spot" style="--x: 48%; --y: 23.5%;"><span>1</span><span class="pf-spot-tip al-corner al-corner-all-8"><b>IDs and expiry</b>Emirates ID, passport, driving licence and other.</span></button>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Staff%20Details%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Staff details: IDs, dates, rules, verified by and access given by">
+                    <img class="pf-shot-img" src="img/Staff%20Details%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Staff details: IDs, dates, rules, verified by and access given by" style="aspect-ratio: 1920 / 920;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Staff%20History%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Staff history: each facility with its dates, rules and status">
+                    <img class="pf-shot-img" src="img/Staff%20History%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Staff history: each facility with its dates, rules and status" style="aspect-ratio: 1920 / 920;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Visitor%20Details%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Visitor details: IDs with expiry dates, dates, rules, verified by and access given by">
+                    <img class="pf-shot-img" src="img/Visitor%20Details%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Visitor details: IDs with expiry dates, dates, rules, verified by and access given by" style="aspect-ratio: 1920 / 920;">
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Visitor%20History%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Visitor history: facilities with their status">
+                    <img class="pf-shot-img" src="img/Visitor%20History%20-%20Modal.png" width="1920" height="920" loading="lazy" alt="Visitor history: facilities with their status" style="aspect-ratio: 1920 / 920;">
                   </figure>
 
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Security.png" width="1920" height="920" loading="lazy" alt="Security: access cards and the guards on duty in the side panel">
+                    <img class="pf-shot-img" src="img/Security.png" width="1920" height="920" loading="lazy" alt="Security: access cards and the guards on duty in the side panel" style="aspect-ratio: 1920 / 920;">
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 17%;">
-                    <img class="pf-shot-backdrop" src="img/Security.png" width="1920" height="920" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/Security.png" width="1920" height="920" loading="lazy" alt="" style="aspect-ratio: 1920 / 920;">
                     <div class="pf-shot-pop">
-                      <img src="img/Security-sidebar.png" width="398" height="926" loading="lazy" alt="Guards online: Who is on duty now, with a number to call">
+                      <img src="img/Security-sidebar.png" width="398" height="926" loading="lazy" alt="Guards online: Who is on duty now, with a number to call" style="aspect-ratio: 398 / 926;">
                     </div>
                   </figure>
                   <figure class="pf-shot" data-pf-shot>
-                    <img class="pf-shot-img" src="img/Statistics.png" width="1920" height="920" loading="lazy" alt="Statistics: the gate tablets online and offline, daily usage and last used by location">
+                    <img class="pf-shot-img" src="img/Statistics.png" width="1920" height="920" loading="lazy" alt="Statistics: the gate tablets online and offline, daily usage and last used by location" style="aspect-ratio: 1920 / 920;">
                   </figure>
                   <figure class="pf-shot pf-shot-modal" data-pf-shot style="--pf-pop-w: 17%;">
-                    <img class="pf-shot-backdrop" src="img/Statistics.png" width="1920" height="920" loading="lazy" alt="">
+                    <img class="pf-shot-backdrop" src="img/Statistics.png" width="1920" height="920" loading="lazy" alt="" style="aspect-ratio: 1920 / 920;">
                     <div class="pf-shot-pop">
-                      <img src="img/Statistics-sidebar.png" width="398" height="925" loading="lazy" alt="The tablets, up close: Online and offline, how long each is used, and where">
+                      <img src="img/Statistics-sidebar.png" width="398" height="925" loading="lazy" alt="The tablets, up close: Online and offline, how long each is used, and where" style="aspect-ratio: 398 / 925;">
                     </div>
                   </figure>
 
@@ -763,6 +775,8 @@
   <script src="../../assets/dist/js/portfolio.js"></script>
   <!-- site side nav (collapsed; the arrow on the left edge opens it) -->
   <script src="../../assets/dist/js/side-nav.js" defer></script>
+  <script src="../../assets/dist/js/az-chat-data.js?v=2" defer></script>
+  <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
 </body>
 </html>
