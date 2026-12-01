@@ -872,6 +872,97 @@
 
     // Mizan: the page's currency dust. Glyphs from the currencies its users hold drift upwards at three depths,
     // sway, and step aside where the pointer passes
+    // KogBee: a honeycomb that lights up gold under the lens, pollen drifting up, and worker bees circling the lens
+    hive(ctx) {
+      const grid = document.createElement('canvas');
+      let cells = [];
+      let pollen = [];
+      let R = 12;
+      const bees = Array.from({ length: 4 }, (_, i) => ({ a: (i / 4) * Math.PI * 2, r: 0.6 + Math.random() * 0.5, sp: 0.6 + Math.random() * 0.5, x: 0, y: 0 }));
+      const hexPath = (c, x, y, r) => {
+        c.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const t = Math.PI / 6 + (k * Math.PI) / 3;
+          c[k ? 'lineTo' : 'moveTo'](x + Math.cos(t) * r, y + Math.sin(t) * r);
+        }
+        c.closePath();
+      };
+      const mote = (w, h, anywhere) => ({ x: Math.random() * w, y: anywhere ? Math.random() * h : h + 6, vy: 0.15 + Math.random() * 0.35, r: 0.6 + Math.random() * 1.4, ph: Math.random() * 6.28, a: 0.25 + Math.random() * 0.5 });
+      const bee = (x, y, ang, now) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(ang);
+        const flap = 0.55 + Math.abs(Math.sin(now / 28)) * 0.45;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.beginPath(); ctx.ellipse(-1, -3.2 * flap, 3.2, 2 * flap, -0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-1, 3.2 * flap, 3.2, 2 * flap, 0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffb800';
+        ctx.beginPath(); ctx.ellipse(0, 0, 4.6, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#2a1b07';
+        ctx.fillRect(-1.6, -2.6, 1.2, 5.2);
+        ctx.fillRect(1, -2.4, 1.1, 4.8);
+        ctx.restore();
+      };
+      return {
+        build(w, h, dpr) {
+          R = Math.max(10, w * 0.014);
+          const sx = Math.sqrt(3) * R + 2;
+          const sy = 1.5 * R + 2;
+          grid.width = Math.round(w * dpr);
+          grid.height = Math.round(h * dpr);
+          const g = grid.getContext('2d');
+          g.setTransform(dpr, 0, 0, dpr, 0, 0);
+          g.strokeStyle = 'rgba(255, 184, 0, 0.07)';
+          cells = [];
+          for (let r = 0; r * sy < h + R; r++) {
+            for (let c = 0; c * sx < w + R; c++) {
+              const x = c * sx + (r % 2 ? sx / 2 : 0);
+              const y = r * sy;
+              cells.push({ x, y, glow: 0 });
+              hexPath(g, x, y, R);
+              g.stroke();
+            }
+          }
+          pollen = Array.from({ length: Math.max(24, Math.round((w * h) / 9000)) }, () => mote(w, h, true));
+        },
+        draw(now, lens, w, h) {
+          if (grid.width && grid.height) ctx.drawImage(grid, 0, 0, w, h);
+          // cells under the lens fill with honey, and fade slowly behind it
+          const LR = Math.max(90, w * 0.14);
+          cells.forEach((c) => {
+            const d = Math.hypot(c.x - lens.x, c.y - lens.y);
+            const target = d < LR ? 1 - d / LR : 0;
+            c.glow += (target - c.glow) * (target > c.glow ? 0.18 : 0.03);
+            if (c.glow < 0.02) return;
+            hexPath(ctx, c.x, c.y, R - 1.5);
+            ctx.fillStyle = 'rgba(255, 184, 0,' + (c.glow * 0.16).toFixed(3) + ')';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 214, 102,' + (c.glow * 0.45).toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          });
+          // pollen drifting up
+          pollen.forEach((p, i) => {
+            p.y -= p.vy;
+            if (p.y < -6) pollen[i] = mote(w, h, false);
+            const x = p.x + Math.sin(now / 1400 + p.ph) * 6;
+            ctx.fillStyle = 'rgba(255, 214, 102,' + p.a.toFixed(2) + ')';
+            ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+          });
+          // worker bees circle the lens (they ease after it, so they trail when it moves)
+          bees.forEach((b, i) => {
+            const t = now / 1000 * b.sp + b.a;
+            const rad = LR * 0.55 * b.r;
+            const tx = lens.x + Math.cos(t) * rad;
+            const ty = lens.y + Math.sin(t * 1.3) * rad * 0.6;
+            const px = b.x, py = b.y;
+            b.x += (tx - b.x) * 0.08;
+            b.y += (ty - b.y) * 0.08;
+            bee(b.x, b.y, Math.atan2(b.y - py, b.x - px), now + i * 40);
+          });
+        },
+      };
+    },
     dust(ctx) {
       const GLYPHS = ['$', '€', '£', '¥', '₹', '৳', '﷼', '₨', '%', '+'];
       const COLORS = ['192, 132, 252', '192, 132, 252', '212, 184, 114', '232, 121, 249'];

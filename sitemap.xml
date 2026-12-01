@@ -61,6 +61,14 @@
     </image:image>
   </url>
   <url>
+    <loc>https://mohammadazad.com/product/kogbee/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://mohammadazad.com/product/kogbee/img/og.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://mohammadazad.com/portfolio/ai-document-chat/</loc>
     <lastmod>2026-11-09</lastmod>
     <priority>0.8</priority>
