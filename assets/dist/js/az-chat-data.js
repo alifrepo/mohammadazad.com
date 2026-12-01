@@ -80,13 +80,13 @@
       sub: "3D, games & 11+ awards",
       intro: "Welcome to the Labs: my personal experiments, and the awards they won.",
       desc: "Personal showcases built in code, not products, plus the recognition the site and experiments received.",
-      features: ["Inside the Burj Al Arab: scroll-driven 3D story in three.js", "Ocean Run: underwater racing game in the browser", "11+ design awards (CSS Design Awards, Web Guru, Astonishing)", "Jury member, Web Guru Awards"],
+      features: ["Inside the Burj Al Arab: scroll-driven 3D story in three.js", "Ocean Run: underwater racing game in the browser", "11+ design awards (CSS Design Awards, Web Guru, Astonishing)"],
       link: { label: "Open the Labs tab", go: "tab:labs" },
       qa: [
         { k: ["burj", "burj al arab", "3d", "three", "threejs", "three.js", "hotel"], a: "**Inside the Burj Al Arab** is a scroll-driven 3D story: one camera flies through **43 stops**, from a turning globe to a helicopter landing on the helipad.\nThe hotel, interiors, coast and wildlife are built in code with three.js, **with no 3D model file**. Classic and Cyber modes, English and Arabic (RTL) editions, a narrated tour.\nIt's a personal showcase, not affiliated with Jumeirah.", chips: [{ label: "Open the case study", go: "labs/burj-al-arab/" }] },
         { k: ["ocean", "ocean run", "game", "games", "racing", "fish", "play"], a: "**Ocean Run** is an underwater racing game in the browser, free to play.\n• 15 fish, each with its own ability, and 8 tracks\n• Run & Escape (a Mega Shark chases you), Grand Race against AI rivals, and two-player split screen\n• Classic and neon Cyber looks; ocean sounds synthesised with Web Audio, no sound files\nBuilt with three.js, GLSL, Bootstrap, Alfuix and Sass.", chips: [{ label: "Play Ocean Run", go: "labs/ocean-run/play/" }, { label: "Case study", go: "labs/ocean-run/" }] },
         { k: ["award", "awards", "won", "win", "recognition", "prize", "css design awards", "cssda"], a: "__awards" },
-        { k: ["jury", "judge", "web guru"], a: "I'm a **Jury Member at the Web Guru Awards**, and the site itself has won Guru of the Day there, for the portfolio, the Burj Al Arab story and Ocean Run." }
+        { k: ["web guru", "guru of the day"], a: "The site has won **Guru of the Day** at the Web Guru Awards, for the portfolio, the Burj Al Arab story and Ocean Run." }
       ],
       fallback: ["That experiment is still on the whiteboard 🧪", "Nothing like that in the Labs yet."]
     },
@@ -188,7 +188,7 @@
 
     // ---- who / what
     { id: "who", k: ["who are you", "who is mohammad", "who is mohammad azad", "about you", "tell me about yourself", "introduce yourself", "introduce", "who is this", "your story", "about mohammad", "mohammad", "azad", "yourself"],
-      r: function () { return ["I'm **Mohammad Azad**, a Senior UX Designer based in **Dubai, UAE**, with **13+ years** in UI/UX. (Well, his digital twin 🤖)", "I specialise in strategic, operational, analytical and security dashboards for complex platforms (ERP, CRM, B2B and eCommerce), turning data-heavy systems into clear, scalable experiences.", "Today I'm Senior UI/UX Designer for **RTA Dubai**, founder of **alfuix.com**, and a jury member at the Web Guru Awards."]; },
+      r: function () { return ["I'm **Mohammad Azad**, a Senior UX Designer based in **Dubai, UAE**, with **13+ years** in UI/UX. (Well, his digital twin 🤖)", "I specialise in strategic, operational, analytical and security dashboards for complex platforms (ERP, CRM, B2B and eCommerce), turning data-heavy systems into clear, scalable experiences.", "Today I'm Senior UI/UX Designer for **RTA Dubai**, and founder of **alfuix.com**."]; },
       chips: [{ label: "Where do you work?", ask: "Where do you work now?" }, { label: "Your philosophy", ask: "What is your design philosophy?" }, C.work, C.resume] },
     { id: "fullname", k: ["full name", "real name", "abu ubaidullah", "complete name"],
       r: function () { return ["My full name is **Abu Ubaidullah Azad Mohammad Azad**. Most people just call me Mohammad, or Azad. 🙂"]; } },
@@ -305,7 +305,7 @@
   var BLOCKS = {
     career: ["My career journey, newest first:", "• **Sep 2026 – now · Reach Employment Service LLC** (client RTA Dubai): Senior UI/UX Designer, Dubai\n• **Jan 2023 – Aug 2026 · CNS Dubai** (client RTA Dubai): Senior UI/UX Designer, Dubai\n• **Aug 2021 – Jan 2023 · Skymet Weather:** Team Lead – Product Design, Noida\n• **Dec 2013 – Aug 2021 · Ams Softech:** UI/UX Designer, Delhi\n• **Independent · alfuix.com:** Founder & Lead Architect"],
     ai: ["I work **AI-native**: AI is part of how I design and build, not a gimmick.", "• **Tools:** Antigravity, Claude Code & Design, Gemini and Figma AI\n• **Design:** AI product experiences, human-AI interaction and AI interface patterns\n• **Build:** I shipped **Vault Zero** and **Mizan** solo with Antigravity as a pair-programmer", "AI speeds up the making. The thinking, the decisions and the quality bar stay human."],
-    awards: ["**11+ design awards**, including:", "• **CSS Design Awards:** Best UI Design, Best UX Design, Best Innovation and Special Kudos (Inside the Burj Al Arab)\n• **Web Guru Awards:** Guru of the Day for the portfolio, the Burj Al Arab story and Ocean Run\n• **Astonishing Awards:** Site of the Day for the portfolio, the Burj Al Arab story and Ocean Run\n• **CSS Winner:** CSSW Star (Inside the Burj Al Arab)", "I'm also a jury member at the Web Guru Awards."],
+    awards: ["**11+ design awards**, including:", "• **CSS Design Awards:** Best UI Design, Best UX Design, Best Innovation and Special Kudos (Inside the Burj Al Arab)\n• **Web Guru Awards:** Guru of the Day for the portfolio, the Burj Al Arab story and Ocean Run\n• **Astonishing Awards:** Site of the Day for the portfolio, the Burj Al Arab story and Ocean Run\n• **CSS Winner:** CSSW Star (Inside the Burj Al Arab)"],
     templates: ["I also make templates:", "• **aConic Admin:** admin dashboard HTML template\n• **Butterfly:** cosmetics e-commerce website\n• **Travel Engine:** travel booking template", "You can get templates and design files on my **Gumroad** store and my **TemplateMonster** author page."]
   };
 
