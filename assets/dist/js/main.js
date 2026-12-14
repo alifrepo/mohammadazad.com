@@ -51,28 +51,97 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// loader
-  const FUI_MIN_LOAD_TIME = 1500; 
-  const fuiStartTime = Date.now();
+// loader — real, monotonic page-load progress (no fake looping)
+(function () {
+  const loader = document.getElementById('fui-global-loader');
+  if (!loader) return;
 
-  window.addEventListener('load', () => {
-    const elapsedTime = Date.now() - fuiStartTime;
-    const delay = Math.max(0, FUI_MIN_LOAD_TIME - elapsedTime);
+  const fill = loader.querySelector('.fui-small-fill');
+  const pctEl = loader.querySelector('.fui-pct');
+  const statusEl = loader.querySelector('.fui-status-text');
 
-    setTimeout(() => {
-      const loader = document.getElementById('fui-global-loader');
-      if (loader) {
-        loader.setAttribute('aria-busy', 'false');
-        loader.classList.add('fui-loaded');
-        
-        loader.addEventListener('transitionend', (e) => {
-          if (e.propertyName === 'visibility') {
-            loader.remove();
-          }
-        });
-      }
-    }, delay);
+  const prefersReduced =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let target = 6;     // real target driven by load events
+  let shown = 0;      // eased value actually displayed
+  let pageDone = false;
+  let dismissed = false;
+
+  // Status text reflects the real phase of the load
+  function statusFor(p) {
+    if (p >= 99.5) return 'launch ready';
+    if (p >= 75) return 'finalising experience';
+    if (p >= 45) return 'rendering portfolio';
+    if (p >= 15) return 'loading assets';
+    return 'initialising systems';
+  }
+
+  // Recompute the real target from document readiness + image progress
+  function recalc() {
+    if (pageDone) { target = 100; return; } // page fully loaded -> go to 100%
+
+    let base = 10;
+    if (document.readyState === 'interactive') base = 40;
+    if (document.readyState === 'complete') base = 92;
+
+    const imgs = Array.from(document.images);
+    if (imgs.length) {
+      const loaded = imgs.filter((i) => i.complete).length;
+      // images span the 40%..90% band of the bar
+      base = Math.max(base, 40 + (loaded / imgs.length) * 50);
+    }
+
+    // don't claim 100% until window 'load' (or the safety net) fires
+    target = Math.max(target, Math.min(95, base));
+  }
+
+  function dismiss() {
+    if (dismissed) return;
+    dismissed = true;
+    if (fill) fill.style.width = '100%';
+    if (pctEl) pctEl.textContent = '100%';
+    if (statusEl) statusEl.textContent = 'launch ready';
+    loader.setAttribute('aria-busy', 'false');
+    loader.classList.add('fui-loaded');
+    loader.addEventListener('transitionend', (e) => {
+      if (e.propertyName === 'visibility' && loader.parentNode) loader.remove();
+    });
+    // safety fallback in case transitionend never fires
+    setTimeout(() => { if (loader.parentNode) loader.remove(); }, 1400);
+  }
+
+  function render() {
+    shown += (target - shown) * (prefersReduced ? 1 : 0.1);
+    if (target - shown < 0.4) shown = target;
+
+    const p = Math.min(100, shown);
+    if (fill) fill.style.width = p + '%';
+    if (pctEl) pctEl.textContent = Math.round(p) + '%';
+    if (statusEl) statusEl.textContent = statusFor(p);
+
+    if (pageDone && p >= 99.5) { dismiss(); return; }
+    requestAnimationFrame(render);
+  }
+
+  // Wire real load signals
+  Array.from(document.images).forEach((img) => {
+    if (!img.complete) {
+      img.addEventListener('load', recalc, { once: true });
+      img.addEventListener('error', recalc, { once: true });
+    }
   });
+  document.addEventListener('readystatechange', recalc);
+  window.addEventListener('load', () => { pageDone = true; recalc(); });
+
+  // Safety net: never let a hung/blocked third-party resource trap the loader.
+  // If the window 'load' event hasn't fired within this window, finish anyway.
+  setTimeout(() => { if (!pageDone) { pageDone = true; recalc(); } }, 8000);
+
+  recalc();
+  requestAnimationFrame(render);
+})();
 
 // "Explore" list: on desktop it switches the tab; on mobile (all tabs stacked) it scrolls to it
 document.querySelectorAll('[data-wk-tab]').forEach(link => {

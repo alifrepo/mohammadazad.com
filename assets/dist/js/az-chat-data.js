@@ -77,16 +77,16 @@
     {
       id: "labs", short: "Labs", name: "Labs & awards", icon: "bi-trophy",
       c: "#a78bfa", c2: "#d5c8fd", cl: "#6d4fd6", cl2: "#5536b8",
-      sub: "3D, games & 11+ awards",
+      sub: "3D, games & 18+ awards",
       intro: "Welcome to the Labs: my personal experiments, and the awards they won.",
       desc: "Personal showcases built in code, not products, plus the recognition the site and experiments received.",
-      features: ["Inside the Burj Al Arab: scroll-driven 3D story in three.js", "Ocean Run: underwater racing game in the browser", "11+ design awards (CSS Design Awards, Web Guru, Astonishing)"],
+      features: ["Inside the Burj Al Arab: scroll-driven 3D story in three.js", "Ocean Run: underwater racing game in the browser", "18+ design awards (CSS Design Awards, Web Guru, Astonishing, CSS Winner)"],
       link: { label: "Open the Labs tab", go: "tab:labs" },
       qa: [
         { k: ["burj", "burj al arab", "3d", "three", "threejs", "three.js", "hotel"], a: "**Inside the Burj Al Arab** is a scroll-driven 3D story: one camera flies through **43 stops**, from a turning globe to a helicopter landing on the helipad.\nThe hotel, interiors, coast and wildlife are built in code with three.js, **with no 3D model file**. Classic and Cyber modes, English and Arabic (RTL) editions, a narrated tour.\nIt's a personal showcase, not affiliated with Jumeirah.", chips: [{ label: "Open the case study", go: "labs/burj-al-arab/" }] },
         { k: ["ocean", "ocean run", "game", "games", "racing", "fish", "play"], a: "**Ocean Run** is an underwater racing game in the browser, free to play.\n• 15 fish, each with its own ability, and 8 tracks\n• Run & Escape (a Mega Shark chases you), Grand Race against AI rivals, and two-player split screen\n• Classic and neon Cyber looks; ocean sounds synthesised with Web Audio, no sound files\nBuilt with three.js, GLSL, Bootstrap, Alfuix and Sass.", chips: [{ label: "Play Ocean Run", go: "labs/ocean-run/play/" }, { label: "Case study", go: "labs/ocean-run/" }] },
         { k: ["award", "awards", "won", "win", "recognition", "prize", "css design awards", "cssda"], a: "__awards" },
-        { k: ["web guru", "guru of the day"], a: "The site has won **Guru of the Day** at the Web Guru Awards, for the portfolio, the Burj Al Arab story and Ocean Run." }
+        { k: ["web guru", "guru of the day"], a: "The site has won **Guru of the Day** at the Web Guru Awards for the portfolio, the Burj Al Arab story, Ocean Run and KogBee — plus **Guru of the Month** for the Burj Al Arab story." }
       ],
       fallback: ["That experiment is still on the whiteboard 🧪", "Nothing like that in the Labs yet."]
     },
@@ -163,7 +163,7 @@
     { id: "bye", small: true, k: ["bye", "goodbye", "see you", "see ya", "later", "cya", "good night", "take care", "gotta go"],
       r: function () { return ["Thanks for stopping by! 👋 If you'd like to talk for real, I'm at **" + EMAIL + "**."]; }, chips: [C.email, C.linkedin] },
     { id: "positive", small: true, positive: true, fx: "spark", k: ["love", "awesome", "amazing", "great", "cool", "nice", "wow", "beautiful", "fantastic", "brilliant", "impressive", "perfect", "superb", "love it", "well done", "good job", "fire", "dope", "neat", "incredible", "excellent", "stunning", "masha allah", "mashallah"],
-      r: function () { return ["That means a lot, thank you! ✨", "If you liked this, the **Burj Al Arab** 3D story won 7 awards. Worth a look."]; },
+      r: function () { return ["That means a lot, thank you! ✨", "If you liked this, the **Burj Al Arab** 3D story won 8 awards. Worth a look."]; },
       chips: [{ label: "🏆 Awards", ask: "What awards have you won?" }, { label: "Inside the Burj Al Arab", go: "labs/burj-al-arab/" }, C.email] },
     { id: "negative", fx: "nodata", k: ["bad", "hate", "sucks", "terrible", "awful", "useless", "boring", "confusing", "confused", "not working", "broken", "bug", "annoying", "worst", "stupid", "dont like"],
       r: function () { return ["Sorry about that 😕 I'm a scripted helper, so I don't always get it right.", "If something on the site isn't working, I'd really like to know: **" + EMAIL + "**. Or try one of these:"]; },
@@ -199,10 +199,10 @@
       r: function () { return ["Since **September 2026** I've been Senior UI/UX Designer at **Reach Employment Service LLC**, with **RTA Dubai** (Roads and Transport Authority) as the client.", "I lead UI/UX for RTA's enterprise dashboards and evolve the design system across RTA platforms. Before that I worked for RTA through **CNS Dubai** (2023 – 2026)."]; },
       chips: [{ label: "Full career", ask: "Tell me about your career" }, { label: "💼 Career topic", topic: "career" }] },
     { id: "years", k: ["how many years", "years of experience", "experience", "how long", "how experienced", "senior"],
-      r: function () { return ["**13+ years in UI/UX**, since December 2013, with **300+ projects** worked and **11+ design awards**."]; },
+      r: function () { return ["**13+ years in UI/UX**, since December 2013, with **300+ projects** worked and **18+ design awards**."]; },
       chips: [{ label: "Career journey", ask: "Tell me about your career" }, { label: "🏆 Awards", ask: "What awards have you won?" }] },
     { id: "numbers", k: ["numbers", "stats", "statistics", "how many projects", "projects worked", "by the numbers"],
-      r: function () { return ["By the numbers:", "• **13+** years in UI/UX\n• **300+** projects worked\n• **11+** design awards"]; } },
+      r: function () { return ["By the numbers:", "• **13+** years in UI/UX\n• **300+** projects worked\n• **18+** design awards"]; } },
     { id: "location", k: ["where are you", "where are you based", "based", "location", "live", "city", "dubai", "uae", "from", "india", "where do you live"],
       r: function () { return ["I'm based in **Dubai, UAE** 🇦🇪. My career started in **Delhi, India** (Ams Softech), then Noida (Skymet), and I moved to Dubai in 2023."]; },
       chips: [{ label: "Can you relocate?", ask: "Can you relocate?" }, { label: "Career journey", ask: "Tell me about your career" }] },
@@ -305,7 +305,7 @@
   var BLOCKS = {
     career: ["My career journey, newest first:", "• **Sep 2026 – now · Reach Employment Service LLC** (client RTA Dubai): Senior UI/UX Designer, Dubai\n• **Jan 2023 – Aug 2026 · CNS Dubai** (client RTA Dubai): Senior UI/UX Designer, Dubai\n• **Aug 2021 – Jan 2023 · Skymet Weather:** Team Lead – Product Design, Noida\n• **Dec 2013 – Aug 2021 · Ams Softech:** UI/UX Designer, Delhi\n• **Independent · alfuix.com:** Founder & Lead Architect"],
     ai: ["I work **AI-native**: AI is part of how I design and build, not a gimmick.", "• **Tools:** Antigravity, Claude Code & Design, Gemini and Figma AI\n• **Design:** AI product experiences, human-AI interaction and AI interface patterns\n• **Build:** I shipped **Vault Zero** and **Mizan** solo with Antigravity as a pair-programmer", "AI speeds up the making. The thinking, the decisions and the quality bar stay human."],
-    awards: ["**11+ design awards**, including:", "• **CSS Design Awards:** Best UI Design, Best UX Design, Best Innovation and Special Kudos (Inside the Burj Al Arab)\n• **Web Guru Awards:** Guru of the Day for the portfolio, the Burj Al Arab story and Ocean Run\n• **Astonishing Awards:** Site of the Day for the portfolio, the Burj Al Arab story and Ocean Run\n• **CSS Winner:** CSSW Star (Inside the Burj Al Arab)"],
+    awards: ["**18+ design awards**, including:", "• **CSS Design Awards:** Best UI Design, Best UX Design, Best Innovation and Special Kudos — for both the portfolio and Inside the Burj Al Arab\n• **Web Guru Awards:** Guru of the Day for the portfolio, the Burj Al Arab story, Ocean Run and KogBee, plus Guru of the Month for the Burj Al Arab story\n• **Astonishing Awards:** Site of the Day for the portfolio, the Burj Al Arab story, Ocean Run and KogBee\n• **CSS Winner:** CSSW Star (Inside the Burj Al Arab)"],
     templates: ["I also make templates:", "• **aConic Admin:** admin dashboard HTML template\n• **Butterfly:** cosmetics e-commerce website\n• **Travel Engine:** travel booking template", "You can get templates and design files on my **Gumroad** store and my **TemplateMonster** author page."]
   };
 

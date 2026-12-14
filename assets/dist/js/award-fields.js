@@ -517,6 +517,174 @@
     window.addEventListener("resize", function () { if (holo && build()) kick(); });
   }
 
+  /* =========================================================================
+     KOGBEE — a golden pollen + bee swarm orbiting a glowing hive core, in the
+     product's amber/gold key. WebGL (same three build), scoped + lifecycle-managed.
+     ========================================================================= */
+  function kogbee(canvas) {
+    var host = canvas.parentElement;
+    import(THREE_URL).then(function (THREE) { buildKogbee(THREE, canvas, host); }).catch(function () {});
+  }
+  function buildKogbee(THREE, canvas, host) {
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: "low-power" }); }
+    catch (e) { return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x000000, 0);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    camera.position.set(0, 0, 30);
+    var group = new THREE.Group();
+    scene.add(group);
+
+    var GOLD = new THREE.Vector3(1.0, 0.72, 0.18);
+    var CORE = new THREE.Vector3(1.0, 0.95, 0.72);
+    var uT = { value: 0 }, uPR = { value: renderer.getPixelRatio() }, uChaos = { value: 1 };
+
+    /* ---- 1) honeycomb grid + glowing hive core (one shader quad, additive) ---- */
+    var hiveUni = { uT: uT, uGold: { value: GOLD }, uCore: { value: CORE } };
+    var hiveMat = new THREE.ShaderMaterial({
+      uniforms: hiveUni, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+      vertexShader:
+        "varying vec2 vW;void main(){vW=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+      fragmentShader:
+        "precision highp float;uniform float uT;uniform vec3 uGold,uCore;varying vec2 vW;" +
+        "vec4 getHex(vec2 p){vec2 s=vec2(1.0,1.7320508);vec4 hC=floor(vec4(p,p-vec2(0.5,1.0))/s.xyxy)+0.5;" +
+        "vec4 h=vec4(p-hC.xy*s,p-(hC.zw+0.5)*s);" +
+        "return dot(h.xy,h.xy)<dot(h.zw,h.zw)?vec4(h.xy,hC.xy):vec4(h.zw,hC.zw+vec2(0.5,1.0));}" +
+        "float hexd(vec2 p){p=abs(p);return max(dot(p,vec2(0.5,0.8660254)),p.x);}" +
+        "float hash(vec2 id){return fract(sin(dot(id,vec2(41.3,289.1)))*43758.5453);}" +
+        "void main(){float freq=0.62;vec4 hx=getHex(vW*freq);float e=hexd(hx.xy);" +
+        "float wall=smoothstep(0.42,0.5,e);vec2 id=hx.zw;" +
+        "float tw=0.68+0.32*sin(uT*1.4+hash(id)*6.2831);" +
+        "float d=length(vW);" +
+        "float dadj=length(vec2(vW.x*0.5,vW.y));" +      // squash x so the grid reaches the right edge
+        "float rad=smoothstep(26.0,1.0,dadj);" +         // honeycomb fills across to the right
+        "float left=smoothstep(-9.0,-1.0,vW.x);" +       // fade out toward the card text
+        "float cells=wall*tw*rad*left;" +
+        "float fill=(1.0-wall)*rad*left*0.05;" +         // faint honey fill
+        "float core=smoothstep(3.2,0.0,d);" +            // contained hive glow
+        "float hh=hexd(vW/2.6);" +
+        "float ring=smoothstep(0.045,0.0,abs(hh-0.5))*smoothstep(6.0,0.4,d);" + // crisp hive hexagon outline
+        "vec3 col=uGold*(cells+fill)+mix(uGold,uCore,core)*core*1.35+uCore*ring*1.8;" +
+        "float a=clamp(cells*0.95+fill+core*0.8+ring*0.95,0.0,1.0);" +
+        "gl_FragColor=vec4(col,a);}"
+    });
+    var hivePlane = new THREE.Mesh(new THREE.PlaneGeometry(58, 26), hiveMat);
+    hivePlane.frustumCulled = false; group.add(hivePlane);
+
+    /* ---- 2) bees: textured sprites that flutter around the hive (alpha blend) ---- */
+    function beeTexture() {
+      var c = document.createElement("canvas"); c.width = c.height = 64; var x = c.getContext("2d");
+      x.translate(32, 32);
+      x.fillStyle = "rgba(255,255,255,0.32)"; // wings
+      x.beginPath(); x.ellipse(-7, -11, 9, 6, -0.55, 0, TAU); x.fill();
+      x.beginPath(); x.ellipse(7, -11, 9, 6, 0.55, 0, TAU); x.fill();
+      var g = x.createLinearGradient(0, -12, 0, 22); // body
+      g.addColorStop(0, "#ffd24a"); g.addColorStop(1, "#ef940a");
+      x.fillStyle = g; x.beginPath(); x.ellipse(0, 3, 11, 16, 0, 0, TAU); x.fill();
+      x.save(); x.beginPath(); x.ellipse(0, 3, 11, 16, 0, 0, TAU); x.clip(); // stripes clipped to body
+      x.fillStyle = "rgba(34,20,3,0.92)";
+      x.fillRect(-12, -7, 24, 3.4); x.fillRect(-12, 1, 24, 3.4); x.fillRect(-12, 9, 24, 3.4); x.restore();
+      x.fillStyle = "#241603"; x.beginPath(); x.ellipse(0, -14, 5.5, 5, 0, 0, TAU); x.fill(); // head
+      var t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; return t;
+    }
+    var BN = 74;
+    var bpos = new Float32Array(BN * 3), brnd = new Float32Array(BN * 4), bsz = new Float32Array(BN);
+    for (var j = 0; j < BN; j++) {
+      var ba = Math.random() * TAU, br = 1.1 + Math.pow(Math.random(), 0.6) * 6.6;
+      bpos[j * 3] = Math.cos(ba) * br * 1.7; bpos[j * 3 + 1] = Math.sin(ba) * br; bpos[j * 3 + 2] = (Math.random() - 0.5) * 2.4;
+      brnd.set([Math.random(), Math.random(), Math.random(), Math.random()], j * 4);
+      bsz[j] = 0.6 + Math.random() * 0.7;
+    }
+    var bgeo = new THREE.BufferGeometry();
+    bgeo.setAttribute("position", new THREE.BufferAttribute(bpos, 3));
+    bgeo.setAttribute("aRand", new THREE.BufferAttribute(brnd, 4));
+    bgeo.setAttribute("aSize", new THREE.BufferAttribute(bsz, 1));
+    var beeUni = { uT: uT, uPR: uPR, uChaos: uChaos, uTex: { value: beeTexture() } };
+    var beeMat = new THREE.ShaderMaterial({
+      uniforms: beeUni, transparent: true, depthWrite: false, depthTest: false, blending: THREE.NormalBlending,
+      vertexShader:
+        "uniform float uT,uPR,uChaos;attribute vec4 aRand;attribute float aSize;varying float vR;" +
+        "void main(){vec3 p=position;float rad=length(p.xy);float base=atan(p.y,p.x);" +
+        "float sp=0.10+aRand.x*0.32;float ang=base+uT*sp*(aRand.y>0.5?1.0:-1.0);" +
+        "vec2 orb=vec2(cos(ang),sin(ang))*rad;float z=p.z+sin(uT*0.8+aRand.w*6.2832)*0.5;" +
+        "vec3 q=vec3(orb,z);" +
+        "q+=vec3(sin(uT*3.0+aRand.x*6.2832),cos(uT*2.6+aRand.y*6.2832),0.0)*(0.16+uChaos*4.2);" +
+        "vec4 mv=modelViewMatrix*vec4(q,1.0);gl_Position=projectionMatrix*mv;" +
+        "gl_PointSize=aSize*uPR*230.0/-mv.z;vR=aRand.z;}",
+      fragmentShader:
+        "uniform sampler2D uTex;varying float vR;" +
+        "void main(){vec2 uv=gl_PointCoord;if(vR>0.5)uv.x=1.0-uv.x;vec4 t=texture2D(uTex,uv);" +
+        "if(t.a<0.02)discard;gl_FragColor=vec4(t.rgb,t.a);}"
+    });
+    var bees = new THREE.Points(bgeo, beeMat); bees.frustumCulled = false; group.add(bees);
+
+    /* ---- 3) light pollen dust for atmosphere (additive) ---- */
+    var DN = 150;
+    var dpos = new Float32Array(DN * 3), drnd = new Float32Array(DN * 4), dsz = new Float32Array(DN);
+    for (var k = 0; k < DN; k++) {
+      var da = Math.random() * TAU, dr = 0.6 + Math.pow(Math.random(), 0.7) * 7.2;
+      dpos[k * 3] = Math.cos(da) * dr * 1.7; dpos[k * 3 + 1] = Math.sin(da) * dr; dpos[k * 3 + 2] = (Math.random() - 0.5) * 2.0;
+      drnd.set([Math.random(), Math.random(), Math.random(), Math.random()], k * 4);
+      dsz[k] = 0.3 + Math.random() * 0.6;
+    }
+    var dgeo = new THREE.BufferGeometry();
+    dgeo.setAttribute("position", new THREE.BufferAttribute(dpos, 3));
+    dgeo.setAttribute("aRand", new THREE.BufferAttribute(drnd, 4));
+    dgeo.setAttribute("aSize", new THREE.BufferAttribute(dsz, 1));
+    var dustUni = { uT: uT, uPR: uPR, uChaos: uChaos, uGold: { value: GOLD } };
+    var dustMat = new THREE.ShaderMaterial({
+      uniforms: dustUni, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+      vertexShader:
+        "uniform float uT,uPR,uChaos;attribute vec4 aRand;attribute float aSize;varying float vA;" +
+        "void main(){vec3 p=position;float rad=length(p.xy);float base=atan(p.y,p.x);" +
+        "float ang=base+uT*(0.06+aRand.x*0.18)*(aRand.y>0.5?1.0:-1.0);" +
+        "vec2 orb=vec2(cos(ang),sin(ang))*rad;" +
+        "vec3 q=vec3(orb,p.z)+vec3(sin(uT*1.6+aRand.x*6.28),cos(uT*1.4+aRand.y*6.28),0.0)*(0.2+uChaos*3.0);" +
+        "vec4 mv=modelViewMatrix*vec4(q,1.0);gl_Position=projectionMatrix*mv;" +
+        "gl_PointSize=aSize*uPR*70.0/-mv.z;vA=0.4+aRand.z*0.5;}",
+      fragmentShader:
+        "uniform vec3 uGold;varying float vA;" +
+        "void main(){float d=length(gl_PointCoord-0.5);if(d>0.5)discard;float s=smoothstep(0.5,0.0,d);" +
+        "gl_FragColor=vec4(uGold,s*vA*0.7);}"
+    });
+    var dust = new THREE.Points(dgeo, dustMat); dust.frustumCulled = false; group.add(dust);
+
+    var w = 0, h = 0;
+    function resize() {
+      var r = host.getBoundingClientRect(); w = r.width; h = r.height; if (!w || !h) return;
+      var pr = Math.min(window.devicePixelRatio || 1, 2);
+      renderer.setPixelRatio(pr); renderer.setSize(w, h, false); uPR.value = pr;
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      var viewH = 2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
+      var viewW = viewH * camera.aspect;
+      var s = (viewH * 0.95) / 13; // hive composition ~13 units tall
+      group.scale.setScalar(s);
+      group.position.set(viewW * 0.17, 0, 0); // hive sits in the card's right area, grid fills to the edge
+    }
+
+    var clock = new THREE.Clock(), raf = 0, gathered = false, gatherT = 0;
+    var visible = makeVisible(host, canvas);
+    function frame() {
+      raf = 0;
+      var dt = Math.min(clock.getDelta(), 0.05);
+      uT.value += dt;
+      if (!REDUCED) {
+        if (!gathered) { gatherT += dt; uChaos.value = Math.max(0, 1 - gatherT / 2.4); if (gatherT > 2.6) gathered = true; }
+      } else { uChaos.value = 0; }
+      renderer.render(scene, camera);
+      if (!REDUCED && visible()) raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!w) resize(); if (!raf) { clock.getDelta(); raf = requestAnimationFrame(frame); } }
+
+    resize(); window.addEventListener("resize", resize);
+    renderer.render(scene, camera);
+    if (REDUCED) { uChaos.value = 0; renderer.render(scene, camera); return; }
+    wireLifecycle(host, canvas, kick, visible, function () { renderer.render(scene, camera); });
+  }
+
   /* ---- shared lifecycle: play when the card is on screen / its tab is shown ---- */
   function wireLifecycle(host, canvas, kick, visible, paint) {
     document.addEventListener("visibilitychange", function () { if (!document.hidden) kick(); });
@@ -529,7 +697,7 @@
     setInterval(function () { if (visible()) kick(); }, 1800);
   }
 
-  var MAKERS = { burj: burj, ocean: ocean, hologram: hologram };
+  var MAKERS = { burj: burj, ocean: ocean, hologram: hologram, kogbee: kogbee };
   function init() {
     document.querySelectorAll("canvas[data-award-field]").forEach(function (c) {
       var m = MAKERS[c.dataset.awardField]; if (m) m(c);
