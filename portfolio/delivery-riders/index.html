@@ -55,7 +55,6 @@
     <!-- hero copy is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
     <script>
       setTimeout(function () { document.documentElement.classList.remove('pf-preload'); }, 4500);
-      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) { l.setAttribute('aria-busy', 'false'); l.classList.add('fui-loaded'); } }, 4000);
     </script>
 
     <!-- favicon -->
@@ -68,7 +67,7 @@
     <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
 
     <!-- portfolio css -->
-    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+    <link rel="stylesheet" href="../../assets/dist/css/style.css?v=4">
 
     <!-- case study css (mobile format) -->
     <link rel="stylesheet" href="../../assets/dist/css/portfolioMobile.css">
@@ -149,7 +148,7 @@
 <body class="pf-page pf-has-tabbar pf-phones-classic overflow-x-hidden" style="--pf-accent: #fbd54f; --pf-accent-rgb: 251, 213, 79; --pf-accent-2: #ff8a3d; --pf-on-accent: #2b3044; --pf-tint: #f2f6ff;">
 
   <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js) -->
-  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+  <div id="fui-global-loader" style="--fui-accent:#59ffc0" role="status" aria-live="polite" aria-busy="true">
     <div class="fui-hud-loader">
       <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <!-- Inner Tech Ring -->
@@ -187,7 +186,7 @@
       </div>
 
       <!-- Status Text -->
-      <div class="fui-status-text" aria-label="Livery loading"><span class="pf-de" aria-hidden="true">De</span>Livery loading</div>
+      <div class="fui-progress-row"><span class="fui-status-text">initialising systems</span><span class="fui-pct">0%</span></div>
     </div>
     <!-- bg pattern -->
     <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
@@ -989,5 +988,6 @@
   <script src="../../assets/dist/js/az-chat-data.js?v=3" defer></script>
   <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
+  <script src="../../assets/dist/js/loader.js?v=2" defer></script>
 </body>
 </html>

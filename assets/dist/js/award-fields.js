@@ -559,19 +559,14 @@
         "float wall=smoothstep(0.42,0.5,e);vec2 id=hx.zw;" +
         "float tw=0.68+0.32*sin(uT*1.4+hash(id)*6.2831);" +
         "float d=length(vW);" +
-        "float dadj=length(vec2(vW.x*0.5,vW.y));" +      // squash x so the grid reaches the right edge
-        "float rad=smoothstep(26.0,1.0,dadj);" +         // honeycomb fills across to the right
-        "float left=smoothstep(-9.0,-1.0,vW.x);" +       // fade out toward the card text
-        "float cells=wall*tw*rad*left;" +
-        "float fill=(1.0-wall)*rad*left*0.05;" +         // faint honey fill
-        "float core=smoothstep(3.2,0.0,d);" +            // contained hive glow
-        "float hh=hexd(vW/2.6);" +
-        "float ring=smoothstep(0.045,0.0,abs(hh-0.5))*smoothstep(6.0,0.4,d);" + // crisp hive hexagon outline
-        "vec3 col=uGold*(cells+fill)+mix(uGold,uCore,core)*core*1.35+uCore*ring*1.8;" +
-        "float a=clamp(cells*0.95+fill+core*0.8+ring*0.95,0.0,1.0);" +
+        "float rad=smoothstep(7.5,1.0,d);" +             // contained honeycomb cluster (sized like the Burj card)
+        "float cells=wall*tw*rad*0.55;" +                // lower hexagon opacity
+        "float fill=(1.0-wall)*rad*0.035;" +            // faint honey fill
+        "vec3 col=uGold*(cells+fill);" +                 // honeycomb only, hive removed
+        "float a=clamp(cells+fill,0.0,1.0);" +
         "gl_FragColor=vec4(col,a);}"
     });
-    var hivePlane = new THREE.Mesh(new THREE.PlaneGeometry(58, 26), hiveMat);
+    var hivePlane = new THREE.Mesh(new THREE.PlaneGeometry(26, 22), hiveMat);
     hivePlane.frustumCulled = false; group.add(hivePlane);
 
     /* ---- 2) bees: textured sprites that flutter around the hive (alpha blend) ---- */
@@ -593,8 +588,8 @@
     var BN = 74;
     var bpos = new Float32Array(BN * 3), brnd = new Float32Array(BN * 4), bsz = new Float32Array(BN);
     for (var j = 0; j < BN; j++) {
-      var ba = Math.random() * TAU, br = 1.1 + Math.pow(Math.random(), 0.6) * 6.6;
-      bpos[j * 3] = Math.cos(ba) * br * 1.7; bpos[j * 3 + 1] = Math.sin(ba) * br; bpos[j * 3 + 2] = (Math.random() - 0.5) * 2.4;
+      var ba = Math.random() * TAU, br = 0.8 + Math.pow(Math.random(), 0.6) * 5.2;
+      bpos[j * 3] = Math.cos(ba) * br; bpos[j * 3 + 1] = Math.sin(ba) * br; bpos[j * 3 + 2] = (Math.random() - 0.5) * 2.0;
       brnd.set([Math.random(), Math.random(), Math.random(), Math.random()], j * 4);
       bsz[j] = 0.6 + Math.random() * 0.7;
     }
@@ -625,8 +620,8 @@
     var DN = 150;
     var dpos = new Float32Array(DN * 3), drnd = new Float32Array(DN * 4), dsz = new Float32Array(DN);
     for (var k = 0; k < DN; k++) {
-      var da = Math.random() * TAU, dr = 0.6 + Math.pow(Math.random(), 0.7) * 7.2;
-      dpos[k * 3] = Math.cos(da) * dr * 1.7; dpos[k * 3 + 1] = Math.sin(da) * dr; dpos[k * 3 + 2] = (Math.random() - 0.5) * 2.0;
+      var da = Math.random() * TAU, dr = 0.5 + Math.pow(Math.random(), 0.7) * 5.4;
+      dpos[k * 3] = Math.cos(da) * dr; dpos[k * 3 + 1] = Math.sin(da) * dr; dpos[k * 3 + 2] = (Math.random() - 0.5) * 1.8;
       drnd.set([Math.random(), Math.random(), Math.random(), Math.random()], k * 4);
       dsz[k] = 0.3 + Math.random() * 0.6;
     }
@@ -660,9 +655,9 @@
       camera.aspect = w / h; camera.updateProjectionMatrix();
       var viewH = 2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
       var viewW = viewH * camera.aspect;
-      var s = (viewH * 0.95) / 13; // hive composition ~13 units tall
+      var s = (viewH * 0.9) / 15; // contained honeycomb cluster, like the Burj card
       group.scale.setScalar(s);
-      group.position.set(viewW * 0.17, 0, 0); // hive sits in the card's right area, grid fills to the edge
+      group.position.set(viewW * 0.3, 0, 0); // contained on the right, like the Burj sail
     }
 
     var clock = new THREE.Clock(), raf = 0, gathered = false, gatherT = 0;

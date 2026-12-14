@@ -236,7 +236,6 @@
     <!-- hero is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
     <script>
       setTimeout(function () { document.documentElement.classList.remove('ax-preload'); }, 3000);
-      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) l.classList.add('fui-loaded'); }, 10000);
     </script>
 
     <!-- favicon -->
@@ -249,7 +248,7 @@
     <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
 
     <!-- alif -->
-    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+    <link rel="stylesheet" href="../../assets/dist/css/style.css?v=4">
 
     <!-- alfuix showcase page (compiled from assets/scss/alfuix.scss; not the toolkit) -->
     <link rel="stylesheet" href="../../assets/dist/css/alfuix.css?v=3">
@@ -268,7 +267,7 @@
 <body class="overflow-x-hidden ax-has-tabbar">
 
   <!-- start loader (same as index.html; styles in style.css, hidden by alfuix.js) -->
-  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+  <div id="fui-global-loader" style="--fui-accent:#109df4" role="status" aria-live="polite" aria-busy="true">
     <div class="fui-hud-loader">
       <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <!-- Inner Tech Ring -->
@@ -296,7 +295,7 @@
       </div>
 
       <!-- Status Text -->
-      <div class="fui-status-text">alfuix loading</div>
+      <div class="fui-progress-row"><span class="fui-status-text">initialising systems</span><span class="fui-pct">0%</span></div>
     </div>
     <!-- bg pattern -->
     <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
@@ -1746,5 +1745,6 @@
   <script src="../../assets/dist/js/az-chat-data.js?v=3" defer></script>
   <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
+  <script src="../../assets/dist/js/loader.js?v=2" defer></script>
 </body>
 </html>

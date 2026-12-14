@@ -104,7 +104,6 @@
     <!-- hero is hidden until GSAP sets its intro state; never stay hidden (or stuck behind the loader) if a script fails -->
     <script>
       setTimeout(function () { document.documentElement.classList.remove('ab-preload'); }, 3000);
-      setTimeout(function () { var l = document.getElementById('fui-global-loader'); if (l) l.classList.add('fui-loaded'); }, 10000);
     </script>
 
     <!-- favicon -->
@@ -118,7 +117,7 @@
     <!-- alfuix -->
     <link rel="stylesheet" href="../../assets/dist/css/alfuix/alfuix.min.css">
     <!-- alif -->
-    <link rel="stylesheet" href="../../assets/dist/css/style.css">
+    <link rel="stylesheet" href="../../assets/dist/css/style.css?v=4">
     <!-- product page layout (shared with Vault Zero), then the KogBee look -->
     <link rel="stylesheet" href="../../assets/dist/css/vaultZero.css?v=2">
     <link rel="stylesheet" href="../../assets/dist/css/kogbee.css?v=3">
@@ -136,7 +135,7 @@
 <body class="overflow-x-hidden ab-has-tabbar kb-page">
 
   <!-- start loader (same as the other product pages; styles in style.css, hidden by kogbee.js) -->
-  <div id="fui-global-loader" role="status" aria-live="polite" aria-busy="true">
+  <div id="fui-global-loader" style="--fui-accent:#ffb800" role="status" aria-live="polite" aria-busy="true">
     <div class="fui-hud-loader">
       <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#ffb800" stroke-width="1.5" stroke-dasharray="2 8" />
@@ -150,7 +149,7 @@
         <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#ffb800" stroke-width="2" opacity="0.5"/>
       </svg>
       <div class="fui-small-track"><div class="fui-small-fill"></div></div>
-      <div class="fui-status-text">gathering the hive</div>
+      <div class="fui-progress-row"><span class="fui-status-text">initialising systems</span><span class="fui-pct">0%</span></div>
     </div>
     <div class="al-pattern-grid-double al-pattern-white-2 position-fixed top-0 start-0 bottom-0 end-0 z-n1 pe-none"></div>
   </div>
@@ -976,5 +975,6 @@
   <script src="../../assets/dist/js/az-chat-data.js?v=3" defer></script>
   <script src="../../assets/dist/js/az-chat.js?v=2" defer></script>
   <script src="../../assets/dist/js/context-nav.js" defer></script>
+  <script src="../../assets/dist/js/loader.js?v=2" defer></script>
 </body>
 </html>
