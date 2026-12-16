@@ -10,12 +10,12 @@ const tx = (e, s) => { if (e && e.textContent !== s) e.textContent = s };
 // track, so your fish, the nitro cells and the obstacles at that depth all line up across the middle of the screen
 // (from higher up, things far ahead at your depth would seem to float above you)
 function chase(c, r) { const vn = clamp(r.v/90, 0, 1), sh = (state == 'race' && !FM ? clamp(1-gap/14, 0, 1)*.5 : 0)+r.fl*.3,
-  cv = FM ? (camMode ? [-12,2.3,9,74,.9] : [-8,1.25,12,66,.45]) : camMode ? [-13,5.5,7,78] : [-8,2.8,12,66];
+  cv = FM ? (camMode ? [-11,2.3,9,72,.9] : [-7,1.05,12,64,.4]) : camMode ? [-12,4.8,7,76] : [-7,1.35,12,64]; // close enough that the fish fills the view (FISH_SC)
 c.position.copy(r.g.position).addScaledVector(r.fT, cv[0]).addScaledVector(r.fB, cv[1]-r.y*.4).addScaledVector(r.fN, r.x*.4);
 if (sh) c.position.add(new V3(Math.random()-.5, Math.random()-.5, Math.random()-.5).multiplyScalar(sh));
 if (FM) { frame(r.p+(cv[2]+12)/LEN); _look.copy(_P).addScaledVector(_N, -r.x*.6).addScaledVector(_B, r.y*.6+cv[4]); c.up.copy(r.fB).addScaledVector(r.fN, -Math.tan(r.lean*.8)).normalize() }
 else { _look.copy(r.g.position).addScaledVector(r.fT, cv[2]); c.up.copy(r.fB) }
-c.lookAt(_look); c.fov = cv[3]+vn*22+Math.max(0, 1-innerWidth/innerHeight)*24 } // portrait phones get a taller view
+c.lookAt(_look); c.fov = cv[3]+vn*16+Math.max(0, 1-innerWidth/innerHeight)*24 } // portrait phones get a taller view
 // HUD for one swimmer (both layouts; fields a layout doesn't have are skipped)
 function hudUpd(r, dt, thr) { const h = r.hud; if (!h) return; const rk = FM ? rank(r) : 0;
 tx(h.lap, (r.td/1000).toFixed(2)+' KM'); tx(h.lv, FM ? 'RACE' : (lvl+1)+'/'+RUN_LV); tx(h.lp, Math.min(3, Math.floor(r.p)+1)+'/3'); tx(h.tm, fmt(raceT)); tx(h.sc, ''+Math.floor(r.score+r.ds)); tx(h.thr, Math.round(thr*100)+'%'); tx(h.spd, ''+Math.round(r.v*4.4));
@@ -40,7 +40,7 @@ if (h.turn) { nextTurn(r, dt); const t = r.tn, R = 1/Math.max(t.k, 1e-6), hot = 
 // the winner's celebration: one camera in front of the podium, looking back at the three fish and swinging slowly
 // from side to side as it eases in; the place tags (1st, 2nd, 3rd) follow each fish on screen
 const _tg = new V3();
-function podiumCam(c) { const u = CEL[0].p, a = Math.sin(celT*.35)*.6, D = 9-Math.min(celT, 4)*.5; frame(u);
+function podiumCam(c) { const u = CEL[0].p, a = Math.sin(celT*.35)*.6, D = 11-Math.min(celT, 4)*.5; frame(u);
   c.position.copy(_P).addScaledVector(_T, Math.cos(a)*D).addScaledVector(_N, Math.sin(a)*D*.8).addScaledVector(_B, 2.1); _look.copy(_P).addScaledVector(_B, 1.9);
   c.up.copy(_B); c.lookAt(_look); c.fov = 58+Math.max(0, 1-innerWidth/innerHeight)*24; sl[0].material.uniforms.uV.value = 0; c.updateMatrixWorld();
   document.querySelectorAll('.celeb__tag').forEach((t, k) => { const r = CEL[k]; if (!r) return; _tg.copy(r.g.position).addScaledVector(r.fB, 1.15).project(c);

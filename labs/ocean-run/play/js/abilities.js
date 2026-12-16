@@ -56,7 +56,7 @@ function abFrame(dt) { const R = state == 'race' ? RAC() : [], W = R.filter(o =>
 // ---- obstacles ----
 // an obstacle touches r: returns false when an ability turns the impact into something else
 function abTouch(r, o) {
-  if (r.ab == 'smash' && o.ty == 0) { o.pr = 2; o.on = false; o.k = Math.min(o.k, .89); r.hit = .3; if (isHu(r)) add(r, 25, 'SMASH'); return false }
+  if (r.ab == 'smash' && o.ty == 0) { o.pr = 2; o.on = false; o.k = Math.min(o.k, .89); r.hit = .3; if (isHu(r)) FM ? add(r, 25, 'SMASH') : abSay(r, 'SMASH', 'smash'); return false } // points in Grand Race only
   if (r.ab == 'roll' && r.rcd <= 0) { r.rcd = 8; r.rl = .6; r.hit = .8; abSay(r, 'BARREL ROLL!', 'boost'); return false }
   return true }
 // after an impact that counted

@@ -120,7 +120,7 @@ These rules are in `buildObstacles()` ([js/world.js](js/world.js)) and `obsUpd()
 
 ## Tools against obstacles
 
-- **Shield**: smashes any obstacle you touch, including the gate wall, for 25 points each.
+- **Shield**: smashes any obstacle you touch, including the gate wall (no points: Run & Escape scores small fish only).
 - **Laser**: every shot destroys all obstacles in the 140 m ahead.
 
 ## Tuning and extending

@@ -64,12 +64,14 @@ function mk(sp, sc) { const g = makeFish(sp); if (sc < 2) g.userData.uni.uS.valu
 // Briefing step: your fish swims the track for the live camera preview (driven and filmed by the menu branch in main.js)
 let demo = null;
 // it shows the pickups of the chosen mode: small fish for Run & Escape, nitro cells for Grand Race
-function demoUI(on) { if (on && !demo) { demo = mk(skin(sel), .95); demo.p = menuU; demo.v = 48; CO.forEach(c => c.off = FM ? 1e9 : 0); buildNitro(FM) }
+function demoUI(on) { if (on && !demo) { demo = mk(skin(sel), FISH_SC); demo.p = menuU; demo.v = 48; CO.forEach(c => c.off = FM ? 1e9 : 0); buildNitro(FM) }
   else if (!on && demo) { scene.remove(demo.g); demo = null; CO.forEach(c => c.off = 0); buildNitro(false) } }
 function preview() { clear(); pl = mk(skin(viewFish()), 1); pl.g.userData.uni.uS.value = .35; sc2.add(pl.g); place(pl) }
 function place(r) { frame(r.p); r.fT.copy(_T); r.fN.copy(_N); r.fB.copy(_B); r.fP.copy(_P); const q = r.g; q.position.copy(_P).addScaledVector(_N, -r.x).addScaledVector(_B, r.y);
 q.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(_N, _B, _T)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-r.vy*.012, -r.vx*.02, -r.vx*.03+r.lean*.9+(r.rl > 0 ? (1-r.rl/.6)*6.2832 : 0)))) } // rl = a barrel roll in progress
 function add(r, p, l) { sfx(l == 'SMASH' ? 'smash' : 'bonus'); p *= mul(r); r.score += p; r.toast = l + ' +' + p; r.tT = 1.5 }
+// Run & Escape scores small fish only (collect()): laps, levels and smashes still get their toast and sound, with no points
+function say(r, l, s = 'bonus') { sfx(s); r.toast = l; r.tT = 1.5 }
 // AI rivals race like the players: left and right on the middle depth (a flounder dives by itself, see depth())
 function aiStep(r, dt) { const sp = r.sp.s; let ix = clamp((Math.sin(raceT*.7+r.seed)*5-r.x)*.4, -1, 1); r.hit = Math.max(0, (r.hit || 0)-dt); abUpd(r, dt);
 if (r.ink > 0) ix += Math.sin(raceT*9+r.seed)*.8; // ink makes a rival swerve blindly
@@ -146,7 +148,7 @@ celebStart(o.map(x => x.r), C) }
 let CEL = [], celT = 0; const CEL_T = 5.5, CONF = ['#ffd23a', '#ffffff', '#ff9a4a', '#45f0a0', '#5ac8ff', '#ff4fd8'];
 function celebStart(order, C) { CEL = order.slice(0, 3); celT = 0; const w = CEL[0], u = 6/LEN, hu = isHu(w), E = $('celeb');
   RAC().forEach(r => { r.v = r.vx = r.vy = 0; r.lean = 0; r.boosting = false; r.g.visible = CEL.includes(r); if (r.wk) r.wk.visible = false });
-  CEL.forEach((r, k) => { r.p = r.pp = u; r.x = [0, -2.9, 2.9][k]; r.y = [1.3, .25, -.35][k]; r.rl = 0 });
+  CEL.forEach((r, k) => { r.p = r.pp = u; r.x = [0, -3.8, 3.8][k]; r.y = [1.3, .25, -.35][k]; r.rl = 0 });
   $('celebEyebrow').textContent = C && C.won ? (C.done ? 'Season champion' : 'Round ' + ROMAN[C.rd] + ' winner') : 'Race winner';
   $('celebName').textContent = hu ? (w === p2 ? NAMES[1] || 'Player 2' : NAMES[0] || (p2 ? 'Player 1' : 'You')) : titleCase(w.sp.n);
   $('celebSub').textContent = (hu ? titleCase(w.sp.n) : 'AI rival') + ' · ' + fmt(w.ft || raceT);
@@ -156,7 +158,7 @@ function celebStart(order, C) { CEL = order.slice(0, 3); celT = 0; const w = CEL
 // every frame while it lasts (and behind the results): the winner bobs and rolls, second and third sway
 function celebUpd(dt) { if (!CEL.length) return; celT += dt;
   const sp = clamp(innerWidth/innerHeight*1.25, .5, 1); // closer together on an upright phone
-  CEL.forEach((r, k) => { r.x = [0, -2.9, 2.9][k]*sp; r.y = [1.3, .25, -.35][k]+Math.sin(celT*[2.8, 2, 2.4][k]+k)*[.35, .12, .12][k]; r.vx = k ? Math.sin(celT*3.5+k)*5 : 0; if (!k) r.rl = .6-(celT*.45%1)*.6 });
+  CEL.forEach((r, k) => { r.x = [0, -3.8, 3.8][k]*sp; r.y = [1.3, .25, -.35][k]+Math.sin(celT*[2.8, 2, 2.4][k]+k)*[.35, .12, .12][k]; r.vx = k ? Math.sin(celT*3.5+k)*5 : 0; if (!k) r.rl = .6-(celT*.45%1)*.6 });
   if (state == 'celeb' && celT > CEL_T) celebEnd() }
 function celebEnd() { if (state != 'celeb') return; state = 'won'; $('celeb').classList.remove('is-on'); $('res').style.display = 'flex'; $('again').focus() }
 // ---- handling ----
@@ -209,9 +211,9 @@ function depth(r, dt) { r.vy += (clamp((abDive(r)-r.y)*.8, -1, 1)*12-r.vy)*Math.
 // racers side by side rub and push each other apart, like bikes in a pack (an armoured sturgeon stays put: the other
 // racer takes the whole push)
 function bump(R) { for (let i = 0; i < R.length; i++) for (let j = i+1; j < R.length; j++) { const a = R[i], b = R[j];
-  if (Math.abs(wrapS(a.p-b.p))*LEN > 2.8) continue; let dx = b.x-a.x, dy = b.y-a.y, d = Math.hypot(dx, dy); if (d > 2) continue;
+  const B = 1.75*FISH_SC/.95; /* touching distance for the bigger fish, under the grid's 3.6 m */ if (Math.abs(wrapS(a.p-b.p))*LEN > 1.4*B) continue; let dx = b.x-a.x, dy = b.y-a.y, d = Math.hypot(dx, dy); if (d > B) continue;
   const sa = abStiff(a) ? 0 : 1, sb = abStiff(b) ? 0 : 1; if (!sa && !sb) continue; const wa = 2*sa/(sa+sb), wb = 2*sb/(sa+sb);
-  if (d < 1e-3) { dx = 1; dy = 0; d = 1 } const f = (2-d)*.5/d; a.x -= dx*f*wa; a.y -= dy*f*wa; b.x += dx*f*wb; b.y += dy*f*wb; dx /= d; dy /= d; a.vx -= dx*3*wa; a.vy -= dy*3*wa; b.vx += dx*3*wb; b.vy += dy*3*wb } }
+  if (d < 1e-3) { dx = 1; dy = 0; d = 1 } const f = (B-d)*.5/d; a.x -= dx*f*wa; a.y -= dy*f*wa; b.x += dx*f*wb; b.y += dy*f*wb; dx /= d; dy /= d; a.vx -= dx*3*wa; a.vy -= dy*3*wa; b.vx += dx*3*wb; b.vy += dy*3*wb } }
 // nitro cells: spin in place; a racer swimming through one refills 40% of its tank, and the cell comes back after 30 s
 const nitroAhead = r => NC.find(c => { if (c.off > 0) return false; const du = wrapS(c.u-r.p)*LEN; return du > 4 && du < 60 });
 function nitroUpd(dt, live) { const t = U.uT.value; NC.forEach((c, i) => { c.off = Math.max(0, c.off-dt); c.g.visible = c.off <= 0; if (!c.g.visible) return;
@@ -233,7 +235,7 @@ const tb = r.tl && r.tl[4].on > 0, base = (55+sp[0]*5)*.68, top = base*(tb ? 1.4
 if (FM) race(r, dt, I, top, ac0, lat, bo);
 else { r.v = r.v < mx ? Math.min(mx, r.v+ac*dt) : Math.max(mx, r.v-30*dt); r.vx += (I.x*lat-r.vx)*k; r.vy += (I.y*lat-r.vy)*k; r.x += r.vx*dt; r.y += r.vy*dt;
   const d = Math.hypot(r.x, r.y); if (d > 9) { r.x *= 9/d; r.y *= 9/d; r.vx *= .5; r.vy *= .5; if (abWall(r)) r.v *= 1-.8*dt } }
-r.pp = r.p; r.p += r.v*dt/LEN; r.td += r.v*dt; r.ds += r.v*dt/17*mul(r); const km = Math.floor(r.td/1000); if (km > r.km) { r.km = km; add(r, 250, km+' KM BONUS') } const lp = Math.floor(r.p); if (lp > r.ll && lp < 3) { r.ll = lp; add(r, 100, 'LAP '+lp+' DONE') } if (r.p >= 3) FM ? finish(r) : levelDone();
+r.pp = r.p; r.p += r.v*dt/LEN; r.td += r.v*dt; if (FM) r.ds += r.v*dt/17*mul(r); const km = Math.floor(r.td/1000); if (km > r.km) { r.km = km; if (FM) add(r, 250, km+' KM BONUS') } const lp = Math.floor(r.p); if (lp > r.ll && lp < 3) { r.ll = lp; FM ? add(r, 100, 'LAP '+lp+' DONE') : say(r, 'LAP '+lp+' DONE') } // distance and km score in Grand Race only if (r.p >= 3) FM ? finish(r) : levelDone();
 if (!FM) { const ramp = Math.min(1.12, .8+raceT*.003)*clamp((raceT-6)/8, 0, 1); gap = clamp(gap+(r.v-base*ramp*abShark(r))*dt, -1, 90) } }
 const _l = new THREE.Line3(), _c = new V3(), _v = new V3(), _qz = new THREE.Quaternion(), ZA = new V3(0,0,1), ss = x => x*x*(3-2*x);
 // obstacle set in use: the run's level, or level II for Grand Race
@@ -250,7 +252,7 @@ function obsDist(o, r) { if (o.ty == 4) { const a = wrapS(r.pp-o.u)*LEN, b = wra
 // tools are Run & Escape only: Grand Race racers get no r.tl, so every tool check below is off in a race
 const tuThr = t => t.u;
 const mul = r => r.tl && r.tl[1].on > 0 ? 2 : 1, tot = r => Math.floor(r.score+r.ds);
-function kill(o, r) { o.pr = 2; o.on = false; o.k = Math.min(o.k, .89); add(r, 25, 'SMASH') }
+function kill(o, r) { o.pr = 2; o.on = false; o.k = Math.min(o.k, .89); say(r, 'SMASH', 'smash') } // shield and laser (Run & Escape): no points
 // tools belong to a swimmer (r.tl), each with its own shield bubble (r.sh) and laser beam (r.bm)
 function useTool(i, r = pl) { if (state != 'race' || paused || !r || !r.tl) return; const t = TL[i], s = r.tl[i]; if (i == 3 && s.sh > 0) { s.sh--; s.bz = .25; fireLaser(r); if (s.sh <= 0) s.cd = t.cd; r.toast = 'LASER x'+s.sh; r.tT = 1; return }
 if (tot(r) < tuThr(t) || s.cd > 0) return;
@@ -293,7 +295,7 @@ for (const c of CO) { if (c.off > 0) { c.pos.copy(c.home); continue } if (mg && 
 const m = Math.min(5, 1+(r.combo/5|0)), pt = CT[c.ty].p*m*mul(r); r.score += pt; r.toast = '+'+pt+(m > 1 ? ' x'+m : ''); r.tT = 1 } } }
 function wake(r, dt) { const m = r.wk, u = m.userData, a = m.geometry.attributes.aAge, p = m.geometry.attributes.position;
 for (let i = 0; i < u.n; i++) a.array[i] = Math.min(1, a.array[i]+dt*1.3);
-u.t += dt; if (u.t > .015 && r.v > 1) { u.t = 0; const i = u.i = (u.i+1)%u.n; r.g.position.clone().addScaledVector(r.fT, -1.7).toArray(p.array, i*3);
+u.t += dt; if (u.t > .015 && r.v > 1) { u.t = 0; const i = u.i = (u.i+1)%u.n; r.g.position.clone().addScaledVector(r.fT, -1.7*FISH_SC/.95).toArray(p.array, i*3);
 for (let k = 0; k < 3; k++) p.array[i*3+k] += (Math.random()-.5)*.5; a.array[i] = 0 } a.needsUpdate = p.needsUpdate = true }
 
 // ---- in-game HUD ----
@@ -375,27 +377,27 @@ $('pb').onclick = function () { setPause(true); this.blur() }; $('sb').onclick =
 function start() { if (CH) chBegin(); if (!trkOpen(TRK)) trkFix(); document.activeElement && document.activeElement.blur(); window.focus(); document.body.tabIndex = 0; document.body.focus(); document.body.classList.add('in-game'); paused = false; $('pz').style.display = 'none'; clear(); demoUI(false); const fresh = () => ({td:0, ll:0, en:1, nt:1, score:0, ds:0, km:0, combo:0, cT:0, toast:'', tT:0, fin:0, ft:0}), duo = FM && NP == 2; // nt = nitro tank (Grand Race)
 // tools (r.tl) are Run & Escape only; the shield bubble and laser beam start hidden (a quit run can leave them on)
 const tools = () => FM ? {} : {tl:TL.map(() => ({on:0, cd:0, ul:0}))}; shMesh.visible = beam.visible = false;
-pl = mk(skin(sel), .95); pl.wk = makeWake(skin(sel).c); lvl = 0; startTrk = TRK; Object.assign(pl, fresh(), tools(), {sh:shMesh, bm:beam}); pl.g.add(shMesh);
-if (duo) { p2 = mk(skin(sel2), .95); p2.wk = makeWake(skin(sel2).c); Object.assign(p2, fresh()) }
+pl = mk(skin(sel), FISH_SC); pl.wk = makeWake(skin(sel).c); lvl = 0; startTrk = TRK; Object.assign(pl, fresh(), tools(), {sh:shMesh, bm:beam}); pl.g.add(shMesh);
+if (duo) { p2 = mk(skin(sel2), FISH_SC); p2.wk = makeWake(skin(sel2).c); Object.assign(p2, fresh()) }
 buildObstacles(); buildNitro(FM); inkClear();
 // Grand Race grid: everyone side by side on the middle depth, the players inside; the rivals are your picks from the
 // Rivals step, or a fresh random field every race (rivalsNow() in js/ui.js); a championship keeps its season's field and
 // its rivals get a little sharper every round
-if (FM) { shark = null; pl.x = -1.5; pl.y = 0; if (duo) { p2.x = 1.5; p2.y = 0 }
-const slots = duo ? [[], [4.5], [-4.5, 4.5]][RIVC] : [-4.5, 1.5, 4.5]; // two players: head to head (none), or one or two rivals
-rivalsNow(slots.length).forEach((fi, k) => { const a = mk(F[fi], .95); a.x = slots[k]; a.y = 0; Object.assign(a, {seed:Math.random()*9, skill:[.85,.9,.96][diff]+Math.random()*.08+(CH ? TRK*.006 : 0), en:1, nt:1, nb:0, fin:0}); AIs.push(a) }) }
-else { shark = mk(SP, 5); shark.g.userData.uni.uS.value = 3.2 }
+if (FM) { shark = null; pl.x = -1.8; pl.y = 0; if (duo) { p2.x = 1.8; p2.y = 0 }
+const slots = duo ? [[], [5.4], [-5.4, 5.4]][RIVC] : [-5.4, 1.8, 5.4]; // 3.6 m apart, room for the bigger fish (FISH_SC); two players: head to head (none), or one or two rivals
+rivalsNow(slots.length).forEach((fi, k) => { const a = mk(F[fi], FISH_SC); a.x = slots[k]; a.y = 0; Object.assign(a, {seed:Math.random()*9, skill:[.85,.9,.96][diff]+Math.random()*.08+(CH ? TRK*.006 : 0), en:1, nt:1, nb:0, fin:0}); AIs.push(a) }) }
+else { shark = mk(SP, 5*FISH_SC/.95); shark.g.userData.uni.uS.value = 3.2 }
 // Grand Race: a name plate over every racer, to tell them apart in the field (js/profile.js): the players' names, and
 // each AI rival's fish name, muted. Run & Escape has none
 if (FM) { HU().forEach((h, i) => h.tag = nameTag(plName(i), p2 ? PCOL[i] : null)); AIs.forEach(a => a.tag = nameTag(titleCase(a.sp.n), null, true)) }
 CO.forEach(c => c.off = FM ? 1e9 : 0); gap = 55; raceT = 0; state = 'count'; cd = CD_FROM+.4; AU.lb = 0; buildHud(); $('split').style.display = duo ? 'block' : 'none'; $('menu').style.display = 'none'; $('res').style.display = 'none' }
-function levelDone() { sfx('level'); add(pl, 500, 'LEVEL CLEAR'); lvl++; if (lvl >= RUN_LV) { win(); return } state = 'lvl'; lvT = 0;
+function levelDone() { sfx('level'); pl.toast = 'LEVEL CLEAR'; pl.tT = 1.5; lvl++; if (lvl >= RUN_LV) { win(); return } state = 'lvl'; lvT = 0;
 const nt = (startTrk+lvl)%TRACKS.length, ul = runUnlock(nt); // reaching a track opens it as a Run & Escape start (js/champ.js)
 $('mh').textContent = 'LEVEL ' + lvl + ' COMPLETE'; $('mp').textContent = 'NEXT TRACK: ' + TRACKS[nt].n + ' · 3 LAPS';
 const nw = newKinds(obLv()).map(hzName), mn = [ul ? 'Track unlocked: ' + titleCase(TRACKS[nt].n) : '', nw.length ? 'New hazard: ' + nw.join(' · ') : ''].filter(Boolean);
 $('mn').textContent = mn.join('  ·  '); $('mn').hidden = !mn.length; $('msg').style.display = 'flex' }
 function nextLevel() { buildTrack((startTrk+lvl)%TRACKS.length); pl.p = pl.pp = 0; pl.ll = 0; pl.v *= .6; gap = 55; CO.forEach(c => c.off = 0); $('msg').style.display = 'none'; state = 'race' }
-function win() { sfx('win'); state = 'won'; add(pl, 1000, 'GAME COMPLETE'); pl.v = 0; shMesh.visible = beam.visible = false; $('huds').style.display = 'none'; $('pad').style.display = 'none';
+function win() { sfx('win'); state = 'won'; pl.v = 0; shMesh.visible = beam.visible = false; $('huds').style.display = 'none'; $('pad').style.display = 'none';
 const tot = Math.floor(pl.score+pl.ds), L = logRun(0, tot, sel, startTrk, RUN_LV); $('again').querySelector('span').textContent = 'Run again'; resHead('Grand tour complete', '\u{1F389} CONGRATULATIONS! YOU HAVE COMPLETED THE GAME!');
 lastRes = {m:0, won:1, fish:sel, trk:startTrk, diff, score:tot, lv:RUN_LV, km:pl.td/1000, time:raceT, nm:NAMES[0]};
 $('rl').innerHTML = resRows([['Final score', tot], ['Distance', (pl.td/1000).toFixed(2)+' km'], ['Time', fmt(raceT)]]) + recLines(L)

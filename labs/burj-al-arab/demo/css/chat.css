@@ -1,0 +1,324 @@
+/* Burj AI chat (js/bchat.js): a floating hexagon button bottom-right, a small chat card above it, and a full-screen
+   workspace (⛶) with a sidebar. Phones always get the full screen. A plain-CSS port of the KogBee chat (_chat.scss).
+   Shapes are alfuix only (al-clip + al-corner-all-N cut corners, al-hexa hexagons, al-border lines drawn in
+   --al-border-bg), so there is no border-radius anywhere. Two looks: Classic (dark card, gold) and Cyber (body.ab-cyber:
+   near-black, cyan, mono fonts). --c / --c2 are the current guide's colours, set from the script. */
+
+.bchat {
+  --c: #E8A33D; --c2: #FFD9A0;
+  --bc-bg: #17181b; --bc-bg2: #202124; --bc-ink: #f3efe7; --bc-mute: #a7a299; --bc-line: rgba(255,255,255,.12);
+  --bc-font: "Jura", system-ui, sans-serif; --bc-mono: "JetBrains Mono", ui-monospace, monospace;
+  --bc-lift: 0px;
+  font-family: var(--bc-font); color: var(--bc-ink);
+  position: relative; z-index: 60;
+}
+body.ab-cyber .bchat {
+  --bc-bg: #040a12; --bc-bg2: #07131f; --bc-ink: #d8fbff; --bc-mute: #6fa3ad; --bc-line: rgba(0,229,255,.18);
+  --bc-font: "Share Tech Mono", ui-monospace, monospace; --bc-mono: "Share Tech Mono", ui-monospace, monospace;
+}
+.bchat *, .bchat *::before, .bchat *::after { box-sizing: border-box; }
+:where(.bchat) button { font: inherit; color: inherit; cursor: pointer; }
+:where(.bchat) svg { display: block; width: 100%; height: 100%; }
+html.bchat-lock, html.bchat-lock body { overflow: hidden !important; overscroll-behavior: none; }
+
+/* ------------------------------------------------------------ floating button */
+.bchat-fab {
+  position: fixed; z-index: 62;
+  right: max(22px, env(safe-area-inset-right, 0px)); bottom: calc(22px + var(--bc-lift) + env(safe-area-inset-bottom, 0px));
+  width: 64px; height: 64px; padding: 0; border: 0; background: none;
+  opacity: 0; transform: translateY(14px) scale(.8); pointer-events: none;
+  transition: opacity .45s ease, transform .45s cubic-bezier(.2,1.3,.4,1), bottom .3s ease;
+}
+.bchat.is-ready .bchat-fab { opacity: 1; transform: none; pointer-events: auto; }
+.bchat-fab__fx { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; transform: translate(-50%,-50%); pointer-events: none; }
+.bchat-fab__hex {
+  --al-border-bg: var(--c2);
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: linear-gradient(150deg, var(--c2), var(--c) 60%, color-mix(in srgb, var(--c) 70%, #000));
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--c) 45%, transparent);
+  transition: transform .3s ease, filter .3s ease;
+}
+.bchat-fab:hover .bchat-fab__hex, .bchat-fab:focus-visible .bchat-fab__hex { transform: scale(1.07); filter: brightness(1.08); }
+.bchat-fab:focus-visible { outline: 2px solid var(--c2); outline-offset: 6px; }
+.bchat-fab__ico, .bchat-fab__x { position: absolute; width: 34px; height: 34px; transition: opacity .25s, transform .3s; }
+.bchat-fab__x { width: 22px; height: 22px; color: #14161a; opacity: 0; transform: rotate(-90deg) scale(.6); }
+.bchat.is-open .bchat-fab__ico { opacity: 0; transform: rotate(90deg) scale(.6); }
+.bchat.is-open .bchat-fab__x { opacity: 1; transform: none; }
+.bchat-fab__badge {
+  position: absolute; top: -2px; right: -2px; width: 22px; height: 22px; display: grid; place-items: center;
+  font: 700 12px/1 var(--bc-mono); color: #fff; background: #d93025;
+  clip-path: polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+  animation: bchat-pop .5s 1.2s both cubic-bezier(.2,1.6,.4,1);
+}
+.bchat.was-opened .bchat-fab__badge { display: none; }
+.bchat-fab__tip {
+  --al-border-bg: var(--c);
+  position: absolute; right: calc(100% + 16px); top: 50%; transform: translate(8px,-50%); white-space: nowrap;
+  padding: 9px 14px; font: 500 13px/1.2 var(--bc-font); color: var(--bc-ink); background: var(--bc-bg);
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+}
+.bchat-fab__tip b { color: var(--c2); }
+.bchat-fab:hover .bchat-fab__tip, .bchat-fab:focus-visible .bchat-fab__tip { opacity: 1; transform: translate(0,-50%); }
+.bchat:not(.was-opened).is-ready .bchat-fab__tip { animation: bchat-tip 5s 2.2s both; }
+.bchat.is-open .bchat-fab__tip { display: none; }
+body.ab-cyber .bchat-fab__hex { background: linear-gradient(150deg, var(--c2), var(--c) 55%, #0077a0); }
+
+/* ------------------------------------------------------------ panel: the small card */
+.bchat-backdrop { position: fixed; inset: 0; z-index: 63; background: rgba(4,6,10,.55); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.bchat.is-full.is-open .bchat-backdrop { opacity: 1; pointer-events: auto; }
+.bchat-panel {
+  --al-border-bg: color-mix(in srgb, var(--c) 55%, transparent);
+  position: fixed; z-index: 64;
+  right: max(22px, env(safe-area-inset-right, 0px)); bottom: calc(100px + var(--bc-lift) + env(safe-area-inset-bottom, 0px));
+  width: 400px; height: min(640px, calc(100vh - 130px - var(--bc-lift))); height: min(640px, calc(100dvh - 130px - var(--bc-lift)));
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+  background: linear-gradient(180deg, var(--bc-bg2), var(--bc-bg));
+  box-shadow: 0 24px 70px rgba(0,0,0,.5);
+  opacity: 0; transform: translateY(16px) scale(.97); transform-origin: 100% 100%;
+  transition: opacity .25s ease, transform .3s cubic-bezier(.2,1.1,.4,1);
+}
+.bchat-panel[hidden] { display: none; }
+.bchat-panel.is-in { opacity: 1; transform: none; overflow: hidden;}
+.bchat-side { display: none; }
+
+/* ------------------------------------------------------------ full screen: a chat workspace with a sidebar */
+.bchat-panel.is-full {
+  z-index: 66; inset: 24px; width: auto; height: auto; max-width: 1280px; margin: auto;
+  grid-template-columns: 290px minmax(0, 1fr); transform-origin: 50% 50%;
+}
+.bchat-panel.is-full > :not(.bchat-side) { grid-column: 2; }
+.bchat-panel.is-full .bchat-side {
+  grid-column: 1; grid-row: 1 / -1; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto;
+  padding: 18px 14px; background: rgba(0,0,0,.22); border-right: 1px solid var(--bc-line);
+}
+.bchat-panel.is-full .bchat-log { padding-inline: max(22px, calc((100% - 820px) / 2)); }
+.bchat-panel.is-full .bchat-chipbar, .bchat-panel.is-full .bchat-form, .bchat-panel.is-full .bchat-foot { width: min(820px, calc(100% - 32px)); justify-self: center; }
+.bchat-panel.is-full .bchat-guides { display: none; }
+.bchat-side__brand { display: flex; align-items: center; gap: 10px; padding: 2px 4px 10px; }
+.bchat-side__brand b { display: block; font: 700 16px/1.2 var(--bc-font); letter-spacing: .04em; }
+body.ab-cyber .bchat-side__brand b, body.ab-cyber .bchat-head__name { font-family: "Orbitron", sans-serif; letter-spacing: .1em; }
+.bchat-side__brand small { color: var(--bc-mute); font-size: 12px; }
+.bchat-side__logo { --al-border-bg: var(--c); width: 38px; height: 38px; flex: none; display: grid; place-items: center; padding: 9px; color: #14161a; background: linear-gradient(150deg, var(--c2), var(--c)); }
+.bchat-side__new { --al-border-bg: color-mix(in srgb, var(--c) 60%, transparent); display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 0; background: color-mix(in srgb, var(--c) 12%, transparent); font-size: 13px; font-weight: 600; }
+.bchat-side__new svg { width: 16px; height: 16px; flex: none; }
+.bchat-side__new:hover { background: color-mix(in srgb, var(--c) 22%, transparent); }
+.bchat-side__label { margin: 8px 4px 0; font: 600 10px/1 var(--bc-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--bc-mute); }
+.bchat-side__list { display: flex; flex-direction: column; gap: 4px; }
+.bchat-sideguide { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border: 0; background: none; text-align: left; transition: background .2s; }
+.bchat-sideguide i { width: 32px; height: 32px; flex: none; display: grid; place-items: center; font-style: normal; font-size: 15px; background: color-mix(in srgb, var(--mc) 22%, transparent); }
+body.ab-cyber .bchat-sideguide i { background: color-mix(in srgb, var(--mcy) 18%, transparent); }
+.bchat-sideguide b { display: block; font-size: 13px; font-weight: 600; line-height: 1.25; }
+.bchat-sideguide small { display: block; font-size: 11.5px; color: var(--bc-mute); line-height: 1.3; }
+.bchat-sideguide:hover { background: rgba(255,255,255,.05); }
+.bchat-sideguide[aria-current] { background: color-mix(in srgb, var(--c) 16%, transparent); box-shadow: inset 3px 0 0 var(--c); }
+.bchat-side__links { display: flex; flex-direction: column; gap: 2px; }
+.bchat-side__links button { padding: 7px 8px; border: 0; background: none; text-align: left; font-size: 13px; color: var(--bc-mute); }
+.bchat-side__links button:hover { color: var(--bc-ink); background: rgba(255,255,255,.05); }
+
+/* ------------------------------------------------------------ header + guide chips */
+.bchat-head { display: flex; align-items: center; gap: 11px; padding: 14px 14px 12px 16px; border-bottom: 1px solid var(--bc-line); }
+.bchat-head__ava { --al-border-bg: var(--c); width: 40px; height: 40px; flex: none; display: grid; place-items: center; padding: 10px; color: #14161a; background: linear-gradient(150deg, var(--c2), var(--c)); }
+.bchat-head__txt { flex: 1; min-width: 0; }
+.bchat-head__name { display: block; font: 700 15px/1.2 var(--bc-font); letter-spacing: .04em; }
+.bchat-head__sub { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--bc-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bchat-dot { width: 7px; height: 7px; flex: none; background: #2bd47d; box-shadow: 0 0 8px #2bd47d; clip-path: polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); animation: bchat-blink 2.4s infinite; }
+.bchat-head__btns { display: flex; gap: 4px; }
+.bchat-ibtn { width: 34px; height: 34px; padding: 9px; border: 0; background: rgba(255,255,255,.05); clip-path: polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px); transition: background .2s, color .2s; color: var(--bc-mute) !important; }
+.bchat-ibtn:hover, .bchat-ibtn:focus-visible { background: color-mix(in srgb, var(--c) 25%, transparent); color: var(--bc-ink) !important; }
+.bchat-guides { display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px; border-bottom: 1px solid var(--bc-line); scrollbar-width: none; }
+.bchat-guides::-webkit-scrollbar { display: none; }
+.bchat-guide { --al-border-bg: color-mix(in srgb, var(--mc) 45%, transparent); flex: none; padding: 6px 11px; border: 0; background: color-mix(in srgb, var(--mc) 10%, transparent); font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: background .2s; }
+body.ab-cyber .bchat-guide { --al-border-bg: color-mix(in srgb, var(--mcy) 45%, transparent); background: color-mix(in srgb, var(--mcy) 8%, transparent); }
+.bchat-guide:hover { background: color-mix(in srgb, var(--c) 18%, transparent); }
+.bchat-guide[aria-pressed="true"] { --al-border-bg: var(--c); background: color-mix(in srgb, var(--c) 28%, transparent); color: #fff; }
+
+/* ------------------------------------------------------------ the conversation */
+.bchat-log { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--c) 40%, transparent) transparent; }
+.bc-sys { align-self: center; font: 11px/1.4 var(--bc-mono); color: var(--bc-mute); letter-spacing: .04em; text-align: center; animation: bchat-in .35s both; }
+.bc-row { display: flex; gap: 9px; align-items: flex-end; animation: bchat-in .35s both; }
+.bc-row--me { justify-content: flex-end; }
+.bc-ava { --al-border-bg: var(--c); width: 30px; height: 30px; flex: none; display: grid; place-items: center; padding: 7px; color: #14161a; background: linear-gradient(150deg, var(--c2), var(--c)); margin-bottom: 18px; }
+.bc-row.is-guide .bc-ava { padding: 0; background: color-mix(in srgb, var(--c) 30%, var(--bc-bg2)); }
+.bc-emo { font-size: 15px; line-height: 1; }
+.bc-stack { display: flex; flex-direction: column; gap: 4px; min-width: 0; max-width: 84%; }
+.bc-row--me .bc-stack { align-items: flex-end; }
+.bc-bubble { --al-border-bg: var(--bc-line); position: relative; padding: 10px 13px; font-size: 14px; line-height: 1.55; background: rgba(255,255,255,.05); overflow-wrap: anywhere; }
+.bc-bubble strong { color: var(--c2); font-weight: 700; }
+.bc-bubble ul { margin: 4px 0 0; padding-left: 18px; }
+.bc-bubble li { margin: 2px 0; }
+.bc-row--me .bc-bubble { color: #14161a; background: linear-gradient(150deg, var(--c2), var(--c)); font-weight: 600; }
+.bc-bubble--wide { max-width: none; }
+.bc-row:has(.bc-bubble--wide) .bc-stack { max-width: 100%; flex: 1; }
+.bc-meta { font: 10.5px/1 var(--bc-mono); color: var(--bc-mute); padding: 0 2px; }
+.bc-tick { font-weight: 400; color: var(--bc-mute); letter-spacing: -.15em; }
+.bc-tick.is-seen { color: var(--c); }
+.bc-typing .bc-bubble { display: flex; gap: 5px; padding: 13px 14px; }
+.bc-typing .bc-bubble i { width: 7px; height: 7px; background: var(--c); clip-path: polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); animation: bchat-dot 1.1s infinite; }
+.bc-typing .bc-bubble i:nth-child(2) { animation-delay: .15s; }
+.bc-typing .bc-bubble i:nth-child(3) { animation-delay: .3s; }
+
+/* guide card (when a guide joins), guide picker, fun-fact card */
+.bc-card { --al-border-bg: color-mix(in srgb, var(--mc) 50%, transparent); padding: 12px 14px; font-size: 13px; line-height: 1.5; background: color-mix(in srgb, var(--mc) 9%, transparent); animation: bchat-in .4s .1s both; }
+body.ab-cyber .bc-card { --al-border-bg: color-mix(in srgb, var(--mcy) 50%, transparent); background: color-mix(in srgb, var(--mcy) 7%, transparent); }
+.bc-card__top { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+.bc-card__top > span { font-size: 22px; }
+.bc-card__top b { display: block; font-size: 14px; }
+.bc-card__top small { display: block; color: var(--bc-mute); font-size: 12px; }
+.bc-card p { margin: 0 0 6px; }
+.bc-card ul { margin: 0; padding-left: 18px; color: var(--bc-mute); }
+.bc-guides { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.bc-guidecard { --al-border-bg: color-mix(in srgb, var(--mc) 45%, transparent); display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px; border: 0; text-align: left; background: color-mix(in srgb, var(--mc) 9%, transparent); transition: background .2s, transform .2s; }
+body.ab-cyber .bc-guidecard { --al-border-bg: color-mix(in srgb, var(--mcy) 45%, transparent); background: color-mix(in srgb, var(--mcy) 7%, transparent); }
+.bc-guidecard:hover { background: color-mix(in srgb, var(--c) 20%, transparent); transform: translateY(-2px); }
+.bc-guidecard span { font-size: 20px; }
+.bc-guidecard b { font-size: 13px; }
+.bc-guidecard small { font-size: 11.5px; color: var(--bc-mute); line-height: 1.35; }
+.bc-fact { display: flex; gap: 11px; align-items: flex-start; }
+.bc-fact__hex { width: 36px; height: 36px; flex: none; display: grid; place-items: center; font-size: 17px; background: color-mix(in srgb, var(--c) 30%, transparent); }
+.bc-fact small { font: 600 10px/1 var(--bc-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--c); }
+.bc-fact p { margin: 5px 0 0; }
+.bc-bubble--fact { --al-border-bg: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 9%, transparent); }
+.bc-flyheli { position: absolute; top: -8px; left: -30px; width: 26px; height: 26px; color: var(--c2); pointer-events: none; animation: bchat-fly 2.2s ease-in-out forwards; }
+
+/* ------------------------------------------------------------ suggestions: one row that slides */
+.bchat-chipbar { position: relative; display: none; padding: 6px 14px 8px; }
+.bchat-chipbar.has-chips { display: block; }
+.bchat-chips { display: flex; gap: 7px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px 0; cursor: grab; }
+.bchat-chips::-webkit-scrollbar { display: none; }
+.bchat-chips.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.bchat-chips.is-dragging .bc-chip { pointer-events: none; }
+.bc-chip { --al-border-bg: color-mix(in srgb, var(--c) 55%, transparent); flex: none; scroll-snap-align: start; padding: 7px 12px; border: 0; font-size: 12.5px; font-weight: 600; white-space: nowrap; background: color-mix(in srgb, var(--c) 10%, transparent); color: var(--bc-ink); animation: bchat-in .3s both; transition: background .2s; }
+.bc-chip:hover, .bc-chip:focus-visible { background: color-mix(in srgb, var(--c) 26%, transparent); }
+.bchat-chipnav { position: absolute; top: 50%; z-index: 1; width: 28px; height: 28px; padding: 7px; border: 0; transform: translateY(-50%); color: var(--bc-ink); background: var(--bc-bg2); box-shadow: 0 0 14px 8px var(--bc-bg2); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.bchat-chipnav--prev { left: 8px; }
+.bchat-chipnav--next { right: 8px; }
+.bchat-chipbar.can-prev .bchat-chipnav--prev, .bchat-chipbar.can-next .bchat-chipnav--next { opacity: 1; pointer-events: auto; }
+@media (hover: none) { .bchat-chipnav { display: none; } }
+
+/* ------------------------------------------------------------ input + footer */
+.bchat-form { --al-border-bg: color-mix(in srgb, var(--c) 45%, transparent); display: flex; align-items: center; gap: 8px; margin: 4px 14px 8px; padding: 5px 5px 5px 13px; background: rgba(0,0,0,.28); }
+.bchat-form:focus-within { --al-border-bg: var(--c); background: rgba(0,0,0,.38); }
+.bchat-form__prompt { font: 700 16px/1 var(--bc-mono); color: var(--c); }
+.bchat-input { flex: 1; min-width: 0; padding: 9px 0; border: 0; outline: 0; background: none; color: var(--bc-ink); font: 14px/1.3 var(--bc-font); }
+.bchat-input::placeholder { color: var(--bc-mute); }
+.bchat-send { width: 38px; height: 38px; flex: none; padding: 11px; border: 0; color: #14161a; background: linear-gradient(150deg, var(--c2), var(--c)); transition: transform .2s, filter .2s; }
+.bchat-send:hover, .bchat-send:focus-visible { transform: scale(1.08); filter: brightness(1.1); }
+.bchat-foot { display: flex; justify-content: space-between; gap: 10px; padding: 0 16px 10px; font: 10.5px/1.3 var(--bc-mono); color: var(--bc-mute); }
+.bchat-foot span:first-child { color: color-mix(in srgb, var(--c) 80%, var(--bc-mute)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bchat-foot span:last-child { text-align: right; flex: none; }
+
+:where(.bchat) :focus-visible { outline: 2px solid var(--c2); outline-offset: 2px; }
+.bchat-input:focus-visible { outline: 0; }
+.bchat-panel button:focus-visible { outline-offset: -2px; }
+
+/* ------------------------------------------------------------ smaller screens */
+@media (max-width: 1023.98px) {
+  .bchat-panel.is-full { inset: 12px; grid-template-columns: 240px minmax(0, 1fr); }
+}
+/* phones: always the full screen, no sidebar (the guide chips row does its job), no backdrop gap */
+@media (max-width: 767.98px) {
+  .bchat-fab { right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + var(--bc-lift) + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; }
+  .bchat-fab__ico { width: 30px; height: 30px; }
+  .bchat-fab__tip { display: none; }
+  .bchat.is-open .bchat-fab { opacity: 0; pointer-events: none; }
+  .bchat-panel, .bchat-panel.is-full {
+    inset: 0; width: 100%; height: 100%; height: 100dvh; max-width: none; margin: 0;
+    grid-template-columns: minmax(0, 1fr); clip-path: none !important;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  }
+  .bchat-panel::before, .bchat-panel::after { display: none !important; }
+  .bchat-panel.is-full > :not(.bchat-side) { grid-column: 1; }
+  .bchat-panel.is-full .bchat-side, .bchat-ibtn--full { display: none !important; }
+  .bchat-panel.is-full .bchat-guides { display: flex; }
+  .bchat-panel.is-full .bchat-log { padding-inline: 14px; }
+  .bchat-panel.is-full .bchat-chipbar, .bchat-panel.is-full .bchat-form, .bchat-panel.is-full .bchat-foot { width: auto; justify-self: stretch; }
+  .bchat-backdrop { display: none; }
+  .bchat-input { font-size: 16px; }   /* no zoom on iOS */
+  .bchat-foot span:last-child { display: none; }
+  .bc-stack { max-width: 88%; }
+}
+
+/* ------------------------------------------------------------ keyframes + reduced motion */
+@keyframes bchat-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes bchat-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes bchat-blink { 50% { opacity: .35; } }
+@keyframes bchat-dot { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
+@keyframes bchat-tip { 0% { opacity: 0; transform: translate(8px,-50%); } 10%, 85% { opacity: 1; transform: translate(0,-50%); } 100% { opacity: 0; transform: translate(0,-50%); } }
+@keyframes bchat-fly { 0% { transform: translate(0,6px) rotate(-6deg); opacity: 0; } 12% { opacity: 1; } 50% { transform: translate(160px,-14px) rotate(4deg); } 88% { opacity: 1; } 100% { transform: translate(320px,4px) rotate(-4deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .bchat *, .bchat *::before, .bchat *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .bchat-fab__fx { display: none; }
+}
+
+/* fixed rows, so hiding the guide chips in full screen doesn't shift the rest */
+.bchat-head { grid-row: 1; } .bchat-guides { grid-row: 2; } .bchat-log { grid-row: 3; }
+.bchat-chipbar { grid-row: 4; } .bchat-form { grid-row: 5; } .bchat-foot { grid-row: 6; }
+
+/* the hero's bottom bar (pause button + "Jumeirah Beach | Dubai, UAE") keeps clear of the floating button */
+body .ab-hero-bar.ab-wrap { padding-right: calc(max(16px, env(safe-area-inset-right, 0px)) + 84px); }
+@media (max-width: 767.98px) { body .ab-hero-bar.ab-wrap { padding-right: calc(max(16px, env(safe-area-inset-right, 0px)) + 68px); } }
+
+/* alfuix hexagons are flat-topped with equal sides: width : height = 1.1547 : 1 (al-hexa's own aspect-ratio).
+   So only the width is set on each one and the height follows */
+.bchat .al-hexa { height: auto !important; aspect-ratio: 1.1547 / 1; }
+.bchat-fab__hex { inset: auto; left: 0; right: 0; top: 50%; translate: 0 -50%; }
+.bchat-fab__badge { width: 24px; height: 21px; }
+.bchat-dot { width: 8px; height: 7px; }
+.bc-typing .bc-bubble i { width: 8px; height: 7px; }
+.bc-ava { width: 32px; padding: 6px 8px; }
+.bchat-head__ava { width: 44px; padding: 9px 11px; }
+.bchat-side__logo { width: 42px; padding: 8px 10px; }
+.bchat-send { width: 42px; padding: 9px 12px; }
+.bchat-sideguide i { width: 36px; }
+.bc-fact__hex { width: 40px; }
+
+/* a guide's avatar: its hexagon outline at 75% opacity */
+.bc-row.is-guide .bc-ava { --al-border-bg: color-mix(in srgb, var(--c) 75%, transparent); }
+
+/* breathing room: bubble → name/time line → guide card, and between messages */
+.bchat-log { gap: 18px; }
+.bc-stack { gap: 6px; }
+.bc-meta { padding: 2px 2px 0; line-height: 1.3; }
+.bc-stack > .bc-meta + .bc-card { margin-top: 6px; }
+.bc-row--bot .bc-ava { margin-bottom: 22px; }
+.bc-card__top { margin-bottom: 10px; }
+.bc-card p { margin-bottom: 10px; }
+.bc-card li + li, .bc-bubble li + li { margin-top: 4px; }
+
+/* one Concierge, no chat categories: no sidebar and no guide chips row, so full screen is a single centred column */
+.bchat-panel.is-full { grid-template-columns: minmax(0, 1fr); max-width: 1000px; }
+.bchat-panel.is-full > :not(.bchat-side) { grid-column: 1; }
+.bchat-panel.is-full .bchat-log { padding-inline: max(22px, calc((100% - 820px) / 2)); }
+
+/* a smaller floating button: 54px wide (48px on phones), particles scaled with it */
+.bchat-fab { width: 54px; height: 54px; }
+.bchat-fab__ico { width: 28px; height: 28px; }
+.bchat-fab__x { width: 19px; height: 19px; }
+.bchat-fab__fx { width: 102px; height: 102px; }
+.bchat-fab__badge { top: -1px; right: -4px; width: 21px; height: 18px; font-size: 11px; }
+.bchat-panel { bottom: calc(90px + var(--bc-lift) + env(safe-area-inset-bottom, 0px)); }
+body .ab-hero-bar.ab-wrap { padding-right: calc(max(16px, env(safe-area-inset-right, 0px)) + 74px); }
+@media (max-width: 767.98px) {
+  .bchat-fab { width: 48px; height: 48px; }
+  .bchat-fab__ico { width: 25px; height: 25px; }
+  .bchat-fab__fx { width: 90px; height: 90px; }
+  body .ab-hero-bar.ab-wrap { padding-right: calc(max(16px, env(safe-area-inset-right, 0px)) + 60px); }
+}
+
+/* ------------------------------------------------------------ Arabic page: right to left (the chat root gets dir="rtl")
+   Cairo for Arabic text, no letter-spacing (it breaks the joins between Arabic letters), and the direction-bound
+   bits mirrored: list indents, the suggestion arrows, the send and prompt arrows and the flying helicopter.
+   The floating button stays bottom-right on both pages, where nothing else sits */
+.bchat[dir="rtl"] { --bc-font: "Cairo", "Jura", system-ui, sans-serif; --bc-mono: "JetBrains Mono", "Cairo", ui-monospace, monospace; }
+body.ab-cyber .bchat[dir="rtl"] { --bc-font: "Share Tech Mono", "Cairo", monospace; --bc-mono: "Share Tech Mono", "Cairo", monospace; }
+.bchat[dir="rtl"] * { letter-spacing: 0 !important; }
+.bchat[dir="rtl"] .bc-bubble ul, .bchat[dir="rtl"] .bc-card ul { padding-left: 0; padding-right: 18px; }
+.bchat[dir="rtl"] .bc-guidecard { text-align: right; }
+.bchat[dir="rtl"] .bchat-chipnav--prev { left: auto; right: 8px; }
+.bchat[dir="rtl"] .bchat-chipnav--next { right: auto; left: 8px; }
+.bchat[dir="rtl"] .bchat-chipnav svg, .bchat[dir="rtl"] .bchat-send svg, .bchat[dir="rtl"] .bchat-form__prompt { transform: scaleX(-1); }
+.bchat[dir="rtl"] .bchat-form { padding: 5px 13px 5px 5px; }
+.bchat[dir="rtl"] .bchat-foot span:last-child { text-align: left; }
+.bchat[dir="rtl"] .bc-bubble { line-height: 1.7; }
+.bchat[dir="rtl"] .bc-flyheli { left: auto; right: -30px; animation-name: bchat-fly-rtl; }
+@keyframes bchat-fly-rtl { 0% { transform: translate(0,6px) scaleX(-1) rotate(-6deg); opacity: 0; } 12% { opacity: 1; } 50% { transform: translate(-160px,-14px) scaleX(-1) rotate(4deg); } 88% { opacity: 1; } 100% { transform: translate(-320px,4px) scaleX(-1) rotate(-4deg); opacity: 0; } }

@@ -78,7 +78,7 @@ body.ab-cyber .bchat-fab__hex { background: linear-gradient(150deg, var(--c2), v
   transition: opacity .25s ease, transform .3s cubic-bezier(.2,1.1,.4,1);
 }
 .bchat-panel[hidden] { display: none; }
-.bchat-panel.is-in { opacity: 1; transform: none; }
+.bchat-panel.is-in { opacity: 1; transform: none; overflow: hidden;}
 .bchat-side { display: none; }
 
 /* ------------------------------------------------------------ full screen: a chat workspace with a sidebar */

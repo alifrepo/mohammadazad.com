@@ -102,6 +102,9 @@ const TRACKS = [
   [80,56,-22],[64,58,-22],[48,52,-18],[34,56,-14],[18,52,-10],[10,42,-6],[16,32,-3]])}];
 // a track's control points: a traced circuit's own, or 24 samples of its formula (closed Catmull-Rom through them)
 function trackCtl(TK) { return TK.cp ? TK.cp.map(p => new V3(p[0], p[1], p[2])) : Array.from({length:24}, (_, i) => new V3(...TK.f(i/24*6.2832))) }
+// size of every swimmer in play (your fish, Player 2, the AI rivals, the Briefing preview); the Mega Shark keeps its
+// size against them. Side-by-side bumps, the wake and the name plates follow it
+const FISH_SC = 1.45;
 const RUN_LV = 4; // Run & Escape: levels in the grand tour (one track each, from the chosen one)
 
 // ---- fish abilities (ab on a fish; the logic is in js/abilities.js) ----
@@ -114,7 +117,7 @@ const ABIL = {
   sonar:{n:'Echolocation', ic:'bi-broadcast', d:'Senses hazards up to 20 m ahead and nudges you clear of them, or towards the gap in a gate.'},
   fear:{n:'Apex fear', ic:'bi-exclamation-octagon-fill', d:'Rivals within 10 m of it lose 5% top speed; in Run & Escape the Mega Shark swims 6% slower behind it.'},
   current:{n:'Current rider', ic:'bi-tsunami', d:'Bends pull it 25% less, and scraping the wall costs it no speed.'},
-  smash:{n:'Iron jaws', ic:'bi-hammer', d:'Bites straight through pufferfish and data blocks on contact, with no speed lost (+25 points).'},
+  smash:{n:'Iron jaws', ic:'bi-hammer', d:'Bites straight through pufferfish and data blocks on contact, with no speed lost.'},
   armor:{n:'Armour plates', ic:'bi-shield-fill', d:'Impacts cost a third of the usual speed, and other racers can\'t shove it.'},
   flash:{n:'Colour flash', ic:'bi-lightning-charge-fill', d:'A near miss makes it flash electric blue and gives a 1.5 s burst of +10% speed.'},
   sprint:{n:'Flats sprint', ic:'bi-fast-forward-fill', d:'After an impact it accelerates three times as hard for 2 s.'},

@@ -108,4 +108,4 @@ function dropTag(r) { const t = r.tag; if (!t) return; scene.remove(t); t.materi
 function tagUpd(r) { const t = r.tag; if (!t) return; let o = 1, k = 1;
   if (!isHu(r)) { const d = Math.min(...HU().map(h => Math.abs(wrapS(r.p-h.p))*LEN)); o = clamp(1-(d-50)/70, 0, 1); k = clamp((d+8)/10, 1, 4); t.material.opacity = o }
   t.visible = PLAY.includes(state) && o > .02; if (!t.visible) return;
-  t.scale.copy(t.userData.s0).multiplyScalar(k); t.position.copy(r.g.position).addScaledVector(r.fB, .55+t.scale.y*.5) }
+  t.scale.copy(t.userData.s0).multiplyScalar(k); t.position.copy(r.g.position).addScaledVector(r.fB, .58*FISH_SC+t.scale.y*.5) }

@@ -136,7 +136,7 @@ Every fish has one ability. All are passive or automatic: no keys, the same for 
 | Bottlenose Dolphin | Echolocation | Hazards up to 20 m ahead nudge its steering away from them (up to 0.8 of full steering), and a gate up to 40 m ahead nudges it towards the gap; AI dolphins get the same help |
 | Great White | Apex fear | Any racer within 10 m along the track and 6 m across loses 5% top speed; in Run & Escape the Mega Shark swims 6% slower behind it |
 | Yellowtail Amberjack | Current rider | Bends pull it 25% less, and scraping the wall costs it no speed |
-| Tiger Shark | Iron jaws | Bites straight through pufferfish (Classic) and data blocks (Cyber) on contact, with no speed lost (+25 points) |
+| Tiger Shark | Iron jaws | Bites straight through pufferfish (Classic) and data blocks (Cyber) on contact, with no speed lost (+25 points in Grand Race; none in Run & Escape, where only small fish score) |
 | Sturgeon | Armour plates | Impacts cost a third of the usual speed, and side-by-side bumps never move it (the other racer takes the whole push) |
 | Mahi-Mahi | Colour flash | Passing within 2.1 m of an obstacle without touching it: +10% top speed for 1.5 s, and it flashes electric blue |
 | Bonefish | Flats sprint | After an impact, three times the acceleration for 2 s |
@@ -220,7 +220,7 @@ Catch-up keeps races close. An AI more than 0.06 laps ahead of the leading playe
 - **Each half shows:** the player's tag, name (if set) and fish, position and lap, the turn sign (on Easy), toasts, a speed gauge next to the seam, and a controls card during the countdown.
 - **Middle panel:** pause, stop, ocean sounds, sound effects and camera buttons, the race time, and the map. The map shows Player 1 in white and Player 2 in gold.
 - **Field:** two players, head to head or with one or two AI rivals. Choose *Two-player race* on the first screen, use the P1 / P2 switch on the Fish screen to pick each player's fish, and choose the field on the Rivals step (`RIVC` in [js/ui.js](js/ui.js)).
-- **Starting grid:** everyone side by side at the middle depth, 3 m apart: Player 1 at −1.5 and Player 2 at 1.5; one rival at 4.5, two at ±4.5. With one player you start at −1.5 between rivals at −4.5, 1.5 and 4.5.
+- **Starting grid:** everyone side by side at the middle depth, 3.6 m apart: Player 1 at −1.8 and Player 2 at 1.8; one rival at 5.4, two at ±5.4. With one player you start at −1.8 between rivals at −5.4, 1.8 and 5.4. Every swimmer is drawn at `FISH_SC` (1.45, in [js/config.js](js/config.js)); side-by-side bumps start at 1.75 × that, and the chase cameras sit close enough for the fish to fill the view.
 - **Finish:** a player who crosses the line sees *FINISHED · POSITION n* and cruises on autopilot. The race ends when both players have finished, or 25 s after the first one does. Anyone still racing is then ranked by distance and given a projected time (see *Results and the winner's celebration*).
 - **Rendering:** both views draw into one render target, side by side, then share one post-processing pass. `uSplit` centres the lens effects on each half. Each camera carries its own speed lines, and the marine snow moves to whichever camera is drawing.
 

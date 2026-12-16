@@ -200,7 +200,7 @@ function syncCamUI() { const r = $(camMode ? 'cam-wide' : 'cam-close'); if (r) r
 // ---- help (Concierge): cards built from the game's own data, refreshed every time the dialog opens ----
 // tools are Run & Escape only (Grand Race is gas, nitro and your line)
 const TOOL_HELP = [['bi-magnet', 'Pulls nearby small fish to you.'], ['bi-stars', 'Doubles every point you earn.'],
-  ['bi-shield-shaded', 'Smashes any obstacle you touch, gates included, for 25 points each.'],
+  ['bi-shield-shaded', 'Smashes any obstacle you touch, gates included.'],
   ['bi-crosshair', 'Arms 9 shots. Press the tool again for each one; every shot clears the obstacles in the next 140 m.'],
   ['bi-rocket-takeoff', 'A burst of ×1.4 top speed and ×2 acceleration that uses no boost energy.']];
 const HZ_HELP = [['bi-brightness-high-fill', '#ff5a5a', 'Hang still in the water: puffed-up pufferfish covered in spines (Classic) or data blocks (Cyber). Steer around them.'], ['bi-arrow-bar-up', '#b48cff', 'Jut in from the walls, never from the open Classic ceiling.'],
