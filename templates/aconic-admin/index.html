@@ -143,28 +143,28 @@
   <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: aConic's purple (its active menu, its icons) with the pink of its charts, on a deep violet
-     night; --pf-tint is the template's light grey. The screens are 1920 x 989; the dashboards are long and pan -->
+     night; - -pf-tint is the template's light grey. The screens are 1920 x 989; the dashboards are long and pan -->
 <body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #8b3dff; --pf-accent-rgb: 139, 61, 255; --pf-accent-2: #e8245b; --pf-on-accent: #ffffff; --pf-tint: #f5f6fa; --pf-screen-ratio: 1920 / 989; --pf-screen-aspect: 1.941;">
 
   <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
-  <div id="fui-global-loader" style="--fui-accent:#59ffc0" role="status" aria-live="polite" aria-busy="true">
+  <div id="fui-global-loader" style="--fui-accent:#8b3dff" role="status" aria-live="polite" aria-busy="true">
     <div class="fui-hud-loader">
       <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <!-- Inner Tech Ring -->
-        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#8b3dff" stroke-width="1.5" stroke-dasharray="2 8" />
 
         <!-- Central Hexagon Core -->
-        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(139, 61, 255, 0.15)" stroke="#8b3dff" stroke-width="2" />
 
         <!-- Center project mark (Pulsing Core): a dashboard layout, one shell -->
         <g class="fui-pulse-core">
           <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
-            <path d="M6 1H1v14h5zm9 0h-5v5h5zm0 9v5h-5v-5zM0 1a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm9 0a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1zm1 8a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1z" fill="#59ffc0"/>
+            <path d="M6 1H1v14h5zm9 0h-5v5h5zm0 9v5h-5v-5zM0 1a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm9 0a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1zm1 8a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1z" fill="#8b3dff"/>
           </g>
         </g>
 
         <!-- Static HUD crosshairs -->
-        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#8b3dff" stroke-width="2" opacity="0.5"/>
       </svg>
 
       <!-- Progress Bar -->
@@ -187,7 +187,7 @@
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
-              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32">
             </a>
             <span class="opacity-25">/</span>
             <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
@@ -435,9 +435,9 @@
         <div class="pf-admin al-corner al-border al-corner-all-16 al-border-1 al-border-white-10" data-pf-admin data-pf-rise>
           <div class="pf-admin-top">
             <div class="pf-admin-tabs" role="tablist" aria-label="Platform">
-              <button type="button" role="tab" data-pf-admin-tab aria-selected="true"><i class="bi bi-bag" aria-hidden="true"></i>eCommerce</button>
-              <button type="button" role="tab" data-pf-admin-tab aria-selected="false"><i class="bi bi-easel" aria-hidden="true"></i>LMS</button>
-              <button type="button" role="tab" data-pf-admin-tab aria-selected="false"><i class="bi bi-calendar2-check" aria-hidden="true"></i>Hospital</button>
+              <button type="button" role="tab" data-pf-admin-tab aria-controls="pfAdminPanel" aria-selected="true"><i class="bi bi-bag" aria-hidden="true"></i>eCommerce</button>
+              <button type="button" role="tab" data-pf-admin-tab aria-controls="pfAdminPanel" aria-selected="false"><i class="bi bi-easel" aria-hidden="true"></i>LMS</button>
+              <button type="button" role="tab" data-pf-admin-tab aria-controls="pfAdminPanel" aria-selected="false"><i class="bi bi-calendar2-check" aria-hidden="true"></i>Hospital</button>
             </div>
             <div class="pf-admin-roles" role="group" aria-label="Role (example)">
               <span>Role</span>
@@ -448,7 +448,7 @@
           </div>
           <div class="pf-admin-shell">
             <ul class="pf-admin-nav" data-pf-admin-nav aria-label="Menu"></ul>
-            <div class="pf-admin-main">
+            <div class="pf-admin-main" id="pfAdminPanel" role="tabpanel" aria-label="Dashboard preview">
               <div class="pf-admin-hello"><b>Welcome back, <em>Mohammad!</em></b><small data-pf-admin-hello></small></div>
               <ul class="pf-admin-kpis" data-pf-admin-kpis aria-live="polite"></ul>
               <div class="pf-admin-grid">
@@ -684,7 +684,7 @@
                 </div>
               </div>
 
-              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+              <div role="group" class="pf-strip" data-pf-strip aria-label="All screens"></div>
             </div>
 
           </div>

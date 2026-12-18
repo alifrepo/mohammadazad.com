@@ -143,29 +143,29 @@
   <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: the product's green (its rail, its responses) with the violet of its first status card, on
-     a near-black like its dark theme; --pf-tint is the light theme's grey. The screens are 1600 x 1200 -->
+     a near-black like its dark theme; - -pf-tint is the light theme's grey. The screens are 1600 x 1200 -->
 <body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #19c27b; --pf-accent-rgb: 25, 194, 123; --pf-accent-2: #8a6fe0; --pf-on-accent: #04170e; --pf-tint: #f6f6f6; --pf-screen-ratio: 1600 / 1200; --pf-screen-aspect: 1.333;">
 
   <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
-  <div id="fui-global-loader" style="--fui-accent:#59ffc0" role="status" aria-live="polite" aria-busy="true">
+  <div id="fui-global-loader" style="--fui-accent:#19c27b" role="status" aria-live="polite" aria-busy="true">
     <div class="fui-hud-loader">
       <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <!-- Inner Tech Ring -->
-        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#19c27b" stroke-width="1.5" stroke-dasharray="2 8" />
 
         <!-- Central Hexagon Core -->
-        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(25, 194, 123, 0.15)" stroke="#19c27b" stroke-width="2" />
 
         <!-- Center project mark (Pulsing Core): a chat bubble with text, the conversation -->
         <g class="fui-pulse-core">
           <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
-            <path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2.5a2 2 0 0 0-1.6.8L8 14.333 6.1 11.8a2 2 0 0 0-1.6-.8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5a1 1 0 0 1 .8.4l1.9 2.533a1 1 0 0 0 1.6 0l1.9-2.533a1 1 0 0 1 .8-.4H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" fill="#59ffc0"/>
-            <path d="M3 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3 6a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 6m0 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5" fill="#59ffc0"/>
+            <path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2.5a2 2 0 0 0-1.6.8L8 14.333 6.1 11.8a2 2 0 0 0-1.6-.8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5a1 1 0 0 1 .8.4l1.9 2.533a1 1 0 0 0 1.6 0l1.9-2.533a1 1 0 0 1 .8-.4H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" fill="#19c27b"/>
+            <path d="M3 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3 6a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 6m0 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5" fill="#19c27b"/>
           </g>
         </g>
 
         <!-- Static HUD crosshairs -->
-        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#19c27b" stroke-width="2" opacity="0.5"/>
       </svg>
 
       <!-- Progress Bar -->
@@ -188,7 +188,7 @@
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
-              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32">
             </a>
             <span class="opacity-25">/</span>
             <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
@@ -453,7 +453,7 @@
             <div class="pf-ask-side">
               <div class="pf-ask-panel">
                 <div class="pf-ask-head"><h3>Source</h3><small>Cited passages</small></div>
-                <div class="pf-ask-src" data-pf-ask-src tabindex="0" aria-label="The document&rsquo;s passages"></div>
+                <div role="group" class="pf-ask-src" data-pf-ask-src tabindex="0" aria-label="The document&rsquo;s passages"></div>
               </div>
               <div class="pf-ask-panel">
                 <div class="pf-ask-head"><h3>Status</h3><b data-pf-ask-count>0/8</b></div>
@@ -566,7 +566,7 @@
                 </div>
               </div>
 
-              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+              <div role="group" class="pf-strip" data-pf-strip aria-label="All screens"></div>
             </div>
 
           </div>

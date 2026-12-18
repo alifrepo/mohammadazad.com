@@ -50,9 +50,9 @@
       </nav>
       <div class="lobby-bar__tools">
         <div class="seg seg--theme al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="Game theme">
-          <input type="radio" class="btn-check" name="theme" id="th-classic" value="classic" autocomplete="off">
+          <input type="radio" class="btn-check" name="theme" id="th-classic" value="classic">
           <label class="seg__opt al-corner al-ts-10 al-be-8" for="th-classic"><i class="bi bi-water"></i><span>Classic</span></label>
-          <input type="radio" class="btn-check" name="theme" id="th-cyber" value="cyber" autocomplete="off">
+          <input type="radio" class="btn-check" name="theme" id="th-cyber" value="cyber">
           <label class="seg__opt al-corner al-ts-8 al-be-10" for="th-cyber"><i class="bi bi-cpu"></i><span>Cyber</span></label>
         </div>
         <button class="icon-btn sba al-corner al-ts-8 al-be-8 al-border al-border-1" type="button"></button>
@@ -74,7 +74,7 @@
         <h2 id="h-mode" class="visually-hidden">Choose a mode</h2>
         <div class="row g-3 modes" role="radiogroup" aria-labelledby="h-mode">
           <div class="col-md-6 col-xl-3">
-            <input type="radio" class="btn-check" name="mode" id="mode-run" value="0" checked autocomplete="off">
+            <input type="radio" class="btn-check" name="mode" id="mode-run" value="0" checked>
             <label class="mode-card al-corner al-ts-24 al-be-24 al-border al-border-1" for="mode-run">
               <span class="mode-card__top"><span class="mode-card__icon al-hexa" aria-hidden="true"><i class="bi bi-lightning-charge"></i></span><span class="mode-card__check" aria-hidden="true"><i class="bi bi-check-lg"></i></span></span>
               <span class="mode-card__kicker">Solo · High score</span>
@@ -84,7 +84,7 @@
             </label>
           </div>
           <div class="col-md-6 col-xl-3">
-            <input type="radio" class="btn-check" name="mode" id="mode-race" value="1" autocomplete="off">
+            <input type="radio" class="btn-check" name="mode" id="mode-race" value="1">
             <label class="mode-card al-corner al-ts-24 al-be-24 al-border al-border-1" for="mode-race">
               <span class="mode-card__top"><span class="mode-card__icon al-hexa" aria-hidden="true"><i class="bi bi-trophy"></i></span><span class="mode-card__check" aria-hidden="true"><i class="bi bi-check-lg"></i></span></span>
               <span class="mode-card__kicker">Solo · Versus</span>
@@ -94,7 +94,7 @@
             </label>
           </div>
           <div class="col-md-6 col-xl-3">
-            <input type="radio" class="btn-check" name="mode" id="mode-duel" value="2" autocomplete="off">
+            <input type="radio" class="btn-check" name="mode" id="mode-duel" value="2">
             <label class="mode-card al-corner al-ts-24 al-be-24 al-border al-border-1" for="mode-duel">
               <span class="mode-card__top"><span class="mode-card__icon al-hexa" aria-hidden="true"><i class="bi bi-people"></i></span><span class="mode-card__check" aria-hidden="true"><i class="bi bi-check-lg"></i></span></span>
               <span class="mode-card__kicker">Split screen · Versus</span>
@@ -106,7 +106,7 @@
           </div>
           <!-- a single-player season: one round per track, unlocked one by one, saved per player (js/champ.js) -->
           <div class="col-md-6 col-xl-3">
-            <input type="radio" class="btn-check" name="mode" id="mode-champ" value="3" autocomplete="off">
+            <input type="radio" class="btn-check" name="mode" id="mode-champ" value="3">
             <label class="mode-card al-corner al-ts-24 al-be-24 al-border al-border-1" for="mode-champ">
               <span class="mode-card__top"><span class="mode-card__icon al-hexa" aria-hidden="true"><i class="bi bi-flag"></i></span><span class="mode-card__check" aria-hidden="true"><i class="bi bi-check-lg"></i></span></span>
               <span class="mode-card__kicker">Solo · Season</span>
@@ -143,9 +143,9 @@
             <div class="panel log al-corner al-ts-24 al-be-24 al-border al-border-1">
               <div class="log__head">
                 <div class="seg seg--log al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="Show">
-                  <input type="radio" class="btn-check" name="logv" id="logv-0" value="0" checked autocomplete="off">
+                  <input type="radio" class="btn-check" name="logv" id="logv-0" value="0" checked>
                   <label class="seg__opt al-corner al-ts-10 al-be-8" for="logv-0"><i class="bi bi-journal-text"></i><span>Captain's log</span></label>
-                  <input type="radio" class="btn-check" name="logv" id="logv-1" value="1" autocomplete="off">
+                  <input type="radio" class="btn-check" name="logv" id="logv-1" value="1">
                   <label class="seg__opt al-corner al-ts-8 al-be-10" for="logv-1"><i class="bi bi-trophy"></i><span>Hall of fame</span></label>
                 </div>
                 <div id="logWho" class="log__who" role="radiogroup" aria-label="Whose log"></div>
@@ -164,9 +164,9 @@
           <div><p class="eyebrow" data-eb="Companion">Step 03 · Companion</p><h2 id="h-fish" class="screen__title">Choose your fish</h2></div>
           <div class="screen__tools">
             <div id="pickBar" class="seg seg--pick al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="Who is choosing" hidden>
-              <input type="radio" class="btn-check" name="pick" id="pick-1" value="0" checked autocomplete="off">
+              <input type="radio" class="btn-check" name="pick" id="pick-1" value="0" checked>
               <label class="seg__opt al-corner al-ts-10 al-be-8" for="pick-1"><b>P1</b><span id="pick1Name"></span></label>
-              <input type="radio" class="btn-check" name="pick" id="pick-2" value="1" autocomplete="off">
+              <input type="radio" class="btn-check" name="pick" id="pick-2" value="1">
               <label class="seg__opt al-corner al-ts-8 al-be-10" for="pick-2"><b>P2</b><span id="pick2Name"></span></label>
             </div>
             <!-- the colour of the fish being viewed: natural, presets or any colour (renderTint() in js/ui.js) -->
@@ -244,17 +244,17 @@
           <div class="screen__tools">
             <!-- two-player race only: just the two of you, or one or two computer rivals as well -->
             <div id="rivCount" class="seg seg--rivn al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="Computer rivals in the race" hidden>
-              <input type="radio" class="btn-check" name="rivn" id="rivn-0" value="0" autocomplete="off">
+              <input type="radio" class="btn-check" name="rivn" id="rivn-0" value="0">
               <label class="seg__opt al-corner al-ts-10 al-be-8" for="rivn-0"><i class="bi bi-people"></i><span>Head to head</span></label>
-              <input type="radio" class="btn-check" name="rivn" id="rivn-1" value="1" autocomplete="off">
+              <input type="radio" class="btn-check" name="rivn" id="rivn-1" value="1">
               <label class="seg__opt al-corner al-ts-8 al-be-8" for="rivn-1"><span>+1 rival</span></label>
-              <input type="radio" class="btn-check" name="rivn" id="rivn-2" value="2" checked autocomplete="off">
+              <input type="radio" class="btn-check" name="rivn" id="rivn-2" value="2" checked>
               <label class="seg__opt al-corner al-ts-8 al-be-10" for="rivn-2"><span>+2 rivals</span></label>
             </div>
             <div class="seg seg--riv al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="How the rivals are chosen">
-              <input type="radio" class="btn-check" name="rivmode" id="riv-pick" value="0" checked autocomplete="off">
+              <input type="radio" class="btn-check" name="rivmode" id="riv-pick" value="0" checked>
               <label class="seg__opt al-corner al-ts-10 al-be-8" for="riv-pick"><i class="bi bi-hand-index"></i><span>Your picks</span></label>
-              <input type="radio" class="btn-check" name="rivmode" id="riv-rand" value="1" autocomplete="off">
+              <input type="radio" class="btn-check" name="rivmode" id="riv-rand" value="1">
               <label class="seg__opt al-corner al-ts-8 al-be-10" for="riv-rand"><i class="bi bi-dice-5"></i><span>Random every race</span></label>
             </div>
             <button id="rivShuffle" class="btn-lux al-corner al-ts-10 al-be-10 al-border al-border-1" type="button"><i class="bi bi-shuffle"></i> Shuffle</button>
@@ -276,15 +276,15 @@
             <p class="field-label" id="lbl-diff">Difficulty</p>
             <div class="row g-2" role="radiogroup" aria-labelledby="lbl-diff">
               <div class="col-4">
-                <input type="radio" class="btn-check" name="diff" id="df-0" value="0" autocomplete="off">
+                <input type="radio" class="btn-check" name="diff" id="df-0" value="0">
                 <label class="diff-card al-corner al-ts-16 al-be-16 al-border al-border-1" for="df-0"><i class="diff-card__icon bi bi-water" aria-hidden="true"></i><span class="diff-card__name">Easy</span><span class="diff-card__tag">Fewer, smaller obstacles</span></label>
               </div>
               <div class="col-4">
-                <input type="radio" class="btn-check" name="diff" id="df-1" value="1" checked autocomplete="off">
+                <input type="radio" class="btn-check" name="diff" id="df-1" value="1" checked>
                 <label class="diff-card al-corner al-ts-16 al-be-16 al-border al-border-1" for="df-1"><i class="diff-card__icon bi bi-tsunami" aria-hidden="true"></i><span class="diff-card__name">Normal</span><span class="diff-card__tag">The intended challenge</span></label>
               </div>
               <div class="col-4">
-                <input type="radio" class="btn-check" name="diff" id="df-2" value="2" autocomplete="off">
+                <input type="radio" class="btn-check" name="diff" id="df-2" value="2">
                 <label class="diff-card al-corner al-ts-16 al-be-16 al-border al-border-1" for="df-2"><i class="diff-card__icon bi bi-lightning" aria-hidden="true"></i><span class="diff-card__name">Hard</span><span class="diff-card__tag">Dense, big and fast</span></label>
               </div>
             </div>
@@ -292,11 +292,11 @@
             <p class="field-label mt-4" id="lbl-cam">Camera</p>
             <div class="row g-2" role="radiogroup" aria-labelledby="lbl-cam">
               <div class="col-6">
-                <input type="radio" class="btn-check" name="cam" id="cam-close" value="0" checked autocomplete="off">
+                <input type="radio" class="btn-check" name="cam" id="cam-close" value="0" checked>
                 <label class="diff-card al-corner al-ts-16 al-be-16 al-border al-border-1" for="cam-close"><i class="diff-card__icon bi bi-camera-video" aria-hidden="true"></i><span class="diff-card__name">Close</span><span class="diff-card__tag">Right behind your fish: the fastest feel</span></label>
               </div>
               <div class="col-6">
-                <input type="radio" class="btn-check" name="cam" id="cam-wide" value="1" autocomplete="off">
+                <input type="radio" class="btn-check" name="cam" id="cam-wide" value="1">
                 <label class="diff-card al-corner al-ts-16 al-be-16 al-border al-border-1" for="cam-wide"><i class="diff-card__icon bi bi-arrows-fullscreen" aria-hidden="true"></i><span class="diff-card__name">Wide</span><span class="diff-card__tag">Higher and further back: see more around you</span></label>
               </div>
             </div>
@@ -318,7 +318,7 @@
   <footer class="actionbar">
     <div class="container-xxl actionbar__in">
       <button id="back" class="btn-lux al-corner al-ts-10 al-be-10 al-border al-border-1" type="button"><i class="bi bi-arrow-left"></i><span>Back</span><kbd>Esc</kbd></button>
-      <div class="loadout" aria-label="Your choices">
+      <div class="loadout" role="group" aria-label="Your choices">
         <button class="loadout__chip" type="button" data-go="0"><span>Mode</span><b id="ldMode"></b></button>
         <button class="loadout__chip loadout__chip--who" type="button" data-go="1"><span>Players</span><b id="ldWho"></b></button>
         <button class="loadout__chip" type="button" data-go="2"><span>Fish</span><b id="ldFish"></b></button>
@@ -400,16 +400,16 @@
     <button id="shareClose" class="icon-btn dialog__close al-corner al-ts-8 al-be-8 al-border al-border-1" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     <p class="dialog__eyebrow">Show it off</p>
     <h2 id="shareTitle" class="dialog__title">Share your result</h2>
-    <figure id="shareFig" class="share__fig al-corner al-ts-16 al-be-16 al-border al-border-1"><img id="shareImg" class="share__img" alt="Your result card: score, fish, track and the game link"></figure>
+    <figure id="shareFig" class="share__fig al-corner al-ts-16 al-be-16 al-border al-border-1"><img id="shareImg" class="share__img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Your result card: score, fish, track and the game link"></figure>
     <button id="shareNative" class="btn-cta share__main al-clip al-ts-12 al-be-12 al-hover-glass-shine js-ripple" type="button"><i class="bi bi-share-fill"></i><span>Share picture &amp; link</span></button>
     <p class="share__label">Post on</p>
     <div class="share__nets" role="group" aria-label="Post on a social site">
-      <a class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="x" target="_blank" rel="noopener"><i class="bi bi-twitter-x" aria-hidden="true"></i><span>X</span></a>
-      <a class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="facebook" target="_blank" rel="noopener"><i class="bi bi-facebook" aria-hidden="true"></i><span>Facebook</span></a>
-      <a class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="whatsapp" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
-      <a class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="linkedin" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
-      <a class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="telegram" target="_blank" rel="noopener"><i class="bi bi-telegram" aria-hidden="true"></i><span>Telegram</span></a>
-      <a class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="reddit" target="_blank" rel="noopener"><i class="bi bi-reddit" aria-hidden="true"></i><span>Reddit</span></a>
+      <a href="#" class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="x" target="_blank" rel="noopener"><i class="bi bi-twitter-x" aria-hidden="true"></i><span>X</span></a>
+      <a href="#" class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="facebook" target="_blank" rel="noopener"><i class="bi bi-facebook" aria-hidden="true"></i><span>Facebook</span></a>
+      <a href="#" class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="whatsapp" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+      <a href="#" class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="linkedin" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+      <a href="#" class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="telegram" target="_blank" rel="noopener"><i class="bi bi-telegram" aria-hidden="true"></i><span>Telegram</span></a>
+      <a href="#" class="share__net al-corner al-ts-8 al-be-8 al-border al-border-1" data-net="reddit" target="_blank" rel="noopener"><i class="bi bi-reddit" aria-hidden="true"></i><span>Reddit</span></a>
     </div>
     <div class="share__tools">
       <button id="shareDl" class="btn-lux al-corner al-ts-10 al-be-10 al-border al-border-1" type="button"><i class="bi bi-download"></i> Download</button>
@@ -422,7 +422,7 @@
 
 <!-- ============ HELP (Bootstrap modal): side menu + card pages at a fixed size.
      Tool, track, hazard, fish and key cards are built from the game's own data by renderHelp() in js/ui.js. -->
-<div class="modal fade" id="help" tabindex="-1" aria-labelledby="helpTitle" aria-hidden="true">
+<div class="modal fade" id="help" tabindex="-1" role="dialog" aria-labelledby="helpTitle" aria-hidden="true">
   <div class="modal-dialog modal-xl modal-dialog-centered">
     <div class="modal-content help al-corner al-ts-32 al-be-32 al-border al-border-1">
       <div class="modal-header">
@@ -473,10 +473,10 @@
           <!-- CONTROLS -->
           <section class="tab-pane fade" id="hp-controls" role="tabpanel" tabindex="0" aria-labelledby="hl-controls">
             <div class="seg seg--help al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="Show the controls for">
-              <input type="radio" class="btn-check" name="hctl" id="hc-0" value="0" autocomplete="off"><label class="seg__opt al-corner al-ts-10 al-be-8" for="hc-0"><i class="bi bi-lightning-charge"></i>Run &amp; Escape</label>
-              <input type="radio" class="btn-check" name="hctl" id="hc-1" value="1" autocomplete="off"><label class="seg__opt al-corner al-ts-8 al-be-8" for="hc-1"><i class="bi bi-trophy"></i>Grand Race</label>
-              <input type="radio" class="btn-check" name="hctl" id="hc-2" value="2" autocomplete="off"><label class="seg__opt al-corner al-ts-8 al-be-8" for="hc-2"><i class="bi bi-people"></i>Two players</label>
-              <input type="radio" class="btn-check" name="hctl" id="hc-3" value="3" autocomplete="off"><label class="seg__opt al-corner al-ts-8 al-be-10" for="hc-3"><i class="bi bi-phone"></i>Touch</label>
+              <input type="radio" class="btn-check" name="hctl" id="hc-0" value="0"><label class="seg__opt al-corner al-ts-10 al-be-8" for="hc-0"><i class="bi bi-lightning-charge"></i>Run &amp; Escape</label>
+              <input type="radio" class="btn-check" name="hctl" id="hc-1" value="1"><label class="seg__opt al-corner al-ts-8 al-be-8" for="hc-1"><i class="bi bi-trophy"></i>Grand Race</label>
+              <input type="radio" class="btn-check" name="hctl" id="hc-2" value="2"><label class="seg__opt al-corner al-ts-8 al-be-8" for="hc-2"><i class="bi bi-people"></i>Two players</label>
+              <input type="radio" class="btn-check" name="hctl" id="hc-3" value="3"><label class="seg__opt al-corner al-ts-8 al-be-10" for="hc-3"><i class="bi bi-phone"></i>Touch</label>
             </div>
             <div id="hpCtl" class="hgrid"></div>
             <h3>Everywhere</h3>
@@ -507,9 +507,9 @@
             <div id="hpKinds" class="hgrid"></div>
             <h3>What each level brings</h3>
             <div class="seg seg--help al-corner al-ts-12 al-be-12 al-border al-border-1" role="radiogroup" aria-label="Difficulty">
-              <input type="radio" class="btn-check" name="hzd" id="hzd-0" value="0" autocomplete="off"><label class="seg__opt al-corner al-ts-10 al-be-8" for="hzd-0">Easy</label>
-              <input type="radio" class="btn-check" name="hzd" id="hzd-1" value="1" autocomplete="off"><label class="seg__opt al-corner al-ts-8 al-be-8" for="hzd-1">Normal</label>
-              <input type="radio" class="btn-check" name="hzd" id="hzd-2" value="2" autocomplete="off"><label class="seg__opt al-corner al-ts-8 al-be-10" for="hzd-2">Hard</label>
+              <input type="radio" class="btn-check" name="hzd" id="hzd-0" value="0"><label class="seg__opt al-corner al-ts-10 al-be-8" for="hzd-0">Easy</label>
+              <input type="radio" class="btn-check" name="hzd" id="hzd-1" value="1"><label class="seg__opt al-corner al-ts-8 al-be-8" for="hzd-1">Normal</label>
+              <input type="radio" class="btn-check" name="hzd" id="hzd-2" value="2"><label class="seg__opt al-corner al-ts-8 al-be-10" for="hzd-2">Hard</label>
             </div>
             <ol id="hpLadder" class="hazards" aria-label="Obstacles per level, and how far apart they stand at least"></ol>
             <p id="hpLadderNote" class="help__note"></p>

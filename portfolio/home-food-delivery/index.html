@@ -143,29 +143,29 @@
   <link rel="stylesheet" href="../../assets/dist/css/az-chat.css?v=2">
 </head>
 <!-- project colours: Jaye's red (its brand, its boards) with the green of its wallet credits, on a deep warm
-     night; --pf-tint is the brand red. The boards are 1200 x 675 -->
+     night; - -pf-tint is the brand red. The boards are 1200 x 675 -->
 <body class="pf-page pf-has-tabbar overflow-x-hidden" style="--pf-accent: #e23a4b; --pf-accent-rgb: 226, 58, 75; --pf-accent-2: #3fbf6a; --pf-on-accent: #ffffff; --pf-tint: #c01e2e; --pf-screen-ratio: 1200 / 675; --pf-screen-aspect: 1.778;">
 
   <!-- start loader (same as index.html; styles in style.css, hidden by portfolio.js, coloured from the project accent) -->
-  <div id="fui-global-loader" style="--fui-accent:#59ffc0" role="status" aria-live="polite" aria-busy="true">
+  <div id="fui-global-loader" style="--fui-accent:#e23a4b" role="status" aria-live="polite" aria-busy="true">
     <div class="fui-hud-loader">
       <svg class="fui-sci-fi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <!-- Inner Tech Ring -->
-        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#59ffc0" stroke-width="1.5" stroke-dasharray="2 8" />
+        <circle class="fui-spin-reverse-fast" cx="50" cy="50" r="32" fill="none" stroke="#e23a4b" stroke-width="1.5" stroke-dasharray="2 8" />
 
         <!-- Central Hexagon Core -->
-        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(0, 255, 65, 0.15)" stroke="#59ffc0" stroke-width="2" />
+        <polygon class="fui-pulse-core" points="50,28 69,39 69,61 50,72 31,61 31,39" fill="rgba(226, 58, 75, 0.15)" stroke="#e23a4b" stroke-width="2" />
 
         <!-- Center project mark (Pulsing Core): a home with a heart, the home kitchen -->
         <g class="fui-pulse-core">
           <g transform="translate(50, 50) scale(1.4) translate(-8, -8)">
-            <path d="M8 6.982C9.664 5.309 13.825 8.236 8 12 2.175 8.236 6.336 5.309 8 6.982" fill="#59ffc0"/>
-            <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.707L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.646a.5.5 0 0 0 .708-.707L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z" fill="#59ffc0"/>
+            <path d="M8 6.982C9.664 5.309 13.825 8.236 8 12 2.175 8.236 6.336 5.309 8 6.982" fill="#e23a4b"/>
+            <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.707L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.646a.5.5 0 0 0 .708-.707L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z" fill="#e23a4b"/>
           </g>
         </g>
 
         <!-- Static HUD crosshairs -->
-        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#59ffc0" stroke-width="2" opacity="0.5"/>
+        <path class="fui-spin-slow" d="M 50 2 L 50 12 M 50 88 L 50 98 M 2 50 L 12 50 M 88 50 L 98 50" stroke="#e23a4b" stroke-width="2" opacity="0.5"/>
       </svg>
 
       <!-- Progress Bar -->
@@ -188,7 +188,7 @@
         <div class="col" style="min-width: 0;">
           <div class="d-flex align-items-center gap-3">
             <a href="../../" class="flex-shrink-0" title="Back to portfolio" data-bs-toggle="tooltip" data-bs-placement="bottom">
-              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32" />
+              <img src="../../assets/img/mohammad-azad-logo-white.svg" alt="Mohammad Azad Logo" class="al-corner al-corner-all-7 al-size-32">
             </a>
             <span class="opacity-25">/</span>
             <a href="#top" class="pf-brand d-inline-flex align-items-center gap-2 text-decoration-none text-white al-hover-text-primary">
@@ -623,17 +623,17 @@
               <span><small>Order #56343</small><b data-pf-trio-status aria-live="polite">Browsing</b></span>
             </div>
             <div class="pf-trio-steps" role="tablist" aria-label="The order, step by step">
-              <button type="button" role="tab" data-pf-trio-step aria-selected="true"><span>01</span>Order</button>
-              <button type="button" role="tab" data-pf-trio-step aria-selected="false"><span>02</span>Pay</button>
-              <button type="button" role="tab" data-pf-trio-step aria-selected="false"><span>03</span>Confirm</button>
-              <button type="button" role="tab" data-pf-trio-step aria-selected="false"><span>04</span>Cook</button>
-              <button type="button" role="tab" data-pf-trio-step aria-selected="false"><span>05</span>Deliver</button>
-              <button type="button" role="tab" data-pf-trio-step aria-selected="false"><span>06</span>Done</button>
+              <button type="button" role="tab" data-pf-trio-step aria-controls="pfTrioPanel" aria-selected="true"><span>01</span>Order</button>
+              <button type="button" role="tab" data-pf-trio-step aria-controls="pfTrioPanel" aria-selected="false"><span>02</span>Pay</button>
+              <button type="button" role="tab" data-pf-trio-step aria-controls="pfTrioPanel" aria-selected="false"><span>03</span>Confirm</button>
+              <button type="button" role="tab" data-pf-trio-step aria-controls="pfTrioPanel" aria-selected="false"><span>04</span>Cook</button>
+              <button type="button" role="tab" data-pf-trio-step aria-controls="pfTrioPanel" aria-selected="false"><span>05</span>Deliver</button>
+              <button type="button" role="tab" data-pf-trio-step aria-controls="pfTrioPanel" aria-selected="false"><span>06</span>Done</button>
             </div>
           </div>
           <div class="pf-trio-bar" aria-hidden="true"><i data-pf-trio-bar></i></div>
 
-          <div class="pf-trio-grid">
+          <div class="pf-trio-grid" id="pfTrioPanel" role="tabpanel" aria-label="Order view">
             <figure class="pf-trio-phone pf-role-customer" data-pf-trio-phone>
               <div class="pf-trio-screen"><img src="img/app-c03.webp" width="362" height="650" alt="The diner&rsquo;s app"></div>
               <figcaption><b><i class="bi bi-person" aria-hidden="true"></i>Diner</b><span data-pf-trio-say></span></figcaption>
@@ -743,7 +743,7 @@
                 </div>
               </div>
 
-              <div class="pf-strip" data-pf-strip aria-label="All screens"></div>
+              <div role="group" class="pf-strip" data-pf-strip aria-label="All screens"></div>
             </div>
 
           </div>
