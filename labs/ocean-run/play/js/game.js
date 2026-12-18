@@ -235,7 +235,9 @@ const tb = r.tl && r.tl[4].on > 0, base = (55+sp[0]*5)*.68, top = base*(tb ? 1.4
 if (FM) race(r, dt, I, top, ac0, lat, bo);
 else { r.v = r.v < mx ? Math.min(mx, r.v+ac*dt) : Math.max(mx, r.v-30*dt); r.vx += (I.x*lat-r.vx)*k; r.vy += (I.y*lat-r.vy)*k; r.x += r.vx*dt; r.y += r.vy*dt;
   const d = Math.hypot(r.x, r.y); if (d > 9) { r.x *= 9/d; r.y *= 9/d; r.vx *= .5; r.vy *= .5; if (abWall(r)) r.v *= 1-.8*dt } }
-r.pp = r.p; r.p += r.v*dt/LEN; r.td += r.v*dt; if (FM) r.ds += r.v*dt/17*mul(r); const km = Math.floor(r.td/1000); if (km > r.km) { r.km = km; if (FM) add(r, 250, km+' KM BONUS') } const lp = Math.floor(r.p); if (lp > r.ll && lp < 3) { r.ll = lp; FM ? add(r, 100, 'LAP '+lp+' DONE') : say(r, 'LAP '+lp+' DONE') } // distance and km score in Grand Race only if (r.p >= 3) FM ? finish(r) : levelDone();
+r.pp = r.p; r.p += r.v*dt/LEN; r.td += r.v*dt; if (FM) r.ds += r.v*dt/17*mul(r); const km = Math.floor(r.td/1000); if (km > r.km) { r.km = km; if (FM) add(r, 250, km+' KM BONUS') } const lp = Math.floor(r.p); if (lp > r.ll && lp < 3) { r.ll = lp; FM ? add(r, 100, 'LAP '+lp+' DONE') : say(r, 'LAP '+lp+' DONE') }
+// the finish line: Grand Race / Two-player race end the race there (finish), Run & Escape completes the level
+if (r.p >= 3) FM ? finish(r) : levelDone();
 if (!FM) { const ramp = Math.min(1.12, .8+raceT*.003)*clamp((raceT-6)/8, 0, 1); gap = clamp(gap+(r.v-base*ramp*abShark(r))*dt, -1, 90) } }
 const _l = new THREE.Line3(), _c = new V3(), _v = new V3(), _qz = new THREE.Quaternion(), ZA = new V3(0,0,1), ss = x => x*x*(3-2*x);
 // obstacle set in use: the run's level, or level II for Grand Race
